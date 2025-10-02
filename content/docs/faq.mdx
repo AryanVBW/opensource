@@ -1,0 +1,594 @@
+---
+title: Frequently Asked Questions
+description: Common questions about contributing to Hacktoberfest 2025
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+
+# Frequently Asked Questions
+
+Find answers to common questions about contributing to our Hacktoberfest 2025 projects.
+
+## 🎃 About Hacktoberfest
+
+<Accordions>
+<Accordion title="What is Hacktoberfest?">
+Hacktoberfest is a month-long celebration of open source software held every October. It's organized by DigitalOcean and encourages people to contribute to open source projects.
+
+**Key Facts:**
+- Runs throughout October (October 1-31)
+- Complete 4 pull requests to earn rewards
+- Open to everyone worldwide
+- Free to participate
+- Celebrates open source community
+
+[Learn more at hacktoberfest.com](https://hacktoberfest.com/)
+</Accordion>
+
+<Accordion title="How do I register for Hacktoberfest?">
+1. Visit [hacktoberfest.com](https://hacktoberfest.com/)
+2. Click "Start Hacking"
+3. Sign in with your GitHub account
+4. Complete your profile
+5. Start contributing!
+
+Registration opens in late September and stays open throughout October.
+</Accordion>
+
+<Accordion title="What do I get for participating?">
+Complete 4 quality pull requests during October and you'll receive:
+
+- **Digital Reward Kit** - Badges, wallpapers, and more
+- **Tree Planted** - A tree planted in your name (optional)
+- **Exclusive Swag** - Limited edition items (while supplies last)
+- **Certificate** - Digital certificate of completion
+- **Experience** - Real-world open source experience
+- **Portfolio** - Contributions to show employers
+
+Plus the satisfaction of contributing to open source!
+</Accordion>
+
+<Accordion title="What counts as a valid pull request?">
+A valid PR must:
+
+✅ Be submitted to a public repository
+✅ Be in a repo with the `hacktoberfest` topic
+✅ Be created between October 1-31
+✅ Not be marked as spam
+✅ Be approved/merged OR have the `hacktoberfest-accepted` label
+✅ Pass all CI/CD checks (if applicable)
+
+❌ Invalid PRs:
+- Spam or low-quality contributions
+- PRs to your own repositories
+- Automated/bot-generated PRs
+- Duplicate PRs
+- PRs that don't add value
+</Accordion>
+</Accordions>
+
+## 🚀 Getting Started
+
+<Accordions>
+<Accordion title="I've never contributed to open source. Where do I start?">
+Perfect! You're in the right place. Here's your path:
+
+1. **Learn the Basics**
+   - Read our [Getting Started Guide](/docs/getting-started)
+   - Understand [What is GitHub](/docs/getting-started/what-is-github)
+   - Watch [Video Tutorials](/docs/resources/videos)
+
+2. **Set Up Your Environment**
+   - Create a GitHub account
+   - Install Git
+   - Set up a code editor
+
+3. **Make Your First Contribution**
+   - Browse [Beginner Issues](/docs/issues/beginner)
+   - Follow our [PR Tutorial](/docs/tutorials/create-pr)
+   - Start with documentation issues (no coding required!)
+
+4. **Get Help**
+   - Ask questions in issue comments
+   - Join our [community](/docs/resources/communities)
+   - Read this FAQ
+
+**Recommended first issue:** Fix a typo or add documentation!
+</Accordion>
+
+<Accordion title="Do I need to know how to code?">
+**No!** Many contributions don't require coding:
+
+**Non-Code Contributions:**
+- 📝 **Documentation** - Write guides, fix typos, improve README files
+- 🎨 **Design** - Create logos, design landing pages, improve UI
+- 🌍 **Translation** - Translate content to other languages
+- 🧪 **Testing** - Test features, report bugs, verify fixes
+- 📹 **Content** - Create tutorials, record videos, write blog posts
+- ♿ **Accessibility** - Improve accessibility, add alt text
+
+**Code Contributions:**
+- 💻 **Features** - Add new functionality
+- 🐛 **Bug Fixes** - Fix issues
+- 🧪 **Tests** - Write unit/integration tests
+- ⚡ **Performance** - Optimize code
+
+Start with non-code contributions to build confidence!
+</Accordion>
+
+<Accordion title="Which programming languages do I need to know?">
+It depends on which repository you choose! Our projects use:
+
+- **Python** - 7 repositories (most common)
+- **HTML/CSS/JavaScript** - 4 repositories
+- **Shell/Bash** - 2 repositories
+- **Kotlin** - 1 repository (Android)
+- **TypeScript** - 1 repository
+- **Smali** - 1 repository (Android reverse engineering)
+
+**Don't know any of these?**
+- Start with documentation issues (no programming needed)
+- Learn as you go (great learning opportunity!)
+- Choose a language you want to learn
+
+**Pro Tip:** Many beginner issues are language-agnostic!
+</Accordion>
+
+<Accordion title="How long does a contribution take?">
+It varies by issue difficulty:
+
+**Beginner Issues (🟢)**
+- **Time**: 1-3 hours
+- **Examples**: Fix typos, add documentation, simple bug fixes
+- **Perfect for**: First-time contributors
+
+**Intermediate Issues (🟡)**
+- **Time**: 3-6 hours
+- **Examples**: Add features, create tests, design pages
+- **Perfect for**: Some experience with the technology
+
+**Advanced Issues (🔴)**
+- **Time**: 6-12+ hours
+- **Examples**: Complex features, architecture changes, performance optimization
+- **Perfect for**: Experienced developers
+
+**Your first PR will take longer** as you learn the process. After that, it gets much faster!
+</Accordion>
+</Accordions>
+
+## 🛠️ Technical Questions
+
+<Accordions>
+<Accordion title="What is Git and GitHub?">
+**Git** is a version control system that tracks changes to code.
+- Think of it like "Track Changes" in Microsoft Word, but for code
+- Lets multiple people work on the same project
+- Keeps history of all changes
+- Free and open source
+
+**GitHub** is a website that hosts Git repositories.
+- Social network for code
+- Stores your projects online
+- Enables collaboration
+- Provides tools for code review, issues, and more
+
+**Analogy:**
+- Git = The engine
+- GitHub = The car dealership/showroom
+
+[Learn more in our Git guide](/docs/tools/git)
+</Accordion>
+
+<Accordion title="What is a pull request?">
+A **pull request (PR)** is how you propose changes to a project.
+
+**The Process:**
+1. You make changes in your fork
+2. You create a PR to the original repository
+3. Maintainers review your changes
+4. They suggest improvements or approve
+5. Your changes get merged into the project
+
+**Think of it like:**
+- Writing an essay and submitting it for review
+- Proposing an idea at a meeting
+- Suggesting edits to a shared document
+
+[Step-by-step PR tutorial](/docs/tutorials/create-pr)
+</Accordion>
+
+<Accordion title="What is forking?">
+**Forking** creates your own copy of someone else's repository.
+
+**Why fork?**
+- You can't directly edit someone else's project
+- Forking gives you your own copy to experiment with
+- You make changes in your fork
+- Then propose those changes via a pull request
+
+**Process:**
+```
+Original Repo (AryanVBW/LinuxDroid)
+        ↓ Fork
+Your Fork (YourUsername/LinuxDroid)
+        ↓ Make changes
+        ↓ Create PR
+Original Repo (gets your changes)
+```
+
+It's like photocopying a document, making edits, then showing the original author your improved version.
+</Accordion>
+
+<Accordion title="What is a branch?">
+A **branch** is a parallel version of the code.
+
+**Why use branches?**
+- Work on features without affecting the main code
+- Multiple people can work simultaneously
+- Easy to discard if something goes wrong
+- Keeps main code stable
+
+**Common branches:**
+- `main` or `master` - The stable, production code
+- `develop` - Development branch
+- `feature/new-feature` - Your feature branch
+- `fix/bug-name` - Bug fix branch
+
+**Analogy:** Like having multiple drafts of an essay - you can experiment in one draft without messing up the final version.
+
+[Learn more about branching](/docs/tools/git#branching)
+</Accordion>
+
+<Accordion title="What if I make a mistake?">
+**Don't worry!** Mistakes are part of learning. Here's what to do:
+
+**Common Mistakes & Fixes:**
+
+1. **Wrong commit message**
+   ```bash
+   git commit --amend -m "Correct message"
+   ```
+
+2. **Committed to wrong branch**
+   ```bash
+   git stash
+   git checkout correct-branch
+   git stash pop
+   ```
+
+3. **Want to undo last commit**
+   ```bash
+   git reset HEAD~1
+   ```
+
+4. **Pushed something wrong**
+   - Make a new commit fixing it
+   - Or force push (use carefully): `git push --force`
+
+**Remember:**
+- Git tracks everything - you can usually undo mistakes
+- Maintainers will help you fix issues
+- Everyone makes mistakes, even experienced developers
+- It's a learning opportunity!
+
+[Troubleshooting guide](/docs/tools/git#troubleshooting)
+</Accordion>
+</Accordions>
+
+## 📋 About Our Projects
+
+<Accordions>
+<Accordion title="How many repositories are participating?">
+**14 repositories** across various technologies:
+
+**By Stars:**
+- 1 repo with 100+ stars (LinuxDroid - 494⭐)
+- 5 repos with 50-99 stars
+- 2 repos with 25-49 stars
+- 6 repos with 0-24 stars
+
+**By Language:**
+- 7 Python projects
+- 4 HTML/Web projects
+- 2 Shell projects
+- 1 Kotlin project (Android)
+- 1 TypeScript project
+- 1 Smali project
+
+[View all repositories](/docs/repositories)
+</Accordion>
+
+<Accordion title="How many issues are available?">
+**58 total issues** across all repositories:
+
+**By Difficulty:**
+- 🟢 **19 Beginner issues** (33%) - Perfect for first-timers
+- 🟡 **27 Intermediate issues** (46%) - Some experience needed
+- 🔴 **12 Advanced issues** (21%) - For experienced developers
+
+**By Category:**
+- 📚 **18 Documentation issues** (31%)
+- 💻 **20 Code/Feature issues** (34%)
+- 🎨 **9 Design issues** (16%)
+- 🧪 **7 Testing issues** (12%)
+- ♿ **2 Accessibility issues** (3%)
+- 🔒 **2 Security issues** (3%)
+
+[Browse all issues](/docs/issues)
+</Accordion>
+
+<Accordion title="Can I work on multiple issues?">
+**Yes!** But follow these guidelines:
+
+**Best Practices:**
+- ✅ Work on one issue at a time (especially as a beginner)
+- ✅ Complete your first PR before claiming another
+- ✅ Don't claim more than 2-3 issues simultaneously
+- ✅ Let maintainers know if you need to drop an issue
+
+**Why?**
+- Prevents blocking others
+- Ensures quality contributions
+- Helps you focus and learn
+- Respects maintainers' time
+
+**After your first PR:**
+- You'll be faster and more confident
+- Feel free to work on multiple issues
+- Consider helping other contributors!
+</Accordion>
+
+<Accordion title="How do I claim an issue?">
+**Simple process:**
+
+1. **Find an issue** you want to work on
+2. **Read the full description** carefully
+3. **Check if someone else is working on it** (look at comments)
+4. **Comment on the issue**: 
+   ```
+   Hi! I'd like to work on this issue. 
+   I plan to [brief description of approach].
+   Expected completion: [timeframe]
+   ```
+5. **Wait for maintainer approval** (usually quick!)
+6. **Start working** once approved
+
+**Tips:**
+- Don't start before claiming
+- Be realistic about timeframe
+- Ask questions if unclear
+- Update if you need more time
+</Accordion>
+</Accordions>
+
+## 🤝 Community & Support
+
+<Accordions>
+<Accordion title="Where can I get help?">
+Multiple support channels available:
+
+**For Technical Questions:**
+- 💬 **Issue Comments** - Ask in the issue you're working on
+- 📖 **Documentation** - Check our guides and tutorials
+- 🔍 **Search** - Use the search bar (⌘K / Ctrl+K)
+- 📚 **FAQ** - You're reading it!
+
+**For General Help:**
+- 💭 **GitHub Discussions** - Community Q&A
+- 🌐 **Community Chat** - Real-time help
+- 📧 **Email** - Contact maintainers directly
+
+**Learning Resources:**
+- 🎥 **Video Tutorials** - Visual guides
+- 📖 **Written Guides** - Step-by-step instructions
+- 🔗 **External Resources** - Curated learning materials
+
+[View all resources](/docs/resources)
+</Accordion>
+
+<Accordion title="What if my PR gets rejected?">
+**Don't take it personally!** Rejections happen for various reasons:
+
+**Common Reasons:**
+- Doesn't solve the issue completely
+- Doesn't follow code style guidelines
+- Breaks existing functionality
+- Needs more testing
+- Better solution exists
+
+**What to Do:**
+1. **Read the feedback** carefully
+2. **Ask questions** if unclear
+3. **Make requested changes**
+4. **Learn from the experience**
+5. **Try again!**
+
+**Remember:**
+- Rejection ≠ Failure
+- It's about the code, not you
+- Every developer faces rejection
+- It's a learning opportunity
+- Maintainers want you to succeed!
+
+Most PRs need some changes before merging - it's normal!
+</Accordion>
+
+<Accordion title="How long until my PR is reviewed?">
+**Review times vary:**
+
+**Typical Timeline:**
+- **Small changes**: 1-3 days
+- **Medium changes**: 3-7 days
+- **Large changes**: 1-2 weeks
+
+**Factors affecting review time:**
+- Maintainer availability
+- PR complexity
+- Number of pending PRs
+- Time of month (busier at month-end)
+
+**What You Can Do:**
+- Be patient
+- Ensure your PR is complete
+- Respond quickly to feedback
+- Don't spam with comments
+- Consider helping review other PRs
+
+**If it's been >1 week:**
+- Politely ping the maintainer
+- Check if CI/CD is passing
+- Ensure you addressed all feedback
+</Accordion>
+</Accordions>
+
+## 🎯 Best Practices
+
+<Accordions>
+<Accordion title="What makes a good contribution?">
+**Quality over quantity!** Good contributions:
+
+**Technical Quality:**
+- ✅ Solves the issue completely
+- ✅ Follows project code style
+- ✅ Includes tests (if applicable)
+- ✅ Doesn't break existing features
+- ✅ Is well-documented
+
+**Communication Quality:**
+- ✅ Clear PR description
+- ✅ References the issue number
+- ✅ Explains what and why
+- ✅ Responds to feedback promptly
+- ✅ Is respectful and professional
+
+**Process Quality:**
+- ✅ One issue per PR
+- ✅ Commits are logical and clear
+- ✅ Branch is up to date
+- ✅ CI/CD passes
+- ✅ Follows contribution guidelines
+
+[Read our contribution guide](/docs/getting-started)
+</Accordion>
+
+<Accordion title="Should I ask before starting work?">
+**Yes! Always claim the issue first.**
+
+**Why?**
+- Prevents duplicate work
+- Ensures issue is still relevant
+- Gets maintainer guidance
+- Shows you're serious
+- Respects others' time
+
+**How to Ask:**
+```markdown
+Hi! I'd like to work on this issue.
+
+**My approach:**
+[Brief description of how you'll solve it]
+
+**Questions:**
+[Any clarifications needed]
+
+**Timeline:**
+I can complete this by [date]
+```
+
+**Wait for approval before starting!**
+</Accordion>
+</Accordions>
+
+## 🏆 After Contributing
+
+<Accordions>
+<Accordion title="What happens after my PR is merged?">
+**Congratulations!** Here's what happens:
+
+**Immediate:**
+- ✅ Your changes are now part of the project
+- ✅ Issue gets closed automatically
+- ✅ You're listed as a contributor
+- ✅ Your GitHub profile shows the contribution
+
+**For Hacktoberfest:**
+- ✅ Counts toward your 4 PRs
+- ✅ Visible on Hacktoberfest dashboard
+- ✅ Progress toward rewards
+
+**Long-term:**
+- ✅ Permanent part of your portfolio
+- ✅ Shows on your GitHub profile
+- ✅ Demonstrates real-world experience
+- ✅ Builds your reputation
+
+**Next Steps:**
+- Find another issue to work on
+- Help review other PRs
+- Share your experience
+- Keep contributing!
+</Accordion>
+
+<Accordion title="Can I add this to my resume?">
+**Absolutely!** Here's how:
+
+**On Your Resume:**
+```
+Open Source Contributions
+- Contributed to 14 open source projects during Hacktoberfest 2025
+- Implemented [feature] for LinuxDroid (494⭐ project)
+- Improved documentation for 5+ repositories
+- Technologies: Python, JavaScript, Shell, Git
+```
+
+**On LinkedIn:**
+- Add to "Projects" section
+- Link to your PRs
+- Mention technologies used
+- Highlight impact
+
+**In Interviews:**
+- Discuss what you learned
+- Explain technical decisions
+- Show problem-solving skills
+- Demonstrate collaboration
+
+**Portfolio:**
+- Link to merged PRs
+- Show before/after
+- Explain your contribution
+- Include testimonials
+
+Your contributions are real work experience!
+</Accordion>
+</Accordions>
+
+---
+
+## Still Have Questions?
+
+<Callout type="info" title="Need More Help?">
+  Can't find your answer? We're here to help!
+</Callout>
+
+<Cards>
+  <Card title="Ask in Discussions" href="https://github.com/AryanVBW/discussions">
+    Community Q&A forum
+  </Card>
+  <Card title="Join Community" href="/docs/resources/communities">
+    Real-time chat support
+  </Card>
+  <Card title="Read Guides" href="/docs/getting-started">
+    Comprehensive tutorials
+  </Card>
+  <Card title="Watch Videos" href="/docs/resources/videos">
+    Visual learning resources
+  </Card>
+</Cards>
+
+---
+
+**Last Updated**: October 3, 2025  
+**Questions not answered?** [Open a discussion](https://github.com/AryanVBW/discussions/new) and we'll add it to this FAQ!
+

@@ -1,3 +1,58 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+/* Hacktoberfest 2025 Custom Styles */
+:root {
+  --hacktoberfest-orange: #FF6B35;
+  --hacktoberfest-blue: #004E89;
+  --hacktoberfest-accent: #F77F00;
+  --hacktoberfest-success: #06D6A0;
+  --hacktoberfest-warning: #FFD60A;
+  --hacktoberfest-error: #EF476F;
+}
+
+/* Custom accent colors */
+.text-hacktoberfest {
+  color: var(--hacktoberfest-orange);
+}
+
+.bg-hacktoberfest {
+  background-color: var(--hacktoberfest-orange);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom link hover effects */
+a:hover {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Code block improvements */
+pre {
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Callout custom styles */
+[data-callout] {
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+/* Card hover effects */
+[data-card]:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

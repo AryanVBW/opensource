@@ -12,19 +12,35 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <svg
-            width="24"
-            height="24"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Logo"
-          >
-            <circle cx={12} cy={12} r={12} fill="currentColor" />
-          </svg>
-          My App
+          <span className="text-2xl mr-2">🎃</span>
+          <span className="font-bold">Hacktoberfest 2025</span>
         </>
       ),
     },
-    // see https://fumadocs.dev/docs/ui/navigation/links
-    links: [],
+    links: [
+      {
+        text: 'Documentation',
+        url: '/docs',
+        active: 'nested-url',
+      },
+      {
+        text: 'Repositories',
+        url: '/docs/repositories',
+      },
+      {
+        text: 'Issues',
+        url: '/docs/issues',
+      },
+      {
+        text: 'Tutorials',
+        url: '/docs/tutorials',
+      },
+      {
+        text: 'GitHub',
+        url: 'https://github.com/AryanVBW',
+        external: true,
+      },
+    ],
+    githubUrl: 'https://github.com/AryanVBW',
   };
 }

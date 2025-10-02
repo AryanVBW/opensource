@@ -1,0 +1,180 @@
+---
+title: Getting Started
+description: Everything you need to know to start contributing to open source
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Steps } from 'fumadocs-ui/components/steps';
+
+# Getting Started with Open Source
+
+Welcome! This guide will help you understand the basics of open source and prepare you for your first contribution.
+
+<Callout type="info" title="Estimated Time">
+  This guide takes about 30 minutes to complete. Take your time and don't rush!
+</Callout>
+
+## What is Open Source?
+
+Open source software is code that is publicly accessible - anyone can see, modify, and distribute the code as they see fit.
+
+### Why Contribute to Open Source?
+
+- **Learn New Skills** - Practice coding, documentation, design, and more
+- **Build Your Portfolio** - Show employers real-world experience
+- **Give Back** - Help projects you use every day
+- **Meet People** - Connect with developers worldwide
+- **Gain Confidence** - Start small and grow your skills
+
+## What is Hacktoberfest?
+
+Hacktoberfest is a month-long celebration of open source held every October. Participants who complete 4 pull requests during October receive exclusive digital rewards and swag!
+
+### Rules
+
+1. Register at [hacktoberfest.com](https://hacktoberfest.com/)
+2. Make 4 quality pull requests during October
+3. Pull requests must be in repositories with the `hacktoberfest` topic
+4. Pull requests must be approved or merged
+5. No spam! Quality over quantity
+
+<Callout type="warn" title="Important">
+  Spammy pull requests will be marked as invalid and may result in disqualification from Hacktoberfest.
+</Callout>
+
+## Prerequisites
+
+Before you start contributing, you'll need:
+
+<Steps>
+
+### Create a GitHub Account
+
+If you don't have one already, sign up at [github.com](https://github.com/signup).
+
+- Choose a professional username (you'll use this for years!)
+- Use a real email address
+- Enable two-factor authentication for security
+
+### Install Git
+
+Git is the version control system that powers GitHub.
+
+**macOS:**
+```bash
+brew install git
+```
+
+**Windows:**
+Download from [git-scm.com](https://git-scm.com/download/win)
+
+**Linux:**
+```bash
+sudo apt-get install git  # Ubuntu/Debian
+sudo yum install git      # Fedora/CentOS
+```
+
+### Configure Git
+
+Set up your identity:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+```
+
+### Install a Code Editor
+
+We recommend [Visual Studio Code](https://code.visualstudio.com/) - it's free, powerful, and beginner-friendly.
+
+</Steps>
+
+## Understanding GitHub
+
+GitHub is a platform for hosting and collaborating on Git repositories.
+
+### Key Concepts
+
+- **Repository (Repo)** - A project's folder containing all files and history
+- **Fork** - Your personal copy of someone else's repository
+- **Clone** - Download a repository to your computer
+- **Branch** - A parallel version of the code
+- **Commit** - A saved change to the code
+- **Pull Request (PR)** - A request to merge your changes into the main project
+- **Issue** - A task, bug report, or feature request
+
+### The Contribution Workflow
+
+```mermaid
+graph LR
+    A[Find Issue] --> B[Fork Repo]
+    B --> C[Clone Fork]
+    C --> D[Create Branch]
+    D --> E[Make Changes]
+    E --> F[Commit Changes]
+    F --> G[Push to Fork]
+    G --> H[Create PR]
+    H --> I[Code Review]
+    I --> J[Merge!]
+```
+
+## Your First Steps
+
+Now that you understand the basics, here's what to do next:
+
+<Cards>
+  <Card title="What is GitHub?" href="/docs/getting-started/what-is-github">
+    Deep dive into GitHub features and terminology
+  </Card>
+  <Card title="Setup Git" href="/docs/getting-started/setup-git">
+    Complete Git installation and configuration guide
+  </Card>
+  <Card title="Your First PR" href="/docs/tutorials/create-pr">
+    Step-by-step guide to making your first pull request
+  </Card>
+  <Card title="Browse Issues" href="/docs/issues">
+    Find the perfect issue to work on
+  </Card>
+</Cards>
+
+## Common Questions
+
+### Do I need to be an expert programmer?
+
+No! Many issues don't require coding at all. You can contribute by:
+- Writing documentation
+- Fixing typos
+- Creating designs
+- Testing features
+- Translating content
+
+### What if I make a mistake?
+
+That's okay! Everyone makes mistakes. The maintainers will help you fix any issues. That's what code review is for!
+
+### How long does it take?
+
+Your first contribution might take a few hours as you learn the process. After that, simple contributions can take just 15-30 minutes.
+
+### What if I get stuck?
+
+- Read the repository's CONTRIBUTING.md file
+- Ask questions in the issue comments
+- Join the project's community chat
+- Check our [FAQ](/docs/faq)
+
+## Next Steps
+
+<Callout type="success" title="Ready to Continue?">
+  You're all set! Choose your next step:
+</Callout>
+
+- [Learn More About GitHub](/docs/getting-started/what-is-github)
+- [Browse Beginner Issues](/docs/issues/beginner)
+- [Watch Video Tutorials](/docs/resources/videos)
+- [Join the Community](/docs/resources/communities)
+
+---
+
+**Need Help?** Check out our [FAQ](/docs/faq) or join our [community discussions](https://github.com/AryanVBW/discussions).
+
