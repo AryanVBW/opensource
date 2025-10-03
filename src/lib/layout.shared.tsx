@@ -1,4 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import CelebrationIcon from '@mui/icons-material/Celebration';
 
 /**
  * Shared layout configurations
@@ -12,7 +13,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <span className="text-2xl mr-2">🎃</span>
+          <CelebrationIcon sx={{ fontSize: 28, color: '#FF6B35', marginRight: 1 }} />
           <span className="font-bold">Hacktoberfest 2025</span>
         </>
       ),

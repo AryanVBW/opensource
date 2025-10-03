@@ -1,0 +1,475 @@
+---
+title: Setup Git
+description: Install and configure Git on your computer - step by step
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Steps } from 'fumadocs-ui/components/steps';
+
+# Setup Git on Your Computer
+
+Let's install Git and get you ready to contribute! Don't worry - we'll go through this step by step.
+
+<Callout type="info" title="What is Git?">
+  Git is a tool that helps you track changes in your code. Think of it like a "save game" feature for your projects - you can save your progress and go back to any previous version!
+</Callout>
+
+---
+
+## 🖥️ Choose Your Operating System
+
+Click on your computer's operating system below:
+
+<div className="grid md:grid-cols-3 gap-4 my-8">
+  <a href="#windows-installation" className="p-6 rounded-lg bg-card border-2 border-blue-500 hover:bg-blue-500/10 transition-all">
+    <div className="text-5xl mb-2">🪟</div>
+    <div className="font-bold">Windows</div>
+  </a>
+  <a href="#macos-installation" className="p-6 rounded-lg bg-card border-2 border-gray-500 hover:bg-gray-500/10 transition-all">
+    <div className="text-5xl mb-2">🍎</div>
+    <div className="font-bold">macOS</div>
+  </a>
+  <a href="#linux-installation" className="p-6 rounded-lg bg-card border-2 border-orange-500 hover:bg-orange-500/10 transition-all">
+    <div className="text-5xl mb-2">🐧</div>
+    <div className="font-bold">Linux</div>
+  </a>
+</div>
+
+---
+
+## 🪟 Windows Installation
+
+<Steps>
+
+### Download Git for Windows
+
+1. Go to [git-scm.com/download/win](https://git-scm.com/download/win)
+2. The download should start automatically
+3. If not, click "Click here to download manually"
+
+<Callout type="success" title="File Size">
+  The file is about 50 MB. It should download in a few minutes.
+</Callout>
+
+### Run the Installer
+
+1. Find the downloaded file (usually in your Downloads folder)
+2. Double-click `Git-2.x.x-64-bit.exe`
+3. Click "Yes" if Windows asks for permission
+
+### Installation Wizard
+
+Follow these steps in the installer:
+
+**Screen 1: License**
+- Click "Next"
+
+**Screen 2: Installation Location**
+- Keep the default location
+- Click "Next"
+
+**Screen 3: Components**
+- Keep all checkboxes as they are
+- Click "Next"
+
+**Screen 4: Start Menu Folder**
+- Keep the default
+- Click "Next"
+
+**Screen 5: Default Editor**
+- Choose "Use Visual Studio Code" (if you have it)
+- Or keep "Use Vim" (we'll change this later)
+- Click "Next"
+
+**Screen 6-10: Other Settings**
+- Keep all defaults
+- Click "Next" for each screen
+
+**Final Screen**
+- Click "Install"
+- Wait for installation (takes 1-2 minutes)
+- Click "Finish"
+
+### Verify Installation
+
+1. Press `Windows Key + R`
+2. Type `cmd` and press Enter
+3. In the black window, type:
+   ```bash
+   git --version
+   ```
+4. You should see something like: `git version 2.42.0`
+
+<Callout type="success" title="Success!">
+  If you see a version number, Git is installed correctly! 🎉
+</Callout>
+
+</Steps>
+
+---
+
+## 🍎 macOS Installation
+
+<Steps>
+
+### Check if Git is Already Installed
+
+1. Open "Terminal" (press `Cmd + Space`, type "Terminal", press Enter)
+2. Type this command and press Enter:
+   ```bash
+   git --version
+   ```
+
+**If you see a version number:**
+- Git is already installed! Skip to [Configure Git](#configure-git)
+
+**If you see "command not found":**
+- Continue with the installation below
+
+### Install Using Homebrew (Recommended)
+
+**First, install Homebrew if you don't have it:**
+
+1. Open Terminal
+2. Copy and paste this command:
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+3. Press Enter and follow the prompts
+4. Enter your password when asked (you won't see it typing - that's normal!)
+
+**Then install Git:**
+
+```bash
+brew install git
+```
+
+### Alternative: Install from Website
+
+If you don't want to use Homebrew:
+
+1. Go to [git-scm.com/download/mac](https://git-scm.com/download/mac)
+2. Download the installer
+3. Open the downloaded `.dmg` file
+4. Follow the installation wizard
+
+### Verify Installation
+
+In Terminal, type:
+```bash
+git --version
+```
+
+You should see something like: `git version 2.42.0`
+
+</Steps>
+
+---
+
+## 🐧 Linux Installation
+
+<Steps>
+
+### Check if Git is Already Installed
+
+Open Terminal and type:
+```bash
+git --version
+```
+
+If you see a version number, Git is already installed! Skip to [Configure Git](#configure-git)
+
+### Install Git
+
+Choose your Linux distribution:
+
+**Ubuntu / Debian:**
+```bash
+sudo apt update
+sudo apt install git
+```
+
+**Fedora:**
+```bash
+sudo dnf install git
+```
+
+**Arch Linux:**
+```bash
+sudo pacman -S git
+```
+
+**openSUSE:**
+```bash
+sudo zypper install git
+```
+
+### Verify Installation
+
+```bash
+git --version
+```
+
+</Steps>
+
+---
+
+## ⚙️ Configure Git
+
+Now let's tell Git who you are. This information will appear on your contributions.
+
+<Steps>
+
+### Set Your Name
+
+Open Terminal (or Command Prompt on Windows) and type:
+
+```bash
+git config --global user.name "Your Name"
+```
+
+**Replace "Your Name" with your actual name!**
+
+Example:
+```bash
+git config --global user.name "Emma Johnson"
+```
+
+### Set Your Email
+
+```bash
+git config --global user.email "your.email@example.com"
+```
+
+**Use the same email you used for GitHub!**
+
+Example:
+```bash
+git config --global user.email "emma.johnson@gmail.com"
+```
+
+<Callout type="warn" title="Important">
+  Use the same email address you used to sign up for GitHub. This connects your commits to your GitHub account!
+</Callout>
+
+### Set Default Branch Name
+
+```bash
+git config --global init.defaultBranch main
+```
+
+This sets "main" as the default branch name (GitHub's standard).
+
+### Set Default Editor (Optional)
+
+If you have VS Code installed:
+```bash
+git config --global core.editor "code --wait"
+```
+
+If you have Nano (simpler):
+```bash
+git config --global core.editor "nano"
+```
+
+### Verify Your Configuration
+
+Check that everything is set correctly:
+
+```bash
+git config --list
+```
+
+You should see your name and email in the output.
+
+</Steps>
+
+---
+
+## 🔐 Connect Git to GitHub
+
+Now let's connect your computer to your GitHub account using SSH keys (a secure way to authenticate).
+
+<Callout type="info" title="What are SSH Keys?">
+  SSH keys are like a special password that proves your computer is allowed to access your GitHub account. It's more secure than typing your password every time!
+</Callout>
+
+<Steps>
+
+### Check for Existing SSH Keys
+
+```bash
+ls -al ~/.ssh
+```
+
+If you see files named `id_rsa.pub` or `id_ed25519.pub`, you already have SSH keys! Skip to step 3.
+
+### Generate New SSH Key
+
+Copy and paste this command (replace the email with yours):
+
+```bash
+ssh-keygen -t ed25519 -C "your.email@example.com"
+```
+
+**When prompted:**
+- "Enter file to save the key": Just press Enter (use default)
+- "Enter passphrase": Press Enter (no passphrase) or type a password
+- "Enter same passphrase again": Press Enter again or retype password
+
+<Callout type="success" title="Created!">
+  You should see a message saying "Your public key has been saved"
+</Callout>
+
+### Copy Your SSH Key
+
+**On macOS:**
+```bash
+pbcopy < ~/.ssh/id_ed25519.pub
+```
+
+**On Linux:**
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+Then select and copy the output (Ctrl+Shift+C)
+
+**On Windows:**
+```bash
+clip < ~/.ssh/id_ed25519.pub
+```
+
+### Add SSH Key to GitHub
+
+1. Go to [github.com](https://github.com) and log in
+2. Click your profile picture (top right)
+3. Click "Settings"
+4. Click "SSH and GPG keys" (left sidebar)
+5. Click "New SSH key" (green button)
+6. Give it a title (like "My Laptop")
+7. Paste your key in the "Key" field
+8. Click "Add SSH key"
+
+### Test the Connection
+
+```bash
+ssh -T git@github.com
+```
+
+**You might see a warning about authenticity.** Type `yes` and press Enter.
+
+**Success looks like:**
+```
+Hi YourUsername! You've successfully authenticated...
+```
+
+</Steps>
+
+---
+
+## 🎉 You're All Set!
+
+<Callout type="success" title="Congratulations!">
+  Git is installed and configured! You're ready to start contributing to open source!
+</Callout>
+
+### What You've Accomplished
+
+✅ Installed Git on your computer  
+✅ Configured your name and email  
+✅ Connected to GitHub with SSH  
+✅ Ready to make your first contribution!
+
+---
+
+## 🆘 Troubleshooting
+
+### "git: command not found"
+
+**Solution:**
+- Make sure Git is installed
+- Restart your terminal
+- On Windows, make sure you're using Git Bash
+
+### "Permission denied (publickey)"
+
+**Solution:**
+- Make sure you copied the entire SSH key
+- Check that you added it to GitHub correctly
+- Try generating a new SSH key
+
+### "Could not resolve hostname github.com"
+
+**Solution:**
+- Check your internet connection
+- Try again in a few minutes
+- Check if GitHub is down: [githubstatus.com](https://www.githubstatus.com/)
+
+### Still Having Issues?
+
+- Check [GitHub's documentation](https://docs.github.com/en/get-started)
+- Ask in [GitHub Community](https://github.community/)
+- Search for your error message on Google
+
+---
+
+## 📚 Useful Git Commands
+
+Here are some commands you'll use often:
+
+```bash
+# Check Git version
+git --version
+
+# See your configuration
+git config --list
+
+# Get help
+git help
+
+# Clone a repository
+git clone <url>
+
+# Check status
+git status
+
+# Add files
+git add .
+
+# Commit changes
+git commit -m "Your message"
+
+# Push to GitHub
+git push
+
+# Pull latest changes
+git pull
+```
+
+<Callout type="info" title="Don't Memorize!">
+  You don't need to memorize these now. We'll explain each command when you need it!
+</Callout>
+
+---
+
+## Next Steps
+
+<Cards>
+  <Card title="Your First PR" href="/docs/tutorials/create-pr">
+    Now that Git is set up, make your first pull request!
+  </Card>
+  <Card title="Browse Issues" href="/docs/issues">
+    Find something to work on
+  </Card>
+  <Card title="Learn Git Basics" href="/docs/tutorials/git-basics">
+    Understand Git commands
+  </Card>
+  <Card title="Join Community" href="/docs/resources/communities">
+    Get help from others
+  </Card>
+</Cards>
+
+---
+
+**🎊 Great job setting up Git! You're one step closer to your first contribution!**
+
