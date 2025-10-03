@@ -2,18 +2,23 @@
 
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { PixelBlast } from '@/components/PixelBlast';
-import { LaserFlow } from '@/components/LaserFlow';
-import { LogoCarousel } from '@/components/LogoCarousel';
-import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import AssignmentIcon from '@mui/icons-material/Assignment';
-import SchoolIcon from '@mui/icons-material/School';
-import WorkIcon from '@mui/icons-material/Work';
-import PublicIcon from '@mui/icons-material/Public';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import StarIcon from '@mui/icons-material/Star';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import { Suspense } from 'react';
+
+// Dynamically import heavy components for better performance
+const PixelBlast = dynamic(() => import('@/components/PixelBlast').then(mod => ({ default: mod.PixelBlast })), {
+  ssr: false,
+  loading: () => null,
+});
+
+const LaserFlow = dynamic(() => import('@/components/LaserFlow').then(mod => ({ default: mod.LaserFlow })), {
+  ssr: false,
+  loading: () => null,
+});
+
+const LogoCarousel = dynamic(() => import('@/components/LogoCarousel').then(mod => ({ default: mod.LogoCarousel })), {
+  ssr: false,
+  loading: () => <div className="h-32 w-full animate-pulse bg-muted/20 rounded-lg"></div>,
+});
 
 // Dynamically import GitHubGlobe to avoid SSR issues and improve performance
 const GitHubGlobe = dynamic(() => import('@/components/GitHubGlobe').then(mod => mod.GitHubGlobe), {
@@ -27,6 +32,17 @@ const GitHubGlobe = dynamic(() => import('@/components/GitHubGlobe').then(mod =>
     </div>
   ),
 });
+
+// Lazy load MUI icons for better performance
+const RocketLaunchIcon = dynamic(() => import('@mui/icons-material/RocketLaunch'), { ssr: false });
+const AssignmentIcon = dynamic(() => import('@mui/icons-material/Assignment'), { ssr: false });
+const SchoolIcon = dynamic(() => import('@mui/icons-material/School'), { ssr: false });
+const WorkIcon = dynamic(() => import('@mui/icons-material/Work'), { ssr: false });
+const PublicIcon = dynamic(() => import('@mui/icons-material/Public'), { ssr: false });
+const KeyboardArrowDownIcon = dynamic(() => import('@mui/icons-material/KeyboardArrowDown'), { ssr: false });
+const CheckCircleIcon = dynamic(() => import('@mui/icons-material/CheckCircle'), { ssr: false });
+const StarIcon = dynamic(() => import('@mui/icons-material/Star'), { ssr: false });
+const EmojiEventsIcon = dynamic(() => import('@mui/icons-material/EmojiEvents'), { ssr: false });
 export default function HomePageClient() {
 
   return (
@@ -45,9 +61,9 @@ export default function HomePageClient() {
       <LaserFlow
         color="#FF6B35"
         horizontalBeamOffset={0.0}
-        verticalBeamOffset={-0.15}
+        verticalBeamOffset={0.0} /* Changed to 0.0 to originate from navbar */
         flowSpeed={0.15}
-        verticalSizing={1.5}
+        verticalSizing={2.5} /* Increased from 1.5 to 2.5 for longer vertical length */
         horizontalSizing={0.8}
         decay={1.8}
         flowStrength={0.3}
@@ -57,11 +73,11 @@ export default function HomePageClient() {
       />
 
       <main className="relative flex flex-1 flex-col">
-        {/* Hero Section */}
-        <section className="relative flex flex-col items-center justify-center min-h-[85vh] px-4 text-center pt-32">
+        {/* Hero Section - Adjusted to appear below LaserFlow */}
+        <section className="relative flex flex-col items-center justify-center min-h-[85vh] px-4 text-center pt-48 md:pt-56">
           <div className="max-w-4xl mx-auto space-y-6 z-10">
-            {/* Main heading */}
-            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent animate-gradient">
+            {/* Main heading - Positioned below LaserFlow effect */}
+            <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent animate-gradient mt-8">
               Hacktoberfest 2025
             </h1>
 

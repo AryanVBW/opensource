@@ -6,6 +6,8 @@ import { ProgressTracker } from '@/components/ProgressTracker';
 
 const inter = Inter({
   subsets: ['latin'],
+  display: 'swap', // Optimize font loading
+  preload: true,
 });
 
 export const metadata = {
@@ -72,6 +74,22 @@ export const metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
+      <head>
+        {/* Resource hints for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.github.com" />
+
+        {/* Preload critical assets */}
+        <link rel="preload" as="style" href="/_next/static/css/app/layout.css" />
+
+        {/* PWA manifest */}
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#FF6B35" />
+
+        {/* Apple touch icon */}
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+      </head>
       <body className="flex flex-col min-h-screen">
         <RootProvider
           search={{
@@ -79,12 +97,32 @@ export default function Layout({ children }: { children: ReactNode }) {
           }}
           theme={{
             enabled: true,
-            defaultTheme: 'system',
+            defaultTheme: 'dark',
           }}
         >
           {children}
           <ProgressTracker />
         </RootProvider>
+
+        {/* Service Worker Registration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/sw.js').then(
+                    function(registration) {
+                      console.log('ServiceWorker registration successful');
+                    },
+                    function(err) {
+                      console.log('ServiceWorker registration failed: ', err);
+                    }
+                  );
+                });
+              }
+            `,
+          }}
+        />
       </body>
     </html>
   );

@@ -388,6 +388,7 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
     composer?: EffectComposer;
     touch?: ReturnType<typeof createTouchTexture>;
     liquidEffect?: Effect;
+    documentClickHandler?: (e: MouseEvent) => void;
   } | null>(null);
   const prevConfigRef = useRef<any>(null);
   useEffect(() => {
@@ -548,12 +549,29 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         const { fx, fy, w, h } = mapToPixels(e);
         touch.addTouch({ x: fx / w, y: fy / h });
       };
+      // Add event listeners to canvas
       renderer.domElement.addEventListener('pointerdown', onPointerDown, {
         passive: true
       });
       renderer.domElement.addEventListener('pointermove', onPointerMove, {
         passive: true
       });
+
+      // Add global click listener to capture clicks anywhere on the page
+      const onDocumentClick = (e: MouseEvent) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const scaleX = renderer.domElement.width / rect.width;
+        const scaleY = renderer.domElement.height / rect.height;
+        const fx = e.clientX * scaleX;
+        const fy = (window.innerHeight - e.clientY) * scaleY;
+
+        const ix = threeRef.current?.clickIx ?? 0;
+        uniforms.uClickPos.value[ix].set(fx, fy);
+        uniforms.uClickTimes.value[ix] = uniforms.uTime.value;
+        if (threeRef.current) threeRef.current.clickIx = (ix + 1) % MAX_CLICKS;
+      };
+
+      document.addEventListener('click', onDocumentClick, { passive: true });
       let raf = 0;
       const animate = () => {
         if (autoPauseOffscreen && !visibilityRef.current.visible) {
@@ -591,7 +609,8 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
         timeOffset,
         composer,
         touch,
-        liquidEffect
+        liquidEffect,
+        documentClickHandler: onDocumentClick
       };
     } else {
       const t = threeRef.current!;
@@ -628,6 +647,10 @@ const PixelBlast: React.FC<PixelBlastProps> = ({
       t.composer?.dispose();
       t.renderer.dispose();
       if (t.renderer.domElement.parentElement === container) container.removeChild(t.renderer.domElement);
+      // Clean up document click listener
+      if (t.documentClickHandler) {
+        document.removeEventListener('click', t.documentClickHandler);
+      }
       threeRef.current = null;
     };
   }, [

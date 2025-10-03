@@ -18,6 +18,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CircularProgress from '@mui/material/CircularProgress';
 import MinimizeIcon from '@mui/icons-material/Minimize';
 import MaximizeIcon from '@mui/icons-material/Maximize';
+import styles from './ProgressTracker.module.css';
 
 interface Step {
   id: string;
@@ -167,17 +168,15 @@ export function ProgressTracker() {
     >
       {/* Minimized View */}
       {isMinimized ? (
-        <div 
+        <div
           onClick={toggleMinimize}
-          className="w-full h-full bg-gradient-to-br from-orange-500/20 via-purple-500/20 to-blue-500/20 backdrop-blur-xl border-2 border-orange-500/40 rounded-2xl shadow-2xl cursor-pointer hover:scale-105 transition-all duration-300 flex items-center justify-center relative overflow-hidden group"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(124, 58, 237, 0.15) 50%, rgba(59, 130, 246, 0.15) 100%)',
-            backdropFilter: 'blur(20px)',
-            boxShadow: '0 8px 32px 0 rgba(255, 107, 53, 0.37), inset 0 0 20px rgba(255, 255, 255, 0.1)',
-          }}
+          className={`w-full h-full border-2 border-orange-500/30 rounded-2xl shadow-2xl cursor-pointer hover:scale-105 transition-all duration-300 flex items-center justify-center relative overflow-hidden group ${styles.minimizedContainer}`}
         >
-          {/* Animated background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-blue-500/10 animate-pulse-slow" />
+          {/* Animated background gradient - more transparent */}
+          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 via-transparent to-blue-500/5 animate-pulse-slow" />
+
+          {/* Subtle grid pattern overlay */}
+          <div className={`absolute inset-0 opacity-10 ${styles.minimizedGridPattern}`} />
           
           {/* Circular Progress in Minimized View */}
           <div className="relative z-10">
@@ -210,17 +209,18 @@ export function ProgressTracker() {
           </div>
         </div>
       ) : (
-        /* Expanded View */
-        <div 
-          className={`h-full overflow-y-auto relative rounded-2xl border-2 border-orange-500/30 shadow-2xl transition-all duration-300 ${isResizing ? 'select-none' : ''}`}
-          style={{
-            background: 'linear-gradient(135deg, rgba(255, 107, 53, 0.08) 0%, rgba(124, 58, 237, 0.08) 50%, rgba(59, 130, 246, 0.08) 100%)',
-            backdropFilter: 'blur(20px)',
-            boxShadow: '0 8px 32px 0 rgba(255, 107, 53, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.05)',
-          }}
+        /* Expanded View - Enhanced Transparency */
+        <div
+          className={`h-full overflow-y-auto relative rounded-2xl border-2 border-orange-500/20 shadow-2xl transition-all duration-300 ${isResizing ? 'select-none' : ''} ${styles.expandedContainer}`}
         >
-          {/* Glass effect overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none rounded-2xl" />
+          {/* Enhanced glass effect overlay with subtle gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/3 via-transparent to-transparent pointer-events-none rounded-2xl" />
+
+          {/* Subtle grid pattern for modern UI feel */}
+          <div className={`absolute inset-0 opacity-5 pointer-events-none rounded-2xl ${styles.gridPattern}`} />
+
+          {/* Animated shimmer effect */}
+          <div className={`absolute inset-0 pointer-events-none rounded-2xl overflow-hidden ${styles.shimmerEffect}`} />
           
           <div className="relative z-10 p-5">
           {/* Header */}
@@ -274,20 +274,23 @@ export function ProgressTracker() {
             </div>
           </div>
 
-          {/* Progress bar */}
-          <div className="w-full bg-white/10 backdrop-blur-sm rounded-full h-2 mb-4 overflow-hidden border border-orange-500/20">
+          {/* Progress bar - Enhanced with more transparency */}
+          <div className="w-full bg-white/5 backdrop-blur-sm rounded-full h-2 mb-4 overflow-hidden border border-orange-500/15">
             <div
-              className="bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 h-2 rounded-full transition-all duration-700 ease-out"
-              style={{ 
+              className="bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 h-2 rounded-full transition-all duration-700 ease-out relative"
+              style={{
                 width: `${progress}%`,
-                boxShadow: '0 0 10px rgba(255, 107, 53, 0.6)',
+                boxShadow: '0 0 12px rgba(255, 107, 53, 0.5)',
               }}
-            />
+            >
+              {/* Animated shimmer on progress bar */}
+              <div className={`absolute inset-0 ${styles.progressBarShimmer}`} />
+            </div>
           </div>
 
-          {/* Current step */}
+          {/* Current step - More transparent */}
           {currentStep >= 0 && (
-            <div className="mb-4 p-4 bg-gradient-to-r from-orange-500/15 to-blue-500/15 backdrop-blur-sm rounded-lg border border-orange-500/40 animate-pulse-slow shadow-lg">
+            <div className="mb-4 p-4 bg-gradient-to-r from-orange-500/8 to-blue-500/8 backdrop-blur-md rounded-lg border border-orange-500/25 animate-pulse-slow shadow-lg">
             <div className="flex items-center gap-3 mb-2">
               {(() => {
                 const IconComponent = learningSteps[currentStep].icon as any;
@@ -326,13 +329,13 @@ export function ProgressTracker() {
             </div>
           )}
 
-          {/* Next step */}
+          {/* Next step - More transparent */}
           {currentStep < learningSteps.length - 1 && (
             <div className="text-xs mb-4">
               <div className="mb-2 text-muted-foreground font-medium">Next up:</div>
               <a
                 href={learningSteps[currentStep + 1].path}
-                className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-orange-500/15 to-blue-500/15 hover:from-orange-500/25 hover:to-blue-500/25 backdrop-blur-sm transition-all duration-300 hover:scale-105 border border-orange-500/40 hover:border-orange-500/60 group shadow-md"
+                className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-orange-500/8 to-blue-500/8 hover:from-orange-500/15 hover:to-blue-500/15 backdrop-blur-md transition-all duration-300 hover:scale-105 border border-orange-500/25 hover:border-orange-500/40 group shadow-md"
             >
               {(() => {
                 const IconComponent = learningSteps[currentStep + 1].icon as any;
@@ -355,9 +358,9 @@ export function ProgressTracker() {
             </div>
           )}
 
-          {/* Completion message */}
+          {/* Completion message - More transparent */}
           {completedSteps.length === learningSteps.length && (
-            <div className="text-center p-4 bg-gradient-to-r from-green-500/25 to-blue-500/25 backdrop-blur-sm rounded-lg border-2 border-green-500/40 animate-bounce-slow shadow-xl">
+            <div className="text-center p-4 bg-gradient-to-r from-green-500/12 to-blue-500/12 backdrop-blur-md rounded-lg border-2 border-green-500/30 animate-bounce-slow shadow-xl">
               <div className="mb-2 flex justify-center">
                 <CheckCircleIcon sx={{ fontSize: 48, color: '#06D6A0', filter: 'drop-shadow(0 0 8px rgba(6, 214, 160, 0.6))' }} />
               </div>

@@ -1,0 +1,50 @@
+/* Progress Tracker Styles - Prevents Hydration Errors */
+
+.minimizedContainer {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.08) 0%, rgba(124, 58, 237, 0.08) 50%, rgba(59, 130, 246, 0.08) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 8px 32px 0 rgba(255, 107, 53, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.expandedContainer {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.04) 0%, rgba(124, 58, 237, 0.04) 50%, rgba(59, 130, 246, 0.04) 100%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 8px 32px 0 rgba(255, 107, 53, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.03);
+}
+
+.gridPattern {
+  background-image: 
+    linear-gradient(rgba(255, 107, 53, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 53, 0.2) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.shimmerEffect {
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 107, 53, 0.05) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 8s infinite;
+}
+
+.minimizedGridPattern {
+  background-image: 
+    linear-gradient(rgba(255, 107, 53, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 53, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.progressBarShimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Ensure consistent rendering */
+@media (prefers-reduced-motion: reduce) {
+  .shimmerEffect,
+  .progressBarShimmer {
+    animation: none;
+  }
+}
+

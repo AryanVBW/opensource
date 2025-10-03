@@ -1,0 +1,8 @@
+# Placeholder for icon-192.png
+# To create actual icons, you can:
+# 1. Use an online tool like https://realfavicongenerator.net/
+# 2. Convert the icon.svg to PNG using ImageMagick:
+#    convert -background none -resize 192x192 icon.svg icon-192.png
+# 3. Or use any image editor to create a 192x192 PNG icon
+
+# For now, the icon.svg will be used as fallback

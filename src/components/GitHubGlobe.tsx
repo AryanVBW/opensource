@@ -55,6 +55,7 @@ interface GlobeProps {
 function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
   const globeRef = useRef<any>(null);
   const [globe, setGlobe] = useState<any>(null);
+  const [hoveredPolygon, setHoveredPolygon] = useState<any>(null);
 
   useEffect(() => {
     if (!globeRef.current) return;
@@ -76,20 +77,61 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
       .atmosphereColor(globeConfig.atmosphereColor || '#FF6B35')
       .atmosphereAltitude(globeConfig.atmosphereAltitude || 0.25);
 
-    // Fetch and add country boundaries
+    // Fetch and add country boundaries with interactive effects
     fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
       .then(res => res.json())
       .then(countries => {
         globeInstance
           .polygonsData(countries.features.filter((d: any) => d.properties.ISO_A2 !== 'AQ'))
-          .polygonCapColor(() => 'rgba(0, 0, 0, 0)') // Transparent fill
+          .polygonCapColor((d: any) => {
+            // Pixelated effect on hover - brighter fill
+            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
+              return 'rgba(255, 107, 53, 0.4)'; // Orange glow on hover
+            }
+            return 'rgba(0, 0, 0, 0)'; // Transparent fill normally
+          })
           .polygonSideColor(() => 'rgba(0, 0, 0, 0)') // Transparent sides
-          .polygonStrokeColor(() => {
+          .polygonStrokeColor((d: any) => {
+            // Enhanced pixel-style borders with hover effect
+            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
+              return '#FF6B35'; // Bright orange on hover
+            }
             // Alternate between theme colors for variety
             const colors = ['#FF6B35', '#004E89', '#06D6A0', '#FFD60A'];
             return colors[Math.floor(Math.random() * colors.length)];
           })
-          .polygonAltitude(0.002);
+          .polygonAltitude((d: any) => {
+            // Raise altitude on hover for 3D pixel effect
+            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
+              return 0.01; // Elevated on hover
+            }
+            return 0.002; // Normal altitude
+          }) as any;
+
+        // Add event handlers using type assertion to avoid TypeScript errors
+        const globeWithEvents = globe as any;
+
+        if (typeof globeWithEvents.onPolygonHover === 'function') {
+          globeWithEvents.onPolygonHover((polygon: any) => {
+            setHoveredPolygon(polygon);
+          });
+        }
+
+        if (typeof globeWithEvents.onPolygonClick === 'function') {
+          globeWithEvents.onPolygonClick((polygon: any) => {
+            if (polygon) {
+              console.log('Clicked country:', polygon.properties.ADMIN || polygon.properties.NAME);
+              // Trigger pixel blast effect on click
+              const event = new CustomEvent('countryClick', {
+                detail: {
+                  country: polygon.properties.ADMIN || polygon.properties.NAME,
+                  iso: polygon.properties.ISO_A2
+                }
+              });
+              window.dispatchEvent(event);
+            }
+          });
+        }
       })
       .catch(err => {
         console.error('Error loading country data:', err);
@@ -105,7 +147,25 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
           .hexPolygonAltitude(0.001);
       });
 
-    // Add glowing points
+    // Add pixelated hexagon overlay for enhanced visual effect
+    const hexData = [...Array(800).keys()].map(() => ({
+      lat: (Math.random() - 0.5) * 180,
+      lng: (Math.random() - 0.5) * 360,
+      altitude: Math.random() * 0.003,
+    }));
+
+    globeInstance
+      .hexPolygonsData(hexData)
+      .hexPolygonResolution(3)
+      .hexPolygonMargin(0.7)
+      .hexPolygonUseDots(false)
+      .hexPolygonColor((d: any) => {
+        const colors = ['rgba(255, 107, 53, 0.1)', 'rgba(0, 78, 137, 0.1)', 'rgba(6, 214, 160, 0.1)', 'rgba(255, 214, 10, 0.1)'];
+        return colors[Math.floor(Math.random() * colors.length)];
+      })
+      .hexPolygonAltitude((d: any) => d.altitude);
+
+    // Add glowing points with enhanced pixel effect
     if (data && data.length > 0) {
       globeInstance
         .pointsData(data)
@@ -137,6 +197,14 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
       }
     };
   }, []);
+
+  // Update globe when hoveredPolygon changes for pixel effect
+  useEffect(() => {
+    if (globe) {
+      // Force re-render of polygons to show hover effects
+      globe.polygonsData(globe.polygonsData());
+    }
+  }, [hoveredPolygon, globe]);
 
   useFrame(() => {
     if (globe && globeConfig.autoRotate) {
