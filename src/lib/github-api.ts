@@ -10,6 +10,89 @@ const GITHUB_TOKEN = process.env.NEXT_PUBLIC_GITHUB_TOKEN || process.env.GITHUB_
 // Cache duration in milliseconds (5 minutes)
 const CACHE_DURATION = 5 * 60 * 1000;
 
+// Rate limiting configuration
+const MIN_REQUEST_DELAY = 1000; // 1 second between requests
+const MAX_RETRIES = 3;
+const INITIAL_RETRY_DELAY = 2000; // 2 seconds
+const MAX_RETRY_DELAY = 60000; // 60 seconds
+
+// Request queue to prevent abuse detection
+let lastRequestTime = 0;
+let requestQueue: Promise<any> = Promise.resolve();
+
+/**
+ * Sleep for a specified duration
+ */
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+/**
+ * Ensure minimum delay between requests
+ */
+async function enforceRateLimit(): Promise<void> {
+  const now = Date.now();
+  const timeSinceLastRequest = now - lastRequestTime;
+
+  if (timeSinceLastRequest < MIN_REQUEST_DELAY) {
+    await sleep(MIN_REQUEST_DELAY - timeSinceLastRequest);
+  }
+
+  lastRequestTime = Date.now();
+}
+
+/**
+ * Fetch with exponential backoff retry logic
+ */
+async function fetchWithRetry(
+  url: string,
+  options: RequestInit,
+  retryCount = 0
+): Promise<Response> {
+  try {
+    // Enforce rate limiting
+    await enforceRateLimit();
+
+    const response = await fetch(url, options);
+
+    // Handle rate limiting (429) and abuse detection (403)
+    if (response.status === 429 || response.status === 403) {
+      if (retryCount < MAX_RETRIES) {
+        const retryAfter = response.headers.get('Retry-After');
+        const delay = retryAfter
+          ? parseInt(retryAfter) * 1000
+          : Math.min(INITIAL_RETRY_DELAY * Math.pow(2, retryCount), MAX_RETRY_DELAY);
+
+        console.warn(
+          `Rate limit hit (${response.status}). Retrying in ${delay}ms (attempt ${retryCount + 1}/${MAX_RETRIES})`
+        );
+
+        await sleep(delay);
+        return fetchWithRetry(url, options, retryCount + 1);
+      }
+    }
+
+    return response;
+  } catch (error) {
+    if (retryCount < MAX_RETRIES) {
+      const delay = Math.min(INITIAL_RETRY_DELAY * Math.pow(2, retryCount), MAX_RETRY_DELAY);
+      console.warn(`Request failed. Retrying in ${delay}ms (attempt ${retryCount + 1}/${MAX_RETRIES})`);
+      await sleep(delay);
+      return fetchWithRetry(url, options, retryCount + 1);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Queue requests to prevent parallel abuse
+ */
+async function queueRequest<T>(fn: () => Promise<T>): Promise<T> {
+  const currentRequest = requestQueue.then(fn);
+  requestQueue = currentRequest.catch(() => {}); // Prevent queue from breaking on errors
+  return currentRequest;
+}
+
 /**
  * Get headers for GitHub API requests
  */
@@ -17,11 +100,11 @@ function getGitHubHeaders(): HeadersInit {
   const headers: HeadersInit = {
     Accept: 'application/vnd.github.v3+json',
   };
-  
+
   if (GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
   }
-  
+
   return headers;
 }
 
@@ -123,33 +206,35 @@ export interface RepositoryStats {
  */
 export async function fetchUserRepositories(): Promise<GitHubRepository[]> {
   return fetchWithCache(`repos-${GITHUB_USERNAME}`, async () => {
-    try {
-      const response = await fetch(
-        `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-        {
-          headers: getGitHubHeaders(),
-          next: { revalidate: 300 }, // Revalidate every 5 minutes
-        }
-      );
+    return queueRequest(async () => {
+      try {
+        const response = await fetchWithRetry(
+          `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
+          {
+            headers: getGitHubHeaders(),
+            next: { revalidate: 300 }, // Revalidate every 5 minutes
+          }
+        );
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        const errorMessage = errorData.message || response.statusText || 'Unknown error';
-        
-        if (response.status === 403) {
-          console.warn(`GitHub API rate limit exceeded for user repositories`);
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          const errorMessage = errorData.message || response.statusText || 'Unknown error';
+
+          if (response.status === 403 || response.status === 429) {
+            console.warn(`GitHub API rate limit exceeded for user repositories`);
+            return [];
+          }
+
+          console.error(`GitHub API error (${response.status}): ${errorMessage}`);
           return [];
         }
-        
-        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+
+        return response.json();
+      } catch (error) {
+        console.error(`Error fetching user repositories:`, error);
         return [];
       }
-
-      return response.json();
-    } catch (error) {
-      console.error(`Error fetching user repositories:`, error);
-      return [];
-    }
+    });
   });
 }
 
@@ -233,46 +318,48 @@ export async function fetchRepositoryIssues(
  */
 export async function fetchOrgRepositories(org: string): Promise<GitHubRepository[]> {
   return fetchWithCache(`repos-${org}`, async () => {
-    try {
-      const response = await fetch(
-        `${GITHUB_API_BASE}/orgs/${org}/repos?per_page=100&sort=updated`,
-        {
-          headers: getGitHubHeaders(),
-          next: { revalidate: 300 },
-        }
-      );
-
-      if (!response.ok) {
-        // If org fetch fails, try as user
-        const userResponse = await fetch(
-          `${GITHUB_API_BASE}/users/${org}/repos?per_page=100&sort=updated`,
+    return queueRequest(async () => {
+      try {
+        const response = await fetchWithRetry(
+          `${GITHUB_API_BASE}/orgs/${org}/repos?per_page=100&sort=updated`,
           {
             headers: getGitHubHeaders(),
             next: { revalidate: 300 },
           }
         );
 
-        if (!userResponse.ok) {
-          const errorData = await userResponse.json().catch(() => ({}));
-          const errorMessage = errorData.message || userResponse.statusText || 'Unknown error';
-          
-          if (userResponse.status === 403) {
-            console.warn(`GitHub API rate limit exceeded. Using fallback data.`);
-            return []; // Return empty array as fallback
+        if (!response.ok) {
+          // If org fetch fails, try as user
+          const userResponse = await fetchWithRetry(
+            `${GITHUB_API_BASE}/users/${org}/repos?per_page=100&sort=updated`,
+            {
+              headers: getGitHubHeaders(),
+              next: { revalidate: 300 },
+            }
+          );
+
+          if (!userResponse.ok) {
+            const errorData = await userResponse.json().catch(() => ({}));
+            const errorMessage = errorData.message || userResponse.statusText || 'Unknown error';
+
+            if (userResponse.status === 403 || userResponse.status === 429) {
+              console.warn(`GitHub API rate limit exceeded. Using fallback data.`);
+              return []; // Return empty array as fallback
+            }
+
+            throw new Error(`GitHub API error (${userResponse.status}): ${errorMessage}`);
           }
-          
-          throw new Error(`GitHub API error (${userResponse.status}): ${errorMessage}`);
+
+          return userResponse.json();
         }
 
-        return userResponse.json();
+        return response.json();
+      } catch (error) {
+        console.error(`Error fetching repositories for ${org}:`, error);
+        // Return empty array as fallback
+        return [];
       }
-
-      return response.json();
-    } catch (error) {
-      console.error(`Error fetching repositories for ${org}:`, error);
-      // Return empty array as fallback
-      return [];
-    }
+    });
   });
 }
 
@@ -285,43 +372,45 @@ export async function fetchRepoIssuesWithOwner(
   state: 'open' | 'closed' | 'all' = 'open'
 ): Promise<GitHubIssue[]> {
   return fetchWithCache(`issues-${owner}-${repoName}-${state}`, async () => {
-    try {
-      const response = await fetch(
-        `${GITHUB_API_BASE}/repos/${owner}/${repoName}/issues?state=${state}&per_page=100`,
-        {
-          headers: getGitHubHeaders(),
-          next: { revalidate: 300 },
-        }
-      );
+    return queueRequest(async () => {
+      try {
+        const response = await fetchWithRetry(
+          `${GITHUB_API_BASE}/repos/${owner}/${repoName}/issues?state=${state}&per_page=100`,
+          {
+            headers: getGitHubHeaders(),
+            next: { revalidate: 300 },
+          }
+        );
 
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        const errorMessage = errorData.message || response.statusText || 'Unknown error';
-        
-        if (response.status === 403) {
-          console.warn(`GitHub API rate limit exceeded for ${owner}/${repoName}`);
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          const errorMessage = errorData.message || response.statusText || 'Unknown error';
+
+          if (response.status === 403 || response.status === 429) {
+            console.warn(`GitHub API rate limit exceeded for ${owner}/${repoName}`);
+            return [];
+          }
+
+          console.error(`GitHub API error (${response.status}): ${errorMessage}`);
           return [];
         }
-        
-        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+
+        const issues = await response.json();
+
+        // Filter out pull requests (GitHub API returns PRs as issues)
+        return issues.filter((issue: any) => !issue.pull_request).map((issue: any) => ({
+          ...issue,
+          repository: {
+            name: repoName,
+            full_name: `${owner}/${repoName}`,
+            owner: { login: owner }
+          }
+        }));
+      } catch (error) {
+        console.error(`Error fetching issues for ${owner}/${repoName}:`, error);
         return [];
       }
-
-      const issues = await response.json();
-
-      // Filter out pull requests (GitHub API returns PRs as issues)
-      return issues.filter((issue: any) => !issue.pull_request).map((issue: any) => ({
-        ...issue,
-        repository: {
-          name: repoName,
-          full_name: `${owner}/${repoName}`,
-          owner: { login: owner }
-        }
-      }));
-    } catch (error) {
-      console.error(`Error fetching issues for ${owner}/${repoName}:`, error);
-      return [];
-    }
+    });
   });
 }
 
@@ -332,16 +421,23 @@ export async function fetchAllOpenIssues(): Promise<GitHubIssue[]> {
   return fetchWithCache(`all-issues-multi-org`, async () => {
     const allIssues: GitHubIssue[] = [];
 
-    // Fetch from all organizations
+    // Fetch from all organizations sequentially to avoid rate limiting
     for (const org of GITHUB_ORGS) {
       try {
         const repos = await fetchOrgRepositories(org);
-        const issuesPromises = repos.map((repo) =>
-          fetchRepoIssuesWithOwner(org, repo.name, 'open').catch(() => [])
-        );
 
-        const issuesArrays = await Promise.all(issuesPromises);
-        allIssues.push(...issuesArrays.flat());
+        // Fetch issues sequentially with delays to avoid abuse detection
+        for (const repo of repos) {
+          try {
+            const issues = await fetchRepoIssuesWithOwner(org, repo.name, 'open');
+            allIssues.push(...issues);
+
+            // Small delay between repository fetches
+            await sleep(500);
+          } catch (error) {
+            console.error(`Error fetching issues from ${org}/${repo.name}:`, error);
+          }
+        }
       } catch (error) {
         console.error(`Error fetching issues from ${org}:`, error);
       }

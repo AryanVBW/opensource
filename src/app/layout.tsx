@@ -9,6 +9,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://aryanvbw.github.io/RepoSage-docs'),
   title: {
     default: 'Hacktoberfest 2025 - AryanVBW | Open Source Contribution Guide',
     template: '%s | AryanVBW Hacktoberfest 2025',

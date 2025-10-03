@@ -76,16 +76,34 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
       .atmosphereColor(globeConfig.atmosphereColor || '#FF6B35')
       .atmosphereAltitude(globeConfig.atmosphereAltitude || 0.25);
 
-    // Add hexagon grid pattern
-    globeInstance
-      .hexPolygonsData([...Array(1000).keys()].map(() => ({
-        lat: (Math.random() - 0.5) * 180,
-        lng: (Math.random() - 0.5) * 360,
-      })))
-      .hexPolygonResolution(3)
-      .hexPolygonMargin(0.3)
-      .hexPolygonColor(() => `rgba(255, 107, 53, ${Math.random() * 0.3 + 0.1})`)
-      .hexPolygonAltitude(0.001);
+    // Fetch and add country boundaries
+    fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
+      .then(res => res.json())
+      .then(countries => {
+        globeInstance
+          .polygonsData(countries.features.filter((d: any) => d.properties.ISO_A2 !== 'AQ'))
+          .polygonCapColor(() => 'rgba(0, 0, 0, 0)') // Transparent fill
+          .polygonSideColor(() => 'rgba(0, 0, 0, 0)') // Transparent sides
+          .polygonStrokeColor(() => {
+            // Alternate between theme colors for variety
+            const colors = ['#FF6B35', '#004E89', '#06D6A0', '#FFD60A'];
+            return colors[Math.floor(Math.random() * colors.length)];
+          })
+          .polygonAltitude(0.002);
+      })
+      .catch(err => {
+        console.error('Error loading country data:', err);
+        // Fallback to hexagon grid if country data fails to load
+        globeInstance
+          .hexPolygonsData([...Array(1000).keys()].map(() => ({
+            lat: (Math.random() - 0.5) * 180,
+            lng: (Math.random() - 0.5) * 360,
+          })))
+          .hexPolygonResolution(3)
+          .hexPolygonMargin(0.3)
+          .hexPolygonColor(() => `rgba(255, 107, 53, ${Math.random() * 0.3 + 0.1})`)
+          .hexPolygonAltitude(0.001);
+      });
 
     // Add glowing points
     if (data && data.length > 0) {

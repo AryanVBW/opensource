@@ -15,12 +15,15 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import StarIcon from '@mui/icons-material/Star';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 
-// Dynamically import GitHubGlobe to avoid SSR issues
+// Dynamically import GitHubGlobe to avoid SSR issues and improve performance
 const GitHubGlobe = dynamic(() => import('@/components/GitHubGlobe').then(mod => mod.GitHubGlobe), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[600px] flex items-center justify-center">
-      <div className="text-muted-foreground">Loading Globe...</div>
+    <div className="w-full h-[700px] flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+        <p className="text-muted-foreground">Loading Interactive Globe...</p>
+      </div>
     </div>
   ),
 });
@@ -44,8 +47,8 @@ export default function HomePageClient() {
         horizontalBeamOffset={0.0}
         verticalBeamOffset={-0.15}
         flowSpeed={0.15}
-        verticalSizing={1.2}
-        horizontalSizing={2.0}
+        verticalSizing={1.5}
+        horizontalSizing={0.8}
         decay={1.8}
         flowStrength={0.3}
         fogIntensity={0.8}

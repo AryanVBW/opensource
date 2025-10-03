@@ -21,6 +21,7 @@ import Chip from '@mui/material/Chip';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import ErrorMessage from '@/components/ErrorMessage';
+import MarkdownRenderer from '@/components/MarkdownRenderer';
 
 function IssuesPageContent() {
   const [issues, setIssues] = useState<GitHubIssue[]>([]);
@@ -269,9 +270,13 @@ function IssuesPageContent() {
                     {issue.title}
                   </h3>
                   {issue.body && (
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                      {issue.body}
-                    </p>
+                    <div className="line-clamp-2 mb-3">
+                      <MarkdownRenderer
+                        content={issue.body}
+                        truncate={true}
+                        maxLines={2}
+                      />
+                    </div>
                   )}
                 </div>
               </div>

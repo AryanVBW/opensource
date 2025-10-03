@@ -1,0 +1,16 @@
+# robots.txt for AryanVBW Hacktoberfest 2025 Documentation
+
+User-agent: *
+Allow: /
+
+# Disallow admin or private areas (if any)
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Sitemap location
+Sitemap: https://aryanvbw.github.io/RepoSage-docs/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+
