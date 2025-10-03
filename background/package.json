@@ -4,7 +4,7 @@
     "@react-three/fiber": "latest",
     "leva": "latest",
     "maath": "latest",
-    "next": "15.2.4",
+    "next": "15.4.7",
     "r3f-perf": "latest",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
