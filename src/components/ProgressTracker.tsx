@@ -17,8 +17,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CircularProgress from '@mui/material/CircularProgress';
 import MinimizeIcon from '@mui/icons-material/Minimize';
-import OpenInFullIcon from '@mui/icons-material/OpenInFull';
-import RemoveIcon from '@mui/icons-material/Remove';
+import MaximizeIcon from '@mui/icons-material/Maximize';
 
 interface Step {
   id: string;
@@ -45,7 +44,7 @@ const learningSteps: Step[] = [
 
 export function ProgressTracker() {
   const pathname = usePathname();
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(-1);
   const [completedSteps, setCompletedSteps] = useState<string[]>([]);
   const [size, setSize] = useState({ width: 384, height: 'auto' as string | number });
   const [isResizing, setIsResizing] = useState(false);
@@ -64,23 +63,57 @@ export function ProgressTracker() {
       setSize(JSON.parse(savedSize));
     }
 
-    // Load minimized state from localStorage
+    // Load minimized state
     const savedMinimized = localStorage.getItem('progress-tracker-minimized');
     if (savedMinimized) {
       setIsMinimized(JSON.parse(savedMinimized));
     }
+  }, []);
 
-    // Find current step
-    const stepIndex = learningSteps.findIndex((step) => pathname.includes(step.path));
-    if (stepIndex !== -1) {
-      setCurrentStep(stepIndex);
-    }
-  }, [pathname]);
+  useEffect(() => {
+    // Find current step based on pathname - use exact matching for more precision
+    // Sort by path length (longest first) to match more specific paths first
+    const sortedSteps = [...learningSteps].sort((a, b) => b.path.length - a.path.length);
+    const stepIndex = sortedSteps.findIndex((step) => pathname === step.path || pathname.startsWith(step.path + '/'));
+    
+    // Get the actual index in the original learningSteps array
+    const actualStepIndex = stepIndex >= 0 
+      ? learningSteps.findIndex(step => step.id === sortedSteps[stepIndex].id)
+      : -1;
+    
+    setCurrentStep(actualStepIndex);
+  }, [pathname, completedSteps]);
 
   const markComplete = (stepId: string) => {
-    const newCompleted = [...completedSteps, stepId];
-    setCompletedSteps(newCompleted);
-    localStorage.setItem('hacktoberfest-progress', JSON.stringify(newCompleted));
+    if (!completedSteps.includes(stepId)) {
+      const newCompleted = [...completedSteps, stepId];
+      setCompletedSteps(newCompleted);
+      localStorage.setItem('hacktoberfest-progress', JSON.stringify(newCompleted));
+      
+      // Automatically move to next step if available
+      if (currentStep >= 0 && currentStep < learningSteps.length - 1) {
+        // Navigate to next step after a short delay
+        setTimeout(() => {
+          const nextStep = learningSteps[currentStep + 1];
+          if (nextStep) {
+            window.location.href = nextStep.path;
+          }
+        }, 1000);
+      }
+    }
+  };
+
+  const toggleMinimize = () => {
+    const newMinimized = !isMinimized;
+    setIsMinimized(newMinimized);
+    localStorage.setItem('progress-tracker-minimized', JSON.stringify(newMinimized));
+  };
+
+  const resetProgress = () => {
+    if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+      setCompletedSteps([]);
+      localStorage.removeItem('hacktoberfest-progress');
+    }
   };
 
   const handleResize = (e: React.MouseEvent, direction: 'width' | 'height' | 'both') => {
@@ -122,86 +155,142 @@ export function ProgressTracker() {
     document.addEventListener('mouseup', onMouseUp);
   };
 
-  const toggleMinimize = () => {
-    const newMinimized = !isMinimized;
-    setIsMinimized(newMinimized);
-    localStorage.setItem('progress-tracker-minimized', JSON.stringify(newMinimized));
-  };
-
   const progress = (completedSteps.length / learningSteps.length) * 100;
 
   return (
     <div 
-      className="fixed bottom-4 right-4 z-50 transition-all duration-300"
+      className="fixed bottom-4 right-4 z-50 transition-all duration-500 ease-in-out"
       style={{ 
-        width: isMinimized ? '200px' : `${size.width}px`,
-        height: isMinimized ? 'auto' : (size.height === 'auto' ? 'auto' : `${size.height}px`),
+        width: isMinimized ? '120px' : `${size.width}px`,
+        height: isMinimized ? '120px' : (size.height === 'auto' ? 'auto' : `${size.height}px`),
       }}
     >
-      <div className={`bg-card border-2 border-orange-500/20 rounded-lg shadow-2xl backdrop-blur-sm h-full overflow-y-auto relative transition-all duration-300 ${isResizing ? 'select-none' : ''} ${isMinimized ? 'p-3' : 'p-5'}`}>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <TrackChangesIcon sx={{ fontSize: 20, color: '#FF6B35' }} />
-            <h4 className="font-bold text-base">Your Progress</h4>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold text-orange-500">
-              {completedSteps.length}/{learningSteps.length}
-            </span>
-            <button
-              onClick={toggleMinimize}
-              className="ml-2 p-1 rounded hover:bg-orange-500/20 transition-colors"
-              title={isMinimized ? 'Expand' : 'Minimize'}
-            >
-              {isMinimized ? (
-                <OpenInFullIcon sx={{ fontSize: 18, color: '#FF6B35' }} />
-              ) : (
-                <RemoveIcon sx={{ fontSize: 18, color: '#FF6B35' }} />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {!isMinimized && (
-          <>
-        {/* Circular Progress */}
-        <div className="flex justify-center mb-4">
-          <div className="relative">
+      {/* Minimized View */}
+      {isMinimized ? (
+        <div 
+          onClick={toggleMinimize}
+          className="w-full h-full bg-gradient-to-br from-orange-500/20 via-purple-500/20 to-blue-500/20 backdrop-blur-xl border-2 border-orange-500/40 rounded-2xl shadow-2xl cursor-pointer hover:scale-105 transition-all duration-300 flex items-center justify-center relative overflow-hidden group"
+          style={{
+            background: 'linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(124, 58, 237, 0.15) 50%, rgba(59, 130, 246, 0.15) 100%)',
+            backdropFilter: 'blur(20px)',
+            boxShadow: '0 8px 32px 0 rgba(255, 107, 53, 0.37), inset 0 0 20px rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          {/* Animated background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-blue-500/10 animate-pulse-slow" />
+          
+          {/* Circular Progress in Minimized View */}
+          <div className="relative z-10">
             <CircularProgress
               variant="determinate"
               value={progress}
               size={80}
-              thickness={4}
+              thickness={5}
               sx={{
                 color: '#FF6B35',
                 '& .MuiCircularProgress-circle': {
                   strokeLinecap: 'round',
+                  filter: 'drop-shadow(0 0 8px rgba(255, 107, 53, 0.8))',
                 },
               }}
             />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-xl font-bold text-orange-500">
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-purple-500 bg-clip-text text-transparent">
                 {Math.round(progress)}%
+              </span>
+              <span className="text-[8px] text-muted-foreground mt-0.5">
+                {completedSteps.length}/{learningSteps.length}
               </span>
             </div>
           </div>
-        </div>
 
-        {/* Progress bar */}
-        <div className="w-full bg-muted rounded-full h-2 mb-4 overflow-hidden">
-          <div
-            className="bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 h-2 rounded-full transition-all duration-700 ease-out"
-            style={{ width: `${progress}%` }}
-          />
+          {/* Expand hint */}
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-orange-500 font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+            Click to expand
+          </div>
         </div>
+      ) : (
+        /* Expanded View */
+        <div 
+          className={`h-full overflow-y-auto relative rounded-2xl border-2 border-orange-500/30 shadow-2xl transition-all duration-300 ${isResizing ? 'select-none' : ''}`}
+          style={{
+            background: 'linear-gradient(135deg, rgba(255, 107, 53, 0.08) 0%, rgba(124, 58, 237, 0.08) 50%, rgba(59, 130, 246, 0.08) 100%)',
+            backdropFilter: 'blur(20px)',
+            boxShadow: '0 8px 32px 0 rgba(255, 107, 53, 0.25), inset 0 0 30px rgba(255, 255, 255, 0.05)',
+          }}
+        >
+          {/* Glass effect overlay */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none rounded-2xl" />
+          
+          <div className="relative z-10 p-5">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <TrackChangesIcon sx={{ fontSize: 20, color: '#FF6B35' }} />
+              <h4 className="font-bold text-base">Your Progress</h4>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold text-orange-500">
+                {completedSteps.length}/{learningSteps.length}
+              </span>
+              <button
+                onClick={resetProgress}
+                className="p-1.5 hover:bg-red-500/20 rounded-lg transition-all duration-300 hover:scale-110 text-sm group"
+                title="Reset Progress"
+              >
+                <span className="group-hover:rotate-180 transition-transform duration-500 inline-block">↺</span>
+              </button>
+              <button
+                onClick={toggleMinimize}
+                className="p-1 hover:bg-orange-500/20 rounded-lg transition-all duration-300 hover:scale-110"
+                title="Minimize"
+              >
+                <MinimizeIcon sx={{ fontSize: 18, color: '#FF6B35' }} />
+              </button>
+            </div>
+          </div>
 
-        {/* Current step */}
-        {currentStep >= 0 && (
-          <div className="mb-4 p-4 bg-gradient-to-r from-orange-500/10 to-blue-500/10 rounded-lg border border-orange-500/30 animate-pulse-slow">
+          {/* Circular Progress */}
+          <div className="flex justify-center mb-4">
+            <div className="relative">
+              <CircularProgress
+                variant="determinate"
+                value={progress}
+                size={80}
+                thickness={4}
+                sx={{
+                  color: '#FF6B35',
+                  '& .MuiCircularProgress-circle': {
+                    strokeLinecap: 'round',
+                    filter: 'drop-shadow(0 0 6px rgba(255, 107, 53, 0.6))',
+                  },
+                }}
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-xl font-bold bg-gradient-to-r from-orange-500 to-purple-500 bg-clip-text text-transparent">
+                  {Math.round(progress)}%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Progress bar */}
+          <div className="w-full bg-white/10 backdrop-blur-sm rounded-full h-2 mb-4 overflow-hidden border border-orange-500/20">
+            <div
+              className="bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 h-2 rounded-full transition-all duration-700 ease-out"
+              style={{ 
+                width: `${progress}%`,
+                boxShadow: '0 0 10px rgba(255, 107, 53, 0.6)',
+              }}
+            />
+          </div>
+
+          {/* Current step */}
+          {currentStep >= 0 && (
+            <div className="mb-4 p-4 bg-gradient-to-r from-orange-500/15 to-blue-500/15 backdrop-blur-sm rounded-lg border border-orange-500/40 animate-pulse-slow shadow-lg">
             <div className="flex items-center gap-3 mb-2">
               {(() => {
-                const IconComponent = learningSteps[currentStep].icon;
+                const IconComponent = learningSteps[currentStep].icon as any;
                 return (
                   <IconComponent
                     sx={{
@@ -216,34 +305,37 @@ export function ProgressTracker() {
                 <div className="font-bold text-sm">{learningSteps[currentStep].title}</div>
               </div>
             </div>
-            {!completedSteps.includes(learningSteps[currentStep].id) && (
-              <button
-                onClick={() => markComplete(learningSteps[currentStep].id)}
-                className="mt-2 w-full text-sm font-bold bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-lg hover:scale-105 transition-transform duration-300 shadow-lg flex items-center justify-center gap-2"
-              >
-                <CheckCircleIcon sx={{ fontSize: 18 }} />
-                Mark as Complete
-              </button>
-            )}
-            {completedSteps.includes(learningSteps[currentStep].id) && (
-              <div className="mt-2 w-full text-sm font-bold bg-green-500/20 text-green-600 dark:text-green-400 px-4 py-2 rounded-lg flex items-center justify-center gap-2">
-                <CheckCircleIcon sx={{ fontSize: 18 }} />
-                Completed!
-              </div>
-            )}
-          </div>
-        )}
+              {!completedSteps.includes(learningSteps[currentStep].id) && (
+                <button
+                  onClick={() => markComplete(learningSteps[currentStep].id)}
+                  className="mt-2 w-full text-sm font-bold bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-lg hover:scale-105 transition-transform duration-300 shadow-lg flex items-center justify-center gap-2 backdrop-blur-sm"
+                  style={{
+                    boxShadow: '0 4px 15px rgba(255, 107, 53, 0.4)',
+                  }}
+                >
+                  <CheckCircleIcon sx={{ fontSize: 18 }} />
+                  Mark as Complete
+                </button>
+              )}
+              {completedSteps.includes(learningSteps[currentStep].id) && (
+                <div className="mt-2 w-full text-sm font-bold bg-green-500/20 backdrop-blur-sm text-green-600 dark:text-green-400 px-4 py-2 rounded-lg flex items-center justify-center gap-2 border border-green-500/30">
+                  <CheckCircleIcon sx={{ fontSize: 18 }} />
+                  Completed!
+                </div>
+              )}
+            </div>
+          )}
 
-        {/* Next step */}
-        {currentStep < learningSteps.length - 1 && (
-          <div className="text-xs">
-            <div className="mb-2 text-muted-foreground font-medium">Next up:</div>
-            <a
-              href={learningSteps[currentStep + 1].path}
-              className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-orange-500/10 to-blue-500/10 hover:from-orange-500/20 hover:to-blue-500/20 transition-all duration-300 hover:scale-105 border border-orange-500/30 hover:border-orange-500/50 group"
+          {/* Next step */}
+          {currentStep < learningSteps.length - 1 && (
+            <div className="text-xs mb-4">
+              <div className="mb-2 text-muted-foreground font-medium">Next up:</div>
+              <a
+                href={learningSteps[currentStep + 1].path}
+                className="flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-orange-500/15 to-blue-500/15 hover:from-orange-500/25 hover:to-blue-500/25 backdrop-blur-sm transition-all duration-300 hover:scale-105 border border-orange-500/40 hover:border-orange-500/60 group shadow-md"
             >
               {(() => {
-                const IconComponent = learningSteps[currentStep + 1].icon;
+                const IconComponent = learningSteps[currentStep + 1].icon as any;
                 return (
                   <IconComponent
                     sx={{
@@ -253,86 +345,56 @@ export function ProgressTracker() {
                   />
                 );
               })()}
-              <div className="flex-1">
-                <span className="font-bold text-sm block group-hover:text-orange-500 transition-colors">
-                  {learningSteps[currentStep + 1].title}
-                </span>
-                <span className="text-xs text-muted-foreground">Click to continue →</span>
+                <div className="flex-1">
+                  <span className="font-bold text-sm block group-hover:text-orange-500 transition-colors">
+                    {learningSteps[currentStep + 1].title}
+                  </span>
+                  <span className="text-xs text-muted-foreground">Click to continue →</span>
+                </div>
+              </a>
+            </div>
+          )}
+
+          {/* Completion message */}
+          {completedSteps.length === learningSteps.length && (
+            <div className="text-center p-4 bg-gradient-to-r from-green-500/25 to-blue-500/25 backdrop-blur-sm rounded-lg border-2 border-green-500/40 animate-bounce-slow shadow-xl">
+              <div className="mb-2 flex justify-center">
+                <CheckCircleIcon sx={{ fontSize: 48, color: '#06D6A0', filter: 'drop-shadow(0 0 8px rgba(6, 214, 160, 0.6))' }} />
               </div>
-            </a>
+              <div className="font-bold text-base text-green-600 dark:text-green-400 mb-1">
+                Congratulations! 🎉
+              </div>
+              <div className="text-xs text-muted-foreground">
+                You've completed all steps!
+              </div>
+            </div>
+          )}
           </div>
-        )}
 
-        {/* Completion message */}
-        {completedSteps.length === learningSteps.length && (
-          <div className="text-center p-4 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-lg border-2 border-green-500/30 animate-bounce-slow">
-            <div className="mb-2 flex justify-center">
-              <CheckCircleIcon sx={{ fontSize: 48, color: '#06D6A0' }} />
-            </div>
-            <div className="font-bold text-base text-green-600 dark:text-green-400 mb-1">
-              Congratulations! 🎉
-            </div>
-            <div className="text-xs text-muted-foreground">
-              You've completed all steps!
-            </div>
+          {/* Resize Handles */}
+          <div
+            className="absolute left-0 top-0 bottom-0 w-1 cursor-ew-resize hover:bg-orange-500/50 transition-colors group"
+            onMouseDown={(e) => handleResize(e, 'width')}
+            title="Drag to resize width"
+          >
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-orange-500/30 group-hover:bg-orange-500 transition-colors rounded-r" />
           </div>
-        )}
-
-        {/* Resize Handles - Edges */}
-        <div
-          className="absolute left-0 top-0 bottom-0 w-1 cursor-ew-resize hover:bg-orange-500/50 transition-colors group"
-          onMouseDown={(e) => handleResize(e, 'width')}
-          title="Drag to resize width"
-        >
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-orange-500/30 group-hover:bg-orange-500 transition-colors rounded-r" />
+          <div
+            className="absolute bottom-0 left-0 right-0 h-1 cursor-ns-resize hover:bg-orange-500/50 transition-colors group"
+            onMouseDown={(e) => handleResize(e, 'height')}
+            title="Drag to resize height"
+          >
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-12 bg-orange-500/30 group-hover:bg-orange-500 transition-colors rounded-t" />
+          </div>
+          <div
+            className="absolute bottom-0 left-0 w-3 h-3 cursor-nesw-resize hover:bg-orange-500/50 transition-colors"
+            onMouseDown={(e) => handleResize(e, 'both')}
+            title="Drag to resize both"
+          >
+            <div className="w-full h-full bg-orange-500/30 hover:bg-orange-500 transition-colors rounded-tl" />
+          </div>
         </div>
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1 cursor-ns-resize hover:bg-orange-500/50 transition-colors group"
-          onMouseDown={(e) => handleResize(e, 'height')}
-          title="Drag to resize height"
-        >
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-1 w-12 bg-orange-500/30 group-hover:bg-orange-500 transition-colors rounded-t" />
-        </div>
-        
-        {/* Resize Handles - All Four Corners */}
-        {/* Top-left corner */}
-        <div
-          className="absolute top-0 left-0 w-4 h-4 cursor-nwse-resize hover:bg-orange-500/70 transition-colors group z-10"
-          onMouseDown={(e) => handleResize(e, 'both')}
-          title="Drag to resize from top-left"
-        >
-          <div className="w-full h-full bg-orange-500/40 group-hover:bg-orange-500 transition-colors rounded-tl-lg rounded-br" />
-        </div>
-        
-        {/* Top-right corner */}
-        <div
-          className="absolute top-0 right-0 w-4 h-4 cursor-nesw-resize hover:bg-orange-500/70 transition-colors group z-10"
-          onMouseDown={(e) => handleResize(e, 'both')}
-          title="Drag to resize from top-right"
-        >
-          <div className="w-full h-full bg-orange-500/40 group-hover:bg-orange-500 transition-colors rounded-tr-lg rounded-bl" />
-        </div>
-        
-        {/* Bottom-left corner */}
-        <div
-          className="absolute bottom-0 left-0 w-4 h-4 cursor-nesw-resize hover:bg-orange-500/70 transition-colors group z-10"
-          onMouseDown={(e) => handleResize(e, 'both')}
-          title="Drag to resize from bottom-left"
-        >
-          <div className="w-full h-full bg-orange-500/40 group-hover:bg-orange-500 transition-colors rounded-bl-lg rounded-tr" />
-        </div>
-        
-        {/* Bottom-right corner */}
-        <div
-          className="absolute bottom-0 right-0 w-4 h-4 cursor-nwse-resize hover:bg-orange-500/70 transition-colors group z-10"
-          onMouseDown={(e) => handleResize(e, 'both')}
-          title="Drag to resize from bottom-right"
-        >
-          <div className="w-full h-full bg-orange-500/40 group-hover:bg-orange-500 transition-colors rounded-br-lg rounded-tl" />
-        </div>
-        </>
-        )}
-      </div>
+      )}
 
       <style jsx>{`
         @keyframes pulse-slow {
@@ -353,12 +415,27 @@ export function ProgressTracker() {
           }
         }
 
+        @keyframes slideDown {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
         .animate-pulse-slow {
           animation: pulse-slow 3s ease-in-out infinite;
         }
 
         .animate-bounce-slow {
           animation: bounce-slow 2s ease-in-out infinite;
+        }
+
+        .animate-slideDown {
+          animation: slideDown 0.3s ease-out;
         }
       `}</style>
     </div>

@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { PixelBlast } from '@/components/PixelBlast';
 import { LaserFlow } from '@/components/LaserFlow';
 import { LogoCarousel } from '@/components/LogoCarousel';
-import { CelebrationIcon } from '@/components/CelebrationIcon';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import SchoolIcon from '@mui/icons-material/School';
@@ -15,123 +14,57 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import StarIcon from '@mui/icons-material/Star';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import {
-  fetchAllOpenIssues,
-  fetchOrgRepositories,
-  filterIssuesByDifficulty,
-} from '@/lib/github-api';
 
-interface Stats {
-  repositories: number;
-  issues: number;
-  stars: number;
-  languages: number;
-}
-
+// Dynamically import GitHubGlobe to avoid SSR issues
+const GitHubGlobe = dynamic(() => import('@/components/GitHubGlobe').then(mod => mod.GitHubGlobe), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[600px] flex items-center justify-center">
+      <div className="text-muted-foreground">Loading Globe...</div>
+    </div>
+  ),
+});
 export default function HomePageClient() {
-  const [stats, setStats] = useState<Stats>({
-    repositories: 14,
-    issues: 58,
-    stars: 1000,
-    languages: 7,
-  });
-  const [loading, setLoading] = useState(true);
-  const [apiError, setApiError] = useState(false);
-
-  useEffect(() => {
-    async function loadStats() {
-      try {
-        // Fetch repositories from AryanVBW organization
-        const repos = await fetchOrgRepositories('AryanVBW');
-        
-        // Fetch all open issues
-        const issues = await fetchAllOpenIssues();
-        
-        // Check if we got any data
-        if (repos.length === 0 && issues.length === 0) {
-          setApiError(true);
-        }
-        
-        // Calculate statistics
-        const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-        const languages = new Set(repos.map((repo) => repo.language).filter(Boolean));
-        
-        // Only update stats if we have data
-        if (repos.length > 0 || issues.length > 0) {
-          setStats({
-            repositories: repos.length || 14,
-            issues: issues.length || 58,
-            stars: totalStars || 1000,
-            languages: languages.size || 7,
-          });
-        }
-      } catch (error) {
-        console.error('Failed to load stats:', error);
-        setApiError(true);
-        // Keep default values on error
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadStats();
-  }, []);
 
   return (
     <>
       {/* Animated backgrounds */}
-      <PixelBlast />
-      <LaserFlow color="#FF6B35" />
+      <PixelBlast
+        color="#FF6B35"
+        pixelSize={4}
+        patternDensity={0.8}
+        rippleSpeed={0.5}
+        edgeFade={0.3}
+        enableRipples={true}
+        rippleIntensityScale={2.0}
+        rippleThickness={0.15}
+      />
+      <LaserFlow
+        color="#FF6B35"
+        horizontalBeamOffset={0.0}
+        verticalBeamOffset={-0.15}
+        flowSpeed={0.15}
+        verticalSizing={1.2}
+        horizontalSizing={2.0}
+        decay={1.8}
+        flowStrength={0.3}
+        fogIntensity={0.8}
+        wispSpeed={5.0}
+        wispDensity={1.2}
+      />
 
       <main className="relative flex flex-1 flex-col">
         {/* Hero Section */}
-        <section className="relative flex flex-col items-center justify-center min-h-[80vh] px-4 text-center">
+        <section className="relative flex flex-col items-center justify-center min-h-[85vh] px-4 text-center pt-32">
           <div className="max-w-4xl mx-auto space-y-6 z-10">
-            {/* Animated icon */}
-            <div className="flex justify-center mb-4">
-              <CelebrationIcon
-                size={120}
-                color="#FF6B35"
-                className="animate-bounce"
-              />
-            </div>
-
             {/* Main heading */}
             <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent animate-gradient">
               Hacktoberfest 2025
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-              Your complete guide to making your <span className="font-bold text-orange-500">first open source contribution</span> to AryanVBW projects
+              Your complete guide to making your <span className="font-bold text-orange-500">first open source contribution</span>
             </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-              <div className="p-4 rounded-lg bg-card border hover:border-orange-500 transition-all duration-300 hover:scale-105">
-                <div className="text-3xl font-bold text-orange-500">
-                  {loading ? '...' : stats.repositories}
-                </div>
-                <div className="text-sm text-muted-foreground">Repositories</div>
-              </div>
-              <div className="p-4 rounded-lg bg-card border hover:border-blue-500 transition-all duration-300 hover:scale-105">
-                <div className="text-3xl font-bold text-blue-500">
-                  {loading ? '...' : stats.issues}
-                </div>
-                <div className="text-sm text-muted-foreground">Issues</div>
-              </div>
-              <div className="p-4 rounded-lg bg-card border hover:border-yellow-500 transition-all duration-300 hover:scale-105">
-                <div className="text-3xl font-bold text-yellow-500">
-                  {loading ? '...' : `${stats.stars}+`}
-                </div>
-                <div className="text-sm text-muted-foreground">Stars</div>
-              </div>
-              <div className="p-4 rounded-lg bg-card border hover:border-green-500 transition-all duration-300 hover:scale-105">
-                <div className="text-3xl font-bold text-green-500">
-                  {loading ? '...' : `${stats.languages}+`}
-                </div>
-                <div className="text-sm text-muted-foreground">Languages</div>
-              </div>
-            </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
@@ -162,124 +95,223 @@ export default function HomePageClient() {
           <LogoCarousel />
         </section>
 
+        {/* GitHub Globe Section */}
+        <section className="relative z-10 py-20 px-4 -mt-20">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-8">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-500 via-red-500 to-purple-500 bg-clip-text text-transparent">
+                Join the Global Open Source Community
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Connect with developers from around the world and contribute to projects that matter
+              </p>
+            </div>
+            <div className="w-full h-[700px] relative">
+              <div className="absolute inset-0 bg-gradient-radial from-orange-500/5 via-transparent to-transparent blur-3xl pointer-events-none"></div>
+              <GitHubGlobe />
+            </div>
+            <div className="mt-4 text-center">
+              <p className="text-sm text-muted-foreground opacity-70">
+                🌍 Contributors from <span className="font-bold text-orange-500">150+ countries</span> are making a difference
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Features Section */}
-        <section className="relative z-10 py-20 px-4">
+        <section className="relative z-10 py-20 px-4 bg-gradient-to-b from-transparent via-muted/20 to-transparent">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-12">
-              Why Contribute to Open Source?
-            </h2>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent">
+                Why Contribute to Open Source?
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Join millions of developers worldwide and unlock incredible opportunities
+              </p>
+            </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="p-6 rounded-lg bg-card border hover:border-orange-500 transition-all duration-300 hover:scale-105">
-                <div className="mb-4 flex justify-center">
-                  <SchoolIcon sx={{ fontSize: 60, color: '#FF6B35' }} />
+              <div className="group p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-transparent hover:border-orange-500 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-orange-500/20">
+                <div className="mb-6 flex justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
+                  <div className="p-4 rounded-full bg-orange-500/10 group-hover:bg-orange-500/20 transition-colors">
+                    <SchoolIcon sx={{ fontSize: 60, color: '#FF6B35' }} />
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Learn & Grow</h3>
-                <p className="text-muted-foreground">
-                  Practice real-world coding, get feedback from experienced developers, and build your skills.
+                <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-orange-500 transition-colors">
+                  Learn & Grow
+                </h3>
+                <p className="text-muted-foreground text-center leading-relaxed">
+                  Practice real-world coding, get feedback from experienced developers, and build your skills through hands-on experience.
                 </p>
+                <div className="mt-4 flex justify-center">
+                  <div className="h-1 w-0 group-hover:w-20 bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-500 rounded-full"></div>
+                </div>
               </div>
 
-              <div className="p-6 rounded-lg bg-card border hover:border-blue-500 transition-all duration-300 hover:scale-105">
-                <div className="mb-4 flex justify-center">
-                  <WorkIcon sx={{ fontSize: 60, color: '#004E89' }} />
+              <div className="group p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-transparent hover:border-blue-500 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/20">
+                <div className="mb-6 flex justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
+                  <div className="p-4 rounded-full bg-blue-500/10 group-hover:bg-blue-500/20 transition-colors">
+                    <WorkIcon sx={{ fontSize: 60, color: '#004E89' }} />
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Build Portfolio</h3>
-                <p className="text-muted-foreground">
-                  Show employers real contributions to actual projects. Stand out in job applications.
+                <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-blue-500 transition-colors">
+                  Build Portfolio
+                </h3>
+                <p className="text-muted-foreground text-center leading-relaxed">
+                  Show employers real contributions to actual projects. Stand out in job applications with proven experience.
                 </p>
+                <div className="mt-4 flex justify-center">
+                  <div className="h-1 w-0 group-hover:w-20 bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-500 rounded-full"></div>
+                </div>
               </div>
 
-              <div className="p-6 rounded-lg bg-card border hover:border-green-500 transition-all duration-300 hover:scale-105">
-                <div className="mb-4 flex justify-center">
-                  <PublicIcon sx={{ fontSize: 60, color: '#06D6A0' }} />
+              <div className="group p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-transparent hover:border-green-500 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/20">
+                <div className="mb-6 flex justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500">
+                  <div className="p-4 rounded-full bg-green-500/10 group-hover:bg-green-500/20 transition-colors">
+                    <PublicIcon sx={{ fontSize: 60, color: '#06D6A0' }} />
+                  </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Join Community</h3>
-                <p className="text-muted-foreground">
-                  Connect with developers worldwide, make friends, and become part of something bigger.
+                <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-green-500 transition-colors">
+                  Join Community
+                </h3>
+                <p className="text-muted-foreground text-center leading-relaxed">
+                  Connect with developers worldwide, make friends, and become part of something bigger than yourself.
                 </p>
+                <div className="mt-4 flex justify-center">
+                  <div className="h-1 w-0 group-hover:w-20 bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-500 rounded-full"></div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* Path Selection */}
-        <section className="relative z-10 py-20 px-4 bg-muted/30">
+        <section className="relative z-10 py-20 px-4 bg-gradient-to-b from-muted/30 via-muted/50 to-muted/30">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-4">
-              Choose Your Path
-            </h2>
-            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-              No matter your experience level, there's a perfect starting point for you!
-            </p>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500 bg-clip-text text-transparent">
+                Choose Your Path
+              </h2>
+              <p className="text-center text-lg text-muted-foreground mb-4 max-w-2xl mx-auto">
+                No matter your experience level, there's a perfect starting point for you!
+              </p>
+              <div className="flex justify-center">
+                <div className="h-1 w-32 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500 rounded-full"></div>
+              </div>
+            </div>
 
             <div className="grid md:grid-cols-3 gap-8">
               <Link href="/docs/issues/beginner" className="group">
-                <div className="p-8 rounded-lg bg-card border-2 border-green-500 hover:bg-green-500/10 transition-all duration-300 hover:scale-105">
-                  <div className="mb-4 flex justify-center group-hover:scale-110 transition-transform">
-                    <CheckCircleIcon sx={{ fontSize: 80, color: '#06D6A0' }} />
+                <div className="relative p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-green-500 hover:bg-green-500/10 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/30 overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                  <div className="relative z-10">
+                    <div className="mb-6 flex justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500">
+                      <div className="p-4 rounded-full bg-green-500/20 group-hover:bg-green-500/30 transition-colors">
+                        <CheckCircleIcon sx={{ fontSize: 80, color: '#06D6A0' }} />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-green-500 transition-colors">
+                      Absolute Beginner
+                    </h3>
+                    <p className="text-muted-foreground mb-6 text-center">
+                      Never made a pull request? Start here!
+                    </p>
+                    <ul className="space-y-3 text-left">
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
+                        <span className="text-sm">No coding required</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
+                        <span className="text-sm">Step-by-step guides</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
+                        <span className="text-sm">Beginner-friendly issues</span>
+                      </li>
+                    </ul>
+                    <div className="mt-6 flex justify-center">
+                      <div className="px-6 py-2 rounded-full bg-green-500/20 text-green-500 text-sm font-semibold group-hover:bg-green-500 group-hover:text-white transition-all">
+                        Start Learning →
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Absolute Beginner</h3>
-                  <p className="text-muted-foreground mb-4">
-                    Never made a pull request? Start here!
-                  </p>
-                  <ul className="text-sm space-y-2 text-left">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#06D6A0' }} /> No coding required
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#06D6A0' }} /> Step-by-step guides
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#06D6A0' }} /> Beginner-friendly issues
-                    </li>
-                  </ul>
                 </div>
               </Link>
 
               <Link href="/docs/issues/intermediate" className="group">
-                <div className="p-8 rounded-lg bg-card border-2 border-yellow-500 hover:bg-yellow-500/10 transition-all duration-300 hover:scale-105">
-                  <div className="mb-4 flex justify-center group-hover:scale-110 transition-transform">
-                    <StarIcon sx={{ fontSize: 80, color: '#FFD60A' }} />
+                <div className="relative p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-yellow-500 hover:bg-yellow-500/10 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-yellow-500/30 overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                  <div className="relative z-10">
+                    <div className="mb-6 flex justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500">
+                      <div className="p-4 rounded-full bg-yellow-500/20 group-hover:bg-yellow-500/30 transition-colors">
+                        <StarIcon sx={{ fontSize: 80, color: '#FFD60A' }} />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-yellow-500 transition-colors">
+                      Some Experience
+                    </h3>
+                    <p className="text-muted-foreground mb-6 text-center">
+                      Ready for a challenge? Try these!
+                    </p>
+                    <ul className="space-y-3 text-left">
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#FFD60A' }} />
+                        <span className="text-sm">Real coding tasks</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#FFD60A' }} />
+                        <span className="text-sm">Learn new tech</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#FFD60A' }} />
+                        <span className="text-sm">Intermediate issues</span>
+                      </li>
+                    </ul>
+                    <div className="mt-6 flex justify-center">
+                      <div className="px-6 py-2 rounded-full bg-yellow-500/20 text-yellow-500 text-sm font-semibold group-hover:bg-yellow-500 group-hover:text-white transition-all">
+                        Take Challenge →
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Some Experience</h3>
-                  <p className="text-muted-foreground mb-4">
-                    Ready for a challenge? Try these!
-                  </p>
-                  <ul className="text-sm space-y-2 text-left">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#FFD60A' }} /> Real coding tasks
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#FFD60A' }} /> Learn new tech
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#FFD60A' }} /> Intermediate issues
-                    </li>
-                  </ul>
                 </div>
               </Link>
 
               <Link href="/docs/issues/advanced" className="group">
-                <div className="p-8 rounded-lg bg-card border-2 border-red-500 hover:bg-red-500/10 transition-all duration-300 hover:scale-105">
-                  <div className="mb-4 flex justify-center group-hover:scale-110 transition-transform">
-                    <EmojiEventsIcon sx={{ fontSize: 80, color: '#EF476F' }} />
+                <div className="relative p-8 rounded-xl bg-gradient-to-br from-card to-card/50 border-2 border-red-500 hover:bg-red-500/10 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-red-500/30 overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                  <div className="relative z-10">
+                    <div className="mb-6 flex justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500">
+                      <div className="p-4 rounded-full bg-red-500/20 group-hover:bg-red-500/30 transition-colors">
+                        <EmojiEventsIcon sx={{ fontSize: 80, color: '#EF476F' }} />
+                      </div>
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-center group-hover:text-red-500 transition-colors">
+                      Advanced Developer
+                    </h3>
+                    <p className="text-muted-foreground mb-6 text-center">
+                      Looking for complex tasks? Here you go!
+                    </p>
+                    <ul className="space-y-3 text-left">
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#EF476F' }} />
+                        <span className="text-sm">Complex features</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-75">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#EF476F' }} />
+                        <span className="text-sm">Architecture work</span>
+                      </li>
+                      <li className="flex items-center gap-3 group-hover:translate-x-2 transition-transform delay-100">
+                        <CheckCircleIcon sx={{ fontSize: 20, color: '#EF476F' }} />
+                        <span className="text-sm">Advanced issues</span>
+                      </li>
+                    </ul>
+                    <div className="mt-6 flex justify-center">
+                      <div className="px-6 py-2 rounded-full bg-red-500/20 text-red-500 text-sm font-semibold group-hover:bg-red-500 group-hover:text-white transition-all">
+                        Show Skills →
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Advanced Developer</h3>
-                  <p className="text-muted-foreground mb-4">
-                    Looking for complex tasks? Here you go!
-                  </p>
-                  <ul className="text-sm space-y-2 text-left">
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#EF476F' }} /> Complex features
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#EF476F' }} /> Architecture work
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircleIcon sx={{ fontSize: 16, color: '#EF476F' }} /> Advanced issues
-                    </li>
-                  </ul>
                 </div>
               </Link>
             </div>
