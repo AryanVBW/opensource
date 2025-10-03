@@ -5,9 +5,25 @@
 const GITHUB_API_BASE = 'https://api.github.com';
 const GITHUB_USERNAME = 'AryanVBW';
 const GITHUB_ORGS = ['AryanVBW', 'nst-sdc']; // Organizations to fetch from
+const GITHUB_TOKEN = process.env.NEXT_PUBLIC_GITHUB_TOKEN || process.env.GITHUB_TOKEN;
 
 // Cache duration in milliseconds (5 minutes)
 const CACHE_DURATION = 5 * 60 * 1000;
+
+/**
+ * Get headers for GitHub API requests
+ */
+function getGitHubHeaders(): HeadersInit {
+  const headers: HeadersInit = {
+    Accept: 'application/vnd.github.v3+json',
+  };
+  
+  if (GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+  }
+  
+  return headers;
+}
 
 interface CacheEntry<T> {
   data: T;
@@ -107,21 +123,33 @@ export interface RepositoryStats {
  */
 export async function fetchUserRepositories(): Promise<GitHubRepository[]> {
   return fetchWithCache(`repos-${GITHUB_USERNAME}`, async () => {
-    const response = await fetch(
-      `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-        next: { revalidate: 300 }, // Revalidate every 5 minutes
+    try {
+      const response = await fetch(
+        `${GITHUB_API_BASE}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 }, // Revalidate every 5 minutes
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.message || response.statusText || 'Unknown error';
+        
+        if (response.status === 403) {
+          console.warn(`GitHub API rate limit exceeded for user repositories`);
+          return [];
+        }
+        
+        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+        return [];
       }
-    );
 
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.statusText}`);
+      return response.json();
+    } catch (error) {
+      console.error(`Error fetching user repositories:`, error);
+      return [];
     }
-
-    return response.json();
   });
 }
 
@@ -130,23 +158,35 @@ export async function fetchUserRepositories(): Promise<GitHubRepository[]> {
  */
 export async function fetchRepository(
   repoName: string
-): Promise<GitHubRepository> {
+): Promise<GitHubRepository | null> {
   return fetchWithCache(`repo-${repoName}`, async () => {
-    const response = await fetch(
-      `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-        next: { revalidate: 300 },
+    try {
+      const response = await fetch(
+        `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 },
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.message || response.statusText || 'Unknown error';
+        
+        if (response.status === 403) {
+          console.warn(`GitHub API rate limit exceeded for repository ${repoName}`);
+          return null;
+        }
+        
+        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+        return null;
       }
-    );
 
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.statusText}`);
+      return response.json();
+    } catch (error) {
+      console.error(`Error fetching repository ${repoName}:`, error);
+      return null;
     }
-
-    return response.json();
   });
 }
 
@@ -158,21 +198,33 @@ export async function fetchRepositoryIssues(
   state: 'open' | 'closed' | 'all' = 'open'
 ): Promise<GitHubIssue[]> {
   return fetchWithCache(`issues-${repoName}-${state}`, async () => {
-    const response = await fetch(
-      `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}/issues?state=${state}&per_page=100`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-        next: { revalidate: 300 },
+    try {
+      const response = await fetch(
+        `${GITHUB_API_BASE}/repos/${GITHUB_USERNAME}/${repoName}/issues?state=${state}&per_page=100`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 },
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.message || response.statusText || 'Unknown error';
+        
+        if (response.status === 403) {
+          console.warn(`GitHub API rate limit exceeded for ${repoName} issues`);
+          return [];
+        }
+        
+        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+        return [];
       }
-    );
 
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.statusText}`);
+      return response.json();
+    } catch (error) {
+      console.error(`Error fetching issues for ${repoName}:`, error);
+      return [];
     }
-
-    return response.json();
   });
 }
 
@@ -181,36 +233,46 @@ export async function fetchRepositoryIssues(
  */
 export async function fetchOrgRepositories(org: string): Promise<GitHubRepository[]> {
   return fetchWithCache(`repos-${org}`, async () => {
-    const response = await fetch(
-      `${GITHUB_API_BASE}/orgs/${org}/repos?per_page=100&sort=updated`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-        next: { revalidate: 300 },
-      }
-    );
-
-    if (!response.ok) {
-      // If org fetch fails, try as user
-      const userResponse = await fetch(
-        `${GITHUB_API_BASE}/users/${org}/repos?per_page=100&sort=updated`,
+    try {
+      const response = await fetch(
+        `${GITHUB_API_BASE}/orgs/${org}/repos?per_page=100&sort=updated`,
         {
-          headers: {
-            Accept: 'application/vnd.github.v3+json',
-          },
+          headers: getGitHubHeaders(),
           next: { revalidate: 300 },
         }
       );
 
-      if (!userResponse.ok) {
-        throw new Error(`GitHub API error: ${userResponse.statusText}`);
+      if (!response.ok) {
+        // If org fetch fails, try as user
+        const userResponse = await fetch(
+          `${GITHUB_API_BASE}/users/${org}/repos?per_page=100&sort=updated`,
+          {
+            headers: getGitHubHeaders(),
+            next: { revalidate: 300 },
+          }
+        );
+
+        if (!userResponse.ok) {
+          const errorData = await userResponse.json().catch(() => ({}));
+          const errorMessage = errorData.message || userResponse.statusText || 'Unknown error';
+          
+          if (userResponse.status === 403) {
+            console.warn(`GitHub API rate limit exceeded. Using fallback data.`);
+            return []; // Return empty array as fallback
+          }
+          
+          throw new Error(`GitHub API error (${userResponse.status}): ${errorMessage}`);
+        }
+
+        return userResponse.json();
       }
 
-      return userResponse.json();
+      return response.json();
+    } catch (error) {
+      console.error(`Error fetching repositories for ${org}:`, error);
+      // Return empty array as fallback
+      return [];
     }
-
-    return response.json();
   });
 }
 
@@ -223,31 +285,43 @@ export async function fetchRepoIssuesWithOwner(
   state: 'open' | 'closed' | 'all' = 'open'
 ): Promise<GitHubIssue[]> {
   return fetchWithCache(`issues-${owner}-${repoName}-${state}`, async () => {
-    const response = await fetch(
-      `${GITHUB_API_BASE}/repos/${owner}/${repoName}/issues?state=${state}&per_page=100`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.v3+json',
-        },
-        next: { revalidate: 300 },
-      }
-    );
+    try {
+      const response = await fetch(
+        `${GITHUB_API_BASE}/repos/${owner}/${repoName}/issues?state=${state}&per_page=100`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 },
+        }
+      );
 
-    if (!response.ok) {
-      throw new Error(`GitHub API error: ${response.statusText}`);
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        const errorMessage = errorData.message || response.statusText || 'Unknown error';
+        
+        if (response.status === 403) {
+          console.warn(`GitHub API rate limit exceeded for ${owner}/${repoName}`);
+          return [];
+        }
+        
+        console.error(`GitHub API error (${response.status}): ${errorMessage}`);
+        return [];
+      }
+
+      const issues = await response.json();
+
+      // Filter out pull requests (GitHub API returns PRs as issues)
+      return issues.filter((issue: any) => !issue.pull_request).map((issue: any) => ({
+        ...issue,
+        repository: {
+          name: repoName,
+          full_name: `${owner}/${repoName}`,
+          owner: { login: owner }
+        }
+      }));
+    } catch (error) {
+      console.error(`Error fetching issues for ${owner}/${repoName}:`, error);
+      return [];
     }
-
-    const issues = await response.json();
-
-    // Filter out pull requests (GitHub API returns PRs as issues)
-    return issues.filter((issue: any) => !issue.pull_request).map((issue: any) => ({
-      ...issue,
-      repository: {
-        name: repoName,
-        full_name: `${owner}/${repoName}`,
-        owner: { login: owner }
-      }
-    }));
   });
 }
 

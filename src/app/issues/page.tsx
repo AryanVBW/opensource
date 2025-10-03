@@ -28,6 +28,7 @@ function IssuesPageContent() {
   const [error, setError] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<'all' | 'beginner' | 'intermediate' | 'advanced'>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [languageFilter, setLanguageFilter] = useState<string>('all');
 
   useEffect(() => {
     async function loadIssues() {
@@ -46,11 +47,34 @@ function IssuesPageContent() {
     loadIssues();
   }, []);
 
+  // Get unique languages from issues
+  const languages = Array.from(
+    new Set(
+      issues
+        .map((issue) => issue.repository?.name)
+        .filter(Boolean)
+        .map((repoName) => {
+          // Extract language from repository (you might want to enhance this)
+          const repo = issues.find((i) => i.repository?.name === repoName)?.repository;
+          return repo ? null : null; // We'll get this from the repository API
+        })
+        .filter(Boolean)
+    )
+  );
+
   const filteredIssues = issues.filter((issue) => {
     // Filter by difficulty
     if (difficulty !== 'all') {
       const difficultyFiltered = filterIssuesByDifficulty([issue], difficulty);
       if (difficultyFiltered.length === 0) return false;
+    }
+
+    // Filter by language (based on labels or repository)
+    if (languageFilter !== 'all') {
+      const hasLanguageLabel = issue.labels.some((label) =>
+        label.name.toLowerCase().includes(languageFilter.toLowerCase())
+      );
+      if (!hasLanguageLabel) return false;
     }
 
     // Filter by search query
@@ -163,8 +187,8 @@ function IssuesPageContent() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col md:flex-row gap-4 mb-8">
-        <div className="flex-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div>
           <label className="block text-sm font-medium mb-2">Search Issues</label>
           <input
             type="text"
@@ -174,7 +198,7 @@ function IssuesPageContent() {
             className="w-full px-4 py-2 rounded-lg border bg-card"
           />
         </div>
-        <div className="flex-1">
+        <div>
           <label className="block text-sm font-medium mb-2">Filter by Difficulty</label>
           <select
             value={difficulty}
@@ -185,6 +209,26 @@ function IssuesPageContent() {
             <option value="beginner">Beginner ({beginnerIssues.length})</option>
             <option value="intermediate">Intermediate ({intermediateIssues.length})</option>
             <option value="advanced">Advanced ({advancedIssues.length})</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">Filter by Language</label>
+          <select
+            value={languageFilter}
+            onChange={(e) => setLanguageFilter(e.target.value)}
+            className="w-full px-4 py-2 rounded-lg border bg-card"
+          >
+            <option value="all">All Languages</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="c++">C++</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="shell">Shell</option>
+            <option value="html">HTML/CSS</option>
+            <option value="documentation">Documentation</option>
           </select>
         </div>
       </div>

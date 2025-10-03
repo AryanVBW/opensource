@@ -1,4 +1,4 @@
-import '@/app/global.css';
+import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
@@ -10,24 +10,62 @@ const inter = Inter({
 
 export const metadata = {
   title: {
-    default: 'Hacktoberfest 2025 - AryanVBW',
-    template: '%s | Hacktoberfest 2025',
+    default: 'Hacktoberfest 2025 - AryanVBW | Open Source Contribution Guide',
+    template: '%s | AryanVBW Hacktoberfest 2025',
   },
-  description: 'Complete guide to contributing to open source during Hacktoberfest 2025. 14 repositories, 58 issues, beginner-friendly.',
-  keywords: ['hacktoberfest', 'open source', 'github', 'contributions', 'beginner-friendly', 'programming'],
+  description: 'Complete guide to contributing to AryanVBW open source projects during Hacktoberfest 2025. Browse repositories, find beginner-friendly issues, and make your first contribution. Join the AryanVBW community and learn GitHub, Git, and open source development.',
+  keywords: [
+    'aryanvbw',
+    'AryanVBW',
+    'hacktoberfest',
+    'hacktoberfest 2025',
+    'open source',
+    'github',
+    'contributions',
+    'beginner-friendly',
+    'programming',
+    'first contribution',
+    'git tutorial',
+    'github tutorial',
+    'open source projects',
+    'aryanvbw github',
+    'aryanvbw repositories',
+    'contribute to open source',
+    'good first issue',
+    'beginner projects',
+  ],
   authors: [{ name: 'AryanVBW', url: 'https://github.com/AryanVBW' }],
+  creator: 'AryanVBW',
+  publisher: 'AryanVBW',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
-    title: 'Hacktoberfest 2025 - AryanVBW',
-    description: 'Complete guide to contributing to open source',
+    title: 'Hacktoberfest 2025 - AryanVBW | Open Source Contribution Guide',
+    description: 'Complete guide to contributing to AryanVBW open source projects. Browse repositories, find beginner-friendly issues, and make your first contribution.',
     type: 'website',
     locale: 'en_US',
-    siteName: 'Hacktoberfest 2025',
+    siteName: 'AryanVBW Hacktoberfest 2025',
+    url: 'https://github.com/AryanVBW',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Hacktoberfest 2025 - AryanVBW',
-    description: 'Complete guide to contributing to open source',
+    description: 'Complete guide to contributing to AryanVBW open source projects',
+    creator: '@AryanVBW',
   },
+  alternates: {
+    canonical: 'https://github.com/AryanVBW',
+  },
+  category: 'technology',
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

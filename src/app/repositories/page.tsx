@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  fetchUserRepositories,
+  fetchOrgRepositories,
   categorizeRepositories,
   sortRepositories,
   type GitHubRepository,
@@ -30,7 +30,8 @@ function RepositoriesPageContent() {
     async function loadRepositories() {
       try {
         setLoading(true);
-        const repos = await fetchUserRepositories();
+        // Fetch from AryanVBW organization
+        const repos = await fetchOrgRepositories('AryanVBW');
         setRepositories(repos);
         setError(null);
       } catch (err) {

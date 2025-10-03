@@ -14,7 +14,7 @@ export default function ComingSoonPage() {
       <div className="absolute inset-0 z-0">
         <LaserFlow
           className="w-full h-full"
-          color="#FF79C6"
+          color="#FF6B35"
           wispDensity={2.0}
           flowSpeed={0.25}
           fogIntensity={1.2}
@@ -56,12 +56,12 @@ export default function ComingSoonPage() {
               <h1 
                 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
                 style={{
-                  background: 'linear-gradient(135deg, #f8fafc 0%, #FF79C6 40%, #f8fafc 100%)',
+                  background: 'linear-gradient(135deg, #f8fafc 0%, #FF6B35 40%, #f8fafc 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   color: 'transparent',
-                  textShadow: '0 0 15px rgba(255, 121, 198, 0.2), 0 2px 4px rgba(0, 0, 0, 0.2)',
-                  filter: 'drop-shadow(0 0 10px rgba(255, 121, 198, 0.15))'
+                  textShadow: '0 0 15px rgba(255, 107, 53, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2)',
+                  filter: 'drop-shadow(0 0 10px rgba(255, 107, 53, 0.2))'
                 }}
               >
                 Nexus-V
@@ -69,11 +69,11 @@ export default function ComingSoonPage() {
               <p 
                 className="text-xl md:text-2xl mb-4 font-medium"
                 style={{
-                  background: 'linear-gradient(90deg, #e5e7eb 0%, #FF79C6 50%, #e5e7eb 100%)',
+                  background: 'linear-gradient(90deg, #e5e7eb 0%, #FF6B35 50%, #e5e7eb 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   color: 'transparent',
-                  textShadow: '0 0 15px rgba(255, 121, 198, 0.2)',
+                  textShadow: '0 0 15px rgba(255, 107, 53, 0.3)',
                   backgroundSize: '200% 100%',
                   animation: 'tagline-shine 3s ease-in-out infinite'
                 }}
@@ -84,7 +84,7 @@ export default function ComingSoonPage() {
                 className="text-lg md:text-xl max-w-2xl mx-auto"
                 style={{
                   color: '#d1d5db',
-                  textShadow: '0 0 10px rgba(255, 121, 198, 0.1)',
+                  textShadow: '0 0 10px rgba(255, 107, 53, 0.15)',
                   opacity: 0.9
                 }}
               >
@@ -125,13 +125,13 @@ export default function ComingSoonPage() {
         <div className="flex-shrink-0 pb-8">
           <div className="flex justify-center space-x-4 mb-8">
             <button
-              className="p-3 bg-black/30 border border-pink-500/30 hover:bg-pink-500/20 text-pink-400 backdrop-blur-sm rounded-lg transition-all"
+              className="p-3 bg-black/30 border border-orange-500/30 hover:bg-orange-500/20 text-orange-400 backdrop-blur-sm rounded-lg transition-all"
               onClick={() => window.open('https://www.linkedin.com/in/vivek-wagadare/', '_blank')}
             >
               <GitHubIcon sx={{ fontSize: 20 }} />
             </button>
             <button
-              className="p-3 bg-black/30 border border-pink-500/30 hover:bg-pink-500/20 text-pink-400 backdrop-blur-sm rounded-lg transition-all"
+              className="p-3 bg-black/30 border border-orange-500/30 hover:bg-orange-500/20 text-orange-400 backdrop-blur-sm rounded-lg transition-all"
               onClick={() => window.open('https://github.com/AryanVBW', '_blank')}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function ComingSoonPage() {
               </svg>
             </button>
             <button
-              className="p-3 bg-black/30 border border-pink-500/30 hover:bg-pink-500/20 text-pink-400 backdrop-blur-sm rounded-lg transition-all"
+              className="p-3 bg-black/30 border border-orange-500/30 hover:bg-orange-500/20 text-orange-400 backdrop-blur-sm rounded-lg transition-all"
               onClick={() => window.open('https://www.linkedin.com/in/vivek-wagadare/', '_blank')}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -159,7 +159,7 @@ export default function ComingSoonPage() {
 
             <Link
               href="/docs"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black/30 border-2 border-pink-500/30 text-pink-400 font-bold rounded-lg hover:bg-pink-500/20 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black/30 border-2 border-orange-500/30 text-orange-400 font-bold rounded-lg hover:bg-orange-500/20 transition-all duration-300"
             >
               <ArrowBackIcon /> Browse Documentation
             </Link>
@@ -171,7 +171,7 @@ export default function ComingSoonPage() {
               © 2024 Nexus-V. All rights reserved. | Building the future of AI-assisted learning.
             </p>
             <p className="text-gray-600 text-xs mt-2">
-              Created by <a href="https://github.com/AryanVBW" target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300">Vivek Wagadare</a> | Contact: <a href="mailto:vivek.aryanvbw@gmail.com" className="text-pink-400 hover:text-pink-300">vivek.aryanvbw@gmail.com</a>
+              Created by <a href="https://github.com/AryanVBW" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Vivek Wagadare</a> | Contact: <a href="mailto:vivek.aryanvbw@gmail.com" className="text-orange-400 hover:text-orange-300">vivek.aryanvbw@gmail.com</a>
             </p>
           </div>
         </div>

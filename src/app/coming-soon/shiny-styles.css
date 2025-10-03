@@ -8,26 +8,26 @@
   /* Metallic base color */
   color: #d1d5db;
   
-  /* Metallic shine gradient with gold/silver tones */
+  /* Orange Hacktoberfest theme gradient */
   background: linear-gradient(
     110deg,
-    rgba(212, 175, 55, 0) 25%,      /* Transparent gold */
-    rgba(255, 215, 0, 0.3) 35%,     /* Light gold */
+    rgba(255, 107, 53, 0) 25%,      /* Transparent orange */
+    rgba(255, 107, 53, 0.4) 35%,    /* Light orange */
     rgba(255, 255, 255, 0.9) 45%,   /* Bright white */
-    rgba(192, 192, 192, 0.8) 50%,   /* Silver */
+    rgba(247, 127, 0, 0.8) 50%,     /* Hacktoberfest accent */
     rgba(255, 255, 255, 0.9) 55%,   /* Bright white */
-    rgba(255, 215, 0, 0.3) 65%,     /* Light gold */
-    rgba(212, 175, 55, 0) 75%       /* Transparent gold */
+    rgba(255, 107, 53, 0.4) 65%,    /* Light orange */
+    rgba(255, 107, 53, 0) 75%       /* Transparent orange */
   );
   background-size: 400% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   
-  /* Metallic text shadows for depth */
+  /* Orange Hacktoberfest text shadows for depth */
   text-shadow: 
-    0 0 10px rgba(255, 215, 0, 0.4),     /* Gold glow */
+    0 0 10px rgba(255, 107, 53, 0.5),    /* Orange glow */
     0 0 20px rgba(255, 255, 255, 0.3),   /* White glow */
-    0 0 30px rgba(192, 192, 192, 0.2),   /* Silver glow */
+    0 0 30px rgba(247, 127, 0, 0.3),     /* Accent glow */
     0 2px 4px rgba(0, 0, 0, 0.3),        /* Depth shadow */
     0 4px 8px rgba(0, 0, 0, 0.2);        /* Deeper shadow */
   
@@ -38,7 +38,7 @@
   transform-style: preserve-3d;
   filter: 
     drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3))
-    drop-shadow(0 0 20px rgba(255, 215, 0, 0.2));
+    drop-shadow(0 0 20px rgba(255, 107, 53, 0.3));
 }
 
 /* Custom radial gradient classes */
@@ -63,16 +63,16 @@
   transform: scale(1.03);
   filter: 
     drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4))
-    drop-shadow(0 0 30px rgba(255, 215, 0, 0.4))
+    drop-shadow(0 0 30px rgba(255, 107, 53, 0.5))
     brightness(1.2)
     saturate(1.3);
   transition: all 0.4s ease;
   
-  /* Intensified glow on hover */
+  /* Intensified orange glow on hover */
   text-shadow: 
-    0 0 15px rgba(255, 215, 0, 0.6),
+    0 0 15px rgba(255, 107, 53, 0.7),
     0 0 25px rgba(255, 255, 255, 0.4),
-    0 0 35px rgba(192, 192, 192, 0.3),
+    0 0 35px rgba(247, 127, 0, 0.4),
     0 2px 4px rgba(0, 0, 0, 0.4),
     0 4px 8px rgba(0, 0, 0, 0.3);
 }
@@ -86,7 +86,7 @@
     45deg,
     transparent 30%,
     rgba(255, 255, 255, 0.1) 40%,
-    rgba(255, 215, 0, 0.15) 50%,
+    rgba(255, 107, 53, 0.2) 50%,
     rgba(255, 255, 255, 0.1) 60%,
     transparent 70%
   );
