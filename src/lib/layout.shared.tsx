@@ -37,9 +37,8 @@ export function baseOptions(): BaseLayoutProps {
         url: '/docs/tutorials',
       },
       {
-        text: 'GitHub',
-        url: 'https://github.com/AryanVBW',
-        external: true,
+        text: 'Contributors',
+        url: '/contributors',
       },
     ],
     githubUrl: 'https://github.com/AryanVBW',

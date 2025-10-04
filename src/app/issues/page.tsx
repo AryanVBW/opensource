@@ -2,12 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  fetchAllOpenIssues,
-  filterIssuesByDifficulty,
-  formatRelativeTime,
-  type GitHubIssue,
-} from '@/lib/github-api';
+import dynamic from 'next/dynamic';
+import { formatRelativeTime } from '@/lib/github-api';
 import BugReportIcon from '@mui/icons-material/BugReport';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import StarIcon from '@mui/icons-material/Star';
@@ -15,27 +11,85 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import PersonIcon from '@mui/icons-material/Person';
 import FolderIcon from '@mui/icons-material/Folder';
-import CircularProgress from '@mui/material/CircularProgress';
-import Alert from '@mui/material/Alert';
 import Chip from '@mui/material/Chip';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import ErrorMessage from '@/components/ErrorMessage';
-import MarkdownRenderer from '@/components/MarkdownRenderer';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
+// Dynamic import for PixelBlast (client-side only)
+const PixelBlast = dynamic(() => import('@/components/PixelBlast'), {
+  ssr: false,
+  loading: () => null,
+});
+
+// Supabase Issue Type
+interface SupabaseIssue {
+  id: number;
+  github_id: number;
+  repository_id: number;
+  number: number;
+  title: string;
+  body: string | null;
+  state: string;
+  html_url: string;
+  labels: any[];
+  author_login: string | null;
+  author_avatar_url: string | null;
+  author_html_url: string | null;
+  comments_count: number | null;
+  difficulty_level: string | null;
+  created_at: string;
+  updated_at: string;
+  closed_at: string | null;
+  repository?: {
+    name: string;
+    full_name: string;
+    language: string | null;
+  };
+}
+
+// Fetch issues from Supabase
+async function fetchIssuesFromSupabase(): Promise<SupabaseIssue[]> {
+  const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error('Supabase credentials not configured');
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/rest/v1/issues?select=*,repository:repositories(name,full_name,language)&order=created_at.desc`,
+    {
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch issues: ${response.statusText}`);
+  }
+
+  return response.json();
+}
 
 function IssuesPageContent() {
-  const [issues, setIssues] = useState<GitHubIssue[]>([]);
+  const [issues, setIssues] = useState<SupabaseIssue[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [difficulty, setDifficulty] = useState<'all' | 'beginner' | 'intermediate' | 'advanced'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [languageFilter, setLanguageFilter] = useState<string>('all');
+  const [stateFilter, setStateFilter] = useState<'all' | 'open' | 'closed'>('open');
 
   useEffect(() => {
     async function loadIssues() {
       try {
         setLoading(true);
-        const allIssues = await fetchAllOpenIssues();
+        const allIssues = await fetchIssuesFromSupabase();
         setIssues(allIssues);
         setError(null);
       } catch (err) {
@@ -48,34 +102,35 @@ function IssuesPageContent() {
     loadIssues();
   }, []);
 
-  // Get unique languages from issues
-  const languages = Array.from(
-    new Set(
-      issues
-        .map((issue) => issue.repository?.name)
-        .filter(Boolean)
-        .map((repoName) => {
-          // Extract language from repository (you might want to enhance this)
-          const repo = issues.find((i) => i.repository?.name === repoName)?.repository;
-          return repo ? null : null; // We'll get this from the repository API
-        })
-        .filter(Boolean)
-    )
-  );
-
   const filteredIssues = issues.filter((issue) => {
-    // Filter by difficulty
-    if (difficulty !== 'all') {
-      const difficultyFiltered = filterIssuesByDifficulty([issue], difficulty);
-      if (difficultyFiltered.length === 0) return false;
+    // Filter by state
+    if (stateFilter !== 'all' && issue.state !== stateFilter) {
+      return false;
     }
 
-    // Filter by language (based on labels or repository)
+    // Filter by difficulty
+    if (difficulty !== 'all') {
+      if (issue.difficulty_level !== difficulty) {
+        // Also check labels for difficulty
+        const labels = issue.labels.map((l: any) => l.name?.toLowerCase() || '');
+        const difficultyKeywords = {
+          beginner: ['good first issue', 'beginner', 'easy', 'documentation'],
+          intermediate: ['intermediate', 'medium', 'enhancement', 'feature'],
+          advanced: ['advanced', 'hard', 'complex', 'architecture']
+        };
+        const keywords = difficultyKeywords[difficulty] || [];
+        if (!labels.some((l: string) => keywords.some(k => l.includes(k)))) {
+          return false;
+        }
+      }
+    }
+
+    // Filter by language (based on repository language)
     if (languageFilter !== 'all') {
-      const hasLanguageLabel = issue.labels.some((label) =>
-        label.name.toLowerCase().includes(languageFilter.toLowerCase())
-      );
-      if (!hasLanguageLabel) return false;
+      const repoLanguage = issue.repository?.language?.toLowerCase() || '';
+      if (!repoLanguage.includes(languageFilter.toLowerCase())) {
+        return false;
+      }
     }
 
     // Filter by search query
@@ -84,42 +139,42 @@ function IssuesPageContent() {
       return (
         issue.title.toLowerCase().includes(query) ||
         issue.body?.toLowerCase().includes(query) ||
-        issue.labels.some((label) => label.name.toLowerCase().includes(query))
+        issue.labels.some((label: any) => label.name?.toLowerCase().includes(query))
       );
     }
 
     return true;
   });
 
-  const getDifficultyIcon = (issue: GitHubIssue) => {
-    const labels = issue.labels.map((l) => l.name.toLowerCase());
-    
-    if (labels.some((l) => ['good first issue', 'beginner', 'easy'].includes(l))) {
+  const getDifficultyIcon = (issue: SupabaseIssue) => {
+    const difficulty = issue.difficulty_level;
+
+    if (difficulty === 'beginner') {
       return <CheckCircleIcon sx={{ fontSize: 20, color: '#06D6A0' }} />;
     }
-    if (labels.some((l) => ['intermediate', 'medium'].includes(l))) {
+    if (difficulty === 'intermediate') {
       return <StarIcon sx={{ fontSize: 20, color: '#FFD60A' }} />;
     }
-    if (labels.some((l) => ['advanced', 'hard', 'complex'].includes(l))) {
+    if (difficulty === 'advanced') {
       return <EmojiEventsIcon sx={{ fontSize: 20, color: '#EF476F' }} />;
     }
-    
+
     return <BugReportIcon sx={{ fontSize: 20, color: '#004E89' }} />;
   };
 
-  const getDifficultyColor = (issue: GitHubIssue): string => {
-    const labels = issue.labels.map((l) => l.name.toLowerCase());
-    
-    if (labels.some((l) => ['good first issue', 'beginner', 'easy'].includes(l))) {
+  const getDifficultyColor = (issue: SupabaseIssue): string => {
+    const difficulty = issue.difficulty_level;
+
+    if (difficulty === 'beginner') {
       return '#06D6A0';
     }
-    if (labels.some((l) => ['intermediate', 'medium'].includes(l))) {
+    if (difficulty === 'intermediate') {
       return '#FFD60A';
     }
-    if (labels.some((l) => ['advanced', 'hard', 'complex'].includes(l))) {
+    if (difficulty === 'advanced') {
       return '#EF476F';
     }
-    
+
     return '#004E89';
   };
 
@@ -132,104 +187,126 @@ function IssuesPageContent() {
       <ErrorMessage
         fullScreen
         title="Failed to Load Issues"
-        message="We couldn't fetch the issues from GitHub. Please try again."
+        message="We couldn't fetch the issues. Please try again."
         error={error}
         onRetry={() => window.location.reload()}
       />
     );
   }
 
-  const beginnerIssues = filterIssuesByDifficulty(issues, 'beginner');
-  const intermediateIssues = filterIssuesByDifficulty(issues, 'intermediate');
-  const advancedIssues = filterIssuesByDifficulty(issues, 'advanced');
+  const beginnerIssues = issues.filter(i => i.difficulty_level === 'beginner');
+  const intermediateIssues = issues.filter(i => i.difficulty_level === 'intermediate');
+  const advancedIssues = issues.filter(i => i.difficulty_level === 'advanced');
+  const openIssues = issues.filter(i => i.state === 'open');
+  const closedIssues = issues.filter(i => i.state === 'closed');
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-orange-500 to-blue-500 bg-clip-text text-transparent">
-          Open Issues
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          {issues.length} open issues ready for contribution
-        </p>
-      </div>
+    <>
+      {/* Animated Background */}
+      <PixelBlast
+        color="#FF6B35"
+        pixelSize={4}
+        patternDensity={0.8}
+        rippleSpeed={0.5}
+        edgeFade={0.3}
+        enableRipples={true}
+        rippleIntensityScale={2.0}
+        rippleThickness={0.15}
+      />
+
+      <div className="container mx-auto px-4 py-8 relative z-10">
+        {/* Header */}
+        <div className="mb-8 text-center">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent animate-gradient">
+            🐛 Open Source Issues
+          </h1>
+          <p className="text-xl text-muted-foreground">
+            {openIssues.length} open issues • {closedIssues.length} closed issues • {issues.length} total
+          </p>
+        </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-        <div className="p-4 rounded-lg bg-card border hover:border-green-500 transition-all">
-          <div className="flex items-center gap-2 mb-2">
-            <CheckCircleIcon sx={{ color: '#06D6A0' }} />
-            <span className="text-sm text-muted-foreground">Beginner</span>
+        <div className="p-6 rounded-xl bg-gradient-to-br from-green-500/10 to-green-600/5 border border-green-500/20 backdrop-blur-sm hover:scale-105 hover:shadow-lg hover:shadow-green-500/20 transition-all duration-300">
+          <div className="flex items-center gap-2 mb-3">
+            <CheckCircleIcon sx={{ color: '#06D6A0', fontSize: 28 }} />
+            <span className="text-sm font-semibold text-green-400">Beginner</span>
           </div>
-          <div className="text-2xl font-bold">{beginnerIssues.length}</div>
+          <div className="text-3xl font-bold text-green-400">{beginnerIssues.length}</div>
         </div>
-        <div className="p-4 rounded-lg bg-card border hover:border-yellow-500 transition-all">
-          <div className="flex items-center gap-2 mb-2">
-            <StarIcon sx={{ color: '#FFD60A' }} />
-            <span className="text-sm text-muted-foreground">Intermediate</span>
+        <div className="p-6 rounded-xl bg-gradient-to-br from-yellow-500/10 to-yellow-600/5 border border-yellow-500/20 backdrop-blur-sm hover:scale-105 hover:shadow-lg hover:shadow-yellow-500/20 transition-all duration-300">
+          <div className="flex items-center gap-2 mb-3">
+            <StarIcon sx={{ color: '#FFD60A', fontSize: 28 }} />
+            <span className="text-sm font-semibold text-yellow-400">Intermediate</span>
           </div>
-          <div className="text-2xl font-bold">{intermediateIssues.length}</div>
+          <div className="text-3xl font-bold text-yellow-400">{intermediateIssues.length}</div>
         </div>
-        <div className="p-4 rounded-lg bg-card border hover:border-red-500 transition-all">
-          <div className="flex items-center gap-2 mb-2">
-            <EmojiEventsIcon sx={{ color: '#EF476F' }} />
-            <span className="text-sm text-muted-foreground">Advanced</span>
+        <div className="p-6 rounded-xl bg-gradient-to-br from-red-500/10 to-red-600/5 border border-red-500/20 backdrop-blur-sm hover:scale-105 hover:shadow-lg hover:shadow-red-500/20 transition-all duration-300">
+          <div className="flex items-center gap-2 mb-3">
+            <EmojiEventsIcon sx={{ color: '#EF476F', fontSize: 28 }} />
+            <span className="text-sm font-semibold text-red-400">Advanced</span>
           </div>
-          <div className="text-2xl font-bold">{advancedIssues.length}</div>
+          <div className="text-3xl font-bold text-red-400">{advancedIssues.length}</div>
         </div>
-        <div className="p-4 rounded-lg bg-card border hover:border-blue-500 transition-all">
-          <div className="flex items-center gap-2 mb-2">
-            <BugReportIcon sx={{ color: '#004E89' }} />
-            <span className="text-sm text-muted-foreground">Total</span>
+        <div className="p-6 rounded-xl bg-gradient-to-br from-blue-500/10 to-blue-600/5 border border-blue-500/20 backdrop-blur-sm hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300">
+          <div className="flex items-center gap-2 mb-3">
+            <BugReportIcon sx={{ color: '#004E89', fontSize: 28 }} />
+            <span className="text-sm font-semibold text-blue-400">Total</span>
           </div>
-          <div className="text-2xl font-bold">{issues.length}</div>
+          <div className="text-3xl font-bold text-blue-400">{issues.length}</div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div>
-          <label className="block text-sm font-medium mb-2">Search Issues</label>
+          <label className="block text-sm font-semibold mb-2 text-orange-400">🔍 Search Issues</label>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title, description, or labels..."
-            className="w-full px-4 py-2 rounded-lg border bg-card"
+            className="w-full px-4 py-3 rounded-lg border border-orange-500/30 bg-card/50 backdrop-blur-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Filter by Difficulty</label>
+          <label className="block text-sm font-semibold mb-2 text-blue-400">📊 Filter by State</label>
+          <select
+            value={stateFilter}
+            onChange={(e) => setStateFilter(e.target.value as any)}
+            className="w-full px-4 py-3 rounded-lg border border-blue-500/30 bg-card/50 backdrop-blur-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+          >
+            <option value="all">All States ({issues.length})</option>
+            <option value="open">Open ({openIssues.length})</option>
+            <option value="closed">Closed ({closedIssues.length})</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-semibold mb-2 text-green-400">⚡ Filter by Difficulty</label>
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value as any)}
-            className="w-full px-4 py-2 rounded-lg border bg-card"
+            className="w-full px-4 py-3 rounded-lg border border-green-500/30 bg-card/50 backdrop-blur-sm focus:border-green-500 focus:ring-2 focus:ring-green-500/20 transition-all"
           >
-            <option value="all">All Issues ({issues.length})</option>
+            <option value="all">All Difficulties</option>
             <option value="beginner">Beginner ({beginnerIssues.length})</option>
             <option value="intermediate">Intermediate ({intermediateIssues.length})</option>
             <option value="advanced">Advanced ({advancedIssues.length})</option>
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Filter by Language</label>
+          <label className="block text-sm font-semibold mb-2 text-purple-400">💻 Filter by Language</label>
           <select
             value={languageFilter}
             onChange={(e) => setLanguageFilter(e.target.value)}
-            className="w-full px-4 py-2 rounded-lg border bg-card"
+            className="w-full px-4 py-3 rounded-lg border border-purple-500/30 bg-card/50 backdrop-blur-sm focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all"
           >
             <option value="all">All Languages</option>
             <option value="javascript">JavaScript</option>
             <option value="typescript">TypeScript</option>
             <option value="python">Python</option>
             <option value="java">Java</option>
-            <option value="c++">C++</option>
-            <option value="go">Go</option>
-            <option value="rust">Rust</option>
             <option value="shell">Shell</option>
-            <option value="html">HTML/CSS</option>
-            <option value="documentation">Documentation</option>
           </select>
         </div>
       </div>
@@ -244,7 +321,7 @@ function IssuesPageContent() {
             rel="noopener noreferrer"
             className="block group"
           >
-            <div className="p-6 rounded-lg bg-card border hover:border-orange-500 transition-all duration-300 hover:scale-[1.02]">
+            <div className="p-6 rounded-xl bg-card/40 backdrop-blur-md border border-orange-500/20 hover:border-orange-500 hover:bg-card/60 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:shadow-orange-500/10">
               {/* Issue Header */}
               <div className="flex items-start gap-4 mb-3">
                 <div className="mt-1">{getDifficultyIcon(issue)}</div>
@@ -270,12 +347,10 @@ function IssuesPageContent() {
                     {issue.title}
                   </h3>
                   {issue.body && (
-                    <div className="line-clamp-2 mb-3">
-                      <MarkdownRenderer
-                        content={issue.body}
-                        truncate={true}
-                        maxLines={2}
-                      />
+                    <div className="prose prose-sm max-w-none line-clamp-2 mb-3 text-muted-foreground">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {issue.body.substring(0, 200) + (issue.body.length > 200 ? '...' : '')}
+                      </ReactMarkdown>
                     </div>
                   )}
                 </div>
@@ -309,16 +384,30 @@ function IssuesPageContent() {
 
               {/* Issue Meta */}
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <PersonIcon sx={{ fontSize: 14 }} />
-                  <span>{issue.user.login}</span>
-                </div>
+                {issue.author_login && (
+                  <div className="flex items-center gap-1">
+                    <PersonIcon sx={{ fontSize: 14 }} />
+                    <span>{issue.author_login}</span>
+                  </div>
+                )}
                 <div className="flex items-center gap-1">
                   <AccessTimeIcon sx={{ fontSize: 14 }} />
                   <span>{formatRelativeTime(issue.created_at)}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <span>#{issue.number}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Chip
+                    label={issue.state}
+                    size="small"
+                    sx={{
+                      backgroundColor: issue.state === 'open' ? '#06D6A020' : '#EF476F20',
+                      color: issue.state === 'open' ? '#06D6A0' : '#EF476F',
+                      fontSize: 10,
+                      height: 20,
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -332,7 +421,8 @@ function IssuesPageContent() {
           <p className="text-lg text-muted-foreground">No issues found with the selected filters.</p>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

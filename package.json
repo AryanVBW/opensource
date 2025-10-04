@@ -7,7 +7,10 @@
     "dev": "next dev --turbo",
     "start": "next start",
     "postinstall": "fumadocs-mdx",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:issues": "node scripts/sync-issues-to-supabase.js",
+    "sync:contributors": "node scripts/sync-contributors.js",
+    "sync:all": "npm run sync:issues && npm run sync:contributors"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -19,10 +22,12 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cobe": "^0.6.5",
+    "dotenv": "^17.2.3",
     "fumadocs-core": "15.8.2",
     "fumadocs-mdx": "12.0.1",
     "fumadocs-ui": "15.8.2",
     "lucide-react": "^0.544.0",
+    "mongodb": "^6.20.0",
     "motion": "^12.23.22",
     "next": "15.5.4",
     "postprocessing": "^6.37.8",
