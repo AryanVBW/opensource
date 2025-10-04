@@ -101,16 +101,16 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
   useEffect(() => {
     if (!globeRef.current) return;
 
-    // Create wireframe/digital globe material
+    // Create wireframe/digital globe material with darker background for better border contrast
     const globeInstance = new ThreeGlobe({
       waitForGlobeReady: true,
       animateIn: true,
     })
       .globeMaterial(
         new THREE.MeshBasicMaterial({
-          color: new THREE.Color('#0a0a1a'),
+          color: new THREE.Color('#020208'), // Much darker background for maximum border contrast
           transparent: true,
-          opacity: 0.3,
+          opacity: 0.5, // Increased opacity for better contrast
           wireframe: false,
         })
       )
@@ -143,17 +143,21 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
             return 'rgba(0, 0, 0, 0)';
           })
           .polygonStrokeColor((d: any) => {
-            // Special bright border for India
+            // Special bright border for India with full opacity
             if (d.properties.ISO_A2 === 'IN') {
               return '#FF6B35'; // Bright orange border for India
             }
             // Enhanced pixel-style borders with hover effect
             if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
-              return '#FF6B35'; // Bright orange on hover
+              return '#FFB84D'; // Brighter orange on hover for better visibility
             }
-            // More visible borders for all countries
-            return 'rgba(255, 107, 53, 0.5)'; // Increased opacity for better visibility
+            // More visible borders for all countries - enhanced visibility with theme colors
+            // Use solid colors with high opacity for maximum visibility
+            const colors = ['#FF6B35', '#004E89', '#06D6A0'];
+            const colorIndex = Math.abs(d.properties.ISO_A2?.charCodeAt(0) || 0) % colors.length;
+            return colors[colorIndex];
           })
+          .polygonLineWidth(1.5) // Further increased line width for maximum visibility
           .polygonAltitude((d: any) => {
             // India elevated higher
             if (d.properties.ISO_A2 === 'IN') {
@@ -163,7 +167,7 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
             if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
               return 0.01; // Elevated on hover
             }
-            return 0.002; // Normal altitude
+            return 0.003; // Slightly increased normal altitude for better border visibility
           }) as any;
 
         // Add event handlers using type assertion to avoid TypeScript errors
