@@ -157,7 +157,6 @@ function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
             const colorIndex = Math.abs(d.properties.ISO_A2?.charCodeAt(0) || 0) % colors.length;
             return colors[colorIndex];
           })
-          .polygonLineWidth(1.5) // Further increased line width for maximum visibility
           .polygonAltitude((d: any) => {
             // India elevated higher
             if (d.properties.ISO_A2 === 'IN') {

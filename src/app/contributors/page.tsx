@@ -159,7 +159,6 @@ export default function ContributorsPage() {
   const topContributors = eligibleForHallOfFame.slice(0, 3);
 
   // Calculate stats
-  const totalContributions = contributors.reduce((sum, c) => sum + (c.total_contributions || 0), 0);
   const totalCommits = contributors.reduce((sum, c) => sum + (c.total_commits || 0), 0);
 
   if (loading) {
