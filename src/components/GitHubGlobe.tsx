@@ -22,22 +22,6 @@ interface Arc {
   color: string;
 }
 
-interface TechHub {
-  lat: number;
-  lng: number;
-  name: string;
-  size: number;
-  color: string;
-  pulse?: boolean;
-}
-
-interface DataStream {
-  lat: number;
-  lng: number;
-  altitude: number;
-  speed: number;
-}
-
 interface GlobeProps {
   globeConfig: {
     pointSize?: number;
@@ -71,668 +55,533 @@ interface GlobeProps {
 function Globe({ globeConfig, data, arcs = [] }: GlobeProps) {
   const globeRef = useRef<any>(null);
   const [globe, setGlobe] = useState<any>(null);
-  const [hoveredPolygon, setHoveredPolygon] = useState<any>(null);
-  const particlesRef = useRef<THREE.Points | null>(null);
-  const ringsRef = useRef<THREE.Group | null>(null);
-  const timeRef = useRef(0);
-  const arcBurstsRef = useRef<Array<{ position: THREE.Vector3; startTime: number; duration: number }>>([]);
-  const burstParticlesRef = useRef<THREE.Points | null>(null);
-
-  // Major tech hubs with India highlighted
-  const techHubs: TechHub[] = [
-    // India - Special highlight
-    { lat: 28.6139, lng: 77.2090, name: 'New Delhi', size: 0.8, color: '#FF6B35', pulse: true },
-    { lat: 19.0760, lng: 72.8777, name: 'Mumbai', size: 0.7, color: '#FF6B35', pulse: true },
-    { lat: 12.9716, lng: 77.5946, name: 'Bangalore', size: 0.7, color: '#FF6B35', pulse: true },
-    { lat: 13.0827, lng: 80.2707, name: 'Chennai', size: 0.6, color: '#FF6B35', pulse: true },
-    { lat: 22.5726, lng: 88.3639, name: 'Kolkata', size: 0.6, color: '#FF6B35', pulse: true },
-    { lat: 17.3850, lng: 78.4867, name: 'Hyderabad', size: 0.6, color: '#FF6B35', pulse: true },
-
-    // Other major tech hubs
-    { lat: 37.7749, lng: -122.4194, name: 'San Francisco', size: 0.6, color: '#004E89', pulse: false },
-    { lat: 47.6062, lng: -122.3321, name: 'Seattle', size: 0.5, color: '#004E89', pulse: false },
-    { lat: 51.5074, lng: -0.1278, name: 'London', size: 0.5, color: '#004E89', pulse: false },
-    { lat: 52.5200, lng: 13.4050, name: 'Berlin', size: 0.5, color: '#004E89', pulse: false },
-    { lat: 35.6762, lng: 139.6503, name: 'Tokyo', size: 0.5, color: '#004E89', pulse: false },
-    { lat: -33.8688, lng: 151.2093, name: 'Sydney', size: 0.4, color: '#004E89', pulse: false },
-    { lat: 1.3521, lng: 103.8198, name: 'Singapore', size: 0.5, color: '#004E89', pulse: false },
-  ];
+  const ripplesRef = useRef<THREE.Group>(null);
+  const arcLightsRef = useRef<THREE.Group>(null);
+  const burstParticlesRef = useRef<THREE.Group>(null);
+  const activeBurstsRef = useRef<Array<{
+    position: THREE.Vector3;
+    startTime: number;
+    duration: number;
+    color: string;
+    particles: THREE.Mesh[];
+  }>>([]);
 
   useEffect(() => {
     if (!globeRef.current) return;
 
-    // Create wireframe/digital globe material with darker background for better border contrast
+    // GitHub-style globe with site color theme
     const globeInstance = new ThreeGlobe({
       waitForGlobeReady: true,
       animateIn: true,
     })
       .globeMaterial(
         new THREE.MeshBasicMaterial({
-          color: new THREE.Color('#020208'), // Much darker background for maximum border contrast
+          color: new THREE.Color('#0d1117'), // GitHub dark background
           transparent: true,
-          opacity: 0.5, // Increased opacity for better contrast
+          opacity: 0.8, // Reduced transparency from 0.1 to 0.8 (more solid)
           wireframe: false,
         })
       )
       .showAtmosphere(globeConfig.showAtmosphere ?? true)
-      .atmosphereColor(globeConfig.atmosphereColor || '#FF6B35')
-      .atmosphereAltitude(globeConfig.atmosphereAltitude || 0.25);
+      .atmosphereColor(globeConfig.atmosphereColor || '#FF6B35') // Site orange
+      .atmosphereAltitude(globeConfig.atmosphereAltitude || 0.15);
 
-    // Fetch and add country boundaries with interactive effects
-    fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson')
-      .then(res => res.json())
+    // Load countries data from local file
+    fetch('/data/countries.geojson')
+      .then(res => {
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();
+      })
       .then(countries => {
         globeInstance
           .polygonsData(countries.features.filter((d: any) => d.properties.ISO_A2 !== 'AQ'))
           .polygonCapColor((d: any) => {
-            // Special highlight for India
+            // Special bright highlight for India
             if (d.properties.ISO_A2 === 'IN') {
-              return 'rgba(255, 107, 53, 0.3)'; // Bright orange for India
+              return 'rgba(255, 107, 53, 0.5)'; // Bright orange for India
             }
-            // Pixelated effect on hover - brighter fill
-            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
-              return 'rgba(255, 107, 53, 0.4)'; // Orange glow on hover
-            }
-            return 'rgba(0, 0, 0, 0)'; // Transparent fill normally
+            return 'rgba(255, 107, 53, 0.1)'; // Subtle for others
           })
           .polygonSideColor((d: any) => {
-            // Special glow for India sides
             if (d.properties.ISO_A2 === 'IN') {
-              return 'rgba(255, 107, 53, 0.2)';
+              return 'rgba(255, 107, 53, 0.3)'; // Glowing sides for India
             }
             return 'rgba(0, 0, 0, 0)';
           })
           .polygonStrokeColor((d: any) => {
-            // Special bright border for India with full opacity
             if (d.properties.ISO_A2 === 'IN') {
-              return '#FF6B35'; // Bright orange border for India
+              return '#FFB84D'; // Extra bright border for India
             }
-            // Enhanced pixel-style borders with hover effect
-            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
-              return '#FFB84D'; // Brighter orange on hover for better visibility
-            }
-            // More visible borders for all countries - enhanced visibility with theme colors
-            // Use solid colors with high opacity for maximum visibility
-            const colors = ['#FF6B35', '#004E89', '#06D6A0'];
-            const colorIndex = Math.abs(d.properties.ISO_A2?.charCodeAt(0) || 0) % colors.length;
-            return colors[colorIndex];
+            return '#FF6B35'; // Normal orange for others
           })
           .polygonAltitude((d: any) => {
-            // India elevated higher
             if (d.properties.ISO_A2 === 'IN') {
-              return 0.015; // India stands out
+              return 0.02; // India elevated higher
             }
-            // Raise altitude on hover for 3D pixel effect
-            if (hoveredPolygon && d.properties.ISO_A2 === hoveredPolygon.properties.ISO_A2) {
-              return 0.01; // Elevated on hover
-            }
-            return 0.003; // Slightly increased normal altitude for better border visibility
-          }) as any;
-
-        // Add event handlers using type assertion to avoid TypeScript errors
-        const globeWithEvents = globe as any;
-
-        if (typeof globeWithEvents.onPolygonHover === 'function') {
-          globeWithEvents.onPolygonHover((polygon: any) => {
-            setHoveredPolygon(polygon);
-          });
-        }
-
-        if (typeof globeWithEvents.onPolygonClick === 'function') {
-          globeWithEvents.onPolygonClick((polygon: any) => {
-            if (polygon) {
-              console.log('Clicked country:', polygon.properties.ADMIN || polygon.properties.NAME);
-              // Trigger pixel blast effect on click
-              const event = new CustomEvent('countryClick', {
-                detail: {
-                  country: polygon.properties.ADMIN || polygon.properties.NAME,
-                  iso: polygon.properties.ISO_A2
-                }
-              });
-              window.dispatchEvent(event);
-            }
-          });
-        }
+            return 0.01;
+          })
+          .polygonsTransitionDuration(300);
       })
       .catch(err => {
-        console.error('Error loading country data:', err);
-        // Fallback to hexagon grid if country data fails to load
-        globeInstance
-          .hexPolygonsData([...Array(1000).keys()].map(() => ({
-            lat: (Math.random() - 0.5) * 180,
-            lng: (Math.random() - 0.5) * 360,
-          })))
-          .hexPolygonResolution(3)
-          .hexPolygonMargin(0.3)
-          .hexPolygonColor(() => `rgba(255, 107, 53, ${Math.random() * 0.3 + 0.1})`)
-          .hexPolygonAltitude(0.001);
+        console.warn('Country data unavailable:', err.message);
       });
 
-    // Removed population density visualization (hexagons and population dots)
+    // Create digital ripple effects instead of cylinder points
+    const ripplesGroup = new THREE.Group();
+    
+    data.forEach((point, index) => {
+      // Convert lat/lng to 3D position
+      const phi = (90 - point.lat) * (Math.PI / 180);
+      const theta = (point.lng + 180) * (Math.PI / 180);
+      const radius = 100;
 
-    // Add tech hub points with pulsing effect
-    const techHubPoints = techHubs.map(hub => ({
-      lat: hub.lat,
-      lng: hub.lng,
-      size: hub.size,
-      color: hub.color,
-      label: hub.name,
-    }));
+      const x = -radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.cos(phi);
+      const z = radius * Math.sin(phi) * Math.sin(theta);
 
-    // Combine all points: tech hubs and custom data (removed population dots)
-    globeInstance
-      .pointsData([...techHubPoints, ...(data || [])])
-      .pointAltitude('size')
-      .pointColor('color')
-      .pointRadius(globeConfig.pointSize || 0.8)
-      .pointsMerge(false);
-
-    // Generate connection arcs between tech hubs (focusing on India connections)
-    const techArcs: Arc[] = [];
-    const indiaHubs = techHubs.filter(h => h.color === '#FF6B35');
-    const otherHubs = techHubs.filter(h => h.color !== '#FF6B35');
-
-    // Connect Indian cities to each other
-    for (let i = 0; i < indiaHubs.length; i++) {
-      for (let j = i + 1; j < indiaHubs.length; j++) {
-        if (Math.random() > 0.5) { // Random connections for variety
-          techArcs.push({
-            startLat: indiaHubs[i].lat,
-            startLng: indiaHubs[i].lng,
-            endLat: indiaHubs[j].lat,
-            endLng: indiaHubs[j].lng,
-            color: 'rgba(255, 107, 53, 0.6)',
-          });
-        }
+      // Create multiple ripple rings for each point
+      for (let i = 0; i < 3; i++) {
+        const ringGeometry = new THREE.RingGeometry(1.0, 1.5, 32); // Increased size from 0.5-0.7 to 1.0-1.5
+        const ringMaterial = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(point.color),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.9, // Increased brightness from 0.7 to 0.9
+          blending: THREE.AdditiveBlending,
+        });
+        
+        const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+        
+        // Position on globe surface
+        ring.position.set(x, y, z);
+        
+        // Orient ring to face outward from globe center
+        ring.lookAt(0, 0, 0);
+        ring.rotateX(Math.PI);
+        
+        // Store animation data
+        (ring as any).userData = {
+          startDelay: index * 200 + i * 400,
+          animationOffset: i * 0.5,
+          baseScale: 1,
+          color: point.color,
+          originalOpacity: 0.9 - i * 0.15, // Increased brightness
+        };
+        
+        ripplesGroup.add(ring);
       }
-    }
 
-    // Connect India to other major tech hubs
-    indiaHubs.slice(0, 3).forEach(indiaHub => {
-      otherHubs.slice(0, 5).forEach(otherHub => {
-        if (Math.random() > 0.6) {
-          techArcs.push({
-            startLat: indiaHub.lat,
-            startLng: indiaHub.lng,
-            endLat: otherHub.lat,
-            endLng: otherHub.lng,
-            color: 'rgba(0, 78, 137, 0.4)',
-          });
-        }
+      // Add a small glowing dot at the center
+      const dotGeometry = new THREE.SphereGeometry(0.5, 16, 16); // Increased size from 0.3 to 0.5
+      const dotMaterial = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(point.color),
+        transparent: true,
+        opacity: 1.0, // Maximum brightness
+        blending: THREE.AdditiveBlending,
       });
+      
+      const dot = new THREE.Mesh(dotGeometry, dotMaterial);
+      dot.position.set(x, y, z);
+      
+      (dot as any).userData = {
+        isPulseDot: true,
+        baseScale: 1,
+        color: point.color,
+      };
+      
+      ripplesGroup.add(dot);
     });
 
-    // Add custom arcs if provided
-    const allArcs = [...techArcs, ...(arcs || [])];
+    ripplesRef.current = ripplesGroup;
+    globeRef.current.add(ripplesGroup);
 
-    globeInstance
-      .arcsData(allArcs)
-      .arcColor('color')
-      .arcDashLength(globeConfig.arcLength || 0.4)
-      .arcDashGap(0.2)
-      .arcDashInitialGap(() => Math.random())
-      .arcDashAnimateTime(globeConfig.arcTime || 3000)
-      .arcsTransitionDuration(globeConfig.arcTime || 2000)
-      .arcStroke(0.8)
-      .arcAltitude(0.3)
-      .arcAltitudeAutoScale(0.5);
+    // Simple arcs with site color theme
+    if (arcs && arcs.length > 0) {
+      globeInstance
+        .arcsData(arcs)
+        .arcColor('color')
+        .arcDashLength(globeConfig.arcLength || 0.4)
+        .arcDashGap(0.2)
+        .arcDashInitialGap(() => Math.random())
+        .arcDashAnimateTime(globeConfig.arcTime || 2000)
+        .arcsTransitionDuration(1000)
+        .arcStroke(1.5) // Thicker arcs for better visibility
+        .arcAltitude(0.3)
+        .arcAltitudeAutoScale(0.3);
+
+      // Create traveling light particles along arcs
+      const arcLightsGroup = new THREE.Group();
+      
+      arcs.forEach((arc, arcIndex) => {
+        // Create multiple light particles per arc with trail effect
+        const particlesPerArc = 5; // More particles for better flow
+        
+        for (let i = 0; i < particlesPerArc; i++) {
+          // Main particle
+          const particleGeometry = new THREE.SphereGeometry(1.0, 16, 16);
+          const particleMaterial = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(arc.color),
+            transparent: true,
+            opacity: 1.0,
+            blending: THREE.AdditiveBlending,
+          });
+          
+          const particle = new THREE.Mesh(particleGeometry, particleMaterial);
+          
+          // Store arc data for animation
+          (particle as any).userData = {
+            startLat: arc.startLat,
+            startLng: arc.startLng,
+            endLat: arc.endLat,
+            endLng: arc.endLng,
+            progress: i / particlesPerArc, // Evenly stagger particles
+            speed: 0.001, // Slightly faster
+            color: arc.color,
+            arcIndex: arcIndex,
+            isMainParticle: true,
+          };
+          
+          arcLightsGroup.add(particle);
+          
+          // Add trail particles (smaller, following particles)
+          for (let t = 1; t <= 3; t++) {
+            const trailGeometry = new THREE.SphereGeometry(0.7 - t * 0.15, 12, 12);
+            const trailMaterial = new THREE.MeshBasicMaterial({
+              color: new THREE.Color(arc.color),
+              transparent: true,
+              opacity: 0.7 - t * 0.2,
+              blending: THREE.AdditiveBlending,
+            });
+            
+            const trail = new THREE.Mesh(trailGeometry, trailMaterial);
+            
+            (trail as any).userData = {
+              startLat: arc.startLat,
+              startLng: arc.startLng,
+              endLat: arc.endLat,
+              endLng: arc.endLng,
+              progress: i / particlesPerArc,
+              speed: 0.001,
+              color: arc.color,
+              arcIndex: arcIndex,
+              isTrail: true,
+              trailDelay: t * 0.02, // Trail follows behind
+              trailOpacity: 0.7 - t * 0.2,
+            };
+            
+            arcLightsGroup.add(trail);
+          }
+        }
+        
+        // Add glow effect at arc endpoints
+        [
+          { lat: arc.startLat, lng: arc.startLng },
+          { lat: arc.endLat, lng: arc.endLng }
+        ].forEach(point => {
+          const glowGeometry = new THREE.SphereGeometry(0.6, 16, 16);
+          const glowMaterial = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(arc.color),
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending,
+          });
+          
+          const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+          
+          const phi = (90 - point.lat) * (Math.PI / 180);
+          const theta = (point.lng + 180) * (Math.PI / 180);
+          const radius = 100;
+          
+          glow.position.set(
+            -radius * Math.sin(phi) * Math.cos(theta),
+            radius * Math.cos(phi),
+            radius * Math.sin(phi) * Math.sin(theta)
+          );
+          
+          (glow as any).userData = {
+            isEndpointGlow: true,
+            baseScale: 1,
+          };
+          
+          arcLightsGroup.add(glow);
+        });
+      });
+      
+      arcLightsRef.current = arcLightsGroup;
+      globeRef.current.add(arcLightsGroup);
+    }
+
+    // Create burst particles pool
+    const burstGroup = new THREE.Group();
+    burstParticlesRef.current = burstGroup;
+    globeRef.current.add(burstGroup);
 
     setGlobe(globeInstance);
     globeRef.current.add(globeInstance);
 
-    // Create arc arrival burst animations
-    const burstGeometry = new THREE.BufferGeometry();
-    const burstCount = 50; // Number of particles per burst
-    const burstPositions = new Float32Array(burstCount * 3);
-    const burstColors = new Float32Array(burstCount * 3);
-    const burstSizes = new Float32Array(burstCount);
-
-    for (let i = 0; i < burstCount; i++) {
-      burstPositions[i * 3] = 0;
-      burstPositions[i * 3 + 1] = 0;
-      burstPositions[i * 3 + 2] = 0;
-
-      // Orange color for bursts
-      burstColors[i * 3] = 1.0;     // R
-      burstColors[i * 3 + 1] = 0.42; // G
-      burstColors[i * 3 + 2] = 0.21; // B
-
-      burstSizes[i] = Math.random() * 2 + 1;
-    }
-
-    burstGeometry.setAttribute('position', new THREE.BufferAttribute(burstPositions, 3));
-    burstGeometry.setAttribute('color', new THREE.BufferAttribute(burstColors, 3));
-    burstGeometry.setAttribute('size', new THREE.BufferAttribute(burstSizes, 1));
-
-    const burstMaterial = new THREE.PointsMaterial({
-      size: 2,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.8,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    const burstParticles = new THREE.Points(burstGeometry, burstMaterial);
-    burstParticlesRef.current = burstParticles;
-    globeRef.current.add(burstParticles);
-
-    // Schedule burst animations at arc destinations
-    const arcAnimationTime = globeConfig.arcTime || 3000;
-    allArcs.forEach((arc, index) => {
-      const delay = (index * 200) + Math.random() * 1000; // Stagger bursts
-
-      setTimeout(() => {
-        // Convert lat/lng to 3D position
-        const phi = (90 - arc.endLat) * (Math.PI / 180);
-        const theta = (arc.endLng + 180) * (Math.PI / 180);
-        const radius = 100; // Globe radius
-
-        const position = new THREE.Vector3(
-          -radius * Math.sin(phi) * Math.cos(theta),
-          radius * Math.cos(phi),
-          radius * Math.sin(phi) * Math.sin(theta)
-        );
-
-        arcBurstsRef.current.push({
-          position,
-          startTime: Date.now(),
-          duration: 800, // Burst duration in ms
-        });
-      }, delay);
-
-      // Repeat bursts periodically
-      setInterval(() => {
-        const phi = (90 - arc.endLat) * (Math.PI / 180);
-        const theta = (arc.endLng + 180) * (Math.PI / 180);
-        const radius = 100;
-
-        const position = new THREE.Vector3(
-          -radius * Math.sin(phi) * Math.cos(theta),
-          radius * Math.cos(phi),
-          radius * Math.sin(phi) * Math.sin(theta)
-        );
-
-        arcBurstsRef.current.push({
-          position,
-          startTime: Date.now(),
-          duration: 800,
-        });
-      }, arcAnimationTime + delay);
-    });
-
-    // Add orbital rings
-    const ringsGroup = new THREE.Group();
-    const ringGeometry = new THREE.RingGeometry(105, 106, 64);
-
-    // Create multiple orbital rings
-    for (let i = 0; i < 3; i++) {
-      const ringMaterial = new THREE.MeshBasicMaterial({
-        color: i === 0 ? 0xFF6B35 : 0x004E89,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.15 - i * 0.03,
-      });
-      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
-      ring.rotation.x = Math.PI / 2 + (i * 0.2);
-      ring.rotation.y = i * 0.3;
-      ringsGroup.add(ring);
-    }
-
-    ringsRef.current = ringsGroup;
-    globeRef.current.add(ringsGroup);
-
-    // Add flowing particles
-    const particleCount = 2000;
-    const particleGeometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const velocities = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-
-    for (let i = 0; i < particleCount; i++) {
-      const i3 = i * 3;
-      const radius = 102 + Math.random() * 8;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-
-      positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
-      positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      positions[i3 + 2] = radius * Math.cos(phi);
-
-      velocities[i3] = (Math.random() - 0.5) * 0.02;
-      velocities[i3 + 1] = (Math.random() - 0.5) * 0.02;
-      velocities[i3 + 2] = (Math.random() - 0.5) * 0.02;
-
-      // Color particles (orange or blue)
-      const color = Math.random() > 0.5 ? new THREE.Color(0xFF6B35) : new THREE.Color(0x004E89);
-      colors[i3] = color.r;
-      colors[i3 + 1] = color.g;
-      colors[i3 + 2] = color.b;
-    }
-
-    particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particleGeometry.setAttribute('velocity', new THREE.BufferAttribute(velocities, 3));
-    particleGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const particleMaterial = new THREE.PointsMaterial({
-      size: 0.5,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.6,
-      blending: THREE.AdditiveBlending,
-    });
-
-    const particles = new THREE.Points(particleGeometry, particleMaterial);
-    particlesRef.current = particles;
-    globeRef.current.add(particles);
-
     return () => {
-      if (globeRef.current) {
+      if (globeRef.current && globeInstance) {
         globeRef.current.remove(globeInstance);
-        if (ringsRef.current) globeRef.current.remove(ringsRef.current);
-        if (particlesRef.current) globeRef.current.remove(particlesRef.current);
+      }
+      if (globeRef.current && ripplesRef.current) {
+        globeRef.current.remove(ripplesRef.current);
+      }
+      if (globeRef.current && arcLightsRef.current) {
+        globeRef.current.remove(arcLightsRef.current);
+      }
+      if (globeRef.current && burstParticlesRef.current) {
+        globeRef.current.remove(burstParticlesRef.current);
       }
     };
-  }, []);
+  }, [data, arcs, globeConfig]);
 
-  // Update globe when hoveredPolygon changes for pixel effect
-  useEffect(() => {
-    if (globe) {
-      // Force re-render of polygons to show hover effects
-      globe.polygonsData(globe.polygonsData());
-    }
-  }, [hoveredPolygon, globe]);
-
-  useFrame((state, delta) => {
-    timeRef.current += delta;
-
-    // Rotate globe
+  // Animation loop for ripples, arc lights, and rotation
+  useFrame((state) => {
     if (globe && globeConfig.autoRotate) {
       globe.rotation.y += (globeConfig.autoRotateSpeed || 0.002);
     }
 
-    // Animate orbital rings
-    if (ringsRef.current) {
-      ringsRef.current.rotation.y += 0.001;
-      ringsRef.current.rotation.z += 0.0005;
+    // Animate ripple rings
+    if (ripplesRef.current) {
+      const time = state.clock.elapsedTime;
 
-      // Pulse effect for rings
-      ringsRef.current.children.forEach((ring, index) => {
-        const scale = 1 + Math.sin(timeRef.current * 2 + index) * 0.02;
-        ring.scale.set(scale, scale, 1);
-      });
-    }
+      ripplesRef.current.children.forEach((child) => {
+        const mesh = child as THREE.Mesh;
+        const userData = mesh.userData;
 
-    // Animate particles
-    if (particlesRef.current) {
-      const positions = particlesRef.current.geometry.attributes.position.array as Float32Array;
-      const velocities = particlesRef.current.geometry.attributes.velocity.array as Float32Array;
-
-      for (let i = 0; i < positions.length; i += 3) {
-        // Update positions
-        positions[i] += velocities[i];
-        positions[i + 1] += velocities[i + 1];
-        positions[i + 2] += velocities[i + 2];
-
-        // Keep particles on sphere surface
-        const x = positions[i];
-        const y = positions[i + 1];
-        const z = positions[i + 2];
-        const length = Math.sqrt(x * x + y * y + z * z);
-        const targetRadius = 102 + Math.random() * 8;
-
-        if (length > 0) {
-          positions[i] = (x / length) * targetRadius;
-          positions[i + 1] = (y / length) * targetRadius;
-          positions[i + 2] = (z / length) * targetRadius;
-        }
-
-        // Add some randomness to velocity
-        velocities[i] += (Math.random() - 0.5) * 0.001;
-        velocities[i + 1] += (Math.random() - 0.5) * 0.001;
-        velocities[i + 2] += (Math.random() - 0.5) * 0.001;
-
-        // Limit velocity
-        const velLength = Math.sqrt(
-          velocities[i] * velocities[i] +
-          velocities[i + 1] * velocities[i + 1] +
-          velocities[i + 2] * velocities[i + 2]
-        );
-        if (velLength > 0.05) {
-          velocities[i] = (velocities[i] / velLength) * 0.05;
-          velocities[i + 1] = (velocities[i + 1] / velLength) * 0.05;
-          velocities[i + 2] = (velocities[i + 2] / velLength) * 0.05;
-        }
-      }
-
-      particlesRef.current.geometry.attributes.position.needsUpdate = true;
-    }
-
-    // Update arc arrival burst animations
-    if (burstParticlesRef.current && arcBurstsRef.current.length > 0) {
-      const now = Date.now();
-      const positions = burstParticlesRef.current.geometry.attributes.position.array as Float32Array;
-      const sizes = burstParticlesRef.current.geometry.attributes.size.array as Float32Array;
-
-      // Remove expired bursts
-      arcBurstsRef.current = arcBurstsRef.current.filter(burst => {
-        const elapsed = now - burst.startTime;
-        return elapsed < burst.duration;
-      });
-
-      // Animate active bursts
-      arcBurstsRef.current.forEach((burst, burstIndex) => {
-        const elapsed = now - burst.startTime;
-        const progress = elapsed / burst.duration;
-
-        // Animate particles in this burst
-        const particlesPerBurst = 50;
-        const startIdx = (burstIndex % 10) * particlesPerBurst; // Cycle through particle slots
-
-        for (let i = 0; i < particlesPerBurst; i++) {
-          const idx = (startIdx + i) * 3;
-
-          if (progress < 1) {
-            // Expand outward from burst position
-            const angle = (i / particlesPerBurst) * Math.PI * 2;
-            const radius = progress * 5; // Expand 5 units
-
-            const offset = new THREE.Vector3(
-              Math.cos(angle) * radius,
-              Math.sin(angle) * radius,
-              Math.sin(angle * 2) * radius
-            );
-
-            positions[idx] = burst.position.x + offset.x;
-            positions[idx + 1] = burst.position.y + offset.y;
-            positions[idx + 2] = burst.position.z + offset.z;
-
-            // Fade out
-            sizes[startIdx + i] = (1 - progress) * 3;
-          } else {
-            // Hide particle
-            positions[idx] = 0;
-            positions[idx + 1] = 0;
-            positions[idx + 2] = 0;
-            sizes[startIdx + i] = 0;
+        if (userData.isPulseDot) {
+          // Pulse the center dots
+          const pulse = 1 + Math.sin(time * 3) * 0.2;
+          mesh.scale.set(pulse, pulse, pulse);
+          
+          // Gentle glow pulse
+          if (mesh.material instanceof THREE.MeshBasicMaterial) {
+            mesh.material.opacity = 0.8 + Math.sin(time * 3) * 0.2;
+          }
+        } else {
+          // Ripple animation
+          const animTime = (time + userData.animationOffset) % 2; // 2 second loop
+          const scale = 1 + animTime * 2; // Expand outward
+          const opacity = userData.originalOpacity * (1 - animTime / 2); // Fade out
+          
+          mesh.scale.set(scale, scale, 1);
+          
+          if (mesh.material instanceof THREE.MeshBasicMaterial) {
+            mesh.material.opacity = Math.max(0, opacity);
           }
         }
       });
+    }
 
-      burstParticlesRef.current.geometry.attributes.position.needsUpdate = true;
-      burstParticlesRef.current.geometry.attributes.size.needsUpdate = true;
+    // Animate traveling lights along arcs
+    if (arcLightsRef.current && burstParticlesRef.current) {
+      const time = state.clock.elapsedTime;
 
-      // Update material opacity based on active bursts
-      if (burstParticlesRef.current.material instanceof THREE.PointsMaterial) {
-        burstParticlesRef.current.material.opacity = arcBurstsRef.current.length > 0 ? 0.8 : 0;
-      }
+      // Function to create burst explosion
+      const createBurst = (position: THREE.Vector3, color: string) => {
+        const burstParticles: THREE.Mesh[] = [];
+        const particleCount = 20; // Number of particles in burst
+        
+        for (let i = 0; i < particleCount; i++) {
+          const size = Math.random() * 0.4 + 0.2;
+          const geometry = new THREE.SphereGeometry(size, 8, 8);
+          const material = new THREE.MeshBasicMaterial({
+            color: new THREE.Color(color),
+            transparent: true,
+            opacity: 1.0,
+            blending: THREE.AdditiveBlending,
+          });
+          
+          const particle = new THREE.Mesh(geometry, material);
+          particle.position.copy(position);
+          
+          // Random direction for explosion
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.random() * Math.PI;
+          const speed = Math.random() * 0.5 + 0.3;
+          
+          (particle as any).userData = {
+            velocity: new THREE.Vector3(
+              Math.sin(phi) * Math.cos(theta) * speed,
+              Math.sin(phi) * Math.sin(theta) * speed,
+              Math.cos(phi) * speed
+            ),
+            startSize: size,
+          };
+          
+          burstParticlesRef.current!.add(particle);
+          burstParticles.push(particle);
+        }
+        
+        activeBurstsRef.current.push({
+          position,
+          startTime: Date.now(),
+          duration: 800, // Burst lasts 800ms
+          color,
+          particles: burstParticles,
+        });
+      };
+
+      arcLightsRef.current.children.forEach((child) => {
+        const mesh = child as THREE.Mesh;
+        const userData = mesh.userData;
+
+        if (userData.isEndpointGlow) {
+          // Pulse endpoint glows
+          const pulse = 1 + Math.sin(time * 4 + userData.baseScale) * 0.3;
+          mesh.scale.set(pulse, pulse, pulse);
+        } else {
+          // Animate particle along arc path
+          if (userData.isTrail) {
+            // Trail particles follow with delay
+            userData.progress += userData.speed;
+            if (userData.progress > 1 + userData.trailDelay) {
+              userData.progress = 0;
+            }
+            const progress = Math.max(0, userData.progress - userData.trailDelay);
+            if (progress <= 0) {
+              mesh.visible = false;
+              return;
+            } else {
+              mesh.visible = true;
+            }
+            userData.currentProgress = Math.min(1, progress);
+          } else {
+            // Main particle
+            const oldProgress = userData.progress;
+            userData.progress += userData.speed;
+            
+            // Trigger burst when reaching destination (progress crosses 1.0)
+            if (oldProgress < 1.0 && userData.progress >= 1.0 && userData.isMainParticle) {
+              // Calculate destination position
+              const phi = (90 - userData.endLat) * (Math.PI / 180);
+              const theta = (userData.endLng + 180) * (Math.PI / 180);
+              const radius = 100;
+              
+              const burstPos = new THREE.Vector3(
+                -radius * Math.sin(phi) * Math.cos(theta),
+                radius * Math.cos(phi),
+                radius * Math.sin(phi) * Math.sin(theta)
+              );
+              
+              createBurst(burstPos, userData.color);
+            }
+            
+            if (userData.progress > 1) {
+              userData.progress = 0;
+            }
+            userData.currentProgress = userData.progress;
+          }
+
+          const progress = userData.currentProgress;
+          
+          // Calculate position along arc using cubic bezier curve
+          const startLat = userData.startLat;
+          const startLng = userData.startLng;
+          const endLat = userData.endLat;
+          const endLng = userData.endLng;
+          
+          // Interpolate lat/lng
+          const lat = startLat + (endLat - startLat) * progress;
+          const lng = startLng + (endLng - startLng) * progress;
+          
+          // Add arc altitude (parabolic curve)
+          const arcAltitude = Math.sin(progress * Math.PI) * 30; // Peak altitude
+          
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lng + 180) * (Math.PI / 180);
+          const radius = 100 + arcAltitude;
+          
+          mesh.position.set(
+            -radius * Math.sin(phi) * Math.cos(theta),
+            radius * Math.cos(phi),
+            radius * Math.sin(phi) * Math.sin(theta)
+          );
+          
+          // Scale and opacity based on position (fade at ends, bright in middle)
+          const fadeProgress = Math.sin(progress * Math.PI);
+          const scale = 0.5 + fadeProgress * 0.8;
+          mesh.scale.set(scale, scale, scale);
+          
+          if (mesh.material instanceof THREE.MeshBasicMaterial) {
+            mesh.material.opacity = 0.6 + fadeProgress * 0.4;
+          }
+        }
+      });
+      
+      // Animate active bursts
+      const now = Date.now();
+      activeBurstsRef.current = activeBurstsRef.current.filter(burst => {
+        const elapsed = now - burst.startTime;
+        const progress = elapsed / burst.duration;
+        
+        if (progress >= 1) {
+          // Remove expired burst particles
+          burst.particles.forEach(particle => {
+            burstParticlesRef.current?.remove(particle);
+            particle.geometry.dispose();
+            (particle.material as THREE.Material).dispose();
+          });
+          return false; // Remove from active bursts
+        }
+        
+        // Animate burst particles
+        burst.particles.forEach(particle => {
+          const userData = (particle as any).userData;
+          
+          // Move particles outward
+          particle.position.add(userData.velocity);
+          
+          // Slow down over time
+          userData.velocity.multiplyScalar(0.95);
+          
+          // Fade out and shrink
+          const fadeProgress = 1 - progress;
+          if (particle.material instanceof THREE.MeshBasicMaterial) {
+            particle.material.opacity = fadeProgress;
+          }
+          
+          const scale = fadeProgress * 1.5; // Grow slightly then fade
+          particle.scale.set(scale, scale, scale);
+        });
+        
+        return true; // Keep in active bursts
+      });
     }
   });
 
   return (
     <group ref={globeRef}>
-      {/* Lighting setup */}
-      <ambientLight color="#FF6B35" intensity={0.4} />
+      {/* GitHub-style lighting with site colors */}
+      <ambientLight color="#FFFFFF" intensity={0.6} />
       <directionalLight
         color="#FF6B35"
-        position={[5, 3, 5]}
+        position={[-2, 0.5, 1.5]}
         intensity={0.8}
       />
-      <directionalLight
-        color="#004E89"
-        position={[-5, -3, -5]}
-        intensity={0.6}
-      />
-      <pointLight
-        color="#FF6B35"
-        position={[2, 0, 2]}
-        intensity={1.0}
-      />
-      <pointLight
-        color="#004E89"
-        position={[-2, 0, -2]}
-        intensity={0.8}
-      />
-
-      {/* Technical grid lines */}
-      <GridLines />
-
-      {/* Pulsing marker for India */}
-      <IndiaPulse />
     </group>
-  );
-}
-
-// Grid lines component for technical appearance
-function GridLines() {
-  const gridRef = useRef<THREE.Group>(null);
-
-  useEffect(() => {
-    if (!gridRef.current) return;
-
-    const radius = 101;
-    const segments = 64;
-
-    // Create latitude lines
-    for (let lat = -80; lat <= 80; lat += 20) {
-      const phi = (90 - lat) * (Math.PI / 180);
-      const circleRadius = radius * Math.sin(phi);
-      const y = radius * Math.cos(phi);
-
-      // Create circle using points
-      const points = [];
-      for (let i = 0; i <= segments; i++) {
-        const theta = (i / segments) * Math.PI * 2;
-        points.push(new THREE.Vector3(
-          circleRadius * Math.cos(theta),
-          0,
-          circleRadius * Math.sin(theta)
-        ));
-      }
-
-      const geometry = new THREE.BufferGeometry().setFromPoints(points);
-      const material = new THREE.LineBasicMaterial({
-        color: 0xFF6B35,
-        transparent: true,
-        opacity: 0.1,
-      });
-
-      const circle = new THREE.Line(geometry, material);
-      circle.rotation.x = Math.PI / 2;
-      circle.position.y = y;
-      gridRef.current.add(circle);
-    }
-
-    // Create longitude lines
-    for (let lng = 0; lng < 360; lng += 20) {
-      const points = [];
-      for (let lat = -90; lat <= 90; lat += 5) {
-        const phi = (90 - lat) * (Math.PI / 180);
-        const theta = lng * (Math.PI / 180);
-
-        const x = radius * Math.sin(phi) * Math.cos(theta);
-        const y = radius * Math.cos(phi);
-        const z = radius * Math.sin(phi) * Math.sin(theta);
-
-        points.push(new THREE.Vector3(x, y, z));
-      }
-
-      const geometry = new THREE.BufferGeometry().setFromPoints(points);
-      const material = new THREE.LineBasicMaterial({
-        color: 0x004E89,
-        transparent: true,
-        opacity: 0.1,
-      });
-
-      const line = new THREE.Line(geometry, material);
-      gridRef.current.add(line);
-    }
-  }, []);
-
-  return <group ref={gridRef} />;
-}
-
-// Pulsing marker for India
-function IndiaPulse() {
-  const pulseRef = useRef<THREE.Mesh>(null);
-  const timeRef = useRef(0);
-
-  useFrame((state, delta) => {
-    if (!pulseRef.current) return;
-
-    timeRef.current += delta;
-
-    // Pulsing scale effect
-    const scale = 1 + Math.sin(timeRef.current * 3) * 0.3;
-    pulseRef.current.scale.set(scale, scale, scale);
-
-    // Pulsing opacity
-    const material = pulseRef.current.material as THREE.MeshBasicMaterial;
-    material.opacity = 0.3 + Math.sin(timeRef.current * 3) * 0.2;
-  });
-
-  // Position over India (approximate center)
-  const indiaLat = 20.5937;
-  const indiaLng = 78.9629;
-  const radius = 102;
-
-  const phi = (90 - indiaLat) * (Math.PI / 180);
-  const theta = (indiaLng + 180) * (Math.PI / 180);
-
-  const x = -radius * Math.sin(phi) * Math.cos(theta);
-  const y = radius * Math.cos(phi);
-  const z = radius * Math.sin(phi) * Math.sin(theta);
-
-  return (
-    <mesh ref={pulseRef} position={[x, y, z]}>
-      <sphereGeometry args={[3, 16, 16]} />
-      <meshBasicMaterial
-        color="#FF6B35"
-        transparent
-        opacity={0.5}
-        blending={THREE.AdditiveBlending}
-      />
-    </mesh>
   );
 }
 
 export function GitHubGlobe({ className = '' }: { className?: string }) {
   const globeConfig = {
     pointSize: 1.2,
-    globeColor: '#0a0a1a',
+    globeColor: '#0d1117',
     showAtmosphere: true,
     atmosphereColor: '#FF6B35',
-    atmosphereAltitude: 0.25,
+    atmosphereAltitude: 0.15,
     emissive: '#FF6B35',
     emissiveIntensity: 0.2,
     shininess: 0.1,
-    polygonColor: 'rgba(255, 107, 53, 0.3)',
-    ambientLight: '#FF6B35',
+    polygonColor: 'rgba(255, 107, 53, 0.1)',
+    ambientLight: '#FFFFFF',
     directionalLeftLight: '#FF6B35',
     directionalTopLight: '#004E89',
     pointLight: '#FF6B35',
-    arcTime: 3000,
-    arcLength: 0.9,
+    arcTime: 2000,
+    arcLength: 0.4,
     rings: 1,
     maxRings: 3,
     initialPosition: { lat: 20, lng: 0 },
@@ -740,42 +589,120 @@ export function GitHubGlobe({ className = '' }: { className?: string }) {
     autoRotateSpeed: 0.001,
   };
 
-  // Sample data points representing GitHub activity hotspots with varied colors
+  // Sample data points representing GitHub activity hotspots with site colors
   const colors = ['#FF6B35', '#004E89', '#06D6A0', '#FFD60A', '#EF476F'];
   const sampleData: Position[] = [
+    // North America
     { lat: 37.7749, lng: -122.4194, size: 0.15, color: colors[0], label: 'San Francisco' },
+    { lat: 40.7128, lng: -74.006, size: 0.15, color: colors[1], label: 'New York' },
+    { lat: 43.6532, lng: -79.3832, size: 0.15, color: colors[2], label: 'Toronto' },
+    { lat: 47.6062, lng: -122.3321, size: 0.15, color: colors[3], label: 'Seattle' },
+    { lat: 34.0522, lng: -118.2437, size: 0.15, color: colors[4], label: 'Los Angeles' },
+    { lat: 25.7617, lng: -80.1918, size: 0.15, color: colors[0], label: 'Miami' },
+    
+    // Europe
     { lat: 51.5074, lng: -0.1278, size: 0.15, color: colors[1], label: 'London' },
-    { lat: 35.6762, lng: 139.6503, size: 0.15, color: colors[2], label: 'Tokyo' },
-    { lat: 52.52, lng: 13.405, size: 0.15, color: colors[3], label: 'Berlin' },
-    { lat: -33.8688, lng: 151.2093, size: 0.15, color: colors[4], label: 'Sydney' },
-    { lat: 40.7128, lng: -74.006, size: 0.15, color: colors[0], label: 'New York' },
+    { lat: 52.52, lng: 13.405, size: 0.15, color: colors[2], label: 'Berlin' },
+    { lat: 48.8566, lng: 2.3522, size: 0.15, color: colors[3], label: 'Paris' },
+    { lat: 41.9028, lng: 12.4964, size: 0.15, color: colors[4], label: 'Rome' },
+    { lat: 40.4168, lng: -3.7038, size: 0.15, color: colors[0], label: 'Madrid' },
+    { lat: 52.3676, lng: 4.9041, size: 0.15, color: colors[1], label: 'Amsterdam' },
+    { lat: 55.7558, lng: 37.6173, size: 0.15, color: colors[2], label: 'Moscow' },
+    { lat: 50.0755, lng: 14.4378, size: 0.15, color: colors[3], label: 'Prague' },
+    { lat: 59.3293, lng: 18.0686, size: 0.15, color: colors[4], label: 'Stockholm' },
+    
+    // Asia
+    { lat: 35.6762, lng: 139.6503, size: 0.15, color: colors[0], label: 'Tokyo' },
     { lat: 28.6139, lng: 77.209, size: 0.15, color: colors[1], label: 'New Delhi' },
     { lat: 19.076, lng: 72.8777, size: 0.15, color: colors[2], label: 'Mumbai' },
-    { lat: 1.3521, lng: 103.8198, size: 0.15, color: colors[3], label: 'Singapore' },
-    { lat: -23.5505, lng: -46.6333, size: 0.15, color: colors[4], label: 'São Paulo' },
+    { lat: 12.9716, lng: 77.5946, size: 0.15, color: colors[3], label: 'Bangalore' },
+    { lat: 1.3521, lng: 103.8198, size: 0.15, color: colors[4], label: 'Singapore' },
+    { lat: 39.9042, lng: 116.4074, size: 0.15, color: colors[0], label: 'Beijing' },
+    { lat: 31.2304, lng: 121.4737, size: 0.15, color: colors[1], label: 'Shanghai' },
+    { lat: 37.5665, lng: 126.978, size: 0.15, color: colors[2], label: 'Seoul' },
+    { lat: 22.3193, lng: 114.1694, size: 0.15, color: colors[3], label: 'Hong Kong' },
+    { lat: 13.7563, lng: 100.5018, size: 0.15, color: colors[4], label: 'Bangkok' },
+    { lat: 25.2048, lng: 55.2708, size: 0.15, color: colors[0], label: 'Dubai' },
+    { lat: 32.0853, lng: 34.7818, size: 0.15, color: colors[1], label: 'Tel Aviv' },
+    
+    // Oceania
+    { lat: -33.8688, lng: 151.2093, size: 0.15, color: colors[2], label: 'Sydney' },
+    { lat: -37.8136, lng: 144.9631, size: 0.15, color: colors[3], label: 'Melbourne' },
+    { lat: -36.8485, lng: 174.7633, size: 0.15, color: colors[4], label: 'Auckland' },
+    
+    // South America
+    { lat: -23.5505, lng: -46.6333, size: 0.15, color: colors[0], label: 'São Paulo' },
+    { lat: -22.9068, lng: -43.1729, size: 0.15, color: colors[1], label: 'Rio de Janeiro' },
+    { lat: -34.6037, lng: -58.3816, size: 0.15, color: colors[2], label: 'Buenos Aires' },
+    { lat: 4.7110, lng: -74.0721, size: 0.15, color: colors[3], label: 'Bogotá' },
+    
+    // Africa
+    { lat: -26.2041, lng: 28.0473, size: 0.15, color: colors[4], label: 'Johannesburg' },
+    { lat: 30.0444, lng: 31.2357, size: 0.15, color: colors[0], label: 'Cairo' },
+    { lat: -1.2921, lng: 36.8219, size: 0.15, color: colors[1], label: 'Nairobi' },
+    { lat: 33.9716, lng: -6.8498, size: 0.15, color: colors[2], label: 'Rabat' },
   ];
 
-  // Sample arcs representing connections with varied colors
+  // Sample arcs representing connections with site colors
+  // Special focus on Indian cities with bright orange connections
   const sampleArcs: Arc[] = [
+    // Indian city connections (bright orange)
+    {
+      startLat: 28.6139, // New Delhi
+      startLng: 77.209,
+      endLat: 19.076, // Mumbai
+      endLng: 72.8777,
+      color: 'rgba(255, 184, 77, 0.8)', // Bright orange for India
+    },
+    {
+      startLat: 19.076, // Mumbai
+      startLng: 72.8777,
+      endLat: 12.9716, // Bangalore
+      endLng: 77.5946,
+      color: 'rgba(255, 184, 77, 0.8)',
+    },
+    {
+      startLat: 12.9716, // Bangalore
+      startLng: 77.5946,
+      endLat: 28.6139, // New Delhi
+      endLng: 77.209,
+      color: 'rgba(255, 184, 77, 0.8)',
+    },
+    // India to international hubs
+    {
+      startLat: 28.6139, // New Delhi
+      startLng: 77.209,
+      endLat: 1.3521, // Singapore
+      endLng: 103.8198,
+      color: 'rgba(255, 107, 53, 0.7)',
+    },
+    {
+      startLat: 19.076, // Mumbai
+      startLng: 72.8777,
+      endLat: 25.2048, // Dubai
+      endLng: 55.2708,
+      color: 'rgba(255, 107, 53, 0.7)',
+    },
+    {
+      startLat: 12.9716, // Bangalore
+      startLng: 77.5946,
+      endLat: 37.7749, // San Francisco
+      endLng: -122.4194,
+      color: 'rgba(255, 107, 53, 0.7)',
+    },
+    // Global connections
     {
       startLat: 37.7749,
       startLng: -122.4194,
       endLat: 51.5074,
       endLng: -0.1278,
-      color: 'rgba(255, 107, 53, 0.6)',
+      color: 'rgba(0, 78, 137, 0.6)',
     },
     {
       startLat: 51.5074,
       startLng: -0.1278,
       endLat: 35.6762,
       endLng: 139.6503,
-      color: 'rgba(0, 78, 137, 0.6)',
-    },
-    {
-      startLat: 28.6139,
-      startLng: 77.209,
-      endLat: 1.3521,
-      endLng: 103.8198,
       color: 'rgba(6, 214, 160, 0.6)',
     },
     {
@@ -784,6 +711,20 @@ export function GitHubGlobe({ className = '' }: { className?: string }) {
       endLat: -23.5505,
       endLng: -46.6333,
       color: 'rgba(255, 214, 10, 0.6)',
+    },
+    {
+      startLat: 35.6762,
+      startLng: 139.6503,
+      endLat: 37.5665,
+      endLng: 126.978,
+      color: 'rgba(239, 71, 111, 0.6)',
+    },
+    {
+      startLat: -33.8688, // Sydney
+      startLng: 151.2093,
+      endLat: 1.3521, // Singapore
+      endLng: 103.8198,
+      color: 'rgba(6, 214, 160, 0.6)',
     },
   ];
 
@@ -803,4 +744,3 @@ export function GitHubGlobe({ className = '' }: { className?: string }) {
     </div>
   );
 }
-
