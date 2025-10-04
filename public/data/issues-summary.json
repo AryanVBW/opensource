@@ -1,0 +1,22 @@
+{
+  "lastUpdated": "2025-10-04T18:24:59.181Z",
+  "totalIssues": 146,
+  "byDifficulty": {
+    "beginner": 28,
+    "intermediate": 33,
+    "advanced": 0,
+    "uncategorized": 85
+  },
+  "languages": [
+    "css",
+    "go",
+    "html",
+    "java",
+    "javascript",
+    "kotlin",
+    "python",
+    "r",
+    "shell",
+    "typescript"
+  ]
+}
