@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-05T18:24:59.874Z",
+  "lastUpdated": "2025-10-06T01:24:09.159Z",
   "totalIssues": 146,
   "categories": {
     "beginner": [
@@ -104,7 +104,7 @@
           }
         ],
         "created_at": "2025-10-02T23:02:36Z",
-        "updated_at": "2025-10-02T23:02:36Z",
+        "updated_at": "2025-10-06T01:20:41Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
         "repository": {
           "name": "WIFIjam",
@@ -159,7 +159,7 @@
           }
         ],
         "created_at": "2025-10-02T23:01:52Z",
-        "updated_at": "2025-10-03T21:04:07Z",
+        "updated_at": "2025-10-06T01:21:23Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
         "repository": {
           "name": "Exif",
@@ -214,7 +214,7 @@
           }
         ],
         "created_at": "2025-10-02T23:01:10Z",
-        "updated_at": "2025-10-03T01:35:32Z",
+        "updated_at": "2025-10-06T01:21:39Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
         "repository": {
           "name": "RDPtown",
@@ -269,7 +269,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:36Z",
-        "updated_at": "2025-10-03T01:58:07Z",
+        "updated_at": "2025-10-06T01:23:27Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
         "repository": {
           "name": "AiVoiceClonerPRO",
@@ -324,7 +324,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:25Z",
-        "updated_at": "2025-10-02T23:00:25Z",
+        "updated_at": "2025-10-06T01:13:00Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -1086,61 +1086,6 @@
         }
       },
       {
-        "id": 3478950428,
-        "number": 39,
-        "title": "🌍 Add Multi-language README Support (Translations)",
-        "body": "## Description\nLinuxDroid has users worldwide. Adding translations of the README will make the project more accessible to non-English speakers.\n\n## Tasks\n- [ ] Create a 'docs/translations' directory\n- [ ] Translate README.md to at least 3 languages (Spanish, Hindi, Chinese, French, German, etc.)\n- [ ] Add language selector badges at the top of README\n- [ ] Maintain consistent formatting across translations\n\n## Languages Needed\n- 🇪🇸 Spanish\n- 🇮🇳 Hindi\n- 🇨🇳 Chinese (Simplified)\n- 🇫🇷 French\n- 🇩🇪 German\n- 🇯🇵 Japanese\n- 🇧🇷 Portuguese (Brazilian)\n\n## Expected Outcome\nREADME available in multiple languages with easy navigation between them.\n\n## Skills Required\n- Fluency in target language\n- Markdown formatting\n- Technical translation skills\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*This issue is part of Hacktoberfest 2025. Non-code contributions are welcome!*",
-        "html_url": "https://github.com/AryanVBW/LinuxDroid/issues/39",
-        "state": "open",
-        "labels": [
-          {
-            "id": 5106313786,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 5106313794,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 5106313796,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 7600648527,
-            "name": "hacktoberfest",
-            "color": "566A53",
-            "description": "hacktoberfest 2024"
-          },
-          {
-            "id": 9392716070,
-            "name": "translation",
-            "color": "FBCA04",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-02T21:15:53Z",
-        "updated_at": "2025-10-03T20:47:39Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
-        "repository": {
-          "name": "LinuxDroid",
-          "full_name": "AryanVBW/LinuxDroid",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
         "id": 3478950187,
         "number": 38,
         "title": "📚 Improve Installation Documentation with Video Tutorial Links",
@@ -1180,7 +1125,7 @@
           }
         ],
         "created_at": "2025-10-02T21:15:45Z",
-        "updated_at": "2025-10-05T12:55:49Z",
+        "updated_at": "2025-10-05T22:03:08Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
         "repository": {
           "name": "LinuxDroid",
@@ -3201,6 +3146,30 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3485251501,
+        "number": 7,
+        "title": "Security: Remove sensitive data logging from console output",
+        "body": "## Security Issue: Sensitive Data Logging\n\n### Problem\nThe application logs sensitive information like API keys, authentication tokens, and user credentials to the console, which poses a security risk.\n\n### Affected Files\n- `src/renderer/settings.js` - Lines 591, 777: Logs API key operations\n- `src/services/AuthService.js.backup` - Lines 116, 142: Logs email addresses during password reset\n- `src/main.js` - Lines 1074, 1140: Logs authentication tokens from deep links\n\n### Security Risk\n- Console logs may be accessible to other applications or users\n- Sensitive data could be exposed in development environments\n- Violates security best practices for handling credentials\n\n### Expected Behavior\n- Remove all console.log statements that contain sensitive data\n- Replace with generic success/failure messages\n- Maintain debugging capability without exposing sensitive information\n\n### Proposed Solution\n1. Remove or sanitize console.log statements containing:\n   - API keys\n   - Authentication tokens\n   - User email addresses\n   - Password reset codes\n   - Any other sensitive user data\n\n2. Replace with generic logging that indicates operation success/failure without exposing data\n\n### Impact\n- Improves application security\n- Maintains functionality\n- Follows security best practices\n- Reduces risk of credential exposure\n\nThis is a good first issue for Hacktoberfest contributors to learn about security best practices in Electron applications.",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/7",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-05T23:02:11Z",
+        "updated_at": "2025-10-05T23:03:34Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "VedantAnand17",
+          "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
+          "html_url": "https://github.com/VedantAnand17"
+        }
+      },
       {
         "id": 3479227171,
         "number": 7,
@@ -5693,6 +5662,30 @@
   ],
   "issues": [
     {
+      "id": 3485251501,
+      "number": 7,
+      "title": "Security: Remove sensitive data logging from console output",
+      "body": "## Security Issue: Sensitive Data Logging\n\n### Problem\nThe application logs sensitive information like API keys, authentication tokens, and user credentials to the console, which poses a security risk.\n\n### Affected Files\n- `src/renderer/settings.js` - Lines 591, 777: Logs API key operations\n- `src/services/AuthService.js.backup` - Lines 116, 142: Logs email addresses during password reset\n- `src/main.js` - Lines 1074, 1140: Logs authentication tokens from deep links\n\n### Security Risk\n- Console logs may be accessible to other applications or users\n- Sensitive data could be exposed in development environments\n- Violates security best practices for handling credentials\n\n### Expected Behavior\n- Remove all console.log statements that contain sensitive data\n- Replace with generic success/failure messages\n- Maintain debugging capability without exposing sensitive information\n\n### Proposed Solution\n1. Remove or sanitize console.log statements containing:\n   - API keys\n   - Authentication tokens\n   - User email addresses\n   - Password reset codes\n   - Any other sensitive user data\n\n2. Replace with generic logging that indicates operation success/failure without exposing data\n\n### Impact\n- Improves application security\n- Maintains functionality\n- Follows security best practices\n- Reduces risk of credential exposure\n\nThis is a good first issue for Hacktoberfest contributors to learn about security best practices in Electron applications.",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/7",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-05T23:02:11Z",
+      "updated_at": "2025-10-05T23:03:34Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "VedantAnand17",
+        "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
+        "html_url": "https://github.com/VedantAnand17"
+      }
+    },
+    {
       "id": 3479227171,
       "number": 7,
       "title": "🧪 Add Comprehensive Testing and Safety Checks",
@@ -5964,7 +5957,7 @@
         }
       ],
       "created_at": "2025-10-02T23:02:36Z",
-      "updated_at": "2025-10-02T23:02:36Z",
+      "updated_at": "2025-10-06T01:20:41Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
       "repository": {
         "name": "WIFIjam",
@@ -6245,7 +6238,7 @@
         }
       ],
       "created_at": "2025-10-02T23:01:52Z",
-      "updated_at": "2025-10-03T21:04:07Z",
+      "updated_at": "2025-10-06T01:21:23Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
       "repository": {
         "name": "Exif",
@@ -6416,7 +6409,7 @@
         }
       ],
       "created_at": "2025-10-02T23:01:10Z",
-      "updated_at": "2025-10-03T01:35:32Z",
+      "updated_at": "2025-10-06T01:21:39Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
       "repository": {
         "name": "RDPtown",
@@ -6630,7 +6623,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:36Z",
-      "updated_at": "2025-10-03T01:58:07Z",
+      "updated_at": "2025-10-06T01:23:27Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
       "repository": {
         "name": "AiVoiceClonerPRO",
@@ -6685,7 +6678,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:25Z",
-      "updated_at": "2025-10-02T23:00:25Z",
+      "updated_at": "2025-10-06T01:13:00Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -8706,61 +8699,6 @@
       }
     },
     {
-      "id": 3478950428,
-      "number": 39,
-      "title": "🌍 Add Multi-language README Support (Translations)",
-      "body": "## Description\nLinuxDroid has users worldwide. Adding translations of the README will make the project more accessible to non-English speakers.\n\n## Tasks\n- [ ] Create a 'docs/translations' directory\n- [ ] Translate README.md to at least 3 languages (Spanish, Hindi, Chinese, French, German, etc.)\n- [ ] Add language selector badges at the top of README\n- [ ] Maintain consistent formatting across translations\n\n## Languages Needed\n- 🇪🇸 Spanish\n- 🇮🇳 Hindi\n- 🇨🇳 Chinese (Simplified)\n- 🇫🇷 French\n- 🇩🇪 German\n- 🇯🇵 Japanese\n- 🇧🇷 Portuguese (Brazilian)\n\n## Expected Outcome\nREADME available in multiple languages with easy navigation between them.\n\n## Skills Required\n- Fluency in target language\n- Markdown formatting\n- Technical translation skills\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*This issue is part of Hacktoberfest 2025. Non-code contributions are welcome!*",
-      "html_url": "https://github.com/AryanVBW/LinuxDroid/issues/39",
-      "state": "open",
-      "labels": [
-        {
-          "id": 5106313786,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 5106313794,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 5106313796,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 7600648527,
-          "name": "hacktoberfest",
-          "color": "566A53",
-          "description": "hacktoberfest 2024"
-        },
-        {
-          "id": 9392716070,
-          "name": "translation",
-          "color": "FBCA04",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-02T21:15:53Z",
-      "updated_at": "2025-10-03T20:47:39Z",
-      "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
-      "repository": {
-        "name": "LinuxDroid",
-        "full_name": "AryanVBW/LinuxDroid",
-        "owner": {
-          "login": "AryanVBW"
-        }
-      },
-      "user": {
-        "login": "AryanVBW",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-        "html_url": "https://github.com/AryanVBW"
-      }
-    },
-    {
       "id": 3478950187,
       "number": 38,
       "title": "📚 Improve Installation Documentation with Video Tutorial Links",
@@ -8800,7 +8738,7 @@
         }
       ],
       "created_at": "2025-10-02T21:15:45Z",
-      "updated_at": "2025-10-05T12:55:49Z",
+      "updated_at": "2025-10-05T22:03:08Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
       "repository": {
         "name": "LinuxDroid",
