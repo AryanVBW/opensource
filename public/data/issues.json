@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-06T01:24:09.159Z",
-  "totalIssues": 146,
+  "lastUpdated": "2025-10-06T06:30:23.985Z",
+  "totalIssues": 145,
   "categories": {
     "beginner": [
       {
@@ -109,61 +109,6 @@
         "repository": {
           "name": "WIFIjam",
           "full_name": "AryanVBW/WIFIjam",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
-        "id": 3479224360,
-        "number": 7,
-        "title": "📖 Create Comprehensive User Documentation",
-        "body": "## Description\nWrite detailed documentation explaining ExifTool features and usage.\n\n## Tasks\n- [ ] Document all supported file formats\n- [ ] Create usage examples for common tasks\n- [ ] Add command reference guide\n- [ ] Include metadata field explanations\n- [ ] Create troubleshooting section\n- [ ] Add FAQ\n\n## Expected Outcome\nComplete documentation helping users extract and edit metadata effectively.\n\n## Skills Required\n- Technical writing\n- Markdown formatting\n- ExifTool knowledge\n- Metadata understanding\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
-        "html_url": "https://github.com/AryanVBW/Exif/issues/7",
-        "state": "open",
-        "labels": [
-          {
-            "id": 4468887535,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 4468887539,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 7600643778,
-            "name": "hacktoberfest",
-            "color": "245D19",
-            "description": "https://hacktoberfest.com/"
-          },
-          {
-            "id": 9393062925,
-            "name": "beginner-friendly",
-            "color": "00D084",
-            "description": "Easy to start, perfect for beginners"
-          },
-          {
-            "id": 9393062978,
-            "name": "python",
-            "color": "FBCA04",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-02T23:01:52Z",
-        "updated_at": "2025-10-06T01:21:23Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
-        "repository": {
-          "name": "Exif",
-          "full_name": "AryanVBW/Exif",
           "owner": {
             "login": "AryanVBW"
           }
@@ -324,7 +269,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:25Z",
-        "updated_at": "2025-10-06T01:13:00Z",
+        "updated_at": "2025-10-06T01:25:15Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -434,7 +379,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:00Z",
-        "updated_at": "2025-10-02T23:00:00Z",
+        "updated_at": "2025-10-06T01:27:25Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -550,7 +495,7 @@
           }
         ],
         "created_at": "2025-10-02T21:21:11Z",
-        "updated_at": "2025-10-03T20:54:25Z",
+        "updated_at": "2025-10-06T05:35:30Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
         "repository": {
           "name": "PrismOS",
@@ -1015,7 +960,7 @@
           }
         ],
         "created_at": "2025-10-02T21:16:24Z",
-        "updated_at": "2025-10-02T21:16:24Z",
+        "updated_at": "2025-10-06T05:04:41Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
         "repository": {
           "name": "LinuxDroid",
@@ -1125,7 +1070,7 @@
           }
         ],
         "created_at": "2025-10-02T21:15:45Z",
-        "updated_at": "2025-10-05T22:03:08Z",
+        "updated_at": "2025-10-06T04:43:43Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
         "repository": {
           "name": "LinuxDroid",
@@ -6199,61 +6144,6 @@
       }
     },
     {
-      "id": 3479224360,
-      "number": 7,
-      "title": "📖 Create Comprehensive User Documentation",
-      "body": "## Description\nWrite detailed documentation explaining ExifTool features and usage.\n\n## Tasks\n- [ ] Document all supported file formats\n- [ ] Create usage examples for common tasks\n- [ ] Add command reference guide\n- [ ] Include metadata field explanations\n- [ ] Create troubleshooting section\n- [ ] Add FAQ\n\n## Expected Outcome\nComplete documentation helping users extract and edit metadata effectively.\n\n## Skills Required\n- Technical writing\n- Markdown formatting\n- ExifTool knowledge\n- Metadata understanding\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
-      "html_url": "https://github.com/AryanVBW/Exif/issues/7",
-      "state": "open",
-      "labels": [
-        {
-          "id": 4468887535,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 4468887539,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 7600643778,
-          "name": "hacktoberfest",
-          "color": "245D19",
-          "description": "https://hacktoberfest.com/"
-        },
-        {
-          "id": 9393062925,
-          "name": "beginner-friendly",
-          "color": "00D084",
-          "description": "Easy to start, perfect for beginners"
-        },
-        {
-          "id": 9393062978,
-          "name": "python",
-          "color": "FBCA04",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-02T23:01:52Z",
-      "updated_at": "2025-10-06T01:21:23Z",
-      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
-      "repository": {
-        "name": "Exif",
-        "full_name": "AryanVBW/Exif",
-        "owner": {
-          "login": "AryanVBW"
-        }
-      },
-      "user": {
-        "login": "AryanVBW",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-        "html_url": "https://github.com/AryanVBW"
-      }
-    },
-    {
       "id": 3479223540,
       "number": 7,
       "title": "🎨 Redesign Landing Page with Modern UI",
@@ -6678,7 +6568,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:25Z",
-      "updated_at": "2025-10-06T01:13:00Z",
+      "updated_at": "2025-10-06T01:25:15Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -6849,7 +6739,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:00Z",
-      "updated_at": "2025-10-02T23:00:00Z",
+      "updated_at": "2025-10-06T01:27:25Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -7124,7 +7014,7 @@
         }
       ],
       "created_at": "2025-10-02T21:21:11Z",
-      "updated_at": "2025-10-03T20:54:25Z",
+      "updated_at": "2025-10-06T05:35:30Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
       "repository": {
         "name": "PrismOS",
@@ -8518,7 +8408,7 @@
         }
       ],
       "created_at": "2025-10-02T21:16:24Z",
-      "updated_at": "2025-10-02T21:16:24Z",
+      "updated_at": "2025-10-06T05:04:41Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
       "repository": {
         "name": "LinuxDroid",
@@ -8738,7 +8628,7 @@
         }
       ],
       "created_at": "2025-10-02T21:15:45Z",
-      "updated_at": "2025-10-05T22:03:08Z",
+      "updated_at": "2025-10-06T04:43:43Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
       "repository": {
         "name": "LinuxDroid",
