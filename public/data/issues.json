@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-07T06:29:24.590Z",
+  "lastUpdated": "2025-10-07T12:40:18.076Z",
   "totalIssues": 145,
   "categories": {
     "beginner": [
@@ -1145,7 +1145,7 @@
         "number": 95,
         "title": "after renaming deleting text should pop up in corner title updated, note deleted",
         "body": null,
-        "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/95",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/95",
         "state": "open",
         "labels": [
           {
@@ -1163,10 +1163,10 @@
         ],
         "created_at": "2025-07-14T09:39:50Z",
         "updated_at": "2025-07-14T15:04:52Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "VS-code-Extension",
-          "full_name": "nst-sdc/VS-code-Extension",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
@@ -1231,7 +1231,7 @@
         "number": 12,
         "title": "Add a Code Cleaner / Formatter",
         "body": "Implement a feature that allows users to clean/format their code (JavaScript, HTML, CSS) with a single click. It should:\n\n- Indent code properly\n- Remove extra spaces\n- Format brackets and structure\n\nOptional Add-ons:\n\n- Auto-clean on save\n- Format selected text only\n- Prettier or custom formatting logic",
-        "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/12",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/12",
         "state": "open",
         "labels": [
           {
@@ -1249,10 +1249,10 @@
         ],
         "created_at": "2025-06-16T17:09:13Z",
         "updated_at": "2025-06-16T17:12:06Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "VS-code-Extension",
-          "full_name": "nst-sdc/VS-code-Extension",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
@@ -1268,7 +1268,7 @@
         "number": 6,
         "title": "Countdown Timer Panel feature",
         "body": "Add a new feature to display a basic countdown timer in a WebView panel within VS Code.\n\nExpecting:\n\n- A command in Command Palette: \"Open Countdown Timer\"\n- WebView opens a UI with:\n\n1. Input to set time (in hours/mins/secs)\n2. Start, Pause, Reset buttons\n3. Live countdown display\n4. Alert text and optional simple sound when timer hits zero",
-        "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/6",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/6",
         "state": "open",
         "labels": [
           {
@@ -1280,10 +1280,10 @@
         ],
         "created_at": "2025-06-16T16:35:35Z",
         "updated_at": "2025-07-15T14:45:26Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "VS-code-Extension",
-          "full_name": "nst-sdc/VS-code-Extension",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
@@ -2264,7 +2264,7 @@
           }
         ],
         "created_at": "2025-10-02T21:19:43Z",
-        "updated_at": "2025-10-05T15:39:46Z",
+        "updated_at": "2025-10-07T06:32:20Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/focus",
         "repository": {
           "name": "focus",
@@ -3622,7 +3622,7 @@
         "number": 104,
         "title": "fix the build issue",
         "body": null,
-        "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/104",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/104",
         "state": "open",
         "labels": [
           {
@@ -3634,10 +3634,10 @@
         ],
         "created_at": "2025-09-30T06:32:51Z",
         "updated_at": "2025-09-30T06:33:02Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "VS-code-Extension",
-          "full_name": "nst-sdc/VS-code-Extension",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
@@ -4261,7 +4261,7 @@
         "number": 37,
         "title": "Commit Message Helper",
         "body": "Send keywords → return a clean commit message.\n\nBackend API: POST /commit-helper\nExample input: \"added login UI\"\nResponse: \"feat(ui): add login interface\"\n\nUse: Use in Git sidebar or as quick command\n\n",
-        "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/37",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/37",
         "state": "open",
         "labels": [
           {
@@ -4273,10 +4273,10 @@
         ],
         "created_at": "2025-06-23T09:12:33Z",
         "updated_at": "2025-06-27T11:07:05Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "VS-code-Extension",
-          "full_name": "nst-sdc/VS-code-Extension",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
@@ -7594,7 +7594,7 @@
         }
       ],
       "created_at": "2025-10-02T21:19:43Z",
-      "updated_at": "2025-10-05T15:39:46Z",
+      "updated_at": "2025-10-07T06:32:20Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/focus",
       "repository": {
         "name": "focus",
@@ -8648,7 +8648,7 @@
       "number": 104,
       "title": "fix the build issue",
       "body": null,
-      "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/104",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/104",
       "state": "open",
       "labels": [
         {
@@ -8660,10 +8660,10 @@
       ],
       "created_at": "2025-09-30T06:32:51Z",
       "updated_at": "2025-09-30T06:33:02Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "VS-code-Extension",
-        "full_name": "nst-sdc/VS-code-Extension",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
@@ -9538,7 +9538,7 @@
       "number": 95,
       "title": "after renaming deleting text should pop up in corner title updated, note deleted",
       "body": null,
-      "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/95",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/95",
       "state": "open",
       "labels": [
         {
@@ -9556,10 +9556,10 @@
       ],
       "created_at": "2025-07-14T09:39:50Z",
       "updated_at": "2025-07-14T15:04:52Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "VS-code-Extension",
-        "full_name": "nst-sdc/VS-code-Extension",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
@@ -9624,7 +9624,7 @@
       "number": 37,
       "title": "Commit Message Helper",
       "body": "Send keywords → return a clean commit message.\n\nBackend API: POST /commit-helper\nExample input: \"added login UI\"\nResponse: \"feat(ui): add login interface\"\n\nUse: Use in Git sidebar or as quick command\n\n",
-      "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/37",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/37",
       "state": "open",
       "labels": [
         {
@@ -9636,10 +9636,10 @@
       ],
       "created_at": "2025-06-23T09:12:33Z",
       "updated_at": "2025-06-27T11:07:05Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "VS-code-Extension",
-        "full_name": "nst-sdc/VS-code-Extension",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
@@ -9655,7 +9655,7 @@
       "number": 12,
       "title": "Add a Code Cleaner / Formatter",
       "body": "Implement a feature that allows users to clean/format their code (JavaScript, HTML, CSS) with a single click. It should:\n\n- Indent code properly\n- Remove extra spaces\n- Format brackets and structure\n\nOptional Add-ons:\n\n- Auto-clean on save\n- Format selected text only\n- Prettier or custom formatting logic",
-      "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/12",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/12",
       "state": "open",
       "labels": [
         {
@@ -9673,10 +9673,10 @@
       ],
       "created_at": "2025-06-16T17:09:13Z",
       "updated_at": "2025-06-16T17:12:06Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "VS-code-Extension",
-        "full_name": "nst-sdc/VS-code-Extension",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
@@ -9692,7 +9692,7 @@
       "number": 6,
       "title": "Countdown Timer Panel feature",
       "body": "Add a new feature to display a basic countdown timer in a WebView panel within VS Code.\n\nExpecting:\n\n- A command in Command Palette: \"Open Countdown Timer\"\n- WebView opens a UI with:\n\n1. Input to set time (in hours/mins/secs)\n2. Start, Pause, Reset buttons\n3. Live countdown display\n4. Alert text and optional simple sound when timer hits zero",
-      "html_url": "https://github.com/nst-sdc/VS-code-Extension/issues/6",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/6",
       "state": "open",
       "labels": [
         {
@@ -9704,10 +9704,10 @@
       ],
       "created_at": "2025-06-16T16:35:35Z",
       "updated_at": "2025-07-15T14:45:26Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/VS-code-Extension",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "VS-code-Extension",
-        "full_name": "nst-sdc/VS-code-Extension",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
