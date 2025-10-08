@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-08T06:30:35.634Z",
-  "totalIssues": 144,
+  "lastUpdated": "2025-10-08T12:40:32.356Z",
+  "totalIssues": 147,
   "categories": {
     "beginner": [
       {
@@ -1365,7 +1365,7 @@
           }
         ],
         "created_at": "2024-10-14T07:10:08Z",
-        "updated_at": "2025-10-07T21:59:04Z",
+        "updated_at": "2025-10-08T09:55:04Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -3140,6 +3140,78 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3495026996,
+        "number": 12,
+        "title": "Sign in with Github Oauth is buggy.",
+        "body": "When we sign in with github, it does send the o auth token, but then it doesnt work on the website. Not sure if this is reproducible everywhere, but currently fails for me. I'll try finding out the exact reason and make a PR for the same. ",
+        "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/12",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-08T11:23:51Z",
+        "updated_at": "2025-10-08T11:23:51Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+        "repository": {
+          "name": "github-activity-tracker",
+          "full_name": "nst-sdc/github-activity-tracker",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Atharva-Kanherkar",
+          "avatar_url": "https://avatars.githubusercontent.com/u/142440039?v=4",
+          "html_url": "https://github.com/Atharva-Kanherkar"
+        }
+      },
+      {
+        "id": 3495013181,
+        "number": 11,
+        "title": "Sign Up Form Enhancement",
+        "body": "Sign up form (after connecting to GitHub) should ask the following questions:\n1. Full Legal Name\n2. Are you a student/instructor/enthusiast?\n3. If student/instructor, then what college? [this can be a dropdown to avoid mis-spellings]\n4. If student, then what Year of study?\n5. If Instructor, then would you like to review PRs?\n6. If Instructor, then what languages/technologies would you be willing to help with?\n\nOur database should have sane defaults for roles where certain information is irrelevant. Like Year of study is not needed for Instructor.\n",
+        "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/11",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-08T11:19:47Z",
+        "updated_at": "2025-10-08T11:19:47Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+        "repository": {
+          "name": "github-activity-tracker",
+          "full_name": "nst-sdc/github-activity-tracker",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "krushndayshmookh",
+          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
+          "html_url": "https://github.com/krushndayshmookh"
+        }
+      },
+      {
+        "id": 3494997007,
+        "number": 10,
+        "title": "Feature: Search profile functionality",
+        "body": "Currently the admin dashboard doesnt have a search method.\nAdding a search based method will resolve this issue",
+        "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/10",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-08T11:15:29Z",
+        "updated_at": "2025-10-08T11:23:23Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+        "repository": {
+          "name": "github-activity-tracker",
+          "full_name": "nst-sdc/github-activity-tracker",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "ishaanxgupta",
+          "avatar_url": "https://avatars.githubusercontent.com/u/124028055?v=4",
+          "html_url": "https://github.com/ishaanxgupta"
+        }
+      },
       {
         "id": 3491995025,
         "number": 45,
@@ -5600,6 +5672,78 @@
     "typescript"
   ],
   "issues": [
+    {
+      "id": 3495026996,
+      "number": 12,
+      "title": "Sign in with Github Oauth is buggy.",
+      "body": "When we sign in with github, it does send the o auth token, but then it doesnt work on the website. Not sure if this is reproducible everywhere, but currently fails for me. I'll try finding out the exact reason and make a PR for the same. ",
+      "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/12",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-08T11:23:51Z",
+      "updated_at": "2025-10-08T11:23:51Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+      "repository": {
+        "name": "github-activity-tracker",
+        "full_name": "nst-sdc/github-activity-tracker",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Atharva-Kanherkar",
+        "avatar_url": "https://avatars.githubusercontent.com/u/142440039?v=4",
+        "html_url": "https://github.com/Atharva-Kanherkar"
+      }
+    },
+    {
+      "id": 3495013181,
+      "number": 11,
+      "title": "Sign Up Form Enhancement",
+      "body": "Sign up form (after connecting to GitHub) should ask the following questions:\n1. Full Legal Name\n2. Are you a student/instructor/enthusiast?\n3. If student/instructor, then what college? [this can be a dropdown to avoid mis-spellings]\n4. If student, then what Year of study?\n5. If Instructor, then would you like to review PRs?\n6. If Instructor, then what languages/technologies would you be willing to help with?\n\nOur database should have sane defaults for roles where certain information is irrelevant. Like Year of study is not needed for Instructor.\n",
+      "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/11",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-08T11:19:47Z",
+      "updated_at": "2025-10-08T11:19:47Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+      "repository": {
+        "name": "github-activity-tracker",
+        "full_name": "nst-sdc/github-activity-tracker",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "krushndayshmookh",
+        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
+        "html_url": "https://github.com/krushndayshmookh"
+      }
+    },
+    {
+      "id": 3494997007,
+      "number": 10,
+      "title": "Feature: Search profile functionality",
+      "body": "Currently the admin dashboard doesnt have a search method.\nAdding a search based method will resolve this issue",
+      "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/10",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-08T11:15:29Z",
+      "updated_at": "2025-10-08T11:23:23Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
+      "repository": {
+        "name": "github-activity-tracker",
+        "full_name": "nst-sdc/github-activity-tracker",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "ishaanxgupta",
+        "avatar_url": "https://avatars.githubusercontent.com/u/124028055?v=4",
+        "html_url": "https://github.com/ishaanxgupta"
+      }
+    },
     {
       "id": 3491995025,
       "number": 45,
@@ -10592,7 +10736,7 @@
         }
       ],
       "created_at": "2024-10-14T07:10:08Z",
-      "updated_at": "2025-10-07T21:59:04Z",
+      "updated_at": "2025-10-08T09:55:04Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
