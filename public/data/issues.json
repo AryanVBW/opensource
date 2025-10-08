@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-08T01:23:04.946Z",
-  "totalIssues": 146,
+  "lastUpdated": "2025-10-08T06:30:35.634Z",
+  "totalIssues": 144,
   "categories": {
     "beginner": [
       {
@@ -3791,54 +3791,6 @@
           "login": "Prabhav1437",
           "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
           "html_url": "https://github.com/Prabhav1437"
-        }
-      },
-      {
-        "id": 3465067092,
-        "number": 8,
-        "title": "Add Timer Component",
-        "body": "### This will display a live ticking countdown until October 31, 2025 (you can change the date).\n**Styled with Tailwind (or your global CSS).**",
-        "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/8",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-09-29T13:35:25Z",
-        "updated_at": "2025-09-29T13:35:25Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
-        "repository": {
-          "name": "github-activity-tracker",
-          "full_name": "nst-sdc/github-activity-tracker",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Aditya-Prakash14",
-          "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
-          "html_url": "https://github.com/Aditya-Prakash14"
-        }
-      },
-      {
-        "id": 3464094721,
-        "number": 7,
-        "title": "GitHub API Integration",
-        "body": "### **Fetch Pull Requests for a given GitHub username.**\n **Filter contributions by:**\n\n- [ ] Username (GitHub handle)\n\n- [ ] Date range (Hacktoberfest: Oct 1 – Oct 31)\n\n**Contribution type (issues / PRs).**\n\n \n\n- [ ] Implement authentication using a GitHub Personal Access Token (PAT).\n\n- [ ] PAT should be stored securely in the Go backend.\n\n **Create backend routes in Go (using Gofr):**\n\n`/api/github/issues?user=USERNAME\n`\n`/api/github/prs?user=USERNAME`\n\n **Backend should:**\n\n- [ ] Fetch data from GitHub API.\n\n- [ ] Process & store contributions in the database.\n\n\n- [ ] Return JSON response to the frontend.\n",
-        "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/7",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-09-29T09:34:25Z",
-        "updated_at": "2025-09-29T09:34:25Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
-        "repository": {
-          "name": "github-activity-tracker",
-          "full_name": "nst-sdc/github-activity-tracker",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Aditya-Prakash14",
-          "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
-          "html_url": "https://github.com/Aditya-Prakash14"
         }
       },
       {
@@ -8810,54 +8762,6 @@
         "login": "Prabhav1437",
         "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
         "html_url": "https://github.com/Prabhav1437"
-      }
-    },
-    {
-      "id": 3465067092,
-      "number": 8,
-      "title": "Add Timer Component",
-      "body": "### This will display a live ticking countdown until October 31, 2025 (you can change the date).\n**Styled with Tailwind (or your global CSS).**",
-      "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/8",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-09-29T13:35:25Z",
-      "updated_at": "2025-09-29T13:35:25Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
-      "repository": {
-        "name": "github-activity-tracker",
-        "full_name": "nst-sdc/github-activity-tracker",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Aditya-Prakash14",
-        "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
-        "html_url": "https://github.com/Aditya-Prakash14"
-      }
-    },
-    {
-      "id": 3464094721,
-      "number": 7,
-      "title": "GitHub API Integration",
-      "body": "### **Fetch Pull Requests for a given GitHub username.**\n **Filter contributions by:**\n\n- [ ] Username (GitHub handle)\n\n- [ ] Date range (Hacktoberfest: Oct 1 – Oct 31)\n\n**Contribution type (issues / PRs).**\n\n \n\n- [ ] Implement authentication using a GitHub Personal Access Token (PAT).\n\n- [ ] PAT should be stored securely in the Go backend.\n\n **Create backend routes in Go (using Gofr):**\n\n`/api/github/issues?user=USERNAME\n`\n`/api/github/prs?user=USERNAME`\n\n **Backend should:**\n\n- [ ] Fetch data from GitHub API.\n\n- [ ] Process & store contributions in the database.\n\n\n- [ ] Return JSON response to the frontend.\n",
-      "html_url": "https://github.com/nst-sdc/github-activity-tracker/issues/7",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-09-29T09:34:25Z",
-      "updated_at": "2025-09-29T09:34:25Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
-      "repository": {
-        "name": "github-activity-tracker",
-        "full_name": "nst-sdc/github-activity-tracker",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Aditya-Prakash14",
-        "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
-        "html_url": "https://github.com/Aditya-Prakash14"
       }
     },
     {
