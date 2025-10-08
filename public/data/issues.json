@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-08T12:40:32.356Z",
-  "totalIssues": 147,
+  "lastUpdated": "2025-10-08T18:29:36.911Z",
+  "totalIssues": 146,
   "categories": {
     "beginner": [
       {
@@ -104,7 +104,7 @@
           }
         ],
         "created_at": "2025-10-02T23:02:36Z",
-        "updated_at": "2025-10-06T01:20:41Z",
+        "updated_at": "2025-10-08T18:28:43Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
         "repository": {
           "name": "WIFIjam",
@@ -159,7 +159,7 @@
           }
         ],
         "created_at": "2025-10-02T23:01:10Z",
-        "updated_at": "2025-10-06T01:21:39Z",
+        "updated_at": "2025-10-08T18:15:21Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
         "repository": {
           "name": "RDPtown",
@@ -214,7 +214,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:36Z",
-        "updated_at": "2025-10-06T01:23:27Z",
+        "updated_at": "2025-10-08T18:13:11Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
         "repository": {
           "name": "AiVoiceClonerPRO",
@@ -318,7 +318,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:08Z",
-        "updated_at": "2025-10-05T10:00:47Z",
+        "updated_at": "2025-10-08T18:00:59Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -495,7 +495,7 @@
           }
         ],
         "created_at": "2025-10-02T21:21:11Z",
-        "updated_at": "2025-10-06T05:35:30Z",
+        "updated_at": "2025-10-08T18:10:13Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
         "repository": {
           "name": "PrismOS",
@@ -550,7 +550,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:26Z",
-        "updated_at": "2025-10-05T11:15:47Z",
+        "updated_at": "2025-10-08T18:18:32Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -960,7 +960,7 @@
           }
         ],
         "created_at": "2025-10-02T21:16:24Z",
-        "updated_at": "2025-10-06T05:04:41Z",
+        "updated_at": "2025-10-08T18:11:41Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
         "repository": {
           "name": "LinuxDroid",
@@ -1847,67 +1847,6 @@
         }
       },
       {
-        "id": 3479220598,
-        "number": 10,
-        "title": "🎨 Design Modern Landing Page",
-        "body": "## Description\nCreate an attractive, modern landing page to showcase the project features and benefits.\n\n## Tasks\n- [ ] Design responsive landing page layout\n- [ ] Add feature highlights with icons\n- [ ] Include installation quick start\n- [ ] Add screenshots/demo videos\n- [ ] Implement smooth animations\n- [ ] Ensure mobile responsiveness\n\n## Expected Outcome\nProfessional landing page that attracts users and clearly explains the project.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- Responsive design\n- UI/UX principles\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Web development*",
-        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/10",
-        "state": "open",
-        "labels": [
-          {
-            "id": 6283603300,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 7600674614,
-            "name": "hacktoberfest",
-            "color": "27EE00",
-            "description": "hacktoberfest"
-          },
-          {
-            "id": 9393058400,
-            "name": "website",
-            "color": "FBCA04",
-            "description": "Website related changes"
-          },
-          {
-            "id": 9393058440,
-            "name": "design",
-            "color": "FBCA04",
-            "description": ""
-          },
-          {
-            "id": 9393058512,
-            "name": "html",
-            "color": "FBCA04",
-            "description": ""
-          },
-          {
-            "id": 9393058565,
-            "name": "css",
-            "color": "FBCA04",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-02T23:00:18Z",
-        "updated_at": "2025-10-03T21:10:35Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
-        "repository": {
-          "name": "Kali-Linux-for-Android",
-          "full_name": "AryanVBW/Kali-Linux-for-Android",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
         "id": 3478970236,
         "number": 2,
         "title": "🔧 Add Support for Additional Linux Distributions",
@@ -2130,7 +2069,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:33Z",
-        "updated_at": "2025-10-05T11:16:41Z",
+        "updated_at": "2025-10-08T18:17:37Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -6064,7 +6003,7 @@
         }
       ],
       "created_at": "2025-10-02T23:02:36Z",
-      "updated_at": "2025-10-06T01:20:41Z",
+      "updated_at": "2025-10-08T18:28:43Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
       "repository": {
         "name": "WIFIjam",
@@ -6461,7 +6400,7 @@
         }
       ],
       "created_at": "2025-10-02T23:01:10Z",
-      "updated_at": "2025-10-06T01:21:39Z",
+      "updated_at": "2025-10-08T18:15:21Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
       "repository": {
         "name": "RDPtown",
@@ -6675,7 +6614,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:36Z",
-      "updated_at": "2025-10-06T01:23:27Z",
+      "updated_at": "2025-10-08T18:13:11Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
       "repository": {
         "name": "AiVoiceClonerPRO",
@@ -6746,67 +6685,6 @@
       }
     },
     {
-      "id": 3479220598,
-      "number": 10,
-      "title": "🎨 Design Modern Landing Page",
-      "body": "## Description\nCreate an attractive, modern landing page to showcase the project features and benefits.\n\n## Tasks\n- [ ] Design responsive landing page layout\n- [ ] Add feature highlights with icons\n- [ ] Include installation quick start\n- [ ] Add screenshots/demo videos\n- [ ] Implement smooth animations\n- [ ] Ensure mobile responsiveness\n\n## Expected Outcome\nProfessional landing page that attracts users and clearly explains the project.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- Responsive design\n- UI/UX principles\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Web development*",
-      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/10",
-      "state": "open",
-      "labels": [
-        {
-          "id": 6283603300,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 7600674614,
-          "name": "hacktoberfest",
-          "color": "27EE00",
-          "description": "hacktoberfest"
-        },
-        {
-          "id": 9393058400,
-          "name": "website",
-          "color": "FBCA04",
-          "description": "Website related changes"
-        },
-        {
-          "id": 9393058440,
-          "name": "design",
-          "color": "FBCA04",
-          "description": ""
-        },
-        {
-          "id": 9393058512,
-          "name": "html",
-          "color": "FBCA04",
-          "description": ""
-        },
-        {
-          "id": 9393058565,
-          "name": "css",
-          "color": "FBCA04",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-02T23:00:18Z",
-      "updated_at": "2025-10-03T21:10:35Z",
-      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
-      "repository": {
-        "name": "Kali-Linux-for-Android",
-        "full_name": "AryanVBW/Kali-Linux-for-Android",
-        "owner": {
-          "login": "AryanVBW"
-        }
-      },
-      "user": {
-        "login": "AryanVBW",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-        "html_url": "https://github.com/AryanVBW"
-      }
-    },
-    {
       "id": 3479220072,
       "number": 9,
       "title": "🔒 Add Security Best Practices Documentation",
@@ -6840,7 +6718,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:08Z",
-      "updated_at": "2025-10-05T10:00:47Z",
+      "updated_at": "2025-10-08T18:00:59Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -7176,7 +7054,7 @@
         }
       ],
       "created_at": "2025-10-02T21:21:11Z",
-      "updated_at": "2025-10-06T05:35:30Z",
+      "updated_at": "2025-10-08T18:10:13Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
       "repository": {
         "name": "PrismOS",
@@ -7408,7 +7286,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:33Z",
-      "updated_at": "2025-10-05T11:16:41Z",
+      "updated_at": "2025-10-08T18:17:37Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -7463,7 +7341,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:26Z",
-      "updated_at": "2025-10-05T11:15:47Z",
+      "updated_at": "2025-10-08T18:18:32Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -8570,7 +8448,7 @@
         }
       ],
       "created_at": "2025-10-02T21:16:24Z",
-      "updated_at": "2025-10-06T05:04:41Z",
+      "updated_at": "2025-10-08T18:11:41Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
       "repository": {
         "name": "LinuxDroid",
