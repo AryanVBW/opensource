@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-07T18:28:49.654Z",
+  "lastUpdated": "2025-10-08T01:23:04.946Z",
   "totalIssues": 146,
   "categories": {
     "beginner": [
@@ -605,7 +605,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:15Z",
-        "updated_at": "2025-10-05T12:16:01Z",
+        "updated_at": "2025-10-07T19:11:23Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/focus",
         "repository": {
           "name": "focus",
@@ -1330,6 +1330,55 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/184908123?v=4",
           "html_url": "https://github.com/Arohi-jd"
         }
+      },
+      {
+        "id": 2585015607,
+        "number": 1,
+        "title": "Create index.html for this Repository ",
+        "body": "# Create `index.html` for OS Repository with CSS and JavaScript\n\n## Description\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\n\n## Tasks\n- [ ] Create an `index.html` file with a clean and semantic structure.\n- [x] Style the webpage using an external `style.css` file.\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\n- [x] Include a navigation bar for easy access to different sections of the OS list.\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\n- [x] Test the page across different browsers to ensure compatibility.\n\n## Notes\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/1",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6283603297,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6283603300,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          },
+          {
+            "id": 9420863715,
+            "name": "hacktober-accepted",
+            "color": "aaaaaa",
+            "description": null
+          }
+        ],
+        "created_at": "2024-10-14T07:10:08Z",
+        "updated_at": "2025-10-07T21:59:04Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
       }
     ],
     "intermediate": [
@@ -2026,7 +2075,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:42Z",
-        "updated_at": "2025-10-06T19:24:20Z",
+        "updated_at": "2025-10-07T19:24:33Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -2264,7 +2313,7 @@
           }
         ],
         "created_at": "2025-10-02T21:19:43Z",
-        "updated_at": "2025-10-07T18:13:21Z",
+        "updated_at": "2025-10-07T19:59:28Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/focus",
         "repository": {
           "name": "focus",
@@ -3100,7 +3149,7 @@
         "state": "open",
         "labels": [],
         "created_at": "2025-10-07T15:33:33Z",
-        "updated_at": "2025-10-07T18:20:24Z",
+        "updated_at": "2025-10-07T19:23:32Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
         "repository": {
           "name": "LinuxDroid",
@@ -3124,7 +3173,7 @@
         "state": "open",
         "labels": [],
         "created_at": "2025-10-05T23:02:11Z",
-        "updated_at": "2025-10-05T23:03:34Z",
+        "updated_at": "2025-10-07T22:51:01Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -3381,7 +3430,7 @@
           }
         ],
         "created_at": "2025-10-02T21:21:45Z",
-        "updated_at": "2025-10-06T13:37:35Z",
+        "updated_at": "2025-10-07T19:24:54Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
         "repository": {
           "name": "PrismOS",
@@ -5015,37 +5064,6 @@
         }
       },
       {
-        "id": 2585015607,
-        "number": 1,
-        "title": "Create index.html for this Repository ",
-        "body": "# Create `index.html` for OS Repository with CSS and JavaScript\r\n\r\n## Description\r\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\r\n\r\n## Tasks\r\n- [ ] Create an `index.html` file with a clean and semantic structure.\r\n- [ ] Style the webpage using an external `style.css` file.\r\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\r\n- [ ] Include a navigation bar for easy access to different sections of the OS list.\r\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\r\n- [ ] Test the page across different browsers to ensure compatibility.\r\n\r\n## Notes\r\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\r\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
-        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/1",
-        "state": "open",
-        "labels": [
-          {
-            "id": 7600674614,
-            "name": "hacktoberfest",
-            "color": "27EE00",
-            "description": "hacktoberfest"
-          }
-        ],
-        "created_at": "2024-10-14T07:10:08Z",
-        "updated_at": "2025-10-03T20:50:05Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
-        "repository": {
-          "name": "Kali-Linux-for-Android",
-          "full_name": "AryanVBW/Kali-Linux-for-Android",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
         "id": 2585012102,
         "number": 2,
         "title": "Update README with OS Information, Logos, and Installation Link",
@@ -5639,7 +5657,7 @@
       "state": "open",
       "labels": [],
       "created_at": "2025-10-07T15:33:33Z",
-      "updated_at": "2025-10-07T18:20:24Z",
+      "updated_at": "2025-10-07T19:23:32Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/LinuxDroid",
       "repository": {
         "name": "LinuxDroid",
@@ -5663,7 +5681,7 @@
       "state": "open",
       "labels": [],
       "created_at": "2025-10-05T23:02:11Z",
-      "updated_at": "2025-10-05T23:03:34Z",
+      "updated_at": "2025-10-07T22:51:01Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -6836,7 +6854,7 @@
         }
       ],
       "created_at": "2025-10-02T21:21:45Z",
-      "updated_at": "2025-10-06T13:37:35Z",
+      "updated_at": "2025-10-07T19:24:54Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
       "repository": {
         "name": "PrismOS",
@@ -7239,7 +7257,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:42Z",
-      "updated_at": "2025-10-06T19:24:20Z",
+      "updated_at": "2025-10-07T19:24:33Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -7404,7 +7422,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:15Z",
-      "updated_at": "2025-10-05T12:16:01Z",
+      "updated_at": "2025-10-07T19:11:23Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/focus",
       "repository": {
         "name": "focus",
@@ -7642,7 +7660,7 @@
         }
       ],
       "created_at": "2025-10-02T21:19:43Z",
-      "updated_at": "2025-10-07T18:13:21Z",
+      "updated_at": "2025-10-07T19:59:28Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/focus",
       "repository": {
         "name": "focus",
@@ -10640,19 +10658,37 @@
       "id": 2585015607,
       "number": 1,
       "title": "Create index.html for this Repository ",
-      "body": "# Create `index.html` for OS Repository with CSS and JavaScript\r\n\r\n## Description\r\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\r\n\r\n## Tasks\r\n- [ ] Create an `index.html` file with a clean and semantic structure.\r\n- [ ] Style the webpage using an external `style.css` file.\r\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\r\n- [ ] Include a navigation bar for easy access to different sections of the OS list.\r\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\r\n- [ ] Test the page across different browsers to ensure compatibility.\r\n\r\n## Notes\r\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\r\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
+      "body": "# Create `index.html` for OS Repository with CSS and JavaScript\n\n## Description\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\n\n## Tasks\n- [ ] Create an `index.html` file with a clean and semantic structure.\n- [x] Style the webpage using an external `style.css` file.\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\n- [x] Include a navigation bar for easy access to different sections of the OS list.\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\n- [x] Test the page across different browsers to ensure compatibility.\n\n## Notes\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
       "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/1",
       "state": "open",
       "labels": [
+        {
+          "id": 6283603297,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6283603300,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
         {
           "id": 7600674614,
           "name": "hacktoberfest",
           "color": "27EE00",
           "description": "hacktoberfest"
+        },
+        {
+          "id": 9420863715,
+          "name": "hacktober-accepted",
+          "color": "aaaaaa",
+          "description": null
         }
       ],
       "created_at": "2024-10-14T07:10:08Z",
-      "updated_at": "2025-10-03T20:50:05Z",
+      "updated_at": "2025-10-07T21:59:04Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
