@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-09T01:23:24.498Z",
+  "lastUpdated": "2025-10-09T06:30:05.554Z",
   "totalIssues": 145,
   "categories": {
     "beginner": [
@@ -318,7 +318,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:08Z",
-        "updated_at": "2025-10-08T18:00:59Z",
+        "updated_at": "2025-10-09T05:26:01Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -1959,7 +1959,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:42Z",
-        "updated_at": "2025-10-07T19:24:33Z",
+        "updated_at": "2025-10-09T04:37:56Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -6663,7 +6663,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:08Z",
-      "updated_at": "2025-10-08T18:00:59Z",
+      "updated_at": "2025-10-09T05:26:01Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -7121,7 +7121,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:42Z",
-      "updated_at": "2025-10-07T19:24:33Z",
+      "updated_at": "2025-10-09T04:37:56Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
