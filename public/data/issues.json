@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-09T12:40:38.257Z",
-  "totalIssues": 147,
+  "lastUpdated": "2025-10-09T18:28:30.799Z",
+  "totalIssues": 148,
   "categories": {
     "beginner": [
       {
@@ -3025,6 +3025,30 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3500121338,
+        "number": 15,
+        "title": "Add CONTRIBUTION.md file to guide contributors",
+        "body": "\n**Description:**\n\nTo improve the onboarding experience for new contributors and maintain consistent contribution standards, we should add a `CONTRIBUTION.md` file to the repository. This file will outline:\n\n* How to set up the development environment\n* Coding style and guidelines\n* The process for submitting pull requests\n* Issue reporting guidelines\n* Any other relevant contribution policies\n\nAdding this file will help encourage more contributions and make collaboration smoother.\n\nPlease assign this issue to me under hacktoberfest..",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/15",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-09T17:57:26Z",
+        "updated_at": "2025-10-09T17:57:26Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "Mayur-Pagote",
+          "avatar_url": "https://avatars.githubusercontent.com/u/161322140?v=4",
+          "html_url": "https://github.com/Mayur-Pagote"
+        }
+      },
+      {
         "id": 3498165621,
         "number": 4,
         "title": "Fix registration and authentication bugs",
@@ -3105,7 +3129,7 @@
         "state": "open",
         "labels": [],
         "created_at": "2025-10-08T11:19:47Z",
-        "updated_at": "2025-10-08T11:19:47Z",
+        "updated_at": "2025-10-09T12:52:22Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
         "repository": {
           "name": "github-activity-tracker",
@@ -5605,6 +5629,30 @@
   ],
   "issues": [
     {
+      "id": 3500121338,
+      "number": 15,
+      "title": "Add CONTRIBUTION.md file to guide contributors",
+      "body": "\n**Description:**\n\nTo improve the onboarding experience for new contributors and maintain consistent contribution standards, we should add a `CONTRIBUTION.md` file to the repository. This file will outline:\n\n* How to set up the development environment\n* Coding style and guidelines\n* The process for submitting pull requests\n* Issue reporting guidelines\n* Any other relevant contribution policies\n\nAdding this file will help encourage more contributions and make collaboration smoother.\n\nPlease assign this issue to me under hacktoberfest..",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/15",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-09T17:57:26Z",
+      "updated_at": "2025-10-09T17:57:26Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "Mayur-Pagote",
+        "avatar_url": "https://avatars.githubusercontent.com/u/161322140?v=4",
+        "html_url": "https://github.com/Mayur-Pagote"
+      }
+    },
+    {
       "id": 3498165621,
       "number": 4,
       "title": "Fix registration and authentication bugs",
@@ -5685,7 +5733,7 @@
       "state": "open",
       "labels": [],
       "created_at": "2025-10-08T11:19:47Z",
-      "updated_at": "2025-10-08T11:19:47Z",
+      "updated_at": "2025-10-09T12:52:22Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/github-activity-tracker",
       "repository": {
         "name": "github-activity-tracker",
