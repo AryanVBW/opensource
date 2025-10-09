@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-08T18:29:36.911Z",
-  "totalIssues": 146,
+  "lastUpdated": "2025-10-09T01:23:24.498Z",
+  "totalIssues": 145,
   "categories": {
     "beginner": [
       {
@@ -104,7 +104,7 @@
           }
         ],
         "created_at": "2025-10-02T23:02:36Z",
-        "updated_at": "2025-10-08T18:28:43Z",
+        "updated_at": "2025-10-08T19:10:09Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
         "repository": {
           "name": "WIFIjam",
@@ -384,61 +384,6 @@
         "repository": {
           "name": "Kali-Linux-for-Android",
           "full_name": "AryanVBW/Kali-Linux-for-Android",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
-        "id": 3478970601,
-        "number": 3,
-        "title": "🐛 Create Bug Report Template",
-        "body": "## Description\nDesign a comprehensive bug report template to help users report issues effectively.\n\n## Tasks\n- [ ] Create .github/ISSUE_TEMPLATE/bug_report.md\n- [ ] Include system information fields\n- [ ] Add steps to reproduce section\n- [ ] Include expected vs actual behavior\n- [ ] Add logs/screenshots section\n\n## Expected Outcome\nStructured bug reports that are easy to triage and fix.\n\n## Skills Required\n- Technical writing\n- GitHub templates\n- Understanding of debugging\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
-        "html_url": "https://github.com/AryanVBW/PrismOS/issues/3",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9298626095,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9298626106,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9392743303,
-            "name": "hacktoberfest",
-            "color": "FF6B6B",
-            "description": "Hacktoberfest participating issue"
-          },
-          {
-            "id": 9392743400,
-            "name": "beginner-friendly",
-            "color": "00D084",
-            "description": "Easy to start, perfect for beginners"
-          },
-          {
-            "id": 9392744499,
-            "name": "templates",
-            "color": "BFD4F2",
-            "description": "Template files or examples"
-          }
-        ],
-        "created_at": "2025-10-02T21:21:30Z",
-        "updated_at": "2025-10-03T21:38:23Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
-        "repository": {
-          "name": "PrismOS",
-          "full_name": "AryanVBW/PrismOS",
           "owner": {
             "login": "AryanVBW"
           }
@@ -1831,7 +1776,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:44Z",
-        "updated_at": "2025-10-03T06:18:56Z",
+        "updated_at": "2025-10-08T19:00:37Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
         "repository": {
           "name": "AiVoiceClonerPRO",
@@ -2625,7 +2570,7 @@
           }
         ],
         "created_at": "2025-10-02T21:17:33Z",
-        "updated_at": "2025-10-03T13:47:36Z",
+        "updated_at": "2025-10-08T19:00:19Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
         "repository": {
           "name": "Andro-CLI",
@@ -3343,7 +3288,7 @@
           }
         ],
         "created_at": "2025-10-02T23:01:29Z",
-        "updated_at": "2025-10-03T05:31:37Z",
+        "updated_at": "2025-10-08T19:01:23Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
         "repository": {
           "name": "RDPtown",
@@ -6003,7 +5948,7 @@
         }
       ],
       "created_at": "2025-10-02T23:02:36Z",
-      "updated_at": "2025-10-08T18:28:43Z",
+      "updated_at": "2025-10-08T19:10:09Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
       "repository": {
         "name": "WIFIjam",
@@ -6290,7 +6235,7 @@
         }
       ],
       "created_at": "2025-10-02T23:01:29Z",
-      "updated_at": "2025-10-03T05:31:37Z",
+      "updated_at": "2025-10-08T19:01:23Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
       "repository": {
         "name": "RDPtown",
@@ -6559,7 +6504,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:44Z",
-      "updated_at": "2025-10-03T06:18:56Z",
+      "updated_at": "2025-10-08T19:00:37Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/AiVoiceClonerPRO",
       "repository": {
         "name": "AiVoiceClonerPRO",
@@ -6878,61 +6823,6 @@
       ],
       "created_at": "2025-10-02T21:21:37Z",
       "updated_at": "2025-10-02T21:21:37Z",
-      "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
-      "repository": {
-        "name": "PrismOS",
-        "full_name": "AryanVBW/PrismOS",
-        "owner": {
-          "login": "AryanVBW"
-        }
-      },
-      "user": {
-        "login": "AryanVBW",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-        "html_url": "https://github.com/AryanVBW"
-      }
-    },
-    {
-      "id": 3478970601,
-      "number": 3,
-      "title": "🐛 Create Bug Report Template",
-      "body": "## Description\nDesign a comprehensive bug report template to help users report issues effectively.\n\n## Tasks\n- [ ] Create .github/ISSUE_TEMPLATE/bug_report.md\n- [ ] Include system information fields\n- [ ] Add steps to reproduce section\n- [ ] Include expected vs actual behavior\n- [ ] Add logs/screenshots section\n\n## Expected Outcome\nStructured bug reports that are easy to triage and fix.\n\n## Skills Required\n- Technical writing\n- GitHub templates\n- Understanding of debugging\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
-      "html_url": "https://github.com/AryanVBW/PrismOS/issues/3",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9298626095,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9298626106,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9392743303,
-          "name": "hacktoberfest",
-          "color": "FF6B6B",
-          "description": "Hacktoberfest participating issue"
-        },
-        {
-          "id": 9392743400,
-          "name": "beginner-friendly",
-          "color": "00D084",
-          "description": "Easy to start, perfect for beginners"
-        },
-        {
-          "id": 9392744499,
-          "name": "templates",
-          "color": "BFD4F2",
-          "description": "Template files or examples"
-        }
-      ],
-      "created_at": "2025-10-02T21:21:30Z",
-      "updated_at": "2025-10-03T21:38:23Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
       "repository": {
         "name": "PrismOS",
@@ -8301,7 +8191,7 @@
         }
       ],
       "created_at": "2025-10-02T21:17:33Z",
-      "updated_at": "2025-10-03T13:47:36Z",
+      "updated_at": "2025-10-08T19:00:19Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
       "repository": {
         "name": "Andro-CLI",
