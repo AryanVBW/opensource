@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-09T06:30:05.554Z",
-  "totalIssues": 145,
+  "lastUpdated": "2025-10-09T12:40:38.257Z",
+  "totalIssues": 147,
   "categories": {
     "beginner": [
       {
@@ -495,7 +495,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:26Z",
-        "updated_at": "2025-10-08T18:18:32Z",
+        "updated_at": "2025-10-09T08:58:34Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -3025,6 +3025,54 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3498165621,
+        "number": 4,
+        "title": "Fix registration and authentication bugs",
+        "body": "## Description\nMultiple critical bugs affecting user registration and authentication flow:\n\n### Issues\n1. **@undefined username display** - Username shows as `@undefined` in navbar and profile pages\n2. **Missing profile pictures** - Avatar images not loading correctly\n3. **Registration redirect loop** - Registered users redirected to /register even after completing profile\n\n### Impact\n- Poor user experience with broken UI elements\n- Users unable to complete registration flow properly\n- Confusion about profile completion status\n\n### Root Causes\n- Inconsistent user data field names from different auth sources (GitHub OAuth, Passport, Database)\n- Missing fallback logic for avatar URLs\n- Inconsistent profile validation logic between frontend and backend\n\n### Proposed Solution\n- Add robust fallback logic for username extraction\n- Support multiple avatar URL field names\n- Implement consistent profile completion validation\n- Separate validation for students (require year) vs instructors (year optional)\n",
+        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/4",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-09T08:32:13Z",
+        "updated_at": "2025-10-09T08:37:55Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+        "repository": {
+          "name": "git-go-pr",
+          "full_name": "nst-sdc/git-go-pr",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "GreenHacker420",
+          "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
+          "html_url": "https://github.com/GreenHacker420"
+        }
+      },
+      {
+        "id": 3497990513,
+        "number": 2,
+        "title": "Improve error handling in GitHub webhook endpoint",
+        "body": "## Description\nCurrently, the GitHub webhook endpoint at `/webhook/github` has basic error handling but could be improved for better debugging and reliability.\n\n## Current Issues\n1. Generic error messages make debugging difficult\n2. No validation for required payload fields before processing\n3. Missing rate limit handling for GitHub API calls\n4. Webhook signature verification could fail silently in some edge cases\n\n## Proposed Solution\nAdd more robust error handling with:\n- Detailed error logging with context\n- Payload validation before processing\n- Better error responses for different failure scenarios\n- Improved webhook signature verification\n\n## Benefits\n- Easier debugging when webhooks fail\n- Better reliability for real-time PR updates\n- More informative error messages for troubleshooting",
+        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/2",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-09T07:33:39Z",
+        "updated_at": "2025-10-09T07:34:29Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+        "repository": {
+          "name": "git-go-pr",
+          "full_name": "nst-sdc/git-go-pr",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "GreenHacker420",
+          "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
+          "html_url": "https://github.com/GreenHacker420"
+        }
+      },
+      {
         "id": 3495026996,
         "number": 12,
         "title": "Sign in with Github Oauth is buggy.",
@@ -3490,7 +3538,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:59Z",
-        "updated_at": "2025-10-02T21:20:59Z",
+        "updated_at": "2025-10-09T08:57:35Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -3539,7 +3587,7 @@
           }
         ],
         "created_at": "2025-10-02T21:19:16Z",
-        "updated_at": "2025-10-02T21:19:16Z",
+        "updated_at": "2025-10-09T08:54:32Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/NIRMAAN",
         "repository": {
           "name": "NIRMAAN",
@@ -5557,6 +5605,54 @@
   ],
   "issues": [
     {
+      "id": 3498165621,
+      "number": 4,
+      "title": "Fix registration and authentication bugs",
+      "body": "## Description\nMultiple critical bugs affecting user registration and authentication flow:\n\n### Issues\n1. **@undefined username display** - Username shows as `@undefined` in navbar and profile pages\n2. **Missing profile pictures** - Avatar images not loading correctly\n3. **Registration redirect loop** - Registered users redirected to /register even after completing profile\n\n### Impact\n- Poor user experience with broken UI elements\n- Users unable to complete registration flow properly\n- Confusion about profile completion status\n\n### Root Causes\n- Inconsistent user data field names from different auth sources (GitHub OAuth, Passport, Database)\n- Missing fallback logic for avatar URLs\n- Inconsistent profile validation logic between frontend and backend\n\n### Proposed Solution\n- Add robust fallback logic for username extraction\n- Support multiple avatar URL field names\n- Implement consistent profile completion validation\n- Separate validation for students (require year) vs instructors (year optional)\n",
+      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/4",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-09T08:32:13Z",
+      "updated_at": "2025-10-09T08:37:55Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "repository": {
+        "name": "git-go-pr",
+        "full_name": "nst-sdc/git-go-pr",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "GreenHacker420",
+        "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
+        "html_url": "https://github.com/GreenHacker420"
+      }
+    },
+    {
+      "id": 3497990513,
+      "number": 2,
+      "title": "Improve error handling in GitHub webhook endpoint",
+      "body": "## Description\nCurrently, the GitHub webhook endpoint at `/webhook/github` has basic error handling but could be improved for better debugging and reliability.\n\n## Current Issues\n1. Generic error messages make debugging difficult\n2. No validation for required payload fields before processing\n3. Missing rate limit handling for GitHub API calls\n4. Webhook signature verification could fail silently in some edge cases\n\n## Proposed Solution\nAdd more robust error handling with:\n- Detailed error logging with context\n- Payload validation before processing\n- Better error responses for different failure scenarios\n- Improved webhook signature verification\n\n## Benefits\n- Easier debugging when webhooks fail\n- Better reliability for real-time PR updates\n- More informative error messages for troubleshooting",
+      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/2",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-09T07:33:39Z",
+      "updated_at": "2025-10-09T07:34:29Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "repository": {
+        "name": "git-go-pr",
+        "full_name": "nst-sdc/git-go-pr",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "GreenHacker420",
+        "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
+        "html_url": "https://github.com/GreenHacker420"
+      }
+    },
+    {
       "id": 3495026996,
       "number": 12,
       "title": "Sign in with Github Oauth is buggy.",
@@ -6999,7 +7095,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:59Z",
-      "updated_at": "2025-10-02T21:20:59Z",
+      "updated_at": "2025-10-09T08:57:35Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -7231,7 +7327,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:26Z",
-      "updated_at": "2025-10-08T18:18:32Z",
+      "updated_at": "2025-10-09T08:58:34Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -7628,7 +7724,7 @@
         }
       ],
       "created_at": "2025-10-02T21:19:16Z",
-      "updated_at": "2025-10-02T21:19:16Z",
+      "updated_at": "2025-10-09T08:54:32Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/NIRMAAN",
       "repository": {
         "name": "NIRMAAN",
