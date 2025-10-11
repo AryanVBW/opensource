@@ -1,112 +1,8 @@
 {
-  "lastUpdated": "2025-10-11T06:25:53.150Z",
-  "totalIssues": 101,
+  "lastUpdated": "2025-10-11T12:34:54.474Z",
+  "totalIssues": 96,
   "categories": {
     "beginner": [
-      {
-        "id": 3501406261,
-        "number": 8,
-        "title": "Replace basic loading spinners with skeleton screens and progressive loading",
-        "body": "## 🎨 UX Enhancement\n\n### Problem\nCurrently, the application uses basic loading spinners that provide minimal user feedback:\n- Generic spinning circles don't indicate what's being loaded\n- No skeleton screens for content areas\n- Users can't tell how long operations will take\n- Poor perceived performance\n\n### Current Loading States\n```javascript\n// Current basic implementation\n<div class=\"animate-spin rounded-full h-12 w-12 border-b-2 border-green-600\"></div>\n<p class=\"mt-4 text-gray-600 font-mono\">Loading...</p>\n```\n\n### Proposed Solution\n\n#### Skeleton Screens\nReplace loading spinners with skeleton screens that match the actual content layout:\n\n**Leaderboard Skeleton**\n```astro\n<div class=\"animate-pulse\">\n  <div class=\"space-y-4\">\n    {Array.from({length: 5}).map(() => (\n      <div class=\"flex items-center space-x-4 p-4 bg-gray-50 rounded-lg\">\n        <div class=\"w-12 h-12 bg-gray-200 rounded-full\"></div>\n        <div class=\"flex-1 space-y-2\">\n          <div class=\"h-4 bg-gray-200 rounded w-3/4\"></div>\n          <div class=\"h-3 bg-gray-200 rounded w-1/2\"></div>\n        </div>\n        <div class=\"h-6 bg-gray-200 rounded w-16\"></div>\n      </div>\n    ))}\n  </div>\n</div>\n```\n\n**Admin Dashboard Skeleton**\n```astro\n<div class=\"animate-pulse\">\n  <div class=\"grid grid-cols-1 md:grid-cols-4 gap-6 mb-8\">\n    {Array.from({length: 4}).map(() => (\n      <div class=\"bg-gray-50 rounded-lg p-6\">\n        <div class=\"h-4 bg-gray-200 rounded w-20 mb-2\"></div>\n        <div class=\"h-8 bg-gray-200 rounded w-16\"></div>\n      </div>\n    ))}\n  </div>\n  \n  <div class=\"bg-gray-50 rounded-lg p-6\">\n    <div class=\"h-6 bg-gray-200 rounded w-40 mb-4\"></div>\n    <div class=\"space-y-3\">\n      {Array.from({length: 8}).map(() => (\n        <div class=\"h-4 bg-gray-200 rounded\"></div>\n      ))}\n    </div>\n  </div>\n</div>\n```\n\n#### Progressive Loading Indicators\n**Step-by-step loading for multi-stage operations:**\n\n```javascript\nconst loadingSteps = [\n  { step: 1, text: \"Fetching user data...\", duration: 500 },\n  { step: 2, text: \"Loading pull requests...\", duration: 1500 },\n  { step: 3, text: \"Calculating statistics...\", duration: 800 },\n  { step: 4, text: \"Rendering dashboard...\", duration: 300 }\n];\n```\n\n#### Enhanced Loading Components\n\n**SmartLoader Component**\n```astro\n---\ninterface Props {\n  type: 'skeleton' | 'spinner' | 'progress';\n  size?: 'sm' | 'md' | 'lg';\n  message?: string;\n  steps?: LoadingStep[];\n}\n---\n\n<div class={`loading-container ${type}`}>\n  {type === 'skeleton' && <slot name=\"skeleton\" />}\n  {type === 'spinner' && <SpinnerLoader />}\n  {type === 'progress' && <ProgressLoader steps={steps} />}\n</div>\n```\n\n### Implementation Areas\n\n#### 1. Leaderboard Page\n- Replace table loading with skeleton rows\n- Show user avatar placeholders\n- Animate skeleton shimmer effect\n\n#### 2. Admin Dashboard\n- Stats cards skeleton\n- User table skeleton\n- Progressive loading for data refresh\n\n#### 3. User Registration\n- Form validation feedback\n- Profile picture upload progress\n- Step-by-step completion indicators\n\n#### 4. PR Data Refresh\n- Show refresh progress with steps\n- Indicate which users are being processed\n- Display completion percentage\n\n### Technical Implementation\n\n#### CSS Animations\n```css\n@keyframes shimmer {\n  0% { transform: translateX(-100%); }\n  100% { transform: translateX(100%); }\n}\n\n.skeleton-shimmer {\n  position: relative;\n  overflow: hidden;\n}\n\n.skeleton-shimmer::after {\n  content: '';\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);\n  animation: shimmer 1.5s infinite;\n}\n```\n\n#### Loading State Management\n```javascript\n// Loading state hook for consistent management\nfunction useLoadingState(initialState = false) {\n  const [loading, setLoading] = useState(initialState);\n  const [error, setError] = useState(null);\n  const [progress, setProgress] = useState(0);\n  \n  return { loading, error, progress, setLoading, setError, setProgress };\n}\n```\n\n### Files to Modify\n- `client/src/pages/leaderboard.astro`\n- `client/src/pages/admindashboard.astro`\n- `client/src/pages/register.astro`\n- `client/src/components/` (new skeleton components)\n- `client/src/styles/global.css`\n\n### Acceptance Criteria\n- [ ] Skeleton screens match actual content layout\n- [ ] Loading states are contextual and informative\n- [ ] Smooth transitions between loading and loaded states\n- [ ] Progressive loading for multi-step operations\n- [ ] Consistent loading experience across all pages\n- [ ] Mobile-optimized loading states\n- [ ] Accessibility-compliant (proper ARIA labels)\n\n### Benefits\n- **Improved Perceived Performance**: Users feel the app is faster\n- **Better User Experience**: Clear indication of what's happening\n- **Reduced Bounce Rate**: Users more likely to wait for content\n- **Professional Polish**: More polished, modern feel\n\n### Labels\n`enhancement`, `frontend`, `ux`, `good first issue`\n\n### Priority\nMedium-High - Significantly improves user experience",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/8",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9397526911,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9397526922,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
-            "description": ""
-          },
-          {
-            "id": 9435403338,
-            "name": "frontend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435403339,
-            "name": "ux",
-            "color": "ededed",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-10T05:22:47Z",
-        "updated_at": "2025-10-10T10:46:21Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
-      {
-        "id": 3501404730,
-        "number": 7,
-        "title": "Add ESLint and Prettier configuration for code quality",
-        "body": "## 🛠️ Code Quality Enhancement\n\n### Problem\nThe codebase currently lacks automated code formatting and linting, leading to:\n- Inconsistent code style across files\n- No enforcement of coding standards\n- Potential bugs that could be caught by linting\n- Poor developer experience during development\n\n### Proposed Solution\n\n#### ESLint Configuration\n- Install and configure ESLint for both client and server\n- Set up appropriate rules for:\n  - JavaScript/TypeScript best practices\n  - Astro-specific linting rules\n  - Node.js backend standards\n\n#### Prettier Configuration\n- Add Prettier for consistent code formatting\n- Configure for JavaScript, TypeScript, Astro, CSS, and JSON files\n- Set up format-on-save for better DX\n\n#### Pre-commit Hooks\n- Install husky for Git hooks\n- Add lint-staged for running checks on staged files\n- Ensure code quality before commits\n\n### Implementation Plan\n\n#### Client (Astro) Setup\n```bash\nnpm install --save-dev eslint prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-astro\n```\n\n#### Server (Node.js) Setup\n```bash\nnpm install --save-dev eslint prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-config-node\n```\n\n#### Configuration Files\n\n**`.eslintrc.js` (Client)**\n```javascript\nmodule.exports = {\n  extends: [\n    'eslint:recommended',\n    '@typescript-eslint/recommended',\n    'plugin:astro/recommended'\n  ],\n  parser: '@typescript-eslint/parser',\n  plugins: ['@typescript-eslint'],\n  rules: {\n    // Custom rules\n  }\n};\n```\n\n**`.prettierrc`**\n```json\n{\n  \"semi\": true,\n  \"trailingComma\": \"es5\",\n  \"singleQuote\": true,\n  \"printWidth\": 80,\n  \"tabWidth\": 2\n}\n```\n\n#### Package.json Scripts\n```json\n{\n  \"scripts\": {\n    \"lint\": \"eslint . --ext .js,.ts,.astro\",\n    \"lint:fix\": \"eslint . --ext .js,.ts,.astro --fix\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\"\n  }\n}\n```\n\n### Acceptance Criteria\n- [ ] ESLint configured for both client and server\n- [ ] Prettier configured with consistent formatting rules\n- [ ] Pre-commit hooks prevent poorly formatted/linted code\n- [ ] CI/CD pipeline runs linting checks\n- [ ] All existing code passes linting (or issues are fixed)\n- [ ] Documentation updated with development guidelines\n\n### Files to be Created/Modified\n- `.eslintrc.js` (both client and server)\n- `.prettierrc` (root)\n- `.prettierignore`\n- `package.json` (add scripts and dependencies)\n- `.github/workflows/ci.yml` (add linting to CI)\n- `README.md` (add development setup instructions)\n\n### Benefits\n- Consistent code style across the entire codebase\n- Catch potential bugs early in development\n- Improved code readability and maintainability\n- Better developer experience with auto-formatting\n- Easier code reviews with consistent formatting\n\n### Labels\n`good first issue`, `enhancement`, `developer-experience`, `code-quality`\n\n### Priority\nHigh - Foundation for code quality",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/7",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9397526911,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9397526922,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
-            "description": ""
-          },
-          {
-            "id": 9435401001,
-            "name": "developer-experience",
-            "color": "ededed",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-10T05:22:13Z",
-        "updated_at": "2025-10-10T05:32:18Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
       {
         "id": 3479221655,
         "number": 18,
@@ -619,321 +515,138 @@
     ],
     "intermediate": [
       {
-        "id": 3501424500,
-        "number": 13,
-        "title": "Implement CSV data export for projects, users, organizations, and institutes",
-        "body": "## 📄 Data Export & Analytics Feature\n\n### Problem\nCurrently, there's no way to export or analyze data outside the application:\n- No ability to export user data for external analysis\n- Cannot generate reports for projects, organizations, or institutes\n- No bulk data export for backup or migration purposes\n- Limited analytics capabilities within the application\n\n### Proposed Solution\n\n#### 1. CSV Export Infrastructure\n\n**Base Export Service**\n```javascript\n// server/services/exportService.js\nimport { Parser } from 'json2csv';\nimport { supabase } from '../supabase.js';\n\nclass ExportService {\n  async exportToCSV(data, fields, filename) {\n    try {\n      const parser = new Parser({ fields });\n      const csv = parser.parse(data);\n      \n      return {\n        data: csv,\n        filename: `${filename}_${new Date().toISOString().split('T')[0]}.csv`,\n        mimeType: 'text/csv'\n      };\n    } catch (error) {\n      throw new Error(`CSV export failed: ${error.message}`);\n    }\n  }\n  \n  async generateExportLog(type, filters, recordCount, userId) {\n    const { error } = await supabase\n      .from('export_logs')\n      .insert({\n        export_type: type,\n        filters: JSON.stringify(filters),\n        record_count: recordCount,\n        exported_by: userId,\n        exported_at: new Date().toISOString()\n      });\n    \n    if (error) throw error;\n  }\n}\n```\n\n#### 2. User Data Export\n\n**Individual User Export**\n```javascript\n// Export single user's complete data\nasync function exportUserData(userId, includePersonalData = false) {\n  const { data: user } = await supabase\n    .from('users')\n    .select('*')\n    .eq('id', userId)\n    .single();\n  \n  const { data: prs } = await supabase\n    .from('pull_requests')\n    .select('*')\n    .eq('user_id', userId)\n    .order('created_at', { ascending: false });\n  \n  const userData = {\n    username: user.username,\n    display_name: user.display_name,\n    github_id: user.github_id,\n    pr_count: user.pr_count,\n    ...(includePersonalData && {\n      full_name: user.full_name,\n      college: user.college,\n      year: user.year,\n      role: user.role,\n      instructor: user.instructor\n    }),\n    total_prs: prs.length,\n    merged_prs: prs.filter(pr => pr.merged_at).length,\n    open_prs: prs.filter(pr => pr.state === 'open').length,\n    first_pr_date: prs.length > 0 ? prs[prs.length - 1].created_at : null,\n    last_pr_date: prs.length > 0 ? prs[0].created_at : null\n  };\n  \n  return {\n    user: userData,\n    pullRequests: prs.map(pr => ({\n      title: pr.title,\n      repository: pr.repository,\n      state: pr.state,\n      created_at: pr.created_at,\n      merged_at: pr.merged_at,\n      url: pr.url,\n      additions: pr.additions || 0,\n      deletions: pr.deletions || 0,\n      files_changed: pr.files_changed || 0,\n      quality_score: pr.quality_score || 50\n    }))\n  };\n}\n```\n\n**Bulk User Export**\n```javascript\nasync function exportAllUsers(filters = {}) {\n  let query = supabase\n    .from('users')\n    .select(`\n      username,\n      display_name, \n      full_name,\n      college,\n      year,\n      role,\n      instructor,\n      pr_count,\n      last_updated,\n      created_at\n    `);\n  \n  // Apply filters\n  if (filters.college) query = query.eq('college', filters.college);\n  if (filters.role) query = query.eq('role', filters.role);\n  if (filters.year) query = query.eq('year', filters.year);\n  if (filters.instructor) query = query.eq('instructor', filters.instructor);\n  if (filters.minPRs) query = query.gte('pr_count', filters.minPRs);\n  \n  const { data: users } = await query.order('pr_count', { ascending: false });\n  \n  // Enhance with PR statistics\n  const enhancedUsers = await Promise.all(users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('state, merged_at, quality_score, complexity_score')\n      .eq('user_id', user.id);\n    \n    return {\n      ...user,\n      total_prs: prs.length,\n      merged_prs: prs.filter(pr => pr.merged_at).length,\n      open_prs: prs.filter(pr => pr.state === 'open').length,\n      average_quality_score: prs.length > 0 \n        ? Math.round(prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / prs.length)\n        : 0,\n      average_complexity: prs.length > 0\n        ? Math.round(prs.reduce((sum, pr) => sum + (pr.complexity_score || 0), 0) / prs.length)\n        : 0\n    };\n  }));\n  \n  return enhancedUsers;\n}\n```\n\n#### 3. Project/Repository Export\n\n**Repository Analytics Export**\n```javascript\nasync function exportRepositoryData(filters = {}) {\n  let query = supabase\n    .from('pull_requests')\n    .select('*');\n  \n  if (filters.repositories) {\n    query = query.in('repository', filters.repositories);\n  }\n  if (filters.dateFrom) {\n    query = query.gte('created_at', filters.dateFrom);\n  }\n  if (filters.dateTo) {\n    query = query.lte('created_at', filters.dateTo);\n  }\n  \n  const { data: prs } = await query;\n  \n  // Group by repository\n  const repoStats = prs.reduce((stats, pr) => {\n    const repo = pr.repository;\n    if (!stats[repo]) {\n      stats[repo] = {\n        repository: repo,\n        total_prs: 0,\n        merged_prs: 0,\n        open_prs: 0,\n        unique_contributors: new Set(),\n        total_additions: 0,\n        total_deletions: 0,\n        average_quality_score: 0,\n        first_pr_date: null,\n        last_pr_date: null\n      };\n    }\n    \n    stats[repo].total_prs++;\n    if (pr.merged_at) stats[repo].merged_prs++;\n    if (pr.state === 'open') stats[repo].open_prs++;\n    stats[repo].unique_contributors.add(pr.user_id);\n    stats[repo].total_additions += pr.additions || 0;\n    stats[repo].total_deletions += pr.deletions || 0;\n    \n    if (!stats[repo].first_pr_date || pr.created_at < stats[repo].first_pr_date) {\n      stats[repo].first_pr_date = pr.created_at;\n    }\n    if (!stats[repo].last_pr_date || pr.created_at > stats[repo].last_pr_date) {\n      stats[repo].last_pr_date = pr.created_at;\n    }\n    \n    return stats;\n  }, {});\n  \n  // Convert to array and calculate averages\n  return Object.values(repoStats).map(repo => ({\n    ...repo,\n    unique_contributors: repo.unique_contributors.size,\n    average_quality_score: repo.total_prs > 0 \n      ? Math.round(prs.filter(pr => pr.repository === repo.repository)\n          .reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / repo.total_prs)\n      : 0\n  }));\n}\n```\n\n#### 4. Organization/Institute Export\n\n**College/Institute Analytics**\n```javascript\nasync function exportInstituteData(filters = {}) {\n  let query = supabase\n    .from('users')\n    .select(`\n      college,\n      role,\n      year,\n      instructor,\n      pr_count,\n      username,\n      full_name\n    `);\n  \n  if (filters.colleges) {\n    query = query.in('college', filters.colleges);\n  }\n  \n  const { data: users } = await query;\n  \n  // Group by college\n  const collegeStats = users.reduce((stats, user) => {\n    const college = user.college || 'Unknown';\n    if (!stats[college]) {\n      stats[college] = {\n        college,\n        total_students: 0,\n        total_instructors: 0,\n        total_contributors: 0,\n        total_prs: 0,\n        active_contributors: 0,\n        top_contributors: [],\n        years_represented: new Set(),\n        instructors: new Set()\n      };\n    }\n    \n    if (user.role === 'Student') stats[college].total_students++;\n    if (user.role === 'Instructor') stats[college].total_instructors++;\n    \n    stats[college].total_contributors++;\n    stats[college].total_prs += user.pr_count || 0;\n    \n    if ((user.pr_count || 0) > 0) {\n      stats[college].active_contributors++;\n    }\n    \n    if (user.year) stats[college].years_represented.add(user.year);\n    if (user.instructor) stats[college].instructors.add(user.instructor);\n    \n    // Track top contributors\n    stats[college].top_contributors.push({\n      username: user.username,\n      full_name: user.full_name,\n      pr_count: user.pr_count || 0,\n      role: user.role\n    });\n    \n    return stats;\n  }, {});\n  \n  // Process and sort top contributors\n  return Object.values(collegeStats).map(college => ({\n    ...college,\n    years_represented: Array.from(college.years_represented).sort(),\n    instructors: Array.from(college.instructors).sort(),\n    top_contributors: college.top_contributors\n      .sort((a, b) => b.pr_count - a.pr_count)\n      .slice(0, 10), // Top 10 contributors\n    average_prs_per_contributor: college.total_contributors > 0 \n      ? Math.round(college.total_prs / college.total_contributors * 100) / 100\n      : 0,\n    participation_rate: college.total_contributors > 0\n      ? Math.round(college.active_contributors / college.total_contributors * 100)\n      : 0\n  }));\n}\n```\n\n#### 5. API Endpoints for Export\n\n**Export Endpoints**\n```javascript\n// Export users data\napp.get('/admin/export/users', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      college: req.query.college,\n      role: req.query.role,\n      year: req.query.year,\n      instructor: req.query.instructor,\n      minPRs: req.query.minPRs ? parseInt(req.query.minPRs) : undefined\n    };\n    \n    const users = await exportAllUsers(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      users, \n      [\n        'username', 'display_name', 'full_name', 'college', 'year', \n        'role', 'instructor', 'pr_count', 'total_prs', 'merged_prs', \n        'average_quality_score', 'last_updated'\n      ],\n      'users_export'\n    );\n    \n    await exportService.generateExportLog('users', filters, users.length, req.user?.id);\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n\n// Export repository data\napp.get('/admin/export/repositories', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      repositories: req.query.repositories?.split(','),\n      dateFrom: req.query.dateFrom,\n      dateTo: req.query.dateTo\n    };\n    \n    const repositories = await exportRepositoryData(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      repositories,\n      [\n        'repository', 'total_prs', 'merged_prs', 'open_prs', \n        'unique_contributors', 'total_additions', 'total_deletions',\n        'average_quality_score', 'first_pr_date', 'last_pr_date'\n      ],\n      'repositories_export'\n    );\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n\n// Export institute data\napp.get('/admin/export/institutes', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      colleges: req.query.colleges?.split(',')\n    };\n    \n    const institutes = await exportInstituteData(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      institutes,\n      [\n        'college', 'total_students', 'total_instructors', 'total_contributors',\n        'active_contributors', 'total_prs', 'average_prs_per_contributor',\n        'participation_rate'\n      ],\n      'institutes_export'\n    );\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n```\n\n#### 6. Frontend Export UI\n\n**Admin Export Dashboard**\n```astro\n<!-- Export controls in admin dashboard -->\n<div class=\"bg-gray-900 border border-green-600 rounded-lg p-6 mb-8\">\n  <h3 class=\"text-xl font-semibold text-green-400 font-mono mb-4\">Data Export</h3>\n  \n  <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4\">\n    <!-- Users Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Users Export</h4>\n      <form id=\"users-export-form\">\n        <select name=\"college\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\">\n          <option value=\"\">All Colleges</option>\n          <!-- Populated dynamically -->\n        </select>\n        <select name=\"role\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\">\n          <option value=\"\">All Roles</option>\n          <option value=\"Student\">Students</option>\n          <option value=\"Instructor\">Instructors</option>\n        </select>\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Users CSV\n        </button>\n      </form>\n    </div>\n    \n    <!-- Repositories Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Repositories Export</h4>\n      <form id=\"repos-export-form\">\n        <input type=\"date\" name=\"dateFrom\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\" placeholder=\"From Date\">\n        <input type=\"date\" name=\"dateTo\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\" placeholder=\"To Date\">\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Repositories CSV\n        </button>\n      </form>\n    </div>\n    \n    <!-- Institutes Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Institutes Export</h4>\n      <form id=\"institutes-export-form\">\n        <textarea name=\"colleges\" placeholder=\"College names (comma-separated)\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100 h-16\"></textarea>\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Institutes CSV\n        </button>\n      </form>\n    </div>\n  </div>\n</div>\n```\n\n#### 7. Database Schema for Export Logging\n\n```sql\n-- Create export logs table\nCREATE TABLE IF NOT EXISTS export_logs (\n  id SERIAL PRIMARY KEY,\n  export_type VARCHAR(50) NOT NULL,\n  filters JSONB,\n  record_count INTEGER,\n  exported_by INTEGER REFERENCES users(id),\n  exported_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  file_size INTEGER,\n  download_count INTEGER DEFAULT 0\n);\n\nCREATE INDEX idx_export_logs_type_date ON export_logs (export_type, exported_at DESC);\nCREATE INDEX idx_export_logs_user ON export_logs (exported_by, exported_at DESC);\n```\n\n### Implementation Plan\n\n#### Phase 1: Basic CSV Export\n- [ ] Install json2csv dependency\n- [ ] Create export service infrastructure\n- [ ] Implement user data export\n- [ ] Add basic admin export UI\n\n#### Phase 2: Advanced Exports\n- [ ] Implement repository analytics export\n- [ ] Add institute/organization export\n- [ ] Create export logging system\n- [ ] Add export history tracking\n\n#### Phase 3: Enhanced Features\n- [ ] Add export scheduling capabilities\n- [ ] Implement export templates\n- [ ] Add data filtering and customization\n- [ ] Create export API documentation\n\n### Dependencies\n```json\n{\n  \"json2csv\": \"^6.1.0\",\n  \"archiver\": \"^5.3.1\"\n}\n```\n\n### Acceptance Criteria\n- [ ] Admin can export user data with filtering options\n- [ ] Repository analytics can be exported as CSV\n- [ ] Institute/organization data export available\n- [ ] Export actions are logged and trackable\n- [ ] CSV files have proper formatting and headers\n- [ ] Large exports don't timeout or crash server\n- [ ] Export UI is intuitive and user-friendly\n\n### Benefits\n- **Data Portability**: Easy backup and migration of data\n- **External Analysis**: Enable advanced analytics in external tools\n- **Reporting**: Generate comprehensive reports for stakeholders\n- **Compliance**: Meet data export requirements for users\n- **Integration**: Enable integration with other systems\n\n### Labels\n`enhancement`, `admin`, `backend`, `data-export`\n\n### Priority\nMedium-High - Important for data management and analytics\n\n### Effort Estimate\n**Medium** (2-3 weeks for full implementation)",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/13",
+        "id": 3505383538,
+        "number": 108,
+        "title": "Add Plugin Integration Support (GitHub, Lint, Testing Tools)",
+        "body": "Allow users to access GitHub commits, lint results, or test runner outputs inside StackMate without switching tabs.\n\nTasks:\n\n- Add plugin system architecture.\n- Integrate GitHub REST API to fetch repo data.\n- Add ESLint integration for real-time lint issues.\n- Add a testing tool placeholder (like Jest / Mocha).\n- UI tabs to switch between plugins.",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/108",
         "state": "open",
         "labels": [
           {
-            "id": 9397526911,
+            "id": 8770719171,
             "name": "enhancement",
             "color": "a2eeef",
             "description": "New feature or request"
           },
           {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
             "description": ""
           },
           {
-            "id": 9435406473,
-            "name": "backend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435429404,
-            "name": "admin",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435429406,
-            "name": "data-export",
-            "color": "ededed",
-            "description": null
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
           }
         ],
-        "created_at": "2025-10-10T05:30:04Z",
-        "updated_at": "2025-10-10T05:31:03Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+        "created_at": "2025-10-11T07:50:51Z",
+        "updated_at": "2025-10-11T07:50:51Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
+          "login": "sakina1303",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+          "html_url": "https://github.com/sakina1303"
         }
       },
       {
-        "id": 3501421629,
-        "number": 12,
-        "title": "Add PR size, review metrics, and code quality scoring system",
-        "body": "## 📊 Advanced PR Analytics & Quality Metrics\n\n### Problem\nCurrently, we only track basic PR counts, but we're missing valuable insights about PR quality and contribution patterns:\n- No measurement of PR size (lines of code changed)\n- No tracking of review metrics (time to review, number of reviewers)\n- No code quality assessment\n- Cannot identify low-value contributions (trivial changes, README updates only)\n\n### Proposed Solution\n\n#### 1. PR Size & Complexity Metrics\n\n**GitHub API Integration for PR Details**\n```javascript\n// Enhanced PR data fetching\nasync function fetchPRDetails(owner, repo, prNumber) {\n  const headers = { \n    'Authorization': `token ${GITHUB_TOKEN}`,\n    'Accept': 'application/vnd.github.v3+json'\n  };\n  \n  // Get PR details with stats\n  const prResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}`,\n    { headers }\n  );\n  \n  // Get file changes\n  const filesResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/files`,\n    { headers }\n  );\n  \n  const pr = await prResponse.json();\n  const files = await filesResponse.json();\n  \n  return {\n    ...pr,\n    files: files,\n    metrics: calculatePRMetrics(pr, files)\n  };\n}\n\nfunction calculatePRMetrics(pr, files) {\n  const totalAdditions = files.reduce((sum, file) => sum + file.additions, 0);\n  const totalDeletions = files.reduce((sum, file) => sum + file.deletions, 0);\n  const filesChanged = files.length;\n  \n  // Calculate complexity score\n  const complexityScore = calculateComplexityScore(files);\n  \n  // Categorize PR size\n  const size = categorizePRSize(totalAdditions + totalDeletions);\n  \n  return {\n    additions: totalAdditions,\n    deletions: totalDeletions,\n    filesChanged,\n    linesChanged: totalAdditions + totalDeletions,\n    complexityScore,\n    size,\n    fileTypes: getFileTypes(files),\n    hasTests: checkForTests(files),\n    hasDocumentation: checkForDocumentation(files)\n  };\n}\n```\n\n**PR Size Categorization**\n```javascript\nfunction categorizePRSize(linesChanged) {\n  if (linesChanged <= 10) return 'XS';\n  if (linesChanged <= 50) return 'S';\n  if (linesChanged <= 200) return 'M';\n  if (linesChanged <= 500) return 'L';\n  return 'XL';\n}\n\nfunction calculateComplexityScore(files) {\n  let score = 0;\n  \n  files.forEach(file => {\n    // Base score from lines changed\n    score += (file.additions + file.deletions) * 0.1;\n    \n    // Bonus for complex file types\n    if (file.filename.match(/\\.(js|ts|py|java|cpp|c)$/)) {\n      score += 2;\n    }\n    \n    // Penalty for simple changes\n    if (file.filename.includes('README') || file.filename.includes('package.json')) {\n      score *= 0.5;\n    }\n    \n    // Bonus for test files\n    if (file.filename.includes('test') || file.filename.includes('spec')) {\n      score += 1;\n    }\n  });\n  \n  return Math.round(score);\n}\n```\n\n#### 2. Review Metrics Tracking\n\n**Review Data Collection**\n```javascript\nasync function fetchReviewMetrics(owner, repo, prNumber) {\n  const headers = { \n    'Authorization': `token ${GITHUB_TOKEN}`,\n    'Accept': 'application/vnd.github.v3+json'\n  };\n  \n  // Get reviews\n  const reviewsResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/reviews`,\n    { headers }\n  );\n  \n  // Get review comments\n  const commentsResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/comments`,\n    { headers }\n  );\n  \n  const reviews = await reviewsResponse.json();\n  const comments = await commentsResponse.json();\n  \n  return calculateReviewMetrics(reviews, comments);\n}\n\nfunction calculateReviewMetrics(reviews, comments) {\n  const firstReview = reviews.length > 0 ? reviews[0] : null;\n  const approvedReviews = reviews.filter(r => r.state === 'APPROVED');\n  const changesRequestedReviews = reviews.filter(r => r.state === 'CHANGES_REQUESTED');\n  \n  return {\n    reviewCount: reviews.length,\n    reviewerCount: new Set(reviews.map(r => r.user.login)).size,\n    commentCount: comments.length,\n    approvalCount: approvedReviews.length,\n    changesRequestedCount: changesRequestedReviews.length,\n    firstReviewTime: firstReview ? firstReview.submitted_at : null,\n    reviewCycle: calculateReviewCycle(reviews)\n  };\n}\n```\n\n#### 3. Code Quality Assessment\n\n**Quality Score Algorithm**\n```javascript\nfunction calculateQualityScore(prMetrics, reviewMetrics, files) {\n  let qualityScore = 50; // Base score\n  \n  // Size penalties/bonuses\n  switch (prMetrics.size) {\n    case 'XS': \n      qualityScore += files.some(f => f.filename.includes('README')) ? -10 : 5;\n      break;\n    case 'S': qualityScore += 5; break;\n    case 'M': qualityScore += 10; break;\n    case 'L': qualityScore += 5; break;\n    case 'XL': qualityScore -= 5; break;\n  }\n  \n  // Review quality bonuses\n  if (reviewMetrics.reviewerCount > 1) qualityScore += 10;\n  if (reviewMetrics.commentCount > 3) qualityScore += 5;\n  \n  // Code quality indicators\n  if (prMetrics.hasTests) qualityScore += 15;\n  if (prMetrics.hasDocumentation) qualityScore += 10;\n  \n  // File type bonuses\n  const codeFiles = prMetrics.fileTypes.filter(type => \n    ['js', 'ts', 'py', 'java', 'cpp', 'c', 'go', 'rust'].includes(type)\n  );\n  if (codeFiles.length > 0) qualityScore += 10;\n  \n  // Penalties for low-value changes\n  if (isLowValuePR(files)) qualityScore -= 20;\n  \n  return Math.max(0, Math.min(100, qualityScore));\n}\n\nfunction isLowValuePR(files) {\n  const lowValuePatterns = [\n    /README/i,\n    /\\.md$/,\n    /package\\.json$/,\n    /contributors?\\.txt$/i,\n    /authors?\\.txt$/i\n  ];\n  \n  const totalFiles = files.length;\n  const lowValueFiles = files.filter(file => \n    lowValuePatterns.some(pattern => pattern.test(file.filename))\n  ).length;\n  \n  // If more than 70% of files are low-value, consider it low-value\n  return (lowValueFiles / totalFiles) > 0.7;\n}\n```\n\n#### 4. Database Schema Updates\n\n**Enhanced Pull Requests Table**\n```sql\n-- Add new columns for PR metrics\nALTER TABLE pull_requests \nADD COLUMN IF NOT EXISTS additions INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS deletions INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS files_changed INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS complexity_score INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS quality_score INTEGER DEFAULT 50,\nADD COLUMN IF NOT EXISTS pr_size VARCHAR(2) DEFAULT 'S',\nADD COLUMN IF NOT EXISTS review_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS reviewer_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS comment_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS first_review_at TIMESTAMP WITH TIME ZONE,\nADD COLUMN IF NOT EXISTS time_to_review INTEGER, -- minutes\nADD COLUMN IF NOT EXISTS has_tests BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS has_documentation BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS file_types TEXT[], -- Array of file extensions\nADD COLUMN IF NOT EXISTS is_low_value BOOLEAN DEFAULT FALSE;\n\n-- Add indexes for new metrics\nCREATE INDEX CONCURRENTLY idx_prs_quality_score ON pull_requests (quality_score DESC);\nCREATE INDEX CONCURRENTLY idx_prs_complexity ON pull_requests (complexity_score DESC);\nCREATE INDEX CONCURRENTLY idx_prs_size ON pull_requests (pr_size, quality_score DESC);\n```\n\n#### 5. Enhanced Leaderboard with Quality Metrics\n\n**Quality-Weighted Scoring**\n```javascript\n// New leaderboard calculation\nasync function generateQualityLeaderboard() {\n  const { data: users } = await supabase\n    .from('users')\n    .select('*');\n  \n  const leaderboard = await Promise.all(users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('*')\n      .eq('user_id', user.id)\n      .not('merged_at', 'is', null);\n    \n    const metrics = calculateUserMetrics(prs);\n    \n    return {\n      ...user,\n      ...metrics\n    };\n  }));\n  \n  return leaderboard.sort((a, b) => b.qualityWeightedScore - a.qualityWeightedScore);\n}\n\nfunction calculateUserMetrics(prs) {\n  const totalPRs = prs.length;\n  const totalQualityScore = prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0);\n  const averageQualityScore = totalPRs > 0 ? totalQualityScore / totalPRs : 0;\n  \n  // Quality-weighted score: PR count * average quality\n  const qualityWeightedScore = totalPRs * (averageQualityScore / 100);\n  \n  // Size distribution\n  const sizeDistribution = prs.reduce((dist, pr) => {\n    dist[pr.pr_size || 'S'] = (dist[pr.pr_size || 'S'] || 0) + 1;\n    return dist;\n  }, {});\n  \n  // Quality categories\n  const highQualityPRs = prs.filter(pr => (pr.quality_score || 50) >= 80).length;\n  const lowQualityPRs = prs.filter(pr => (pr.quality_score || 50) < 40).length;\n  \n  return {\n    totalPRs,\n    averageQualityScore: Math.round(averageQualityScore),\n    qualityWeightedScore: Math.round(qualityWeightedScore * 100) / 100,\n    sizeDistribution,\n    highQualityPRs,\n    lowQualityPRs,\n    averageComplexity: Math.round(prs.reduce((sum, pr) => sum + (pr.complexity_score || 0), 0) / totalPRs),\n    hasTestsPercent: Math.round((prs.filter(pr => pr.has_tests).length / totalPRs) * 100)\n  };\n}\n```\n\n#### 6. Admin Dashboard Enhancements\n\n**Quality Analytics Dashboard**\n```javascript\n// New endpoint for quality analytics\napp.get('/admin/quality-stats', requireAdminAuth, async (req, res) => {\n  try {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('*')\n      .not('merged_at', 'is', null);\n    \n    const analytics = {\n      totalPRs: prs.length,\n      averageQualityScore: Math.round(prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / prs.length),\n      sizeDistribution: calculateSizeDistribution(prs),\n      qualityDistribution: calculateQualityDistribution(prs),\n      lowValuePRs: prs.filter(pr => pr.is_low_value).length,\n      topComplexityPRs: prs.sort((a, b) => b.complexity_score - a.complexity_score).slice(0, 10)\n    };\n    \n    res.json(analytics);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n```\n\n### Implementation Plan\n\n#### Phase 1: Data Collection\n- [ ] Enhance GitHub API integration to fetch PR details\n- [ ] Update database schema with new metrics columns\n- [ ] Implement PR metrics calculation functions\n- [ ] Update existing PRs with calculated metrics\n\n#### Phase 2: Quality Scoring\n- [ ] Implement quality score algorithm\n- [ ] Add low-value PR detection\n- [ ] Create quality-weighted leaderboard\n- [ ] Add quality metrics to admin dashboard\n\n#### Phase 3: Review Analytics\n- [ ] Implement review metrics tracking\n- [ ] Add time-to-review calculations\n- [ ] Track reviewer engagement metrics\n- [ ] Add review efficiency analytics\n\n#### Phase 4: Advanced Features\n- [ ] PR complexity visualization\n- [ ] Quality trend analysis over time\n- [ ] Automated low-quality PR flagging\n- [ ] Quality improvement suggestions\n\n### New API Endpoints\n```javascript\nGET /api/prs/:id/metrics          // Get detailed metrics for a PR\nGET /api/users/:id/quality-stats  // Get user's quality statistics\nGET /admin/quality-analytics      // Admin quality dashboard data\nPOST /admin/recalculate-metrics   // Recalculate all PR metrics\n```\n\n### Frontend Enhancements\n- Quality score badges on leaderboard\n- PR size indicators\n- Complexity visualizations\n- Quality trends charts\n- Filter leaderboard by quality thresholds\n\n### Acceptance Criteria\n- [ ] All PRs have calculated quality scores\n- [ ] Leaderboard can be sorted by quality-weighted score\n- [ ] Admin can identify low-value contributions\n- [ ] PR metrics are automatically calculated for new PRs\n- [ ] Quality trends are visible over time\n- [ ] Low-quality PRs are flagged for review\n\n### Benefits\n- **Better Contribution Quality**: Incentivize high-quality contributions\n- **Reduce Gaming**: Prevent spam PRs and low-value contributions\n- **Improved Recognition**: Recognize meaningful contributions appropriately\n- **Data-Driven Insights**: Understand contribution patterns and quality trends\n\n### Labels\n`enhancement`, `analytics`, `backend`, `frontend`, `github-api`\n\n### Priority\nHigh - Critical for preventing low-quality contributions\n\n### Effort Estimate\n**Large** (3-4 weeks for full implementation and testing)",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/12",
+        "id": 3505375962,
+        "number": 106,
+        "title": "Add Smart Dev Tips Panel Based on Errors and Code Patterns",
+        "body": "When common errors or patterns are detected (e.g., syntax error, missing semicolon, repeated save events), display tailored developer tips in a side panel.\n\n Tasks:\n\n- Hook into VS Code API for editor events (onSave, diagnostics).\n- Detect common issues or patterns. \n- Map issues to relevant tips. \n- Display tip popups or panel suggestions.",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/106",
         "state": "open",
         "labels": [
           {
-            "id": 9397526911,
+            "id": 8770719171,
             "name": "enhancement",
             "color": "a2eeef",
             "description": "New feature or request"
           },
           {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
             "description": ""
           },
           {
-            "id": 9435406473,
-            "name": "backend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435425109,
-            "name": "analytics",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435425111,
-            "name": "github-api",
-            "color": "ededed",
-            "description": null
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
           }
         ],
-        "created_at": "2025-10-10T05:28:47Z",
-        "updated_at": "2025-10-10T05:29:06Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+        "created_at": "2025-10-11T07:41:48Z",
+        "updated_at": "2025-10-11T07:41:48Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
+          "login": "sakina1303",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+          "html_url": "https://github.com/sakina1303"
         }
       },
       {
-        "id": 3501420801,
-        "number": 11,
-        "title": "Add \"In Review\" status tracking for Pull Requests",
-        "body": "## 🚀 Feature Request\n  \n  ### Problem\n  Currently, we only track PR states as `open`, `closed`, or `merged`. For large PRs that require significant review time, we need an \\\"in review\\\" status to:\n  - Avoid redundancy (multiple contributors working on the same issue)\n  - Better track PR lifecycle and review process\n  - Provide more accurate progress indicators\n  \n  ### Proposed Solution\n  \n  #### Database Changes\n  Add new fields to the `pull_requests` table:\n  ```sql\n  ALTER TABLE pull_requests \n  ADD COLUMN IF NOT EXISTS review_status VARCHAR(50) DEFAULT 'pending',\n  ADD COLUMN IF NOT EXISTS review_started_at TIMESTAMP WITH TIME ZONE,\n  ADD COLUMN IF NOT EXISTS reviewers TEXT[], -- Array of reviewer usernames\n  ADD COLUMN IF NOT EXISTS review_comments_count INTEGER DEFAULT 0;\n  ```\n  \n  #### Backend Implementation\n  1. **GitHub API Integration**\n     - Fetch PR review data using GitHub Reviews API\n     - Track when first review is requested/started\n     - Monitor review comments and approval status\n  \n  2. **New API Endpoints**\n     ```\n     GET /api/prs/:id/review-status\n     PUT /api/prs/:id/review-status\n     GET /api/prs/in-review\n     ```\n  \n  3. **Review Status States**\n     - `pending` - PR created, no reviews requested\n     - `in_review` - Reviews requested or review comments exist\n     - `approved` - All requested reviews approved\n     - `changes_requested` - Changes requested by reviewers\n     - `merged` - PR merged (final state)\n  \n  #### Frontend Implementation\n  1. **Visual Indicators**\n     - Color-coded status badges\n     - Progress indicators for review stages\n     - Reviewer avatars display\n  \n  2. **Enhanced Leaderboard**\n     - Filter by review status\n     - Show PRs currently in review\n     - Display average review time metrics\n  \n  3. **Admin Dashboard Updates**\n     - Review status overview\n     - PRs stuck in review (> 7 days)\n     - Review bottleneck analysis\n  \n  ### Technical Details\n  \n  #### GitHub API Integration\n  ```javascript\n  // Fetch review data for a PR\n  const reviews = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/reviews`, {\n    headers: { 'Authorization': `token ${GITHUB_TOKEN}` }\n  });\n  \n  // Fetch review comments\n  const reviewComments = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/comments`, {\n    headers: { 'Authorization': `token ${GITHUB_TOKEN}` }\n  });\n  ```\n  \n  #### Review Status Logic\n  ```javascript\n  function determineReviewStatus(pr, reviews, comments) {\n    if (pr.merged_at) return 'merged';\n    if (reviews.some(r => r.state === 'CHANGES_REQUESTED')) return 'changes_requested';\n    if (reviews.some(r => r.state === 'APPROVED')) return 'approved';\n    if (reviews.length > 0 || comments.length > 0) return 'in_review';\n    return 'pending';\n  }\n  ```\n  \n  ### Benefits\n  - **Reduces Duplicate Work**: Contributors can see which PRs are actively being reviewed\n  - **Improves Planning**: Better visibility into review bottlenecks\n  - **Enhanced Metrics**: Track review times and efficiency\n  - **Better UX**: Users understand PR status at a glance\n  \n  ### Implementation Phases\n  \n  #### Phase 1 - Basic Review Status\n  - [ ] Database schema updates\n  - [ ] Fetch review data from GitHub API\n  - [ ] Basic status display in admin dashboard\n  \n  #### Phase 2 - Enhanced Tracking\n  - [ ] Review timeline tracking\n  - [ ] Reviewer assignment display\n  - [ ] Review comments count\n  \n  #### Phase 3 - Analytics & Insights\n  - [ ] Review time analytics\n  - [ ] Bottleneck identification\n  - [ ] Review efficiency metrics\n  \n  ### Acceptance Criteria\n  - [ ] PRs display accurate review status\n  - [ ] Admin can see PRs grouped by review status\n  - [ ] Review status updates automatically via webhooks\n  - [ ] Historical review data is preserved\n  - [ ] Performance impact is minimal (< 100ms additional load time)\n  \n  ### Labels\n  `enhancement`, `backend`, `frontend`, `database`, `github-api`\n  \n  ### Priority\n  High - This addresses a core workflow issue for large teams\n  \n  ### Effort Estimate\n  **Medium** (1-2 weeks for full implementation across all phases)\n  ",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/11",
+        "id": 3505374272,
+        "number": 105,
+        "title": "Integrate AI to Summarize StackOverflow Search Results",
+        "body": "Instead of just opening StackOverflow in a browser, show summarized answers or key solution steps directly inside the StackMate webview using an AI API.\n\nTasks:\n\n- Add an input bar for StackOverflow query.\n- \n- Fetch top StackOverflow results (via API or scraping).\n- \n- Use an AI API (OpenAI / Gemini / Hugging Face) to summarize.\n- \n- Display summarized answers in a scrollable UI panel.\n- \n- Add a “Go to full answer” link.",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/105",
         "state": "open",
         "labels": [
           {
-            "id": 9397526911,
+            "id": 8770719171,
             "name": "enhancement",
             "color": "a2eeef",
             "description": "New feature or request"
           },
           {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
             "description": ""
           },
           {
-            "id": 9435403338,
-            "name": "frontend",
-            "color": "ededed",
-            "description": null
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
           },
           {
-            "id": 9435406473,
-            "name": "backend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435412898,
-            "name": "priority:high",
-            "color": "b60205",
+            "id": 9441814878,
+            "name": "ai",
+            "color": "940841",
             "description": ""
           }
         ],
-        "created_at": "2025-10-10T05:28:30Z",
-        "updated_at": "2025-10-10T05:28:30Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+        "created_at": "2025-10-11T07:40:19Z",
+        "updated_at": "2025-10-11T07:40:19Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
-      {
-        "id": 3501411896,
-        "number": 10,
-        "title": "Implement comprehensive error handling and structured logging",
-        "body": "## 🐛 System Reliability Enhancement\n\n### Problem\nThe current error handling and logging implementation has several gaps:\n- Inconsistent error handling across different endpoints\n- Basic console.log/console.error without structured logging\n- No error tracking or alerting system\n- Limited debugging information for production issues\n- No centralized error handling middleware\n\n### Current State Analysis\n\n#### Inconsistent Error Handling\n```javascript\n// Current inconsistent patterns\ntry {\n  const result = await someOperation();\n} catch (error) {\n  console.error('Error:', error); // Basic logging\n  res.status(500).json({ error: error.message }); // Exposes internal errors\n}\n\n// VS better pattern we need:\ntry {\n  const result = await someOperation();\n} catch (error) {\n  logger.error('Operation failed', {\n    operation: 'someOperation',\n    userId: req.user?.id,\n    error: error.message,\n    stack: error.stack\n  });\n  res.status(500).json({ error: 'Internal server error' });\n}\n```\n\n#### Missing Error Categories\n- Authentication errors\n- Validation errors  \n- External API errors (GitHub)\n- Database errors\n- Rate limiting errors\n\n### Proposed Solution\n\n#### 1. Structured Logging with Winston\n\n**Logger Configuration**\n```javascript\n// server/utils/logger.js\nimport winston from 'winston';\n\nconst logger = winston.createLogger({\n  level: process.env.LOG_LEVEL || 'info',\n  format: winston.format.combine(\n    winston.format.timestamp(),\n    winston.format.errors({ stack: true }),\n    winston.format.json()\n  ),\n  defaultMeta: {\n    service: 'gitgopr-api',\n    environment: process.env.NODE_ENV\n  },\n  transports: [\n    new winston.transports.File({ \n      filename: 'logs/error.log', \n      level: 'error' \n    }),\n    new winston.transports.File({ \n      filename: 'logs/combined.log' \n    }),\n    new winston.transports.Console({\n      format: winston.format.combine(\n        winston.format.colorize(),\n        winston.format.simple()\n      )\n    })\n  ]\n});\n```\n\n**Context-Aware Logging**\n```javascript\n// Add request context to all logs\napp.use((req, res, next) => {\n  req.logger = logger.child({\n    requestId: generateRequestId(),\n    userId: req.user?.id,\n    ip: req.ip,\n    userAgent: req.get('User-Agent')\n  });\n  next();\n});\n```\n\n#### 2. Centralized Error Handling Middleware\n\n**Error Handler Middleware**\n```javascript\n// server/middleware/errorHandler.js\nclass AppError extends Error {\n  constructor(message, statusCode, code = null) {\n    super(message);\n    this.statusCode = statusCode;\n    this.code = code;\n    this.isOperational = true;\n    Error.captureStackTrace(this, this.constructor);\n  }\n}\n\nconst errorHandler = (err, req, res, next) => {\n  let error = { ...err };\n  error.message = err.message;\n\n  // Log error with context\n  req.logger.error('Request failed', {\n    error: error.message,\n    stack: error.stack,\n    statusCode: error.statusCode,\n    url: req.originalUrl,\n    method: req.method,\n    body: req.body\n  });\n\n  // GitHub API errors\n  if (err.response?.status === 403) {\n    error = new AppError('GitHub API rate limit exceeded', 429, 'RATE_LIMIT');\n  }\n\n  // Database errors\n  if (err.code === 'PGRST116') {\n    error = new AppError('Resource not found', 404, 'NOT_FOUND');\n  }\n\n  // Validation errors\n  if (err.name === 'ValidationError') {\n    const message = Object.values(err.errors).map(val => val.message);\n    error = new AppError(message.join(', '), 400, 'VALIDATION_ERROR');\n  }\n\n  // Send error response\n  res.status(error.statusCode || 500).json({\n    success: false,\n    error: {\n      message: error.message || 'Internal server error',\n      code: error.code,\n      ...(process.env.NODE_ENV === 'development' && { stack: error.stack })\n    }\n  });\n};\n```\n\n#### 3. Specific Error Handlers\n\n**GitHub API Error Handler**\n```javascript\n// server/utils/githubErrorHandler.js\nexport async function handleGitHubAPICall(apiCall, context = {}) {\n  try {\n    return await apiCall();\n  } catch (error) {\n    const { response } = error;\n    \n    if (response?.status === 403) {\n      logger.warn('GitHub API rate limit hit', {\n        remainingRequests: response.headers['x-ratelimit-remaining'],\n        resetTime: response.headers['x-ratelimit-reset'],\n        ...context\n      });\n      throw new AppError('GitHub API rate limit exceeded. Please try again later.', 429);\n    }\n    \n    if (response?.status === 401) {\n      logger.error('GitHub API authentication failed', context);\n      throw new AppError('GitHub authentication failed', 401);\n    }\n    \n    logger.error('GitHub API call failed', {\n      status: response?.status,\n      statusText: response?.statusText,\n      ...context\n    });\n    \n    throw new AppError('External service error', 502);\n  }\n}\n```\n\n**Database Error Handler**\n```javascript\n// server/utils/dbErrorHandler.js\nexport function handleDatabaseError(error, operation) {\n  logger.error('Database operation failed', {\n    operation,\n    errorCode: error.code,\n    errorMessage: error.message,\n    details: error.details\n  });\n  \n  switch (error.code) {\n    case 'PGRST116':\n      throw new AppError('Resource not found', 404);\n    case 'PGRST301':\n      throw new AppError('Duplicate resource', 409);\n    case '23505':\n      throw new AppError('Resource already exists', 409);\n    default:\n      throw new AppError('Database operation failed', 500);\n  }\n}\n```\n\n#### 4. Request/Response Logging\n\n**HTTP Request Logger**\n```javascript\nimport morgan from 'morgan';\n\n// Custom token for response time\nmorgan.token('response-time-ms', (req, res) => {\n  const responseTime = Date.now() - req.startTime;\n  return `${responseTime}ms`;\n});\n\n// HTTP request logging\napp.use(morgan('combined', {\n  stream: {\n    write: (message) => logger.info(message.trim())\n  }\n}));\n```\n\n#### 5. Performance Monitoring\n\n**Request Timing Middleware**\n```javascript\napp.use((req, res, next) => {\n  req.startTime = Date.now();\n  \n  // Log slow requests\n  res.on('finish', () => {\n    const duration = Date.now() - req.startTime;\n    if (duration > 2000) { // > 2 seconds\n      req.logger.warn('Slow request detected', {\n        duration: `${duration}ms`,\n        url: req.originalUrl,\n        method: req.method\n      });\n    }\n  });\n  \n  next();\n});\n```\n\n#### 6. Health Check Monitoring\n\n**Health Check Endpoint**\n```javascript\napp.get('/health', async (req, res) => {\n  const healthCheck = {\n    uptime: process.uptime(),\n    timestamp: new Date().toISOString(),\n    status: 'OK',\n    services: {}\n  };\n  \n  try {\n    // Check database connection\n    const { error: dbError } = await supabase\n      .from('users')\n      .select('count')\n      .limit(1);\n    \n    healthCheck.services.database = dbError ? 'ERROR' : 'OK';\n    \n    // Check GitHub API\n    try {\n      await fetch('https://api.github.com/rate_limit', {\n        headers: { 'Authorization': `token ${process.env.GITHUB_TOKEN}` }\n      });\n      healthCheck.services.github = 'OK';\n    } catch {\n      healthCheck.services.github = 'ERROR';\n    }\n    \n    const hasErrors = Object.values(healthCheck.services).includes('ERROR');\n    \n    res.status(hasErrors ? 503 : 200).json(healthCheck);\n  } catch (error) {\n    healthCheck.status = 'ERROR';\n    res.status(503).json(healthCheck);\n  }\n});\n```\n\n### Implementation Plan\n\n#### Phase 1: Basic Error Handling\n- [ ] Install and configure Winston logger\n- [ ] Add centralized error handling middleware\n- [ ] Create custom error classes\n- [ ] Update existing endpoints to use new error handling\n\n#### Phase 2: Structured Logging\n- [ ] Add request context to logs\n- [ ] Implement performance monitoring\n- [ ] Add HTTP request logging with Morgan\n- [ ] Create log rotation and cleanup\n\n#### Phase 3: Service-Specific Error Handling\n- [ ] GitHub API error handling\n- [ ] Database error handling\n- [ ] Authentication error handling\n- [ ] Validation error handling\n\n#### Phase 4: Monitoring & Alerting\n- [ ] Health check endpoints\n- [ ] Error rate monitoring\n- [ ] Performance metrics collection\n- [ ] Integration with external monitoring (optional)\n\n### Files to Create/Modify\n\n**New Files:**\n- `server/utils/logger.js`\n- `server/middleware/errorHandler.js`\n- `server/utils/githubErrorHandler.js`\n- `server/utils/dbErrorHandler.js`\n- `server/utils/AppError.js`\n\n**Modified Files:**\n- `server/index.js` - Add middleware\n- `server/prService.js` - Update error handling\n- `server/supabase.js` - Add error handling\n- All route handlers - Update to use new error handling\n\n### Configuration\n\n#### Environment Variables\n```bash\n# Logging configuration\nLOG_LEVEL=info\nLOG_FILE_MAX_SIZE=10m\nLOG_FILE_MAX_FILES=5\n\n# Error tracking (optional)\nSENTRY_DSN=your_sentry_dsn_here\n```\n\n#### Log Rotation\n```javascript\n// Rotate logs daily, keep 14 days\nnew winston.transports.DailyRotateFile({\n  filename: 'logs/application-%DATE%.log',\n  datePattern: 'YYYY-MM-DD',\n  maxSize: '20m',\n  maxFiles: '14d'\n});\n```\n\n### Acceptance Criteria\n- [ ] All errors are logged with appropriate context\n- [ ] Consistent error response format across all endpoints\n- [ ] No sensitive information exposed in error messages\n- [ ] Slow requests are automatically logged\n- [ ] Health check endpoint provides service status\n- [ ] Error rates can be monitored\n- [ ] Development vs production error detail levels\n- [ ] Log files are properly rotated and managed\n\n### Monitoring Dashboard (Future Enhancement)\n```javascript\n// Error metrics collection\nconst errorMetrics = {\n  totalErrors: 0,\n  errorsByType: {},\n  errorsByEndpoint: {},\n  slowRequests: 0,\n  averageResponseTime: 0\n};\n```\n\n### Benefits\n- **Better Debugging**: Detailed logs help identify issues quickly\n- **Improved Reliability**: Graceful error handling prevents crashes\n- **Better Monitoring**: Track application health and performance\n- **Enhanced Security**: No sensitive data in error responses\n- **Operational Insights**: Understand application behavior in production\n\n### Labels\n`enhancement`, `backend`, `monitoring`, `reliability`\n\n### Priority\nHigh - Essential for production stability\n\n### Effort Estimate\n**Medium** (1-2 weeks for full implementation and testing)",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/10",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9397526911,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
-            "description": ""
-          },
-          {
-            "id": 9435406473,
-            "name": "backend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435410997,
-            "name": "monitoring",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435410998,
-            "name": "reliability",
-            "color": "ededed",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-10T05:24:49Z",
-        "updated_at": "2025-10-10T05:29:06Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
-      {
-        "id": 3501408504,
-        "number": 9,
-        "title": "Database optimization: indexes, caching, and query performance",
-        "body": "## ⚡ Performance Enhancement\n\n### Problem\nThe current database implementation has several optimization opportunities:\n- Basic indexes with potential for better query performance\n- No caching strategy for frequently accessed data\n- N+1 query problems in leaderboard generation\n- Missing query optimization for large datasets\n\n### Current Performance Issues\n\n#### Leaderboard Query Problem\n```javascript\n// Current inefficient implementation\nconst leaderboard = await Promise.all(\n  users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('merged_at')\n      .eq('user_id', user.id)\n      .not('merged_at', 'is', null);\n    // This creates N+1 queries!\n  })\n);\n```\n\n#### Missing Indexes\nCurrent schema has basic indexes, but we need:\n- Composite indexes for common query patterns\n- Partial indexes for filtered queries\n- Covering indexes to avoid table lookups\n\n### Proposed Solutions\n\n#### 1. Database Index Optimization\n\n**Add Composite Indexes**\n```sql\n-- Optimize leaderboard queries\nCREATE INDEX CONCURRENTLY idx_prs_user_merged \nON pull_requests (user_id, merged_at) \nWHERE merged_at IS NOT NULL;\n\n-- Optimize date range queries\nCREATE INDEX CONCURRENTLY idx_prs_created_state \nON pull_requests (created_at, state, user_id);\n\n-- Optimize admin dashboard queries\nCREATE INDEX CONCURRENTLY idx_users_updated_count \nON users (last_updated DESC, pr_count DESC);\n\n-- Repository-based filtering\nCREATE INDEX CONCURRENTLY idx_prs_repository_state \nON pull_requests (repository, state, created_at);\n```\n\n**Partial Indexes for Better Performance**\n```sql\n-- Index only merged PRs (most common query)\nCREATE INDEX CONCURRENTLY idx_prs_merged_only \nON pull_requests (user_id, created_at) \nWHERE merged_at IS NOT NULL;\n\n-- Index only active users\nCREATE INDEX CONCURRENTLY idx_users_active \nON users (pr_count DESC, last_updated DESC) \nWHERE pr_count > 0;\n```\n\n#### 2. Query Optimization\n\n**Optimized Leaderboard Query**\n```sql\n-- Single query instead of N+1\nWITH user_stats AS (\n  SELECT \n    u.id,\n    u.username,\n    u.display_name,\n    u.avatar_url,\n    u.pr_count,\n    COUNT(CASE WHEN p.merged_at IS NOT NULL THEN 1 END) as merged_count,\n    COUNT(p.id) as total_prs\n  FROM users u\n  LEFT JOIN pull_requests p ON u.id = p.user_id\n  GROUP BY u.id, u.username, u.display_name, u.avatar_url, u.pr_count\n)\nSELECT * FROM user_stats \nORDER BY merged_count DESC, total_prs DESC;\n```\n\n**Repository Filtering Query**\n```sql\n-- Optimized repository exclusion\nSELECT u.*, \n       COUNT(CASE WHEN p.merged_at IS NOT NULL \n                  AND NOT p.repository = ANY($1) THEN 1 END) as valid_merged_prs\nFROM users u\nLEFT JOIN pull_requests p ON u.id = p.user_id\nWHERE NOT p.repository = ANY($1::text[]) -- Excluded repositories\nGROUP BY u.id\nORDER BY valid_merged_prs DESC;\n```\n\n#### 3. Caching Strategy\n\n**Redis Implementation**\n```javascript\nimport Redis from 'ioredis';\n\nconst redis = new Redis(process.env.REDIS_URL);\n\n// Cache leaderboard for 5 minutes\nasync function getCachedLeaderboard() {\n  const cached = await redis.get('leaderboard:full');\n  if (cached) return JSON.parse(cached);\n  \n  const leaderboard = await generateLeaderboard();\n  await redis.setex('leaderboard:full', 300, JSON.stringify(leaderboard));\n  return leaderboard;\n}\n\n// Cache user PR data\nasync function getCachedUserPRs(userId) {\n  const cacheKey = `user:${userId}:prs`;\n  const cached = await redis.get(cacheKey);\n  if (cached) return JSON.parse(cached);\n  \n  const prs = await fetchUserPRs(userId);\n  await redis.setex(cacheKey, 1800, JSON.stringify(prs)); // 30 min cache\n  return prs;\n}\n```\n\n**Cache Invalidation Strategy**\n```javascript\n// Invalidate relevant caches when data changes\nasync function invalidateUserCache(userId) {\n  const patterns = [\n    `user:${userId}:*`,\n    'leaderboard:*',\n    'stats:*'\n  ];\n  \n  for (const pattern of patterns) {\n    const keys = await redis.keys(pattern);\n    if (keys.length > 0) {\n      await redis.del(...keys);\n    }\n  }\n}\n```\n\n#### 4. Database Connection Optimization\n\n**Connection Pooling**\n```javascript\n// Optimize Supabase connection\nexport const supabase = createClient(supabaseUrl, supabaseServiceKey, {\n  db: {\n    schema: 'public'\n  },\n  global: {\n    fetch: fetch\n  },\n  realtime: {\n    params: {\n      eventsPerSecond: 10\n    }\n  }\n});\n```\n\n#### 5. Query Monitoring & Analytics\n\n**Slow Query Logging**\n```sql\n-- Enable slow query logging in Supabase\nALTER SYSTEM SET log_min_duration_statement = '1000ms';\nALTER SYSTEM SET log_statement = 'all';\nSELECT pg_reload_conf();\n```\n\n**Query Performance Monitoring**\n```javascript\n// Add query timing middleware\nfunction logQueryPerformance(query, startTime) {\n  const duration = Date.now() - startTime;\n  if (duration > 1000) { // Log slow queries\n    console.warn(`Slow query detected: ${duration}ms - ${query}`);\n  }\n}\n```\n\n### Implementation Plan\n\n#### Phase 1: Index Optimization\n- [ ] Add composite indexes for common queries\n- [ ] Create partial indexes for filtered data\n- [ ] Analyze query execution plans\n- [ ] Measure performance improvements\n\n#### Phase 2: Query Refactoring\n- [ ] Eliminate N+1 queries in leaderboard\n- [ ] Optimize admin dashboard queries\n- [ ] Add database query monitoring\n- [ ] Implement query result pagination\n\n#### Phase 3: Caching Layer\n- [ ] Set up Redis for caching\n- [ ] Implement cache-aside pattern\n- [ ] Add cache invalidation logic\n- [ ] Monitor cache hit rates\n\n#### Phase 4: Advanced Optimization\n- [ ] Implement read replicas if needed\n- [ ] Add database query optimization\n- [ ] Performance testing and benchmarking\n- [ ] Set up monitoring and alerting\n\n### Performance Targets\n- **Leaderboard Loading**: < 500ms (currently ~2-3s)\n- **Admin Dashboard**: < 800ms for full data load\n- **User PR Refresh**: < 2s per user\n- **Cache Hit Rate**: > 80% for frequently accessed data\n\n### Files to Modify\n- `server/supabase.js` - Connection optimization\n- `server/index.js` - Add caching middleware\n- `server/prService.js` - Optimize queries\n- New: `server/cache.js` - Redis caching layer\n- New: `server/database/migrations/` - Index creation scripts\n\n### Monitoring & Metrics\n```javascript\n// Performance monitoring\nconst performanceMetrics = {\n  queryTimes: [],\n  cacheHitRate: 0,\n  slowQueries: [],\n  dbConnections: 0\n};\n\n// Regular performance reports\nsetInterval(() => {\n  console.log('Performance Report:', {\n    avgQueryTime: performanceMetrics.queryTimes.reduce((a,b) => a+b, 0) / performanceMetrics.queryTimes.length,\n    cacheHitRate: performanceMetrics.cacheHitRate,\n    slowQueryCount: performanceMetrics.slowQueries.length\n  });\n}, 60000);\n```\n\n### Acceptance Criteria\n- [ ] Leaderboard loads in < 500ms\n- [ ] Database queries are optimized (no N+1 problems)\n- [ ] Caching reduces database load by > 60%\n- [ ] Slow query monitoring in place\n- [ ] Performance metrics dashboard\n- [ ] No performance regression on existing features\n\n### Benefits\n- **Faster Loading Times**: Significantly improved user experience\n- **Reduced Server Load**: More efficient resource utilization\n- **Better Scalability**: Handle more users without performance degradation\n- **Cost Optimization**: Reduced database query costs\n\n### Labels\n`enhancement`, `performance`, `backend`, `database`\n\n### Priority\nHigh - Critical for scalability and user experience\n\n### Effort Estimate\n**Large** (2-3 weeks for full implementation and testing)",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/9",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9397526911,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
-            "description": ""
-          },
-          {
-            "id": 9435406471,
-            "name": "performance",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435406473,
-            "name": "backend",
-            "color": "ededed",
-            "description": null
-          },
-          {
-            "id": 9435406475,
-            "name": "database",
-            "color": "ededed",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-10T05:23:35Z",
-        "updated_at": "2025-10-10T05:24:27Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
-      {
-        "id": 3501380250,
-        "number": 6,
-        "title": "Add a feature to flag projects to be excluded from PR counts",
-        "body": null,
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/6",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9397526911,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9427285734,
-            "name": "hacktoberfest",
-            "color": "30A104",
-            "description": ""
-          },
-          {
-            "id": 9435412898,
-            "name": "priority:high",
-            "color": "b60205",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-10T05:08:30Z",
-        "updated_at": "2025-10-10T08:46:58Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krushndayshmookh",
-          "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-          "html_url": "https://github.com/krushndayshmookh"
+          "login": "sakina1303",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+          "html_url": "https://github.com/sakina1303"
         }
       },
       {
@@ -1590,6 +1303,49 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3505382051,
+        "number": 107,
+        "title": "AI Auto-Generate Notes from Code & StackOverflow Queries",
+        "body": "Whenever a code snippet is copied or a StackOverflow answer is opened, automatically generate and save a short note summarizing the key idea.\n\nTasks:\n\n- Listen for “copy” or “query” events.\n- Send text to AI summarizer.\n- Auto-create note in localStorage.\n- Mark AI-generated notes with a different style.",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/107",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
+            "description": ""
+          },
+          {
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
+          },
+          {
+            "id": 9441814878,
+            "name": "ai",
+            "color": "940841",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-11T07:48:41Z",
+        "updated_at": "2025-10-11T07:49:19Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
+        "repository": {
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "sakina1303",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+          "html_url": "https://github.com/sakina1303"
+        }
+      },
+      {
         "id": 3501326079,
         "number": 15,
         "title": "Add a feature to flag projects to be excluded from PR counts",
@@ -1611,30 +1367,6 @@
           "login": "krushndayshmookh",
           "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
           "html_url": "https://github.com/krushndayshmookh"
-        }
-      },
-      {
-        "id": 3498165621,
-        "number": 4,
-        "title": "Fix registration and authentication bugs",
-        "body": "## Description\nMultiple critical bugs affecting user registration and authentication flow:\n\n### Issues\n1. **@undefined username display** - Username shows as `@undefined` in navbar and profile pages\n2. **Missing profile pictures** - Avatar images not loading correctly\n\n### Impact\n- Poor user experience with broken UI elements\n- Users unable to complete registration flow properly\n- Confusion about profile completion status\n\n### Root Causes\n- Inconsistent user data field names from different auth sources (GitHub OAuth, Passport, Database)\n- Missing fallback logic for avatar URLs\n- Inconsistent profile validation logic between frontend and backend\n\n### Proposed Solution\n- Add robust fallback logic for username extraction\n- Support multiple avatar URL field names\n- Implement consistent profile completion validation\n- Separate validation for students (require year) vs instructors (year optional)\n",
-        "html_url": "https://github.com/nst-sdc/git-go-pr/issues/4",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-09T08:32:13Z",
-        "updated_at": "2025-10-10T18:37:00Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-        "repository": {
-          "name": "git-go-pr",
-          "full_name": "nst-sdc/git-go-pr",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "GreenHacker420",
-          "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
-          "html_url": "https://github.com/GreenHacker420"
         }
       },
       {
@@ -1795,10 +1527,22 @@
             "name": "help wanted",
             "color": "008672",
             "description": "Extra attention is needed"
+          },
+          {
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
+            "description": ""
+          },
+          {
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
           }
         ],
         "created_at": "2025-09-30T06:32:51Z",
-        "updated_at": "2025-09-30T06:33:02Z",
+        "updated_at": "2025-10-11T07:34:32Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -2386,10 +2130,22 @@
             "name": "backend",
             "color": "3c0c09",
             "description": ""
+          },
+          {
+            "id": 9441792541,
+            "name": "hactoberfest",
+            "color": "5d7bcb",
+            "description": ""
+          },
+          {
+            "id": 9441793172,
+            "name": "hactoberfest2025",
+            "color": "6964e0",
+            "description": ""
           }
         ],
         "created_at": "2025-06-23T09:12:33Z",
-        "updated_at": "2025-06-27T11:07:05Z",
+        "updated_at": "2025-10-11T07:34:53Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -3418,425 +3174,181 @@
   ],
   "issues": [
     {
-      "id": 3501424500,
-      "number": 13,
-      "title": "Implement CSV data export for projects, users, organizations, and institutes",
-      "body": "## 📄 Data Export & Analytics Feature\n\n### Problem\nCurrently, there's no way to export or analyze data outside the application:\n- No ability to export user data for external analysis\n- Cannot generate reports for projects, organizations, or institutes\n- No bulk data export for backup or migration purposes\n- Limited analytics capabilities within the application\n\n### Proposed Solution\n\n#### 1. CSV Export Infrastructure\n\n**Base Export Service**\n```javascript\n// server/services/exportService.js\nimport { Parser } from 'json2csv';\nimport { supabase } from '../supabase.js';\n\nclass ExportService {\n  async exportToCSV(data, fields, filename) {\n    try {\n      const parser = new Parser({ fields });\n      const csv = parser.parse(data);\n      \n      return {\n        data: csv,\n        filename: `${filename}_${new Date().toISOString().split('T')[0]}.csv`,\n        mimeType: 'text/csv'\n      };\n    } catch (error) {\n      throw new Error(`CSV export failed: ${error.message}`);\n    }\n  }\n  \n  async generateExportLog(type, filters, recordCount, userId) {\n    const { error } = await supabase\n      .from('export_logs')\n      .insert({\n        export_type: type,\n        filters: JSON.stringify(filters),\n        record_count: recordCount,\n        exported_by: userId,\n        exported_at: new Date().toISOString()\n      });\n    \n    if (error) throw error;\n  }\n}\n```\n\n#### 2. User Data Export\n\n**Individual User Export**\n```javascript\n// Export single user's complete data\nasync function exportUserData(userId, includePersonalData = false) {\n  const { data: user } = await supabase\n    .from('users')\n    .select('*')\n    .eq('id', userId)\n    .single();\n  \n  const { data: prs } = await supabase\n    .from('pull_requests')\n    .select('*')\n    .eq('user_id', userId)\n    .order('created_at', { ascending: false });\n  \n  const userData = {\n    username: user.username,\n    display_name: user.display_name,\n    github_id: user.github_id,\n    pr_count: user.pr_count,\n    ...(includePersonalData && {\n      full_name: user.full_name,\n      college: user.college,\n      year: user.year,\n      role: user.role,\n      instructor: user.instructor\n    }),\n    total_prs: prs.length,\n    merged_prs: prs.filter(pr => pr.merged_at).length,\n    open_prs: prs.filter(pr => pr.state === 'open').length,\n    first_pr_date: prs.length > 0 ? prs[prs.length - 1].created_at : null,\n    last_pr_date: prs.length > 0 ? prs[0].created_at : null\n  };\n  \n  return {\n    user: userData,\n    pullRequests: prs.map(pr => ({\n      title: pr.title,\n      repository: pr.repository,\n      state: pr.state,\n      created_at: pr.created_at,\n      merged_at: pr.merged_at,\n      url: pr.url,\n      additions: pr.additions || 0,\n      deletions: pr.deletions || 0,\n      files_changed: pr.files_changed || 0,\n      quality_score: pr.quality_score || 50\n    }))\n  };\n}\n```\n\n**Bulk User Export**\n```javascript\nasync function exportAllUsers(filters = {}) {\n  let query = supabase\n    .from('users')\n    .select(`\n      username,\n      display_name, \n      full_name,\n      college,\n      year,\n      role,\n      instructor,\n      pr_count,\n      last_updated,\n      created_at\n    `);\n  \n  // Apply filters\n  if (filters.college) query = query.eq('college', filters.college);\n  if (filters.role) query = query.eq('role', filters.role);\n  if (filters.year) query = query.eq('year', filters.year);\n  if (filters.instructor) query = query.eq('instructor', filters.instructor);\n  if (filters.minPRs) query = query.gte('pr_count', filters.minPRs);\n  \n  const { data: users } = await query.order('pr_count', { ascending: false });\n  \n  // Enhance with PR statistics\n  const enhancedUsers = await Promise.all(users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('state, merged_at, quality_score, complexity_score')\n      .eq('user_id', user.id);\n    \n    return {\n      ...user,\n      total_prs: prs.length,\n      merged_prs: prs.filter(pr => pr.merged_at).length,\n      open_prs: prs.filter(pr => pr.state === 'open').length,\n      average_quality_score: prs.length > 0 \n        ? Math.round(prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / prs.length)\n        : 0,\n      average_complexity: prs.length > 0\n        ? Math.round(prs.reduce((sum, pr) => sum + (pr.complexity_score || 0), 0) / prs.length)\n        : 0\n    };\n  }));\n  \n  return enhancedUsers;\n}\n```\n\n#### 3. Project/Repository Export\n\n**Repository Analytics Export**\n```javascript\nasync function exportRepositoryData(filters = {}) {\n  let query = supabase\n    .from('pull_requests')\n    .select('*');\n  \n  if (filters.repositories) {\n    query = query.in('repository', filters.repositories);\n  }\n  if (filters.dateFrom) {\n    query = query.gte('created_at', filters.dateFrom);\n  }\n  if (filters.dateTo) {\n    query = query.lte('created_at', filters.dateTo);\n  }\n  \n  const { data: prs } = await query;\n  \n  // Group by repository\n  const repoStats = prs.reduce((stats, pr) => {\n    const repo = pr.repository;\n    if (!stats[repo]) {\n      stats[repo] = {\n        repository: repo,\n        total_prs: 0,\n        merged_prs: 0,\n        open_prs: 0,\n        unique_contributors: new Set(),\n        total_additions: 0,\n        total_deletions: 0,\n        average_quality_score: 0,\n        first_pr_date: null,\n        last_pr_date: null\n      };\n    }\n    \n    stats[repo].total_prs++;\n    if (pr.merged_at) stats[repo].merged_prs++;\n    if (pr.state === 'open') stats[repo].open_prs++;\n    stats[repo].unique_contributors.add(pr.user_id);\n    stats[repo].total_additions += pr.additions || 0;\n    stats[repo].total_deletions += pr.deletions || 0;\n    \n    if (!stats[repo].first_pr_date || pr.created_at < stats[repo].first_pr_date) {\n      stats[repo].first_pr_date = pr.created_at;\n    }\n    if (!stats[repo].last_pr_date || pr.created_at > stats[repo].last_pr_date) {\n      stats[repo].last_pr_date = pr.created_at;\n    }\n    \n    return stats;\n  }, {});\n  \n  // Convert to array and calculate averages\n  return Object.values(repoStats).map(repo => ({\n    ...repo,\n    unique_contributors: repo.unique_contributors.size,\n    average_quality_score: repo.total_prs > 0 \n      ? Math.round(prs.filter(pr => pr.repository === repo.repository)\n          .reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / repo.total_prs)\n      : 0\n  }));\n}\n```\n\n#### 4. Organization/Institute Export\n\n**College/Institute Analytics**\n```javascript\nasync function exportInstituteData(filters = {}) {\n  let query = supabase\n    .from('users')\n    .select(`\n      college,\n      role,\n      year,\n      instructor,\n      pr_count,\n      username,\n      full_name\n    `);\n  \n  if (filters.colleges) {\n    query = query.in('college', filters.colleges);\n  }\n  \n  const { data: users } = await query;\n  \n  // Group by college\n  const collegeStats = users.reduce((stats, user) => {\n    const college = user.college || 'Unknown';\n    if (!stats[college]) {\n      stats[college] = {\n        college,\n        total_students: 0,\n        total_instructors: 0,\n        total_contributors: 0,\n        total_prs: 0,\n        active_contributors: 0,\n        top_contributors: [],\n        years_represented: new Set(),\n        instructors: new Set()\n      };\n    }\n    \n    if (user.role === 'Student') stats[college].total_students++;\n    if (user.role === 'Instructor') stats[college].total_instructors++;\n    \n    stats[college].total_contributors++;\n    stats[college].total_prs += user.pr_count || 0;\n    \n    if ((user.pr_count || 0) > 0) {\n      stats[college].active_contributors++;\n    }\n    \n    if (user.year) stats[college].years_represented.add(user.year);\n    if (user.instructor) stats[college].instructors.add(user.instructor);\n    \n    // Track top contributors\n    stats[college].top_contributors.push({\n      username: user.username,\n      full_name: user.full_name,\n      pr_count: user.pr_count || 0,\n      role: user.role\n    });\n    \n    return stats;\n  }, {});\n  \n  // Process and sort top contributors\n  return Object.values(collegeStats).map(college => ({\n    ...college,\n    years_represented: Array.from(college.years_represented).sort(),\n    instructors: Array.from(college.instructors).sort(),\n    top_contributors: college.top_contributors\n      .sort((a, b) => b.pr_count - a.pr_count)\n      .slice(0, 10), // Top 10 contributors\n    average_prs_per_contributor: college.total_contributors > 0 \n      ? Math.round(college.total_prs / college.total_contributors * 100) / 100\n      : 0,\n    participation_rate: college.total_contributors > 0\n      ? Math.round(college.active_contributors / college.total_contributors * 100)\n      : 0\n  }));\n}\n```\n\n#### 5. API Endpoints for Export\n\n**Export Endpoints**\n```javascript\n// Export users data\napp.get('/admin/export/users', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      college: req.query.college,\n      role: req.query.role,\n      year: req.query.year,\n      instructor: req.query.instructor,\n      minPRs: req.query.minPRs ? parseInt(req.query.minPRs) : undefined\n    };\n    \n    const users = await exportAllUsers(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      users, \n      [\n        'username', 'display_name', 'full_name', 'college', 'year', \n        'role', 'instructor', 'pr_count', 'total_prs', 'merged_prs', \n        'average_quality_score', 'last_updated'\n      ],\n      'users_export'\n    );\n    \n    await exportService.generateExportLog('users', filters, users.length, req.user?.id);\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n\n// Export repository data\napp.get('/admin/export/repositories', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      repositories: req.query.repositories?.split(','),\n      dateFrom: req.query.dateFrom,\n      dateTo: req.query.dateTo\n    };\n    \n    const repositories = await exportRepositoryData(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      repositories,\n      [\n        'repository', 'total_prs', 'merged_prs', 'open_prs', \n        'unique_contributors', 'total_additions', 'total_deletions',\n        'average_quality_score', 'first_pr_date', 'last_pr_date'\n      ],\n      'repositories_export'\n    );\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n\n// Export institute data\napp.get('/admin/export/institutes', requireAdminAuth, async (req, res) => {\n  try {\n    const filters = {\n      colleges: req.query.colleges?.split(',')\n    };\n    \n    const institutes = await exportInstituteData(filters);\n    const exportService = new ExportService();\n    const { data, filename } = await exportService.exportToCSV(\n      institutes,\n      [\n        'college', 'total_students', 'total_instructors', 'total_contributors',\n        'active_contributors', 'total_prs', 'average_prs_per_contributor',\n        'participation_rate'\n      ],\n      'institutes_export'\n    );\n    \n    res.setHeader('Content-Type', 'text/csv');\n    res.setHeader('Content-Disposition', `attachment; filename=\"${filename}\"`);\n    res.send(data);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n```\n\n#### 6. Frontend Export UI\n\n**Admin Export Dashboard**\n```astro\n<!-- Export controls in admin dashboard -->\n<div class=\"bg-gray-900 border border-green-600 rounded-lg p-6 mb-8\">\n  <h3 class=\"text-xl font-semibold text-green-400 font-mono mb-4\">Data Export</h3>\n  \n  <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4\">\n    <!-- Users Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Users Export</h4>\n      <form id=\"users-export-form\">\n        <select name=\"college\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\">\n          <option value=\"\">All Colleges</option>\n          <!-- Populated dynamically -->\n        </select>\n        <select name=\"role\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\">\n          <option value=\"\">All Roles</option>\n          <option value=\"Student\">Students</option>\n          <option value=\"Instructor\">Instructors</option>\n        </select>\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Users CSV\n        </button>\n      </form>\n    </div>\n    \n    <!-- Repositories Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Repositories Export</h4>\n      <form id=\"repos-export-form\">\n        <input type=\"date\" name=\"dateFrom\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\" placeholder=\"From Date\">\n        <input type=\"date\" name=\"dateTo\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100\" placeholder=\"To Date\">\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Repositories CSV\n        </button>\n      </form>\n    </div>\n    \n    <!-- Institutes Export -->\n    <div class=\"bg-gray-800 border border-green-700 rounded-lg p-4\">\n      <h4 class=\"text-green-300 font-mono mb-2\">Institutes Export</h4>\n      <form id=\"institutes-export-form\">\n        <textarea name=\"colleges\" placeholder=\"College names (comma-separated)\" class=\"w-full mb-2 p-2 bg-gray-700 border border-green-600 rounded text-green-100 h-16\"></textarea>\n        <button type=\"submit\" class=\"w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded font-mono\">\n          Export Institutes CSV\n        </button>\n      </form>\n    </div>\n  </div>\n</div>\n```\n\n#### 7. Database Schema for Export Logging\n\n```sql\n-- Create export logs table\nCREATE TABLE IF NOT EXISTS export_logs (\n  id SERIAL PRIMARY KEY,\n  export_type VARCHAR(50) NOT NULL,\n  filters JSONB,\n  record_count INTEGER,\n  exported_by INTEGER REFERENCES users(id),\n  exported_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),\n  file_size INTEGER,\n  download_count INTEGER DEFAULT 0\n);\n\nCREATE INDEX idx_export_logs_type_date ON export_logs (export_type, exported_at DESC);\nCREATE INDEX idx_export_logs_user ON export_logs (exported_by, exported_at DESC);\n```\n\n### Implementation Plan\n\n#### Phase 1: Basic CSV Export\n- [ ] Install json2csv dependency\n- [ ] Create export service infrastructure\n- [ ] Implement user data export\n- [ ] Add basic admin export UI\n\n#### Phase 2: Advanced Exports\n- [ ] Implement repository analytics export\n- [ ] Add institute/organization export\n- [ ] Create export logging system\n- [ ] Add export history tracking\n\n#### Phase 3: Enhanced Features\n- [ ] Add export scheduling capabilities\n- [ ] Implement export templates\n- [ ] Add data filtering and customization\n- [ ] Create export API documentation\n\n### Dependencies\n```json\n{\n  \"json2csv\": \"^6.1.0\",\n  \"archiver\": \"^5.3.1\"\n}\n```\n\n### Acceptance Criteria\n- [ ] Admin can export user data with filtering options\n- [ ] Repository analytics can be exported as CSV\n- [ ] Institute/organization data export available\n- [ ] Export actions are logged and trackable\n- [ ] CSV files have proper formatting and headers\n- [ ] Large exports don't timeout or crash server\n- [ ] Export UI is intuitive and user-friendly\n\n### Benefits\n- **Data Portability**: Easy backup and migration of data\n- **External Analysis**: Enable advanced analytics in external tools\n- **Reporting**: Generate comprehensive reports for stakeholders\n- **Compliance**: Meet data export requirements for users\n- **Integration**: Enable integration with other systems\n\n### Labels\n`enhancement`, `admin`, `backend`, `data-export`\n\n### Priority\nMedium-High - Important for data management and analytics\n\n### Effort Estimate\n**Medium** (2-3 weeks for full implementation)",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/13",
+      "id": 3505383538,
+      "number": 108,
+      "title": "Add Plugin Integration Support (GitHub, Lint, Testing Tools)",
+      "body": "Allow users to access GitHub commits, lint results, or test runner outputs inside StackMate without switching tabs.\n\nTasks:\n\n- Add plugin system architecture.\n- Integrate GitHub REST API to fetch repo data.\n- Add ESLint integration for real-time lint issues.\n- Add a testing tool placeholder (like Jest / Mocha).\n- UI tabs to switch between plugins.",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/108",
       "state": "open",
       "labels": [
         {
-          "id": 9397526911,
+          "id": 8770719171,
           "name": "enhancement",
           "color": "a2eeef",
           "description": "New feature or request"
         },
         {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
           "description": ""
         },
         {
-          "id": 9435406473,
-          "name": "backend",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435429404,
-          "name": "admin",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435429406,
-          "name": "data-export",
-          "color": "ededed",
-          "description": null
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
+          "description": ""
         }
       ],
-      "created_at": "2025-10-10T05:30:04Z",
-      "updated_at": "2025-10-10T05:31:03Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "created_at": "2025-10-11T07:50:51Z",
+      "updated_at": "2025-10-11T07:50:51Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
+        "login": "sakina1303",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+        "html_url": "https://github.com/sakina1303"
       }
     },
     {
-      "id": 3501421629,
-      "number": 12,
-      "title": "Add PR size, review metrics, and code quality scoring system",
-      "body": "## 📊 Advanced PR Analytics & Quality Metrics\n\n### Problem\nCurrently, we only track basic PR counts, but we're missing valuable insights about PR quality and contribution patterns:\n- No measurement of PR size (lines of code changed)\n- No tracking of review metrics (time to review, number of reviewers)\n- No code quality assessment\n- Cannot identify low-value contributions (trivial changes, README updates only)\n\n### Proposed Solution\n\n#### 1. PR Size & Complexity Metrics\n\n**GitHub API Integration for PR Details**\n```javascript\n// Enhanced PR data fetching\nasync function fetchPRDetails(owner, repo, prNumber) {\n  const headers = { \n    'Authorization': `token ${GITHUB_TOKEN}`,\n    'Accept': 'application/vnd.github.v3+json'\n  };\n  \n  // Get PR details with stats\n  const prResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}`,\n    { headers }\n  );\n  \n  // Get file changes\n  const filesResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/files`,\n    { headers }\n  );\n  \n  const pr = await prResponse.json();\n  const files = await filesResponse.json();\n  \n  return {\n    ...pr,\n    files: files,\n    metrics: calculatePRMetrics(pr, files)\n  };\n}\n\nfunction calculatePRMetrics(pr, files) {\n  const totalAdditions = files.reduce((sum, file) => sum + file.additions, 0);\n  const totalDeletions = files.reduce((sum, file) => sum + file.deletions, 0);\n  const filesChanged = files.length;\n  \n  // Calculate complexity score\n  const complexityScore = calculateComplexityScore(files);\n  \n  // Categorize PR size\n  const size = categorizePRSize(totalAdditions + totalDeletions);\n  \n  return {\n    additions: totalAdditions,\n    deletions: totalDeletions,\n    filesChanged,\n    linesChanged: totalAdditions + totalDeletions,\n    complexityScore,\n    size,\n    fileTypes: getFileTypes(files),\n    hasTests: checkForTests(files),\n    hasDocumentation: checkForDocumentation(files)\n  };\n}\n```\n\n**PR Size Categorization**\n```javascript\nfunction categorizePRSize(linesChanged) {\n  if (linesChanged <= 10) return 'XS';\n  if (linesChanged <= 50) return 'S';\n  if (linesChanged <= 200) return 'M';\n  if (linesChanged <= 500) return 'L';\n  return 'XL';\n}\n\nfunction calculateComplexityScore(files) {\n  let score = 0;\n  \n  files.forEach(file => {\n    // Base score from lines changed\n    score += (file.additions + file.deletions) * 0.1;\n    \n    // Bonus for complex file types\n    if (file.filename.match(/\\.(js|ts|py|java|cpp|c)$/)) {\n      score += 2;\n    }\n    \n    // Penalty for simple changes\n    if (file.filename.includes('README') || file.filename.includes('package.json')) {\n      score *= 0.5;\n    }\n    \n    // Bonus for test files\n    if (file.filename.includes('test') || file.filename.includes('spec')) {\n      score += 1;\n    }\n  });\n  \n  return Math.round(score);\n}\n```\n\n#### 2. Review Metrics Tracking\n\n**Review Data Collection**\n```javascript\nasync function fetchReviewMetrics(owner, repo, prNumber) {\n  const headers = { \n    'Authorization': `token ${GITHUB_TOKEN}`,\n    'Accept': 'application/vnd.github.v3+json'\n  };\n  \n  // Get reviews\n  const reviewsResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/reviews`,\n    { headers }\n  );\n  \n  // Get review comments\n  const commentsResponse = await fetch(\n    `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/comments`,\n    { headers }\n  );\n  \n  const reviews = await reviewsResponse.json();\n  const comments = await commentsResponse.json();\n  \n  return calculateReviewMetrics(reviews, comments);\n}\n\nfunction calculateReviewMetrics(reviews, comments) {\n  const firstReview = reviews.length > 0 ? reviews[0] : null;\n  const approvedReviews = reviews.filter(r => r.state === 'APPROVED');\n  const changesRequestedReviews = reviews.filter(r => r.state === 'CHANGES_REQUESTED');\n  \n  return {\n    reviewCount: reviews.length,\n    reviewerCount: new Set(reviews.map(r => r.user.login)).size,\n    commentCount: comments.length,\n    approvalCount: approvedReviews.length,\n    changesRequestedCount: changesRequestedReviews.length,\n    firstReviewTime: firstReview ? firstReview.submitted_at : null,\n    reviewCycle: calculateReviewCycle(reviews)\n  };\n}\n```\n\n#### 3. Code Quality Assessment\n\n**Quality Score Algorithm**\n```javascript\nfunction calculateQualityScore(prMetrics, reviewMetrics, files) {\n  let qualityScore = 50; // Base score\n  \n  // Size penalties/bonuses\n  switch (prMetrics.size) {\n    case 'XS': \n      qualityScore += files.some(f => f.filename.includes('README')) ? -10 : 5;\n      break;\n    case 'S': qualityScore += 5; break;\n    case 'M': qualityScore += 10; break;\n    case 'L': qualityScore += 5; break;\n    case 'XL': qualityScore -= 5; break;\n  }\n  \n  // Review quality bonuses\n  if (reviewMetrics.reviewerCount > 1) qualityScore += 10;\n  if (reviewMetrics.commentCount > 3) qualityScore += 5;\n  \n  // Code quality indicators\n  if (prMetrics.hasTests) qualityScore += 15;\n  if (prMetrics.hasDocumentation) qualityScore += 10;\n  \n  // File type bonuses\n  const codeFiles = prMetrics.fileTypes.filter(type => \n    ['js', 'ts', 'py', 'java', 'cpp', 'c', 'go', 'rust'].includes(type)\n  );\n  if (codeFiles.length > 0) qualityScore += 10;\n  \n  // Penalties for low-value changes\n  if (isLowValuePR(files)) qualityScore -= 20;\n  \n  return Math.max(0, Math.min(100, qualityScore));\n}\n\nfunction isLowValuePR(files) {\n  const lowValuePatterns = [\n    /README/i,\n    /\\.md$/,\n    /package\\.json$/,\n    /contributors?\\.txt$/i,\n    /authors?\\.txt$/i\n  ];\n  \n  const totalFiles = files.length;\n  const lowValueFiles = files.filter(file => \n    lowValuePatterns.some(pattern => pattern.test(file.filename))\n  ).length;\n  \n  // If more than 70% of files are low-value, consider it low-value\n  return (lowValueFiles / totalFiles) > 0.7;\n}\n```\n\n#### 4. Database Schema Updates\n\n**Enhanced Pull Requests Table**\n```sql\n-- Add new columns for PR metrics\nALTER TABLE pull_requests \nADD COLUMN IF NOT EXISTS additions INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS deletions INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS files_changed INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS complexity_score INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS quality_score INTEGER DEFAULT 50,\nADD COLUMN IF NOT EXISTS pr_size VARCHAR(2) DEFAULT 'S',\nADD COLUMN IF NOT EXISTS review_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS reviewer_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS comment_count INTEGER DEFAULT 0,\nADD COLUMN IF NOT EXISTS first_review_at TIMESTAMP WITH TIME ZONE,\nADD COLUMN IF NOT EXISTS time_to_review INTEGER, -- minutes\nADD COLUMN IF NOT EXISTS has_tests BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS has_documentation BOOLEAN DEFAULT FALSE,\nADD COLUMN IF NOT EXISTS file_types TEXT[], -- Array of file extensions\nADD COLUMN IF NOT EXISTS is_low_value BOOLEAN DEFAULT FALSE;\n\n-- Add indexes for new metrics\nCREATE INDEX CONCURRENTLY idx_prs_quality_score ON pull_requests (quality_score DESC);\nCREATE INDEX CONCURRENTLY idx_prs_complexity ON pull_requests (complexity_score DESC);\nCREATE INDEX CONCURRENTLY idx_prs_size ON pull_requests (pr_size, quality_score DESC);\n```\n\n#### 5. Enhanced Leaderboard with Quality Metrics\n\n**Quality-Weighted Scoring**\n```javascript\n// New leaderboard calculation\nasync function generateQualityLeaderboard() {\n  const { data: users } = await supabase\n    .from('users')\n    .select('*');\n  \n  const leaderboard = await Promise.all(users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('*')\n      .eq('user_id', user.id)\n      .not('merged_at', 'is', null);\n    \n    const metrics = calculateUserMetrics(prs);\n    \n    return {\n      ...user,\n      ...metrics\n    };\n  }));\n  \n  return leaderboard.sort((a, b) => b.qualityWeightedScore - a.qualityWeightedScore);\n}\n\nfunction calculateUserMetrics(prs) {\n  const totalPRs = prs.length;\n  const totalQualityScore = prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0);\n  const averageQualityScore = totalPRs > 0 ? totalQualityScore / totalPRs : 0;\n  \n  // Quality-weighted score: PR count * average quality\n  const qualityWeightedScore = totalPRs * (averageQualityScore / 100);\n  \n  // Size distribution\n  const sizeDistribution = prs.reduce((dist, pr) => {\n    dist[pr.pr_size || 'S'] = (dist[pr.pr_size || 'S'] || 0) + 1;\n    return dist;\n  }, {});\n  \n  // Quality categories\n  const highQualityPRs = prs.filter(pr => (pr.quality_score || 50) >= 80).length;\n  const lowQualityPRs = prs.filter(pr => (pr.quality_score || 50) < 40).length;\n  \n  return {\n    totalPRs,\n    averageQualityScore: Math.round(averageQualityScore),\n    qualityWeightedScore: Math.round(qualityWeightedScore * 100) / 100,\n    sizeDistribution,\n    highQualityPRs,\n    lowQualityPRs,\n    averageComplexity: Math.round(prs.reduce((sum, pr) => sum + (pr.complexity_score || 0), 0) / totalPRs),\n    hasTestsPercent: Math.round((prs.filter(pr => pr.has_tests).length / totalPRs) * 100)\n  };\n}\n```\n\n#### 6. Admin Dashboard Enhancements\n\n**Quality Analytics Dashboard**\n```javascript\n// New endpoint for quality analytics\napp.get('/admin/quality-stats', requireAdminAuth, async (req, res) => {\n  try {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('*')\n      .not('merged_at', 'is', null);\n    \n    const analytics = {\n      totalPRs: prs.length,\n      averageQualityScore: Math.round(prs.reduce((sum, pr) => sum + (pr.quality_score || 50), 0) / prs.length),\n      sizeDistribution: calculateSizeDistribution(prs),\n      qualityDistribution: calculateQualityDistribution(prs),\n      lowValuePRs: prs.filter(pr => pr.is_low_value).length,\n      topComplexityPRs: prs.sort((a, b) => b.complexity_score - a.complexity_score).slice(0, 10)\n    };\n    \n    res.json(analytics);\n  } catch (error) {\n    res.status(500).json({ error: error.message });\n  }\n});\n```\n\n### Implementation Plan\n\n#### Phase 1: Data Collection\n- [ ] Enhance GitHub API integration to fetch PR details\n- [ ] Update database schema with new metrics columns\n- [ ] Implement PR metrics calculation functions\n- [ ] Update existing PRs with calculated metrics\n\n#### Phase 2: Quality Scoring\n- [ ] Implement quality score algorithm\n- [ ] Add low-value PR detection\n- [ ] Create quality-weighted leaderboard\n- [ ] Add quality metrics to admin dashboard\n\n#### Phase 3: Review Analytics\n- [ ] Implement review metrics tracking\n- [ ] Add time-to-review calculations\n- [ ] Track reviewer engagement metrics\n- [ ] Add review efficiency analytics\n\n#### Phase 4: Advanced Features\n- [ ] PR complexity visualization\n- [ ] Quality trend analysis over time\n- [ ] Automated low-quality PR flagging\n- [ ] Quality improvement suggestions\n\n### New API Endpoints\n```javascript\nGET /api/prs/:id/metrics          // Get detailed metrics for a PR\nGET /api/users/:id/quality-stats  // Get user's quality statistics\nGET /admin/quality-analytics      // Admin quality dashboard data\nPOST /admin/recalculate-metrics   // Recalculate all PR metrics\n```\n\n### Frontend Enhancements\n- Quality score badges on leaderboard\n- PR size indicators\n- Complexity visualizations\n- Quality trends charts\n- Filter leaderboard by quality thresholds\n\n### Acceptance Criteria\n- [ ] All PRs have calculated quality scores\n- [ ] Leaderboard can be sorted by quality-weighted score\n- [ ] Admin can identify low-value contributions\n- [ ] PR metrics are automatically calculated for new PRs\n- [ ] Quality trends are visible over time\n- [ ] Low-quality PRs are flagged for review\n\n### Benefits\n- **Better Contribution Quality**: Incentivize high-quality contributions\n- **Reduce Gaming**: Prevent spam PRs and low-value contributions\n- **Improved Recognition**: Recognize meaningful contributions appropriately\n- **Data-Driven Insights**: Understand contribution patterns and quality trends\n\n### Labels\n`enhancement`, `analytics`, `backend`, `frontend`, `github-api`\n\n### Priority\nHigh - Critical for preventing low-quality contributions\n\n### Effort Estimate\n**Large** (3-4 weeks for full implementation and testing)",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/12",
+      "id": 3505382051,
+      "number": 107,
+      "title": "AI Auto-Generate Notes from Code & StackOverflow Queries",
+      "body": "Whenever a code snippet is copied or a StackOverflow answer is opened, automatically generate and save a short note summarizing the key idea.\n\nTasks:\n\n- Listen for “copy” or “query” events.\n- Send text to AI summarizer.\n- Auto-create note in localStorage.\n- Mark AI-generated notes with a different style.",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/107",
       "state": "open",
       "labels": [
         {
-          "id": 9397526911,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
           "description": ""
         },
         {
-          "id": 9435406473,
-          "name": "backend",
-          "color": "ededed",
-          "description": null
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
+          "description": ""
         },
         {
-          "id": 9435425109,
-          "name": "analytics",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435425111,
-          "name": "github-api",
-          "color": "ededed",
-          "description": null
+          "id": 9441814878,
+          "name": "ai",
+          "color": "940841",
+          "description": ""
         }
       ],
-      "created_at": "2025-10-10T05:28:47Z",
-      "updated_at": "2025-10-10T05:29:06Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "created_at": "2025-10-11T07:48:41Z",
+      "updated_at": "2025-10-11T07:49:19Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
+        "login": "sakina1303",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+        "html_url": "https://github.com/sakina1303"
       }
     },
     {
-      "id": 3501420801,
-      "number": 11,
-      "title": "Add \"In Review\" status tracking for Pull Requests",
-      "body": "## 🚀 Feature Request\n  \n  ### Problem\n  Currently, we only track PR states as `open`, `closed`, or `merged`. For large PRs that require significant review time, we need an \\\"in review\\\" status to:\n  - Avoid redundancy (multiple contributors working on the same issue)\n  - Better track PR lifecycle and review process\n  - Provide more accurate progress indicators\n  \n  ### Proposed Solution\n  \n  #### Database Changes\n  Add new fields to the `pull_requests` table:\n  ```sql\n  ALTER TABLE pull_requests \n  ADD COLUMN IF NOT EXISTS review_status VARCHAR(50) DEFAULT 'pending',\n  ADD COLUMN IF NOT EXISTS review_started_at TIMESTAMP WITH TIME ZONE,\n  ADD COLUMN IF NOT EXISTS reviewers TEXT[], -- Array of reviewer usernames\n  ADD COLUMN IF NOT EXISTS review_comments_count INTEGER DEFAULT 0;\n  ```\n  \n  #### Backend Implementation\n  1. **GitHub API Integration**\n     - Fetch PR review data using GitHub Reviews API\n     - Track when first review is requested/started\n     - Monitor review comments and approval status\n  \n  2. **New API Endpoints**\n     ```\n     GET /api/prs/:id/review-status\n     PUT /api/prs/:id/review-status\n     GET /api/prs/in-review\n     ```\n  \n  3. **Review Status States**\n     - `pending` - PR created, no reviews requested\n     - `in_review` - Reviews requested or review comments exist\n     - `approved` - All requested reviews approved\n     - `changes_requested` - Changes requested by reviewers\n     - `merged` - PR merged (final state)\n  \n  #### Frontend Implementation\n  1. **Visual Indicators**\n     - Color-coded status badges\n     - Progress indicators for review stages\n     - Reviewer avatars display\n  \n  2. **Enhanced Leaderboard**\n     - Filter by review status\n     - Show PRs currently in review\n     - Display average review time metrics\n  \n  3. **Admin Dashboard Updates**\n     - Review status overview\n     - PRs stuck in review (> 7 days)\n     - Review bottleneck analysis\n  \n  ### Technical Details\n  \n  #### GitHub API Integration\n  ```javascript\n  // Fetch review data for a PR\n  const reviews = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/reviews`, {\n    headers: { 'Authorization': `token ${GITHUB_TOKEN}` }\n  });\n  \n  // Fetch review comments\n  const reviewComments = await fetch(`https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/comments`, {\n    headers: { 'Authorization': `token ${GITHUB_TOKEN}` }\n  });\n  ```\n  \n  #### Review Status Logic\n  ```javascript\n  function determineReviewStatus(pr, reviews, comments) {\n    if (pr.merged_at) return 'merged';\n    if (reviews.some(r => r.state === 'CHANGES_REQUESTED')) return 'changes_requested';\n    if (reviews.some(r => r.state === 'APPROVED')) return 'approved';\n    if (reviews.length > 0 || comments.length > 0) return 'in_review';\n    return 'pending';\n  }\n  ```\n  \n  ### Benefits\n  - **Reduces Duplicate Work**: Contributors can see which PRs are actively being reviewed\n  - **Improves Planning**: Better visibility into review bottlenecks\n  - **Enhanced Metrics**: Track review times and efficiency\n  - **Better UX**: Users understand PR status at a glance\n  \n  ### Implementation Phases\n  \n  #### Phase 1 - Basic Review Status\n  - [ ] Database schema updates\n  - [ ] Fetch review data from GitHub API\n  - [ ] Basic status display in admin dashboard\n  \n  #### Phase 2 - Enhanced Tracking\n  - [ ] Review timeline tracking\n  - [ ] Reviewer assignment display\n  - [ ] Review comments count\n  \n  #### Phase 3 - Analytics & Insights\n  - [ ] Review time analytics\n  - [ ] Bottleneck identification\n  - [ ] Review efficiency metrics\n  \n  ### Acceptance Criteria\n  - [ ] PRs display accurate review status\n  - [ ] Admin can see PRs grouped by review status\n  - [ ] Review status updates automatically via webhooks\n  - [ ] Historical review data is preserved\n  - [ ] Performance impact is minimal (< 100ms additional load time)\n  \n  ### Labels\n  `enhancement`, `backend`, `frontend`, `database`, `github-api`\n  \n  ### Priority\n  High - This addresses a core workflow issue for large teams\n  \n  ### Effort Estimate\n  **Medium** (1-2 weeks for full implementation across all phases)\n  ",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/11",
+      "id": 3505375962,
+      "number": 106,
+      "title": "Add Smart Dev Tips Panel Based on Errors and Code Patterns",
+      "body": "When common errors or patterns are detected (e.g., syntax error, missing semicolon, repeated save events), display tailored developer tips in a side panel.\n\n Tasks:\n\n- Hook into VS Code API for editor events (onSave, diagnostics).\n- Detect common issues or patterns. \n- Map issues to relevant tips. \n- Display tip popups or panel suggestions.",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/106",
       "state": "open",
       "labels": [
         {
-          "id": 9397526911,
+          "id": 8770719171,
           "name": "enhancement",
           "color": "a2eeef",
           "description": "New feature or request"
         },
         {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
           "description": ""
         },
         {
-          "id": 9435403338,
-          "name": "frontend",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435406473,
-          "name": "backend",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435412898,
-          "name": "priority:high",
-          "color": "b60205",
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
           "description": ""
         }
       ],
-      "created_at": "2025-10-10T05:28:30Z",
-      "updated_at": "2025-10-10T05:28:30Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "created_at": "2025-10-11T07:41:48Z",
+      "updated_at": "2025-10-11T07:41:48Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
+        "login": "sakina1303",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+        "html_url": "https://github.com/sakina1303"
       }
     },
     {
-      "id": 3501411896,
-      "number": 10,
-      "title": "Implement comprehensive error handling and structured logging",
-      "body": "## 🐛 System Reliability Enhancement\n\n### Problem\nThe current error handling and logging implementation has several gaps:\n- Inconsistent error handling across different endpoints\n- Basic console.log/console.error without structured logging\n- No error tracking or alerting system\n- Limited debugging information for production issues\n- No centralized error handling middleware\n\n### Current State Analysis\n\n#### Inconsistent Error Handling\n```javascript\n// Current inconsistent patterns\ntry {\n  const result = await someOperation();\n} catch (error) {\n  console.error('Error:', error); // Basic logging\n  res.status(500).json({ error: error.message }); // Exposes internal errors\n}\n\n// VS better pattern we need:\ntry {\n  const result = await someOperation();\n} catch (error) {\n  logger.error('Operation failed', {\n    operation: 'someOperation',\n    userId: req.user?.id,\n    error: error.message,\n    stack: error.stack\n  });\n  res.status(500).json({ error: 'Internal server error' });\n}\n```\n\n#### Missing Error Categories\n- Authentication errors\n- Validation errors  \n- External API errors (GitHub)\n- Database errors\n- Rate limiting errors\n\n### Proposed Solution\n\n#### 1. Structured Logging with Winston\n\n**Logger Configuration**\n```javascript\n// server/utils/logger.js\nimport winston from 'winston';\n\nconst logger = winston.createLogger({\n  level: process.env.LOG_LEVEL || 'info',\n  format: winston.format.combine(\n    winston.format.timestamp(),\n    winston.format.errors({ stack: true }),\n    winston.format.json()\n  ),\n  defaultMeta: {\n    service: 'gitgopr-api',\n    environment: process.env.NODE_ENV\n  },\n  transports: [\n    new winston.transports.File({ \n      filename: 'logs/error.log', \n      level: 'error' \n    }),\n    new winston.transports.File({ \n      filename: 'logs/combined.log' \n    }),\n    new winston.transports.Console({\n      format: winston.format.combine(\n        winston.format.colorize(),\n        winston.format.simple()\n      )\n    })\n  ]\n});\n```\n\n**Context-Aware Logging**\n```javascript\n// Add request context to all logs\napp.use((req, res, next) => {\n  req.logger = logger.child({\n    requestId: generateRequestId(),\n    userId: req.user?.id,\n    ip: req.ip,\n    userAgent: req.get('User-Agent')\n  });\n  next();\n});\n```\n\n#### 2. Centralized Error Handling Middleware\n\n**Error Handler Middleware**\n```javascript\n// server/middleware/errorHandler.js\nclass AppError extends Error {\n  constructor(message, statusCode, code = null) {\n    super(message);\n    this.statusCode = statusCode;\n    this.code = code;\n    this.isOperational = true;\n    Error.captureStackTrace(this, this.constructor);\n  }\n}\n\nconst errorHandler = (err, req, res, next) => {\n  let error = { ...err };\n  error.message = err.message;\n\n  // Log error with context\n  req.logger.error('Request failed', {\n    error: error.message,\n    stack: error.stack,\n    statusCode: error.statusCode,\n    url: req.originalUrl,\n    method: req.method,\n    body: req.body\n  });\n\n  // GitHub API errors\n  if (err.response?.status === 403) {\n    error = new AppError('GitHub API rate limit exceeded', 429, 'RATE_LIMIT');\n  }\n\n  // Database errors\n  if (err.code === 'PGRST116') {\n    error = new AppError('Resource not found', 404, 'NOT_FOUND');\n  }\n\n  // Validation errors\n  if (err.name === 'ValidationError') {\n    const message = Object.values(err.errors).map(val => val.message);\n    error = new AppError(message.join(', '), 400, 'VALIDATION_ERROR');\n  }\n\n  // Send error response\n  res.status(error.statusCode || 500).json({\n    success: false,\n    error: {\n      message: error.message || 'Internal server error',\n      code: error.code,\n      ...(process.env.NODE_ENV === 'development' && { stack: error.stack })\n    }\n  });\n};\n```\n\n#### 3. Specific Error Handlers\n\n**GitHub API Error Handler**\n```javascript\n// server/utils/githubErrorHandler.js\nexport async function handleGitHubAPICall(apiCall, context = {}) {\n  try {\n    return await apiCall();\n  } catch (error) {\n    const { response } = error;\n    \n    if (response?.status === 403) {\n      logger.warn('GitHub API rate limit hit', {\n        remainingRequests: response.headers['x-ratelimit-remaining'],\n        resetTime: response.headers['x-ratelimit-reset'],\n        ...context\n      });\n      throw new AppError('GitHub API rate limit exceeded. Please try again later.', 429);\n    }\n    \n    if (response?.status === 401) {\n      logger.error('GitHub API authentication failed', context);\n      throw new AppError('GitHub authentication failed', 401);\n    }\n    \n    logger.error('GitHub API call failed', {\n      status: response?.status,\n      statusText: response?.statusText,\n      ...context\n    });\n    \n    throw new AppError('External service error', 502);\n  }\n}\n```\n\n**Database Error Handler**\n```javascript\n// server/utils/dbErrorHandler.js\nexport function handleDatabaseError(error, operation) {\n  logger.error('Database operation failed', {\n    operation,\n    errorCode: error.code,\n    errorMessage: error.message,\n    details: error.details\n  });\n  \n  switch (error.code) {\n    case 'PGRST116':\n      throw new AppError('Resource not found', 404);\n    case 'PGRST301':\n      throw new AppError('Duplicate resource', 409);\n    case '23505':\n      throw new AppError('Resource already exists', 409);\n    default:\n      throw new AppError('Database operation failed', 500);\n  }\n}\n```\n\n#### 4. Request/Response Logging\n\n**HTTP Request Logger**\n```javascript\nimport morgan from 'morgan';\n\n// Custom token for response time\nmorgan.token('response-time-ms', (req, res) => {\n  const responseTime = Date.now() - req.startTime;\n  return `${responseTime}ms`;\n});\n\n// HTTP request logging\napp.use(morgan('combined', {\n  stream: {\n    write: (message) => logger.info(message.trim())\n  }\n}));\n```\n\n#### 5. Performance Monitoring\n\n**Request Timing Middleware**\n```javascript\napp.use((req, res, next) => {\n  req.startTime = Date.now();\n  \n  // Log slow requests\n  res.on('finish', () => {\n    const duration = Date.now() - req.startTime;\n    if (duration > 2000) { // > 2 seconds\n      req.logger.warn('Slow request detected', {\n        duration: `${duration}ms`,\n        url: req.originalUrl,\n        method: req.method\n      });\n    }\n  });\n  \n  next();\n});\n```\n\n#### 6. Health Check Monitoring\n\n**Health Check Endpoint**\n```javascript\napp.get('/health', async (req, res) => {\n  const healthCheck = {\n    uptime: process.uptime(),\n    timestamp: new Date().toISOString(),\n    status: 'OK',\n    services: {}\n  };\n  \n  try {\n    // Check database connection\n    const { error: dbError } = await supabase\n      .from('users')\n      .select('count')\n      .limit(1);\n    \n    healthCheck.services.database = dbError ? 'ERROR' : 'OK';\n    \n    // Check GitHub API\n    try {\n      await fetch('https://api.github.com/rate_limit', {\n        headers: { 'Authorization': `token ${process.env.GITHUB_TOKEN}` }\n      });\n      healthCheck.services.github = 'OK';\n    } catch {\n      healthCheck.services.github = 'ERROR';\n    }\n    \n    const hasErrors = Object.values(healthCheck.services).includes('ERROR');\n    \n    res.status(hasErrors ? 503 : 200).json(healthCheck);\n  } catch (error) {\n    healthCheck.status = 'ERROR';\n    res.status(503).json(healthCheck);\n  }\n});\n```\n\n### Implementation Plan\n\n#### Phase 1: Basic Error Handling\n- [ ] Install and configure Winston logger\n- [ ] Add centralized error handling middleware\n- [ ] Create custom error classes\n- [ ] Update existing endpoints to use new error handling\n\n#### Phase 2: Structured Logging\n- [ ] Add request context to logs\n- [ ] Implement performance monitoring\n- [ ] Add HTTP request logging with Morgan\n- [ ] Create log rotation and cleanup\n\n#### Phase 3: Service-Specific Error Handling\n- [ ] GitHub API error handling\n- [ ] Database error handling\n- [ ] Authentication error handling\n- [ ] Validation error handling\n\n#### Phase 4: Monitoring & Alerting\n- [ ] Health check endpoints\n- [ ] Error rate monitoring\n- [ ] Performance metrics collection\n- [ ] Integration with external monitoring (optional)\n\n### Files to Create/Modify\n\n**New Files:**\n- `server/utils/logger.js`\n- `server/middleware/errorHandler.js`\n- `server/utils/githubErrorHandler.js`\n- `server/utils/dbErrorHandler.js`\n- `server/utils/AppError.js`\n\n**Modified Files:**\n- `server/index.js` - Add middleware\n- `server/prService.js` - Update error handling\n- `server/supabase.js` - Add error handling\n- All route handlers - Update to use new error handling\n\n### Configuration\n\n#### Environment Variables\n```bash\n# Logging configuration\nLOG_LEVEL=info\nLOG_FILE_MAX_SIZE=10m\nLOG_FILE_MAX_FILES=5\n\n# Error tracking (optional)\nSENTRY_DSN=your_sentry_dsn_here\n```\n\n#### Log Rotation\n```javascript\n// Rotate logs daily, keep 14 days\nnew winston.transports.DailyRotateFile({\n  filename: 'logs/application-%DATE%.log',\n  datePattern: 'YYYY-MM-DD',\n  maxSize: '20m',\n  maxFiles: '14d'\n});\n```\n\n### Acceptance Criteria\n- [ ] All errors are logged with appropriate context\n- [ ] Consistent error response format across all endpoints\n- [ ] No sensitive information exposed in error messages\n- [ ] Slow requests are automatically logged\n- [ ] Health check endpoint provides service status\n- [ ] Error rates can be monitored\n- [ ] Development vs production error detail levels\n- [ ] Log files are properly rotated and managed\n\n### Monitoring Dashboard (Future Enhancement)\n```javascript\n// Error metrics collection\nconst errorMetrics = {\n  totalErrors: 0,\n  errorsByType: {},\n  errorsByEndpoint: {},\n  slowRequests: 0,\n  averageResponseTime: 0\n};\n```\n\n### Benefits\n- **Better Debugging**: Detailed logs help identify issues quickly\n- **Improved Reliability**: Graceful error handling prevents crashes\n- **Better Monitoring**: Track application health and performance\n- **Enhanced Security**: No sensitive data in error responses\n- **Operational Insights**: Understand application behavior in production\n\n### Labels\n`enhancement`, `backend`, `monitoring`, `reliability`\n\n### Priority\nHigh - Essential for production stability\n\n### Effort Estimate\n**Medium** (1-2 weeks for full implementation and testing)",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/10",
+      "id": 3505374272,
+      "number": 105,
+      "title": "Integrate AI to Summarize StackOverflow Search Results",
+      "body": "Instead of just opening StackOverflow in a browser, show summarized answers or key solution steps directly inside the StackMate webview using an AI API.\n\nTasks:\n\n- Add an input bar for StackOverflow query.\n- \n- Fetch top StackOverflow results (via API or scraping).\n- \n- Use an AI API (OpenAI / Gemini / Hugging Face) to summarize.\n- \n- Display summarized answers in a scrollable UI panel.\n- \n- Add a “Go to full answer” link.",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/105",
       "state": "open",
       "labels": [
         {
-          "id": 9397526911,
+          "id": 8770719171,
           "name": "enhancement",
           "color": "a2eeef",
           "description": "New feature or request"
         },
         {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
           "description": ""
         },
         {
-          "id": 9435406473,
-          "name": "backend",
-          "color": "ededed",
-          "description": null
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
+          "description": ""
         },
         {
-          "id": 9435410997,
-          "name": "monitoring",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435410998,
-          "name": "reliability",
-          "color": "ededed",
-          "description": null
+          "id": 9441814878,
+          "name": "ai",
+          "color": "940841",
+          "description": ""
         }
       ],
-      "created_at": "2025-10-10T05:24:49Z",
-      "updated_at": "2025-10-10T05:29:06Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
+      "created_at": "2025-10-11T07:40:19Z",
+      "updated_at": "2025-10-11T07:40:19Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
-      }
-    },
-    {
-      "id": 3501408504,
-      "number": 9,
-      "title": "Database optimization: indexes, caching, and query performance",
-      "body": "## ⚡ Performance Enhancement\n\n### Problem\nThe current database implementation has several optimization opportunities:\n- Basic indexes with potential for better query performance\n- No caching strategy for frequently accessed data\n- N+1 query problems in leaderboard generation\n- Missing query optimization for large datasets\n\n### Current Performance Issues\n\n#### Leaderboard Query Problem\n```javascript\n// Current inefficient implementation\nconst leaderboard = await Promise.all(\n  users.map(async (user) => {\n    const { data: prs } = await supabase\n      .from('pull_requests')\n      .select('merged_at')\n      .eq('user_id', user.id)\n      .not('merged_at', 'is', null);\n    // This creates N+1 queries!\n  })\n);\n```\n\n#### Missing Indexes\nCurrent schema has basic indexes, but we need:\n- Composite indexes for common query patterns\n- Partial indexes for filtered queries\n- Covering indexes to avoid table lookups\n\n### Proposed Solutions\n\n#### 1. Database Index Optimization\n\n**Add Composite Indexes**\n```sql\n-- Optimize leaderboard queries\nCREATE INDEX CONCURRENTLY idx_prs_user_merged \nON pull_requests (user_id, merged_at) \nWHERE merged_at IS NOT NULL;\n\n-- Optimize date range queries\nCREATE INDEX CONCURRENTLY idx_prs_created_state \nON pull_requests (created_at, state, user_id);\n\n-- Optimize admin dashboard queries\nCREATE INDEX CONCURRENTLY idx_users_updated_count \nON users (last_updated DESC, pr_count DESC);\n\n-- Repository-based filtering\nCREATE INDEX CONCURRENTLY idx_prs_repository_state \nON pull_requests (repository, state, created_at);\n```\n\n**Partial Indexes for Better Performance**\n```sql\n-- Index only merged PRs (most common query)\nCREATE INDEX CONCURRENTLY idx_prs_merged_only \nON pull_requests (user_id, created_at) \nWHERE merged_at IS NOT NULL;\n\n-- Index only active users\nCREATE INDEX CONCURRENTLY idx_users_active \nON users (pr_count DESC, last_updated DESC) \nWHERE pr_count > 0;\n```\n\n#### 2. Query Optimization\n\n**Optimized Leaderboard Query**\n```sql\n-- Single query instead of N+1\nWITH user_stats AS (\n  SELECT \n    u.id,\n    u.username,\n    u.display_name,\n    u.avatar_url,\n    u.pr_count,\n    COUNT(CASE WHEN p.merged_at IS NOT NULL THEN 1 END) as merged_count,\n    COUNT(p.id) as total_prs\n  FROM users u\n  LEFT JOIN pull_requests p ON u.id = p.user_id\n  GROUP BY u.id, u.username, u.display_name, u.avatar_url, u.pr_count\n)\nSELECT * FROM user_stats \nORDER BY merged_count DESC, total_prs DESC;\n```\n\n**Repository Filtering Query**\n```sql\n-- Optimized repository exclusion\nSELECT u.*, \n       COUNT(CASE WHEN p.merged_at IS NOT NULL \n                  AND NOT p.repository = ANY($1) THEN 1 END) as valid_merged_prs\nFROM users u\nLEFT JOIN pull_requests p ON u.id = p.user_id\nWHERE NOT p.repository = ANY($1::text[]) -- Excluded repositories\nGROUP BY u.id\nORDER BY valid_merged_prs DESC;\n```\n\n#### 3. Caching Strategy\n\n**Redis Implementation**\n```javascript\nimport Redis from 'ioredis';\n\nconst redis = new Redis(process.env.REDIS_URL);\n\n// Cache leaderboard for 5 minutes\nasync function getCachedLeaderboard() {\n  const cached = await redis.get('leaderboard:full');\n  if (cached) return JSON.parse(cached);\n  \n  const leaderboard = await generateLeaderboard();\n  await redis.setex('leaderboard:full', 300, JSON.stringify(leaderboard));\n  return leaderboard;\n}\n\n// Cache user PR data\nasync function getCachedUserPRs(userId) {\n  const cacheKey = `user:${userId}:prs`;\n  const cached = await redis.get(cacheKey);\n  if (cached) return JSON.parse(cached);\n  \n  const prs = await fetchUserPRs(userId);\n  await redis.setex(cacheKey, 1800, JSON.stringify(prs)); // 30 min cache\n  return prs;\n}\n```\n\n**Cache Invalidation Strategy**\n```javascript\n// Invalidate relevant caches when data changes\nasync function invalidateUserCache(userId) {\n  const patterns = [\n    `user:${userId}:*`,\n    'leaderboard:*',\n    'stats:*'\n  ];\n  \n  for (const pattern of patterns) {\n    const keys = await redis.keys(pattern);\n    if (keys.length > 0) {\n      await redis.del(...keys);\n    }\n  }\n}\n```\n\n#### 4. Database Connection Optimization\n\n**Connection Pooling**\n```javascript\n// Optimize Supabase connection\nexport const supabase = createClient(supabaseUrl, supabaseServiceKey, {\n  db: {\n    schema: 'public'\n  },\n  global: {\n    fetch: fetch\n  },\n  realtime: {\n    params: {\n      eventsPerSecond: 10\n    }\n  }\n});\n```\n\n#### 5. Query Monitoring & Analytics\n\n**Slow Query Logging**\n```sql\n-- Enable slow query logging in Supabase\nALTER SYSTEM SET log_min_duration_statement = '1000ms';\nALTER SYSTEM SET log_statement = 'all';\nSELECT pg_reload_conf();\n```\n\n**Query Performance Monitoring**\n```javascript\n// Add query timing middleware\nfunction logQueryPerformance(query, startTime) {\n  const duration = Date.now() - startTime;\n  if (duration > 1000) { // Log slow queries\n    console.warn(`Slow query detected: ${duration}ms - ${query}`);\n  }\n}\n```\n\n### Implementation Plan\n\n#### Phase 1: Index Optimization\n- [ ] Add composite indexes for common queries\n- [ ] Create partial indexes for filtered data\n- [ ] Analyze query execution plans\n- [ ] Measure performance improvements\n\n#### Phase 2: Query Refactoring\n- [ ] Eliminate N+1 queries in leaderboard\n- [ ] Optimize admin dashboard queries\n- [ ] Add database query monitoring\n- [ ] Implement query result pagination\n\n#### Phase 3: Caching Layer\n- [ ] Set up Redis for caching\n- [ ] Implement cache-aside pattern\n- [ ] Add cache invalidation logic\n- [ ] Monitor cache hit rates\n\n#### Phase 4: Advanced Optimization\n- [ ] Implement read replicas if needed\n- [ ] Add database query optimization\n- [ ] Performance testing and benchmarking\n- [ ] Set up monitoring and alerting\n\n### Performance Targets\n- **Leaderboard Loading**: < 500ms (currently ~2-3s)\n- **Admin Dashboard**: < 800ms for full data load\n- **User PR Refresh**: < 2s per user\n- **Cache Hit Rate**: > 80% for frequently accessed data\n\n### Files to Modify\n- `server/supabase.js` - Connection optimization\n- `server/index.js` - Add caching middleware\n- `server/prService.js` - Optimize queries\n- New: `server/cache.js` - Redis caching layer\n- New: `server/database/migrations/` - Index creation scripts\n\n### Monitoring & Metrics\n```javascript\n// Performance monitoring\nconst performanceMetrics = {\n  queryTimes: [],\n  cacheHitRate: 0,\n  slowQueries: [],\n  dbConnections: 0\n};\n\n// Regular performance reports\nsetInterval(() => {\n  console.log('Performance Report:', {\n    avgQueryTime: performanceMetrics.queryTimes.reduce((a,b) => a+b, 0) / performanceMetrics.queryTimes.length,\n    cacheHitRate: performanceMetrics.cacheHitRate,\n    slowQueryCount: performanceMetrics.slowQueries.length\n  });\n}, 60000);\n```\n\n### Acceptance Criteria\n- [ ] Leaderboard loads in < 500ms\n- [ ] Database queries are optimized (no N+1 problems)\n- [ ] Caching reduces database load by > 60%\n- [ ] Slow query monitoring in place\n- [ ] Performance metrics dashboard\n- [ ] No performance regression on existing features\n\n### Benefits\n- **Faster Loading Times**: Significantly improved user experience\n- **Reduced Server Load**: More efficient resource utilization\n- **Better Scalability**: Handle more users without performance degradation\n- **Cost Optimization**: Reduced database query costs\n\n### Labels\n`enhancement`, `performance`, `backend`, `database`\n\n### Priority\nHigh - Critical for scalability and user experience\n\n### Effort Estimate\n**Large** (2-3 weeks for full implementation and testing)",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/9",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9397526911,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
-          "description": ""
-        },
-        {
-          "id": 9435406471,
-          "name": "performance",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435406473,
-          "name": "backend",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435406475,
-          "name": "database",
-          "color": "ededed",
-          "description": null
-        }
-      ],
-      "created_at": "2025-10-10T05:23:35Z",
-      "updated_at": "2025-10-10T05:24:27Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-      "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
-      }
-    },
-    {
-      "id": 3501406261,
-      "number": 8,
-      "title": "Replace basic loading spinners with skeleton screens and progressive loading",
-      "body": "## 🎨 UX Enhancement\n\n### Problem\nCurrently, the application uses basic loading spinners that provide minimal user feedback:\n- Generic spinning circles don't indicate what's being loaded\n- No skeleton screens for content areas\n- Users can't tell how long operations will take\n- Poor perceived performance\n\n### Current Loading States\n```javascript\n// Current basic implementation\n<div class=\"animate-spin rounded-full h-12 w-12 border-b-2 border-green-600\"></div>\n<p class=\"mt-4 text-gray-600 font-mono\">Loading...</p>\n```\n\n### Proposed Solution\n\n#### Skeleton Screens\nReplace loading spinners with skeleton screens that match the actual content layout:\n\n**Leaderboard Skeleton**\n```astro\n<div class=\"animate-pulse\">\n  <div class=\"space-y-4\">\n    {Array.from({length: 5}).map(() => (\n      <div class=\"flex items-center space-x-4 p-4 bg-gray-50 rounded-lg\">\n        <div class=\"w-12 h-12 bg-gray-200 rounded-full\"></div>\n        <div class=\"flex-1 space-y-2\">\n          <div class=\"h-4 bg-gray-200 rounded w-3/4\"></div>\n          <div class=\"h-3 bg-gray-200 rounded w-1/2\"></div>\n        </div>\n        <div class=\"h-6 bg-gray-200 rounded w-16\"></div>\n      </div>\n    ))}\n  </div>\n</div>\n```\n\n**Admin Dashboard Skeleton**\n```astro\n<div class=\"animate-pulse\">\n  <div class=\"grid grid-cols-1 md:grid-cols-4 gap-6 mb-8\">\n    {Array.from({length: 4}).map(() => (\n      <div class=\"bg-gray-50 rounded-lg p-6\">\n        <div class=\"h-4 bg-gray-200 rounded w-20 mb-2\"></div>\n        <div class=\"h-8 bg-gray-200 rounded w-16\"></div>\n      </div>\n    ))}\n  </div>\n  \n  <div class=\"bg-gray-50 rounded-lg p-6\">\n    <div class=\"h-6 bg-gray-200 rounded w-40 mb-4\"></div>\n    <div class=\"space-y-3\">\n      {Array.from({length: 8}).map(() => (\n        <div class=\"h-4 bg-gray-200 rounded\"></div>\n      ))}\n    </div>\n  </div>\n</div>\n```\n\n#### Progressive Loading Indicators\n**Step-by-step loading for multi-stage operations:**\n\n```javascript\nconst loadingSteps = [\n  { step: 1, text: \"Fetching user data...\", duration: 500 },\n  { step: 2, text: \"Loading pull requests...\", duration: 1500 },\n  { step: 3, text: \"Calculating statistics...\", duration: 800 },\n  { step: 4, text: \"Rendering dashboard...\", duration: 300 }\n];\n```\n\n#### Enhanced Loading Components\n\n**SmartLoader Component**\n```astro\n---\ninterface Props {\n  type: 'skeleton' | 'spinner' | 'progress';\n  size?: 'sm' | 'md' | 'lg';\n  message?: string;\n  steps?: LoadingStep[];\n}\n---\n\n<div class={`loading-container ${type}`}>\n  {type === 'skeleton' && <slot name=\"skeleton\" />}\n  {type === 'spinner' && <SpinnerLoader />}\n  {type === 'progress' && <ProgressLoader steps={steps} />}\n</div>\n```\n\n### Implementation Areas\n\n#### 1. Leaderboard Page\n- Replace table loading with skeleton rows\n- Show user avatar placeholders\n- Animate skeleton shimmer effect\n\n#### 2. Admin Dashboard\n- Stats cards skeleton\n- User table skeleton\n- Progressive loading for data refresh\n\n#### 3. User Registration\n- Form validation feedback\n- Profile picture upload progress\n- Step-by-step completion indicators\n\n#### 4. PR Data Refresh\n- Show refresh progress with steps\n- Indicate which users are being processed\n- Display completion percentage\n\n### Technical Implementation\n\n#### CSS Animations\n```css\n@keyframes shimmer {\n  0% { transform: translateX(-100%); }\n  100% { transform: translateX(100%); }\n}\n\n.skeleton-shimmer {\n  position: relative;\n  overflow: hidden;\n}\n\n.skeleton-shimmer::after {\n  content: '';\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);\n  animation: shimmer 1.5s infinite;\n}\n```\n\n#### Loading State Management\n```javascript\n// Loading state hook for consistent management\nfunction useLoadingState(initialState = false) {\n  const [loading, setLoading] = useState(initialState);\n  const [error, setError] = useState(null);\n  const [progress, setProgress] = useState(0);\n  \n  return { loading, error, progress, setLoading, setError, setProgress };\n}\n```\n\n### Files to Modify\n- `client/src/pages/leaderboard.astro`\n- `client/src/pages/admindashboard.astro`\n- `client/src/pages/register.astro`\n- `client/src/components/` (new skeleton components)\n- `client/src/styles/global.css`\n\n### Acceptance Criteria\n- [ ] Skeleton screens match actual content layout\n- [ ] Loading states are contextual and informative\n- [ ] Smooth transitions between loading and loaded states\n- [ ] Progressive loading for multi-step operations\n- [ ] Consistent loading experience across all pages\n- [ ] Mobile-optimized loading states\n- [ ] Accessibility-compliant (proper ARIA labels)\n\n### Benefits\n- **Improved Perceived Performance**: Users feel the app is faster\n- **Better User Experience**: Clear indication of what's happening\n- **Reduced Bounce Rate**: Users more likely to wait for content\n- **Professional Polish**: More polished, modern feel\n\n### Labels\n`enhancement`, `frontend`, `ux`, `good first issue`\n\n### Priority\nMedium-High - Significantly improves user experience",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/8",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9397526911,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9397526922,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
-          "description": ""
-        },
-        {
-          "id": 9435403338,
-          "name": "frontend",
-          "color": "ededed",
-          "description": null
-        },
-        {
-          "id": 9435403339,
-          "name": "ux",
-          "color": "ededed",
-          "description": null
-        }
-      ],
-      "created_at": "2025-10-10T05:22:47Z",
-      "updated_at": "2025-10-10T10:46:21Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-      "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
-      }
-    },
-    {
-      "id": 3501404730,
-      "number": 7,
-      "title": "Add ESLint and Prettier configuration for code quality",
-      "body": "## 🛠️ Code Quality Enhancement\n\n### Problem\nThe codebase currently lacks automated code formatting and linting, leading to:\n- Inconsistent code style across files\n- No enforcement of coding standards\n- Potential bugs that could be caught by linting\n- Poor developer experience during development\n\n### Proposed Solution\n\n#### ESLint Configuration\n- Install and configure ESLint for both client and server\n- Set up appropriate rules for:\n  - JavaScript/TypeScript best practices\n  - Astro-specific linting rules\n  - Node.js backend standards\n\n#### Prettier Configuration\n- Add Prettier for consistent code formatting\n- Configure for JavaScript, TypeScript, Astro, CSS, and JSON files\n- Set up format-on-save for better DX\n\n#### Pre-commit Hooks\n- Install husky for Git hooks\n- Add lint-staged for running checks on staged files\n- Ensure code quality before commits\n\n### Implementation Plan\n\n#### Client (Astro) Setup\n```bash\nnpm install --save-dev eslint prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-plugin-astro\n```\n\n#### Server (Node.js) Setup\n```bash\nnpm install --save-dev eslint prettier @typescript-eslint/parser @typescript-eslint/eslint-plugin eslint-config-node\n```\n\n#### Configuration Files\n\n**`.eslintrc.js` (Client)**\n```javascript\nmodule.exports = {\n  extends: [\n    'eslint:recommended',\n    '@typescript-eslint/recommended',\n    'plugin:astro/recommended'\n  ],\n  parser: '@typescript-eslint/parser',\n  plugins: ['@typescript-eslint'],\n  rules: {\n    // Custom rules\n  }\n};\n```\n\n**`.prettierrc`**\n```json\n{\n  \"semi\": true,\n  \"trailingComma\": \"es5\",\n  \"singleQuote\": true,\n  \"printWidth\": 80,\n  \"tabWidth\": 2\n}\n```\n\n#### Package.json Scripts\n```json\n{\n  \"scripts\": {\n    \"lint\": \"eslint . --ext .js,.ts,.astro\",\n    \"lint:fix\": \"eslint . --ext .js,.ts,.astro --fix\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\"\n  }\n}\n```\n\n### Acceptance Criteria\n- [ ] ESLint configured for both client and server\n- [ ] Prettier configured with consistent formatting rules\n- [ ] Pre-commit hooks prevent poorly formatted/linted code\n- [ ] CI/CD pipeline runs linting checks\n- [ ] All existing code passes linting (or issues are fixed)\n- [ ] Documentation updated with development guidelines\n\n### Files to be Created/Modified\n- `.eslintrc.js` (both client and server)\n- `.prettierrc` (root)\n- `.prettierignore`\n- `package.json` (add scripts and dependencies)\n- `.github/workflows/ci.yml` (add linting to CI)\n- `README.md` (add development setup instructions)\n\n### Benefits\n- Consistent code style across the entire codebase\n- Catch potential bugs early in development\n- Improved code readability and maintainability\n- Better developer experience with auto-formatting\n- Easier code reviews with consistent formatting\n\n### Labels\n`good first issue`, `enhancement`, `developer-experience`, `code-quality`\n\n### Priority\nHigh - Foundation for code quality",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/7",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9397526911,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9397526922,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
-          "description": ""
-        },
-        {
-          "id": 9435401001,
-          "name": "developer-experience",
-          "color": "ededed",
-          "description": null
-        }
-      ],
-      "created_at": "2025-10-10T05:22:13Z",
-      "updated_at": "2025-10-10T05:32:18Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-      "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
-      }
-    },
-    {
-      "id": 3501380250,
-      "number": 6,
-      "title": "Add a feature to flag projects to be excluded from PR counts",
-      "body": null,
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/6",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9397526911,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9427285734,
-          "name": "hacktoberfest",
-          "color": "30A104",
-          "description": ""
-        },
-        {
-          "id": 9435412898,
-          "name": "priority:high",
-          "color": "b60205",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-10T05:08:30Z",
-      "updated_at": "2025-10-10T08:46:58Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-      "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "krushndayshmookh",
-        "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
-        "html_url": "https://github.com/krushndayshmookh"
+        "login": "sakina1303",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
+        "html_url": "https://github.com/sakina1303"
       }
     },
     {
@@ -3861,30 +3373,6 @@
         "login": "krushndayshmookh",
         "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
         "html_url": "https://github.com/krushndayshmookh"
-      }
-    },
-    {
-      "id": 3498165621,
-      "number": 4,
-      "title": "Fix registration and authentication bugs",
-      "body": "## Description\nMultiple critical bugs affecting user registration and authentication flow:\n\n### Issues\n1. **@undefined username display** - Username shows as `@undefined` in navbar and profile pages\n2. **Missing profile pictures** - Avatar images not loading correctly\n\n### Impact\n- Poor user experience with broken UI elements\n- Users unable to complete registration flow properly\n- Confusion about profile completion status\n\n### Root Causes\n- Inconsistent user data field names from different auth sources (GitHub OAuth, Passport, Database)\n- Missing fallback logic for avatar URLs\n- Inconsistent profile validation logic between frontend and backend\n\n### Proposed Solution\n- Add robust fallback logic for username extraction\n- Support multiple avatar URL field names\n- Implement consistent profile completion validation\n- Separate validation for students (require year) vs instructors (year optional)\n",
-      "html_url": "https://github.com/nst-sdc/git-go-pr/issues/4",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-09T08:32:13Z",
-      "updated_at": "2025-10-10T18:37:00Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/git-go-pr",
-      "repository": {
-        "name": "git-go-pr",
-        "full_name": "nst-sdc/git-go-pr",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "GreenHacker420",
-        "avatar_url": "https://avatars.githubusercontent.com/u/106510913?v=4",
-        "html_url": "https://github.com/GreenHacker420"
       }
     },
     {
@@ -4632,10 +4120,22 @@
           "name": "help wanted",
           "color": "008672",
           "description": "Extra attention is needed"
+        },
+        {
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
+          "description": ""
+        },
+        {
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
+          "description": ""
         }
       ],
       "created_at": "2025-09-30T06:32:51Z",
-      "updated_at": "2025-09-30T06:33:02Z",
+      "updated_at": "2025-10-11T07:34:32Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -5560,10 +5060,22 @@
           "name": "backend",
           "color": "3c0c09",
           "description": ""
+        },
+        {
+          "id": 9441792541,
+          "name": "hactoberfest",
+          "color": "5d7bcb",
+          "description": ""
+        },
+        {
+          "id": 9441793172,
+          "name": "hactoberfest2025",
+          "color": "6964e0",
+          "description": ""
         }
       ],
       "created_at": "2025-06-23T09:12:33Z",
-      "updated_at": "2025-06-27T11:07:05Z",
+      "updated_at": "2025-10-11T07:34:53Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",

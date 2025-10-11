@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2025-10-11T06:25:53.150Z",
-  "totalIssues": 101,
+  "lastUpdated": "2025-10-11T12:34:54.474Z",
+  "totalIssues": 96,
   "byDifficulty": {
-    "beginner": 13,
-    "intermediate": 20,
+    "beginner": 11,
+    "intermediate": 17,
     "advanced": 0,
     "uncategorized": 68
   },
