@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-11T12:34:54.474Z",
-  "totalIssues": 96,
+  "lastUpdated": "2025-10-11T18:23:26.404Z",
+  "totalIssues": 97,
   "categories": {
     "beginner": [
       {
@@ -429,7 +429,7 @@
           }
         ],
         "created_at": "2025-06-16T17:09:13Z",
-        "updated_at": "2025-06-16T17:12:06Z",
+        "updated_at": "2025-10-11T14:10:27Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -1302,6 +1302,30 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3505906818,
+        "number": 109,
+        "title": "Enhance README",
+        "body": "Hi Team! 👋\n\nI’m excited to contribute to StackMate by improving the README documentation\n\n✅ Proposed Fix:\n● Fix minor typos and formatting inconsistencies for better readability.\n● Adding 'Why StackMate' section\n● Add a clear, concise flowchart illustrating the contribution workflow .\n● Adding vision, mission and enhancing the readme\n● Suggest additional minor improvements to the prerequisites and troubleshooting sections.\n\n───────────────────────────────────────────────────────────────────────────────────\n🏷Labels Requested:\n●hacktoberfest\n●enhancement\n●level1\n───────────────────────────────────────────────────────────────────────────────────\n👉 Please assign this issue to me — I'll improve the README documentation.\nPlease let me know if there are any particular areas you'd like me to prioritize or if you have additional guidelines. Looking forward to collaborating and making StackMate even better! 🙌\n\nThank you for this wonderful open-source project!",
+        "html_url": "https://github.com/nst-sdc/StackMate/issues/109",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-11T14:24:51Z",
+        "updated_at": "2025-10-11T14:24:51Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
+        "repository": {
+          "name": "StackMate",
+          "full_name": "nst-sdc/StackMate",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Akshayaqueen",
+          "avatar_url": "https://avatars.githubusercontent.com/u/170915685?v=4",
+          "html_url": "https://github.com/Akshayaqueen"
+        }
+      },
       {
         "id": 3505382051,
         "number": 107,
@@ -3173,6 +3197,30 @@
     "shell"
   ],
   "issues": [
+    {
+      "id": 3505906818,
+      "number": 109,
+      "title": "Enhance README",
+      "body": "Hi Team! 👋\n\nI’m excited to contribute to StackMate by improving the README documentation\n\n✅ Proposed Fix:\n● Fix minor typos and formatting inconsistencies for better readability.\n● Adding 'Why StackMate' section\n● Add a clear, concise flowchart illustrating the contribution workflow .\n● Adding vision, mission and enhancing the readme\n● Suggest additional minor improvements to the prerequisites and troubleshooting sections.\n\n───────────────────────────────────────────────────────────────────────────────────\n🏷Labels Requested:\n●hacktoberfest\n●enhancement\n●level1\n───────────────────────────────────────────────────────────────────────────────────\n👉 Please assign this issue to me — I'll improve the README documentation.\nPlease let me know if there are any particular areas you'd like me to prioritize or if you have additional guidelines. Looking forward to collaborating and making StackMate even better! 🙌\n\nThank you for this wonderful open-source project!",
+      "html_url": "https://github.com/nst-sdc/StackMate/issues/109",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-11T14:24:51Z",
+      "updated_at": "2025-10-11T14:24:51Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
+      "repository": {
+        "name": "StackMate",
+        "full_name": "nst-sdc/StackMate",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Akshayaqueen",
+        "avatar_url": "https://avatars.githubusercontent.com/u/170915685?v=4",
+        "html_url": "https://github.com/Akshayaqueen"
+      }
+    },
     {
       "id": 3505383538,
       "number": 108,
@@ -5112,7 +5160,7 @@
         }
       ],
       "created_at": "2025-06-16T17:09:13Z",
-      "updated_at": "2025-06-16T17:12:06Z",
+      "updated_at": "2025-10-11T14:10:27Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
