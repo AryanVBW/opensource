@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-12T06:26:03.865Z",
-  "totalIssues": 97,
+  "lastUpdated": "2025-10-12T12:35:31.780Z",
+  "totalIssues": 102,
   "categories": {
     "beginner": [
       {
@@ -634,7 +634,7 @@
           }
         ],
         "created_at": "2025-10-11T07:40:19Z",
-        "updated_at": "2025-10-11T07:40:19Z",
+        "updated_at": "2025-10-12T07:26:23Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -647,6 +647,183 @@
           "login": "sakina1303",
           "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
           "html_url": "https://github.com/sakina1303"
+        }
+      },
+      {
+        "id": 3479225264,
+        "number": 10,
+        "title": "📊 Add Metadata Statistics and Visualization",
+        "body": "## Description\nCreate visualizations showing metadata patterns across multiple files.\n\n## Tasks\n- [x] Implement metadata aggregation\n- [ ] Create statistical analysis\n- [ ] Design visualization charts\n- [ ] Add comparison features\n- [ ] Implement export to CSV/JSON\n- [ ] Create interactive dashboard\n\n## Expected Outcome\nDashboard showing metadata patterns and statistics.\n\n## Skills Required\n- Python\n- Data visualization (matplotlib, plotly)\n- Statistics\n- Dashboard frameworks\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Exif/issues/10",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468887537,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 7600643778,
+            "name": "hacktoberfest",
+            "color": "245D19",
+            "description": "https://hacktoberfest.com/"
+          },
+          {
+            "id": 9393062978,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393064079,
+            "name": "visualization",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393064157,
+            "name": "analytics",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:02:18Z",
+        "updated_at": "2025-10-12T12:23:36Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+        "repository": {
+          "name": "Exif",
+          "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479225089,
+        "number": 9,
+        "title": "🔍 Add Metadata Privacy Scanner",
+        "body": "## Description\nImplement a feature to scan files for potentially sensitive metadata.\n\n## Tasks\n- [ ] Identify sensitive metadata fields (GPS, camera info, etc.)\n- [ ] Create scanning algorithm\n- [ ] Implement privacy risk assessment\n- [ ] Add batch scanning capability\n- [ ] Create privacy report generator\n- [ ] Add metadata removal suggestions\n\n## Expected Outcome\nTool that helps users identify and remove sensitive metadata.\n\n## Skills Required\n- Python programming\n- Metadata standards knowledge\n- Privacy/security awareness\n- Algorithm design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Exif/issues/9",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468887537,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 7600643778,
+            "name": "hacktoberfest",
+            "color": "245D19",
+            "description": "https://hacktoberfest.com/"
+          },
+          {
+            "id": 9393062978,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393063252,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9393063660,
+            "name": "security",
+            "color": "D73A4A",
+            "description": "Security related"
+          },
+          {
+            "id": 9393063751,
+            "name": "privacy",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:02:10Z",
+        "updated_at": "2025-10-02T23:02:10Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+        "repository": {
+          "name": "Exif",
+          "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479224552,
+        "number": 8,
+        "title": "🎨 Create Web Interface for ExifTool",
+        "body": "## Description\nDevelop a user-friendly web interface for viewing and editing metadata.\n\n## Tasks\n- [ ] Design UI mockups\n- [ ] Implement file upload functionality\n- [ ] Display metadata in readable format\n- [ ] Add metadata editing capabilities\n- [ ] Implement batch processing\n- [ ] Add export functionality\n\n## Expected Outcome\nWeb-based tool making metadata editing accessible to non-technical users.\n\n## Skills Required\n- Frontend development\n- Python/Flask or Django\n- JavaScript\n- UI/UX design\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Exif/issues/8",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468887537,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 7600643778,
+            "name": "hacktoberfest",
+            "color": "245D19",
+            "description": "https://hacktoberfest.com/"
+          },
+          {
+            "id": 9393062978,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393063216,
+            "name": "javascript",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393063252,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9393063320,
+            "name": "ui",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:02:01Z",
+        "updated_at": "2025-10-02T23:02:01Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+        "repository": {
+          "name": "Exif",
+          "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
         }
       },
       {
@@ -1487,6 +1664,55 @@
           "login": "sanjana2505006",
           "avatar_url": "https://avatars.githubusercontent.com/u/183577111?v=4",
           "html_url": "https://github.com/sanjana2505006"
+        }
+      },
+      {
+        "id": 3479225448,
+        "number": 11,
+        "title": "🧪 Implement Automated Testing Suite",
+        "body": "## Description\nAdd comprehensive tests to ensure code reliability.\n\n## Tasks\n- [ ] Set up pytest framework\n- [ ] Write unit tests for core functions\n- [ ] Add integration tests\n- [ ] Test with various file formats\n- [ ] Achieve 70%+ code coverage\n- [ ] Set up CI/CD with GitHub Actions\n\n## Expected Outcome\nAutomated test suite ensuring code quality.\n\n## Skills Required\n- Python testing\n- pytest\n- CI/CD\n- GitHub Actions\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing*",
+        "html_url": "https://github.com/AryanVBW/Exif/issues/11",
+        "state": "open",
+        "labels": [
+          {
+            "id": 7600643778,
+            "name": "hacktoberfest",
+            "color": "245D19",
+            "description": "https://hacktoberfest.com/"
+          },
+          {
+            "id": 9393062978,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393064425,
+            "name": "testing",
+            "color": "EDEDED",
+            "description": "Testing related improvements"
+          },
+          {
+            "id": 9393064508,
+            "name": "ci-cd",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:02:26Z",
+        "updated_at": "2025-10-02T23:02:26Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+        "repository": {
+          "name": "Exif",
+          "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
         }
       },
       {
@@ -3019,6 +3245,37 @@
         }
       },
       {
+        "id": 2584201191,
+        "number": 2,
+        "title": "Enhanced HTML Web ",
+        "body": "his update optimizes the HTML web page with cleaner **structure**, i**mproved** responsiveness, and enhanced compatibility with modern web standards. Key improvements include refactored CSS for better layout control, streamlined **JavaScript** for faster load times, and updated components to ensure cross-browser support. Perfect for developers looking to build sleek, efficient web applications!",
+        "html_url": "https://github.com/AryanVBW/Exif/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 7600643778,
+            "name": "hacktoberfest",
+            "color": "245D19",
+            "description": "https://hacktoberfest.com/"
+          }
+        ],
+        "created_at": "2024-10-13T19:17:10Z",
+        "updated_at": "2024-11-16T18:56:43Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+        "repository": {
+          "name": "Exif",
+          "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 2584187723,
         "number": 2,
         "title": "create html pge for this repo ",
@@ -3384,7 +3641,7 @@
         }
       ],
       "created_at": "2025-10-11T07:40:19Z",
-      "updated_at": "2025-10-11T07:40:19Z",
+      "updated_at": "2025-10-12T07:26:23Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -3517,6 +3774,232 @@
         "login": "sanjana2505006",
         "avatar_url": "https://avatars.githubusercontent.com/u/183577111?v=4",
         "html_url": "https://github.com/sanjana2505006"
+      }
+    },
+    {
+      "id": 3479225448,
+      "number": 11,
+      "title": "🧪 Implement Automated Testing Suite",
+      "body": "## Description\nAdd comprehensive tests to ensure code reliability.\n\n## Tasks\n- [ ] Set up pytest framework\n- [ ] Write unit tests for core functions\n- [ ] Add integration tests\n- [ ] Test with various file formats\n- [ ] Achieve 70%+ code coverage\n- [ ] Set up CI/CD with GitHub Actions\n\n## Expected Outcome\nAutomated test suite ensuring code quality.\n\n## Skills Required\n- Python testing\n- pytest\n- CI/CD\n- GitHub Actions\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing*",
+      "html_url": "https://github.com/AryanVBW/Exif/issues/11",
+      "state": "open",
+      "labels": [
+        {
+          "id": 7600643778,
+          "name": "hacktoberfest",
+          "color": "245D19",
+          "description": "https://hacktoberfest.com/"
+        },
+        {
+          "id": 9393062978,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393064425,
+          "name": "testing",
+          "color": "EDEDED",
+          "description": "Testing related improvements"
+        },
+        {
+          "id": 9393064508,
+          "name": "ci-cd",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:02:26Z",
+      "updated_at": "2025-10-02T23:02:26Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+      "repository": {
+        "name": "Exif",
+        "full_name": "AryanVBW/Exif",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479225264,
+      "number": 10,
+      "title": "📊 Add Metadata Statistics and Visualization",
+      "body": "## Description\nCreate visualizations showing metadata patterns across multiple files.\n\n## Tasks\n- [x] Implement metadata aggregation\n- [ ] Create statistical analysis\n- [ ] Design visualization charts\n- [ ] Add comparison features\n- [ ] Implement export to CSV/JSON\n- [ ] Create interactive dashboard\n\n## Expected Outcome\nDashboard showing metadata patterns and statistics.\n\n## Skills Required\n- Python\n- Data visualization (matplotlib, plotly)\n- Statistics\n- Dashboard frameworks\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Exif/issues/10",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468887537,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 7600643778,
+          "name": "hacktoberfest",
+          "color": "245D19",
+          "description": "https://hacktoberfest.com/"
+        },
+        {
+          "id": 9393062978,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393064079,
+          "name": "visualization",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393064157,
+          "name": "analytics",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:02:18Z",
+      "updated_at": "2025-10-12T12:23:36Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+      "repository": {
+        "name": "Exif",
+        "full_name": "AryanVBW/Exif",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479225089,
+      "number": 9,
+      "title": "🔍 Add Metadata Privacy Scanner",
+      "body": "## Description\nImplement a feature to scan files for potentially sensitive metadata.\n\n## Tasks\n- [ ] Identify sensitive metadata fields (GPS, camera info, etc.)\n- [ ] Create scanning algorithm\n- [ ] Implement privacy risk assessment\n- [ ] Add batch scanning capability\n- [ ] Create privacy report generator\n- [ ] Add metadata removal suggestions\n\n## Expected Outcome\nTool that helps users identify and remove sensitive metadata.\n\n## Skills Required\n- Python programming\n- Metadata standards knowledge\n- Privacy/security awareness\n- Algorithm design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Exif/issues/9",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468887537,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 7600643778,
+          "name": "hacktoberfest",
+          "color": "245D19",
+          "description": "https://hacktoberfest.com/"
+        },
+        {
+          "id": 9393062978,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393063252,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9393063660,
+          "name": "security",
+          "color": "D73A4A",
+          "description": "Security related"
+        },
+        {
+          "id": 9393063751,
+          "name": "privacy",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:02:10Z",
+      "updated_at": "2025-10-02T23:02:10Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+      "repository": {
+        "name": "Exif",
+        "full_name": "AryanVBW/Exif",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479224552,
+      "number": 8,
+      "title": "🎨 Create Web Interface for ExifTool",
+      "body": "## Description\nDevelop a user-friendly web interface for viewing and editing metadata.\n\n## Tasks\n- [ ] Design UI mockups\n- [ ] Implement file upload functionality\n- [ ] Display metadata in readable format\n- [ ] Add metadata editing capabilities\n- [ ] Implement batch processing\n- [ ] Add export functionality\n\n## Expected Outcome\nWeb-based tool making metadata editing accessible to non-technical users.\n\n## Skills Required\n- Frontend development\n- Python/Flask or Django\n- JavaScript\n- UI/UX design\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Exif/issues/8",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468887537,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 7600643778,
+          "name": "hacktoberfest",
+          "color": "245D19",
+          "description": "https://hacktoberfest.com/"
+        },
+        {
+          "id": 9393062978,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393063216,
+          "name": "javascript",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393063252,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9393063320,
+          "name": "ui",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:02:01Z",
+      "updated_at": "2025-10-02T23:02:01Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+      "repository": {
+        "name": "Exif",
+        "full_name": "AryanVBW/Exif",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
       }
     },
     {
@@ -6197,6 +6680,37 @@
       "repository": {
         "name": "ParrotSecurityOsForAndroid",
         "full_name": "AryanVBW/ParrotSecurityOsForAndroid",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2584201191,
+      "number": 2,
+      "title": "Enhanced HTML Web ",
+      "body": "his update optimizes the HTML web page with cleaner **structure**, i**mproved** responsiveness, and enhanced compatibility with modern web standards. Key improvements include refactored CSS for better layout control, streamlined **JavaScript** for faster load times, and updated components to ensure cross-browser support. Perfect for developers looking to build sleek, efficient web applications!",
+      "html_url": "https://github.com/AryanVBW/Exif/issues/2",
+      "state": "open",
+      "labels": [
+        {
+          "id": 7600643778,
+          "name": "hacktoberfest",
+          "color": "245D19",
+          "description": "https://hacktoberfest.com/"
+        }
+      ],
+      "created_at": "2024-10-13T19:17:10Z",
+      "updated_at": "2024-11-16T18:56:43Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Exif",
+      "repository": {
+        "name": "Exif",
+        "full_name": "AryanVBW/Exif",
         "owner": {
           "login": "AryanVBW"
         }
