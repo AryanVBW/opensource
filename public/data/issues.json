@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-12T18:24:40.105Z",
-  "totalIssues": 102,
+  "lastUpdated": "2025-10-13T01:28:52.721Z",
+  "totalIssues": 108,
   "categories": {
     "beginner": [
       {
@@ -48,6 +48,61 @@
         "repository": {
           "name": "AiVoiceClonerPRO",
           "full_name": "AryanVBW/AiVoiceClonerPRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478966584,
+        "number": 2,
+        "title": "🎓 Create Educational Content and Examples",
+        "body": "## Description\nDevelop educational content demonstrating how Hintify helps students learn better.\n\n## Tasks\n- [ ] Create sample problems with hint progressions\n- [ ] Write case studies\n- [ ] Develop teacher's guide\n- [ ] Add student testimonials section\n- [ ] Create comparison: hints vs direct answers\n\n## Expected Outcome\nComprehensive educational content showcasing Hintify's pedagogical approach.\n\n## Skills Required\n- Technical writing\n- Educational background (helpful)\n- Content creation\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9330956401,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 9330956444,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392740388,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9392740482,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392740604,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T21:20:26Z",
+        "updated_at": "2025-10-10T14:18:45Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
           "owner": {
             "login": "AryanVBW"
           }
@@ -429,7 +484,7 @@
           }
         ],
         "created_at": "2025-06-16T17:09:13Z",
-        "updated_at": "2025-10-11T14:10:27Z",
+        "updated_at": "2025-10-12T18:29:35Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -926,6 +981,183 @@
         "repository": {
           "name": "AiVoiceClonerPRO",
           "full_name": "AryanVBW/AiVoiceClonerPRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478968194,
+        "number": 5,
+        "title": "📊 Implement Learning Analytics Dashboard",
+        "body": "## Description\nCreate analytics to help educators track student progress and hint usage patterns.\n\n## Tasks\n- [ ] Design analytics dashboard\n- [ ] Track hint usage metrics\n- [ ] Visualize student progress\n- [ ] Add export functionality\n- [ ] Create teacher reports\n\n## Expected Outcome\nAnalytics dashboard providing insights into student learning patterns.\n\n## Skills Required\n- JavaScript/React\n- Data visualization\n- Backend integration\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9330956421,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9331159519,
+            "name": "javascript",
+            "color": "168700",
+            "description": "Pull requests that update javascript code"
+          },
+          {
+            "id": 9392740388,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9392740482,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392740944,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392742064,
+            "name": "analytics",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:20:50Z",
+        "updated_at": "2025-10-02T21:20:50Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478967914,
+        "number": 4,
+        "title": "♿ Improve Accessibility for Students with Disabilities",
+        "body": "## Description\nEnsure Hintify is accessible to all students, including those with disabilities.\n\n## Tasks\n- [ ] Add screen reader support\n- [ ] Implement keyboard navigation\n- [ ] Add text-to-speech for hints\n- [ ] Ensure color contrast compliance\n- [ ] Add font size adjustment\n- [ ] Test with accessibility tools\n\n## Expected Outcome\nFully accessible application meeting educational accessibility standards.\n\n## Skills Required\n- JavaScript/React\n- Accessibility standards\n- WCAG 2.1 compliance\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Accessibility*",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9330956421,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9331159519,
+            "name": "javascript",
+            "color": "168700",
+            "description": "Pull requests that update javascript code"
+          },
+          {
+            "id": 9392740388,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9392740482,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392741371,
+            "name": "accessibility",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392741510,
+            "name": "a11y",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:20:42Z",
+        "updated_at": "2025-10-12T05:34:04Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478967598,
+        "number": 3,
+        "title": "🧪 Add Subject-Specific Hint Templates",
+        "body": "## Description\nCreate hint templates for different subjects (Math, Science, Programming, etc.).\n\n## Tasks\n- [ ] Research effective hint strategies per subject\n- [ ] Create template structure\n- [ ] Implement templates for 5+ subjects\n- [ ] Add examples for each template\n- [ ] Document template usage\n\n## Expected Outcome\nSubject-specific hint templates that educators can use.\n\n## Skills Required\n- JavaScript/React\n- Educational knowledge\n- Template design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/3",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9330956421,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9331159519,
+            "name": "javascript",
+            "color": "168700",
+            "description": "Pull requests that update javascript code"
+          },
+          {
+            "id": 9392740388,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9392740482,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392740944,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:20:33Z",
+        "updated_at": "2025-10-08T18:17:37Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
           "owner": {
             "login": "AryanVBW"
           }
@@ -1667,6 +1899,30 @@
         }
       },
       {
+        "id": 3485251501,
+        "number": 7,
+        "title": "Security: Remove sensitive data logging from console output",
+        "body": "## Security Issue: Sensitive Data Logging\n\n### Problem\nThe application logs sensitive information like API keys, authentication tokens, and user credentials to the console, which poses a security risk.\n\n### Affected Files\n- `src/renderer/settings.js` - Lines 591, 777: Logs API key operations\n- `src/services/AuthService.js.backup` - Lines 116, 142: Logs email addresses during password reset\n- `src/main.js` - Lines 1074, 1140: Logs authentication tokens from deep links\n\n### Security Risk\n- Console logs may be accessible to other applications or users\n- Sensitive data could be exposed in development environments\n- Violates security best practices for handling credentials\n\n### Expected Behavior\n- Remove all console.log statements that contain sensitive data\n- Replace with generic success/failure messages\n- Maintain debugging capability without exposing sensitive information\n\n### Proposed Solution\n1. Remove or sanitize console.log statements containing:\n   - API keys\n   - Authentication tokens\n   - User email addresses\n   - Password reset codes\n   - Any other sensitive user data\n\n2. Replace with generic logging that indicates operation success/failure without exposing data\n\n### Impact\n- Improves application security\n- Maintains functionality\n- Follows security best practices\n- Reduces risk of credential exposure\n\nThis is a good first issue for Hacktoberfest contributors to learn about security best practices in Electron applications.",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/7",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-05T23:02:11Z",
+        "updated_at": "2025-10-07T22:51:01Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "VedantAnand17",
+          "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
+          "html_url": "https://github.com/VedantAnand17"
+        }
+      },
+      {
         "id": 3479225448,
         "number": 11,
         "title": "🧪 Implement Automated Testing Suite",
@@ -1765,6 +2021,61 @@
         }
       },
       {
+        "id": 3478968461,
+        "number": 6,
+        "title": "🎨 Design Modern UI/UX for Student Interface",
+        "body": "## Description\nRedesign the student interface to be more engaging and intuitive.\n\n## Tasks\n- [ ] Research student-friendly UI patterns\n- [ ] Create wireframes and mockups\n- [ ] Design color scheme and typography\n- [ ] Add animations and micro-interactions\n- [ ] Implement responsive design\n- [ ] User testing with students\n\n## Expected Outcome\nModern, engaging interface that students enjoy using.\n\n## Skills Required\n- UI/UX design\n- Figma/Sketch\n- User research\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+        "html_url": "https://github.com/AryanVBW/Hintify-app/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9330956432,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9392740388,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9392740482,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392742447,
+            "name": "design",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392742503,
+            "name": "ui-ux",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:20:59Z",
+        "updated_at": "2025-10-10T14:19:18Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+        "repository": {
+          "name": "Hintify-app",
+          "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 3467780017,
         "number": 104,
         "title": "fix the build issue",
@@ -1792,7 +2103,7 @@
           }
         ],
         "created_at": "2025-09-30T06:32:51Z",
-        "updated_at": "2025-10-11T07:34:32Z",
+        "updated_at": "2025-10-12T18:30:01Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -2395,7 +2706,7 @@
           }
         ],
         "created_at": "2025-06-23T09:12:33Z",
-        "updated_at": "2025-10-11T07:34:53Z",
+        "updated_at": "2025-10-12T18:30:46Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -3777,6 +4088,30 @@
       }
     },
     {
+      "id": 3485251501,
+      "number": 7,
+      "title": "Security: Remove sensitive data logging from console output",
+      "body": "## Security Issue: Sensitive Data Logging\n\n### Problem\nThe application logs sensitive information like API keys, authentication tokens, and user credentials to the console, which poses a security risk.\n\n### Affected Files\n- `src/renderer/settings.js` - Lines 591, 777: Logs API key operations\n- `src/services/AuthService.js.backup` - Lines 116, 142: Logs email addresses during password reset\n- `src/main.js` - Lines 1074, 1140: Logs authentication tokens from deep links\n\n### Security Risk\n- Console logs may be accessible to other applications or users\n- Sensitive data could be exposed in development environments\n- Violates security best practices for handling credentials\n\n### Expected Behavior\n- Remove all console.log statements that contain sensitive data\n- Replace with generic success/failure messages\n- Maintain debugging capability without exposing sensitive information\n\n### Proposed Solution\n1. Remove or sanitize console.log statements containing:\n   - API keys\n   - Authentication tokens\n   - User email addresses\n   - Password reset codes\n   - Any other sensitive user data\n\n2. Replace with generic logging that indicates operation success/failure without exposing data\n\n### Impact\n- Improves application security\n- Maintains functionality\n- Follows security best practices\n- Reduces risk of credential exposure\n\nThis is a good first issue for Hacktoberfest contributors to learn about security best practices in Electron applications.",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/7",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-05T23:02:11Z",
+      "updated_at": "2025-10-07T22:51:01Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "VedantAnand17",
+        "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
+        "html_url": "https://github.com/VedantAnand17"
+      }
+    },
+    {
       "id": 3479225448,
       "number": 11,
       "title": "🧪 Implement Automated Testing Suite",
@@ -4206,6 +4541,293 @@
       "repository": {
         "name": "AiVoiceClonerPRO",
         "full_name": "AryanVBW/AiVoiceClonerPRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478968461,
+      "number": 6,
+      "title": "🎨 Design Modern UI/UX for Student Interface",
+      "body": "## Description\nRedesign the student interface to be more engaging and intuitive.\n\n## Tasks\n- [ ] Research student-friendly UI patterns\n- [ ] Create wireframes and mockups\n- [ ] Design color scheme and typography\n- [ ] Add animations and micro-interactions\n- [ ] Implement responsive design\n- [ ] User testing with students\n\n## Expected Outcome\nModern, engaging interface that students enjoy using.\n\n## Skills Required\n- UI/UX design\n- Figma/Sketch\n- User research\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9330956432,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9392740388,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9392740482,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392742447,
+          "name": "design",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392742503,
+          "name": "ui-ux",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:20:59Z",
+      "updated_at": "2025-10-10T14:19:18Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478968194,
+      "number": 5,
+      "title": "📊 Implement Learning Analytics Dashboard",
+      "body": "## Description\nCreate analytics to help educators track student progress and hint usage patterns.\n\n## Tasks\n- [ ] Design analytics dashboard\n- [ ] Track hint usage metrics\n- [ ] Visualize student progress\n- [ ] Add export functionality\n- [ ] Create teacher reports\n\n## Expected Outcome\nAnalytics dashboard providing insights into student learning patterns.\n\n## Skills Required\n- JavaScript/React\n- Data visualization\n- Backend integration\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9330956421,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9331159519,
+          "name": "javascript",
+          "color": "168700",
+          "description": "Pull requests that update javascript code"
+        },
+        {
+          "id": 9392740388,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9392740482,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392740944,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392742064,
+          "name": "analytics",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:20:50Z",
+      "updated_at": "2025-10-02T21:20:50Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478967914,
+      "number": 4,
+      "title": "♿ Improve Accessibility for Students with Disabilities",
+      "body": "## Description\nEnsure Hintify is accessible to all students, including those with disabilities.\n\n## Tasks\n- [ ] Add screen reader support\n- [ ] Implement keyboard navigation\n- [ ] Add text-to-speech for hints\n- [ ] Ensure color contrast compliance\n- [ ] Add font size adjustment\n- [ ] Test with accessibility tools\n\n## Expected Outcome\nFully accessible application meeting educational accessibility standards.\n\n## Skills Required\n- JavaScript/React\n- Accessibility standards\n- WCAG 2.1 compliance\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Accessibility*",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9330956421,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9331159519,
+          "name": "javascript",
+          "color": "168700",
+          "description": "Pull requests that update javascript code"
+        },
+        {
+          "id": 9392740388,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9392740482,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392741371,
+          "name": "accessibility",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392741510,
+          "name": "a11y",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:20:42Z",
+      "updated_at": "2025-10-12T05:34:04Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478967598,
+      "number": 3,
+      "title": "🧪 Add Subject-Specific Hint Templates",
+      "body": "## Description\nCreate hint templates for different subjects (Math, Science, Programming, etc.).\n\n## Tasks\n- [ ] Research effective hint strategies per subject\n- [ ] Create template structure\n- [ ] Implement templates for 5+ subjects\n- [ ] Add examples for each template\n- [ ] Document template usage\n\n## Expected Outcome\nSubject-specific hint templates that educators can use.\n\n## Skills Required\n- JavaScript/React\n- Educational knowledge\n- Template design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/3",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9330956421,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9331159519,
+          "name": "javascript",
+          "color": "168700",
+          "description": "Pull requests that update javascript code"
+        },
+        {
+          "id": 9392740388,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9392740482,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392740944,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:20:33Z",
+      "updated_at": "2025-10-08T18:17:37Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478966584,
+      "number": 2,
+      "title": "🎓 Create Educational Content and Examples",
+      "body": "## Description\nDevelop educational content demonstrating how Hintify helps students learn better.\n\n## Tasks\n- [ ] Create sample problems with hint progressions\n- [ ] Write case studies\n- [ ] Develop teacher's guide\n- [ ] Add student testimonials section\n- [ ] Create comparison: hints vs direct answers\n\n## Expected Outcome\nComprehensive educational content showcasing Hintify's pedagogical approach.\n\n## Skills Required\n- Technical writing\n- Educational background (helpful)\n- Content creation\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/Hintify-app/issues/2",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9330956401,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 9330956444,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392740388,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9392740482,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392740604,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T21:20:26Z",
+      "updated_at": "2025-10-10T14:18:45Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
+      "repository": {
+        "name": "Hintify-app",
+        "full_name": "AryanVBW/Hintify-app",
         "owner": {
           "login": "AryanVBW"
         }
@@ -4666,7 +5288,7 @@
         }
       ],
       "created_at": "2025-09-30T06:32:51Z",
-      "updated_at": "2025-10-11T07:34:32Z",
+      "updated_at": "2025-10-12T18:30:01Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -5606,7 +6228,7 @@
         }
       ],
       "created_at": "2025-06-23T09:12:33Z",
-      "updated_at": "2025-10-11T07:34:53Z",
+      "updated_at": "2025-10-12T18:30:46Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -5643,7 +6265,7 @@
         }
       ],
       "created_at": "2025-06-16T17:09:13Z",
-      "updated_at": "2025-10-11T14:10:27Z",
+      "updated_at": "2025-10-12T18:29:35Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
