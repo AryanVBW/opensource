@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-14T12:43:02.919Z",
-  "totalIssues": 108,
+  "lastUpdated": "2025-10-14T18:29:13.141Z",
+  "totalIssues": 112,
   "categories": {
     "beginner": [
       {
@@ -152,6 +152,55 @@
         "repository": {
           "name": "TermiFlux",
           "full_name": "AryanVBW/TermiFlux",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478957018,
+        "number": 1,
+        "title": "📝 Create Comprehensive README with Examples",
+        "body": "## Description\nThe README needs more detailed information about features, setup, and usage examples.\n\n## Tasks\n- [ ] Add detailed feature list with descriptions\n- [ ] Include setup instructions for different platforms\n- [ ] Add code examples for common use cases\n- [ ] Create FAQ section\n- [ ] Add badges (build status, license, etc.)\n\n## Expected Outcome\nProfessional README that clearly explains the project.\n\n## Skills Required\n- Technical writing\n- Markdown formatting\n- Understanding of the project\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/1",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8926953044,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 8926953054,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392729609,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392729740,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T21:18:07Z",
+        "updated_at": "2025-10-03T06:09:08Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+        "repository": {
+          "name": "AUTO-blogger",
+          "full_name": "AryanVBW/AUTO-blogger",
           "owner": {
             "login": "AryanVBW"
           }
@@ -1098,7 +1147,7 @@
           }
         ],
         "created_at": "2025-10-02T21:20:42Z",
-        "updated_at": "2025-10-12T05:34:04Z",
+        "updated_at": "2025-10-14T17:57:16Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
         "repository": {
           "name": "Hintify-app",
@@ -1262,6 +1311,116 @@
         "repository": {
           "name": "TermiFlux",
           "full_name": "AryanVBW/TermiFlux",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478958758,
+        "number": 4,
+        "title": "📊 Add Analytics Dashboard for Published Posts",
+        "body": "## Description\nCreate a simple dashboard to track performance of published blog posts.\n\n## Tasks\n- [ ] Design dashboard UI (CLI or web-based)\n- [ ] Fetch analytics from WordPress API\n- [ ] Display metrics (views, comments, shares)\n- [ ] Add export functionality (CSV/JSON)\n- [ ] Create visualization (optional)\n\n## Expected Outcome\nUsers can track their blog post performance.\n\n## Skills Required\n- Python programming\n- Data visualization\n- API integration\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8926953049,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392729609,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392730787,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392730915,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392731972,
+            "name": "analytics",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:18:30Z",
+        "updated_at": "2025-10-02T21:18:30Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+        "repository": {
+          "name": "AUTO-blogger",
+          "full_name": "AryanVBW/AUTO-blogger",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478958068,
+        "number": 3,
+        "title": "🔌 Add Support for Medium and Dev.to Platforms",
+        "body": "## Description\nExtend AUTO-blogger to support publishing to Medium and Dev.to in addition to WordPress.\n\n## Tasks\n- [ ] Research Medium and Dev.to APIs\n- [ ] Implement authentication for both platforms\n- [ ] Add publishing functions\n- [ ] Update documentation\n- [ ] Add configuration examples\n\n## Expected Outcome\nUsers can publish to multiple platforms from one tool.\n\n## Skills Required\n- Python programming\n- API integration\n- REST APIs\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/3",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8926953049,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392729609,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392730787,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392730915,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392731059,
+            "name": "api",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:18:22Z",
+        "updated_at": "2025-10-02T21:18:22Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+        "repository": {
+          "name": "AUTO-blogger",
+          "full_name": "AryanVBW/AUTO-blogger",
           "owner": {
             "login": "AryanVBW"
           }
@@ -2065,6 +2224,49 @@
         "repository": {
           "name": "Hintify-app",
           "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478957391,
+        "number": 2,
+        "title": "🎨 Design Project Banner and Social Media Graphics",
+        "body": "## Description\nCreate professional graphics for the project including banner, social media cards, and promotional materials.\n\n## Tasks\n- [ ] Design GitHub repository banner\n- [ ] Create social media preview image (1200x630px)\n- [ ] Design logo variations\n- [ ] Create promotional graphics for documentation\n- [ ] Provide all files in multiple formats\n\n## Expected Outcome\nProfessional visual identity for the project.\n\n## Skills Required\n- Graphic design\n- Branding\n- Design tools (Figma, Canva, Photoshop)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design contribution*",
+        "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8926953052,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9392729609,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392730165,
+            "name": "design",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:18:13Z",
+        "updated_at": "2025-10-02T21:18:13Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+        "repository": {
+          "name": "AUTO-blogger",
+          "full_name": "AryanVBW/AUTO-blogger",
           "owner": {
             "login": "AryanVBW"
           }
@@ -4713,7 +4915,7 @@
         }
       ],
       "created_at": "2025-10-02T21:20:42Z",
-      "updated_at": "2025-10-12T05:34:04Z",
+      "updated_at": "2025-10-14T17:57:16Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Hintify-app",
       "repository": {
         "name": "Hintify-app",
@@ -4981,6 +5183,208 @@
       "repository": {
         "name": "TermiFlux",
         "full_name": "AryanVBW/TermiFlux",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478958758,
+      "number": 4,
+      "title": "📊 Add Analytics Dashboard for Published Posts",
+      "body": "## Description\nCreate a simple dashboard to track performance of published blog posts.\n\n## Tasks\n- [ ] Design dashboard UI (CLI or web-based)\n- [ ] Fetch analytics from WordPress API\n- [ ] Display metrics (views, comments, shares)\n- [ ] Add export functionality (CSV/JSON)\n- [ ] Create visualization (optional)\n\n## Expected Outcome\nUsers can track their blog post performance.\n\n## Skills Required\n- Python programming\n- Data visualization\n- API integration\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8926953049,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392729609,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392730787,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392730915,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392731972,
+          "name": "analytics",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:18:30Z",
+      "updated_at": "2025-10-02T21:18:30Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+      "repository": {
+        "name": "AUTO-blogger",
+        "full_name": "AryanVBW/AUTO-blogger",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478958068,
+      "number": 3,
+      "title": "🔌 Add Support for Medium and Dev.to Platforms",
+      "body": "## Description\nExtend AUTO-blogger to support publishing to Medium and Dev.to in addition to WordPress.\n\n## Tasks\n- [ ] Research Medium and Dev.to APIs\n- [ ] Implement authentication for both platforms\n- [ ] Add publishing functions\n- [ ] Update documentation\n- [ ] Add configuration examples\n\n## Expected Outcome\nUsers can publish to multiple platforms from one tool.\n\n## Skills Required\n- Python programming\n- API integration\n- REST APIs\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/3",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8926953049,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392729609,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392730787,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392730915,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392731059,
+          "name": "api",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:18:22Z",
+      "updated_at": "2025-10-02T21:18:22Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+      "repository": {
+        "name": "AUTO-blogger",
+        "full_name": "AryanVBW/AUTO-blogger",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478957391,
+      "number": 2,
+      "title": "🎨 Design Project Banner and Social Media Graphics",
+      "body": "## Description\nCreate professional graphics for the project including banner, social media cards, and promotional materials.\n\n## Tasks\n- [ ] Design GitHub repository banner\n- [ ] Create social media preview image (1200x630px)\n- [ ] Design logo variations\n- [ ] Create promotional graphics for documentation\n- [ ] Provide all files in multiple formats\n\n## Expected Outcome\nProfessional visual identity for the project.\n\n## Skills Required\n- Graphic design\n- Branding\n- Design tools (Figma, Canva, Photoshop)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design contribution*",
+      "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/2",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8926953052,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9392729609,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392730165,
+          "name": "design",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:18:13Z",
+      "updated_at": "2025-10-02T21:18:13Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+      "repository": {
+        "name": "AUTO-blogger",
+        "full_name": "AryanVBW/AUTO-blogger",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478957018,
+      "number": 1,
+      "title": "📝 Create Comprehensive README with Examples",
+      "body": "## Description\nThe README needs more detailed information about features, setup, and usage examples.\n\n## Tasks\n- [ ] Add detailed feature list with descriptions\n- [ ] Include setup instructions for different platforms\n- [ ] Add code examples for common use cases\n- [ ] Create FAQ section\n- [ ] Add badges (build status, license, etc.)\n\n## Expected Outcome\nProfessional README that clearly explains the project.\n\n## Skills Required\n- Technical writing\n- Markdown formatting\n- Understanding of the project\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/AUTO-blogger/issues/1",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8926953044,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 8926953054,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392729609,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392729740,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T21:18:07Z",
+      "updated_at": "2025-10-03T06:09:08Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
+      "repository": {
+        "name": "AUTO-blogger",
+        "full_name": "AryanVBW/AUTO-blogger",
         "owner": {
           "login": "AryanVBW"
         }

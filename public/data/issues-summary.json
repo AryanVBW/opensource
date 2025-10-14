@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2025-10-14T12:43:02.919Z",
-  "totalIssues": 108,
+  "lastUpdated": "2025-10-14T18:29:13.141Z",
+  "totalIssues": 112,
   "byDifficulty": {
-    "beginner": 12,
-    "intermediate": 23,
+    "beginner": 13,
+    "intermediate": 25,
     "advanced": 0,
-    "uncategorized": 73
+    "uncategorized": 74
   },
   "languages": [
     "go",
