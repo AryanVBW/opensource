@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-15T01:25:33.864Z",
-  "totalIssues": 112,
+  "lastUpdated": "2025-10-15T06:29:53.373Z",
+  "totalIssues": 118,
   "categories": {
     "beginner": [
       {
@@ -48,6 +48,171 @@
         "repository": {
           "name": "AiVoiceClonerPRO",
           "full_name": "AryanVBW/AiVoiceClonerPRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479221071,
+        "number": 11,
+        "title": "📖 Create Tool Usage Tutorials",
+        "body": "## Description\nWrite tutorials for using popular Kali Linux tools on Android devices.\n\n## Tasks\n- [ ] Create tutorials for 5-10 popular tools (Nmap, Metasploit, etc.)\n- [ ] Include practical examples\n- [ ] Add screenshots of tool usage\n- [ ] Document common use cases\n- [ ] Create troubleshooting guides\n- [ ] Add video demonstrations (optional)\n\n## Expected Outcome\nComprehensive tutorials helping users effectively use Kali tools on Android.\n\n## Skills Required\n- Technical writing\n- Kali Linux tools knowledge\n- Android experience\n- Cybersecurity background\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/11",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6283603297,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6283603302,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          },
+          {
+            "id": 9393057704,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          },
+          {
+            "id": 9393058933,
+            "name": "cybersecurity",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:00:25Z",
+        "updated_at": "2025-10-06T01:25:15Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479220072,
+        "number": 9,
+        "title": "🔒 Add Security Best Practices Documentation",
+        "body": "## Description\nCreate comprehensive security guidelines for using Kali Linux tools responsibly and legally.\n\n## Tasks\n- [ ] Document ethical hacking principles\n- [ ] Add legal disclaimers and warnings\n- [ ] Create responsible usage guidelines\n- [ ] Include case studies of proper usage\n- [ ] Add resources for learning cybersecurity ethics\n- [ ] Create SECURITY.md file\n\n## Expected Outcome\nClear guidelines ensuring users understand legal and ethical implications.\n\n## Skills Required\n- Technical writing\n- Cybersecurity knowledge\n- Legal awareness (helpful)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Security documentation*",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/9",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6283603297,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6283603302,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          },
+          {
+            "id": 9393058167,
+            "name": "security",
+            "color": "D73A4A",
+            "description": "Security related"
+          }
+        ],
+        "created_at": "2025-10-02T23:00:08Z",
+        "updated_at": "2025-10-14T03:49:24Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479219579,
+        "number": 8,
+        "title": "📚 Create Comprehensive Installation Guide with Screenshots",
+        "body": "## Description\nThe project needs a detailed step-by-step installation guide with screenshots to help users install Kali Linux on Android devices.\n\n## Tasks\n- [ ] Document system requirements clearly\n- [ ] Create step-by-step installation instructions\n- [ ] Add screenshots for each major step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ for common issues\n- [ ] Create video tutorial (optional)\n\n## Expected Outcome\nUsers can successfully install Kali Linux on their Android devices by following the guide.\n\n## Skills Required\n- Technical writing\n- Screenshot/screen recording\n- Android and Linux knowledge\n- Markdown formatting\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*This issue is part of Hacktoberfest 2025. Perfect for first-time contributors!*",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/8",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6283603297,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6283603304,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          },
+          {
+            "id": 9393057704,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          },
+          {
+            "id": 9393057787,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          },
+          {
+            "id": 9393057917,
+            "name": "android",
+            "color": "3DDC84",
+            "description": "Android specific"
+          }
+        ],
+        "created_at": "2025-10-02T23:00:00Z",
+        "updated_at": "2025-10-06T01:27:25Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
           "owner": {
             "login": "AryanVBW"
           }
@@ -614,6 +779,55 @@
           "login": "Arohi-jd",
           "avatar_url": "https://avatars.githubusercontent.com/u/184908123?v=4",
           "html_url": "https://github.com/Arohi-jd"
+        }
+      },
+      {
+        "id": 2585015607,
+        "number": 1,
+        "title": "Create index.html for this Repository ",
+        "body": "# Create `index.html` for OS Repository with CSS and JavaScript\n\n## Description\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\n\n## Tasks\n- [ ] Create an `index.html` file with a clean and semantic structure.\n- [x] Style the webpage using an external `style.css` file.\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\n- [x] Include a navigation bar for easy access to different sections of the OS list.\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\n- [x] Test the page across different browsers to ensure compatibility.\n\n## Notes\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/1",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6283603297,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6283603300,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          },
+          {
+            "id": 9420863715,
+            "name": "hacktober-accepted",
+            "color": "aaaaaa",
+            "description": null
+          }
+        ],
+        "created_at": "2024-10-14T07:10:08Z",
+        "updated_at": "2025-10-08T09:55:04Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
         }
       }
     ],
@@ -1959,6 +2173,30 @@
           "login": "krushndayshmookh",
           "avatar_url": "https://avatars.githubusercontent.com/u/10362528?v=4",
           "html_url": "https://github.com/krushndayshmookh"
+        }
+      },
+      {
+        "id": 3500121338,
+        "number": 15,
+        "title": "Add CONTRIBUTION.md file to guide contributors",
+        "body": "\n**Description:**\n\nTo improve the onboarding experience for new contributors and maintain consistent contribution standards, we should add a `CONTRIBUTION.md` file to the repository. This file will outline:\n\n* How to set up the development environment\n* Coding style and guidelines\n* The process for submitting pull requests\n* Issue reporting guidelines\n* Any other relevant contribution policies\n\nAdding this file will help encourage more contributions and make collaboration smoother.\n\nPlease assign this issue to me under hacktoberfest..",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/15",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-09T17:57:26Z",
+        "updated_at": "2025-10-10T06:27:30Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "Mayur-Pagote",
+          "avatar_url": "https://avatars.githubusercontent.com/u/161322140?v=4",
+          "html_url": "https://github.com/Mayur-Pagote"
         }
       },
       {
@@ -3435,6 +3673,37 @@
         }
       },
       {
+        "id": 2585016192,
+        "number": 2,
+        "title": "Update README with OS Information, Logos, and Installation Link",
+        "body": "# Update README with OS Information, Logos, and Installation Link\r\n\r\n## Description\r\nEnhance the README to include comprehensive information about the operating systems supported by LinuxDroid. This will involve adding OS details, inserting relevant images or logos, and providing the installation link to the main LinuxDroid repository. The aim is to improve readability and accessibility.\r\n\r\n## Tasks\r\n- [ ] Add information about supported operating systems (Name, Version, Description).\r\n- [ ] Insert logos/images for each OS.\r\n- [ ] Add installation instructions and a link to the LinuxDroid repository.\r\n- [ ] Ensure proper markdown formatting for clarity and visual appeal.\r\n- [ ] Proofread and check for any formatting or grammatical issues.\r\n\r\n## Notes\r\n- Images should be properly sized to avoid overwhelming the page.\r\n- Ensure the installation instructions are accurate and up-to-date.",
+        "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 7600674614,
+            "name": "hacktoberfest",
+            "color": "27EE00",
+            "description": "hacktoberfest"
+          }
+        ],
+        "created_at": "2024-10-14T07:10:28Z",
+        "updated_at": "2024-10-20T13:35:43Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+        "repository": {
+          "name": "Kali-Linux-for-Android",
+          "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 2585012102,
         "number": 2,
         "title": "Update README with OS Information, Logos, and Installation Link",
@@ -4194,6 +4463,30 @@
       }
     },
     {
+      "id": 3500121338,
+      "number": 15,
+      "title": "Add CONTRIBUTION.md file to guide contributors",
+      "body": "\n**Description:**\n\nTo improve the onboarding experience for new contributors and maintain consistent contribution standards, we should add a `CONTRIBUTION.md` file to the repository. This file will outline:\n\n* How to set up the development environment\n* Coding style and guidelines\n* The process for submitting pull requests\n* Issue reporting guidelines\n* Any other relevant contribution policies\n\nAdding this file will help encourage more contributions and make collaboration smoother.\n\nPlease assign this issue to me under hacktoberfest..",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/15",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-09T17:57:26Z",
+      "updated_at": "2025-10-10T06:27:30Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "Mayur-Pagote",
+        "avatar_url": "https://avatars.githubusercontent.com/u/161322140?v=4",
+        "html_url": "https://github.com/Mayur-Pagote"
+      }
+    },
+    {
       "id": 3495026996,
       "number": 12,
       "title": "Sign in with Github Oauth is buggy.",
@@ -4743,6 +5036,171 @@
       "repository": {
         "name": "AiVoiceClonerPRO",
         "full_name": "AryanVBW/AiVoiceClonerPRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479221071,
+      "number": 11,
+      "title": "📖 Create Tool Usage Tutorials",
+      "body": "## Description\nWrite tutorials for using popular Kali Linux tools on Android devices.\n\n## Tasks\n- [ ] Create tutorials for 5-10 popular tools (Nmap, Metasploit, etc.)\n- [ ] Include practical examples\n- [ ] Add screenshots of tool usage\n- [ ] Document common use cases\n- [ ] Create troubleshooting guides\n- [ ] Add video demonstrations (optional)\n\n## Expected Outcome\nComprehensive tutorials helping users effectively use Kali tools on Android.\n\n## Skills Required\n- Technical writing\n- Kali Linux tools knowledge\n- Android experience\n- Cybersecurity background\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/11",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6283603297,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6283603302,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 7600674614,
+          "name": "hacktoberfest",
+          "color": "27EE00",
+          "description": "hacktoberfest"
+        },
+        {
+          "id": 9393057704,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        },
+        {
+          "id": 9393058933,
+          "name": "cybersecurity",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:00:25Z",
+      "updated_at": "2025-10-06T01:25:15Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479220072,
+      "number": 9,
+      "title": "🔒 Add Security Best Practices Documentation",
+      "body": "## Description\nCreate comprehensive security guidelines for using Kali Linux tools responsibly and legally.\n\n## Tasks\n- [ ] Document ethical hacking principles\n- [ ] Add legal disclaimers and warnings\n- [ ] Create responsible usage guidelines\n- [ ] Include case studies of proper usage\n- [ ] Add resources for learning cybersecurity ethics\n- [ ] Create SECURITY.md file\n\n## Expected Outcome\nClear guidelines ensuring users understand legal and ethical implications.\n\n## Skills Required\n- Technical writing\n- Cybersecurity knowledge\n- Legal awareness (helpful)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Security documentation*",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/9",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6283603297,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6283603302,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 7600674614,
+          "name": "hacktoberfest",
+          "color": "27EE00",
+          "description": "hacktoberfest"
+        },
+        {
+          "id": 9393058167,
+          "name": "security",
+          "color": "D73A4A",
+          "description": "Security related"
+        }
+      ],
+      "created_at": "2025-10-02T23:00:08Z",
+      "updated_at": "2025-10-14T03:49:24Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479219579,
+      "number": 8,
+      "title": "📚 Create Comprehensive Installation Guide with Screenshots",
+      "body": "## Description\nThe project needs a detailed step-by-step installation guide with screenshots to help users install Kali Linux on Android devices.\n\n## Tasks\n- [ ] Document system requirements clearly\n- [ ] Create step-by-step installation instructions\n- [ ] Add screenshots for each major step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ for common issues\n- [ ] Create video tutorial (optional)\n\n## Expected Outcome\nUsers can successfully install Kali Linux on their Android devices by following the guide.\n\n## Skills Required\n- Technical writing\n- Screenshot/screen recording\n- Android and Linux knowledge\n- Markdown formatting\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*This issue is part of Hacktoberfest 2025. Perfect for first-time contributors!*",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/8",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6283603297,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6283603304,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 7600674614,
+          "name": "hacktoberfest",
+          "color": "27EE00",
+          "description": "hacktoberfest"
+        },
+        {
+          "id": 9393057704,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        },
+        {
+          "id": 9393057787,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        },
+        {
+          "id": 9393057917,
+          "name": "android",
+          "color": "3DDC84",
+          "description": "Android specific"
+        }
+      ],
+      "created_at": "2025-10-02T23:00:00Z",
+      "updated_at": "2025-10-06T01:27:25Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
         "owner": {
           "login": "AryanVBW"
         }
@@ -7383,6 +7841,86 @@
       "repository": {
         "name": "UbuntuOnDroid",
         "full_name": "AryanVBW/UbuntuOnDroid",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2585016192,
+      "number": 2,
+      "title": "Update README with OS Information, Logos, and Installation Link",
+      "body": "# Update README with OS Information, Logos, and Installation Link\r\n\r\n## Description\r\nEnhance the README to include comprehensive information about the operating systems supported by LinuxDroid. This will involve adding OS details, inserting relevant images or logos, and providing the installation link to the main LinuxDroid repository. The aim is to improve readability and accessibility.\r\n\r\n## Tasks\r\n- [ ] Add information about supported operating systems (Name, Version, Description).\r\n- [ ] Insert logos/images for each OS.\r\n- [ ] Add installation instructions and a link to the LinuxDroid repository.\r\n- [ ] Ensure proper markdown formatting for clarity and visual appeal.\r\n- [ ] Proofread and check for any formatting or grammatical issues.\r\n\r\n## Notes\r\n- Images should be properly sized to avoid overwhelming the page.\r\n- Ensure the installation instructions are accurate and up-to-date.",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/2",
+      "state": "open",
+      "labels": [
+        {
+          "id": 7600674614,
+          "name": "hacktoberfest",
+          "color": "27EE00",
+          "description": "hacktoberfest"
+        }
+      ],
+      "created_at": "2024-10-14T07:10:28Z",
+      "updated_at": "2024-10-20T13:35:43Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2585015607,
+      "number": 1,
+      "title": "Create index.html for this Repository ",
+      "body": "# Create `index.html` for OS Repository with CSS and JavaScript\n\n## Description\nDevelop an `index.html` page to showcase information about supported operating systems for LinuxDroid. The webpage should be styled using an external `style.css` file and include interactivity through a `linuxdroid.js` file. Ensure the page is visually appealing, easy to navigate, and responsive across devices.\n\n## Tasks\n- [ ] Create an `index.html` file with a clean and semantic structure.\n- [x] Style the webpage using an external `style.css` file.\n- [ ] Add interactivity using the `linuxdroid.js` file (if necessary).\n- [x] Include a navigation bar for easy access to different sections of the OS list.\n- [ ] Ensure responsiveness for various screen sizes (desktop, tablet, mobile).\n- [x] Test the page across different browsers to ensure compatibility.\n\n## Notes\n- The CSS file (`style.css`) should follow best practices for styling, including mobile-first design.\n- JavaScript (`linuxdroid.js`) should be lightweight and optimized for performance.",
+      "html_url": "https://github.com/AryanVBW/Kali-Linux-for-Android/issues/1",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6283603297,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6283603300,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 7600674614,
+          "name": "hacktoberfest",
+          "color": "27EE00",
+          "description": "hacktoberfest"
+        },
+        {
+          "id": 9420863715,
+          "name": "hacktober-accepted",
+          "color": "aaaaaa",
+          "description": null
+        }
+      ],
+      "created_at": "2024-10-14T07:10:08Z",
+      "updated_at": "2025-10-08T09:55:04Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
+      "repository": {
+        "name": "Kali-Linux-for-Android",
+        "full_name": "AryanVBW/Kali-Linux-for-Android",
         "owner": {
           "login": "AryanVBW"
         }
