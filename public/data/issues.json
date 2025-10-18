@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-18T06:27:04.569Z",
-  "totalIssues": 118,
+  "lastUpdated": "2025-10-18T12:36:23.955Z",
+  "totalIssues": 124,
   "categories": {
     "beginner": [
       {
@@ -366,6 +366,61 @@
         "repository": {
           "name": "AUTO-blogger",
           "full_name": "AryanVBW/AUTO-blogger",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478955636,
+        "number": 5,
+        "title": "📖 Create Step-by-Step Tutorial for Beginners",
+        "body": "## Description\nCreate a beginner-friendly tutorial that walks users through their first use of Andro-CLI.\n\n## Tasks\n- [x] Write a 'Getting Started' guide\n- [ ] Include screenshots for each step\n- [x] Add common use cases with examples\n- [ ] Create troubleshooting section\n- [ ] Add video tutorial (optional)\n\n## Expected Outcome\nNew users can successfully use Andro-CLI within 15 minutes.\n\n## Skills Required\n- Technical writing\n- Screenshot/screen recording\n- Understanding of the tool\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 5261132499,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 5261132520,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392726171,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392726906,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          },
+          {
+            "id": 9392727253,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T21:17:41Z",
+        "updated_at": "2025-10-18T11:18:25Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
           "owner": {
             "login": "AryanVBW"
           }
@@ -1465,7 +1520,7 @@
           }
         ],
         "created_at": "2025-10-02T21:18:57Z",
-        "updated_at": "2025-10-02T21:18:57Z",
+        "updated_at": "2025-10-18T12:10:56Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
         "repository": {
           "name": "TermiFlux",
@@ -1635,6 +1690,110 @@
         "repository": {
           "name": "AUTO-blogger",
           "full_name": "AryanVBW/AUTO-blogger",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478956197,
+        "number": 6,
+        "title": "🔧 Add Configuration File Support (JSON/YAML)",
+        "body": "## Description\nAllow users to save their preferences and configurations in a config file instead of passing command-line arguments every time.\n\n## Tasks\n- [ ] Design configuration file structure\n- [ ] Implement config file parser (JSON or YAML)\n- [ ] Add --config flag to load settings\n- [ ] Create default config template\n- [ ] Document configuration options\n\n## Expected Outcome\nUsers can save and reuse configurations easily.\n\n## Skills Required\n- Python programming\n- JSON/YAML parsing\n- File I/O operations\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 5261132509,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392725841,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392726171,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392727855,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:17:49Z",
+        "updated_at": "2025-10-02T21:17:49Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478955367,
+        "number": 4,
+        "title": "🐍 Refactor Python Code to Follow PEP 8 Standards",
+        "body": "## Description\nImprove code quality by ensuring all Python code follows PEP 8 style guidelines.\n\n## Tasks\n- [ ] Run pylint/flake8 on all Python files\n- [ ] Fix style violations\n- [ ] Add .pylintrc configuration file\n- [ ] Update code to use type hints\n- [ ] Add pre-commit hooks for style checking\n\n## Expected Outcome\nClean, consistent Python code that follows industry standards.\n\n## Skills Required\n- Python programming\n- PEP 8 knowledge\n- Code linting tools\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Code quality improvement*",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 5261132509,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 5261132514,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9392725841,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392726060,
+            "name": "code-quality",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392726171,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          }
+        ],
+        "created_at": "2025-10-02T21:17:33Z",
+        "updated_at": "2025-10-08T19:00:19Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
           "owner": {
             "login": "AryanVBW"
           }
@@ -2505,6 +2664,55 @@
         "repository": {
           "name": "AUTO-blogger",
           "full_name": "AryanVBW/AUTO-blogger",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478956520,
+        "number": 7,
+        "title": "🧪 Add Unit Tests for Core Functions",
+        "body": "## Description\nImplement unit tests to ensure code reliability and prevent regressions.\n\n## Tasks\n- [ ] Set up pytest framework\n- [ ] Write tests for core functions\n- [ ] Achieve at least 70% code coverage\n- [ ] Add GitHub Actions for automated testing\n- [ ] Document testing procedures\n\n## Expected Outcome\nAutomated tests that run on every commit.\n\n## Skills Required\n- Python testing (pytest)\n- Unit testing concepts\n- GitHub Actions\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing*",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/7",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9392725841,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392726171,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392728473,
+            "name": "testing",
+            "color": "EDEDED",
+            "description": "Testing related improvements"
+          },
+          {
+            "id": 9392728616,
+            "name": "ci-cd",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:17:57Z",
+        "updated_at": "2025-10-02T21:17:57Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
           "owner": {
             "login": "AryanVBW"
           }
@@ -4224,6 +4432,54 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
           "html_url": "https://github.com/AryanVBW"
         }
+      },
+      {
+        "id": 2056961074,
+        "number": 3,
+        "title": "support dns ?",
+        "body": "support dns conecction ?\r\n\r\nex: mydns.ddns.net\r\n\r\nno use ngrok, not like me",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/3",
+        "state": "open",
+        "labels": [],
+        "created_at": "2023-12-27T06:16:05Z",
+        "updated_at": "2024-02-14T11:43:57Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "Dazmed707",
+          "avatar_url": "https://avatars.githubusercontent.com/u/35184132?v=4",
+          "html_url": "https://github.com/Dazmed707"
+        }
+      },
+      {
+        "id": 2056575547,
+        "number": 2,
+        "title": "I have a issue ",
+        "body": "pip install -r requirements.txt                               error: externally-managed-environment                                                                                               × This environment is externally managed                          ╰─> To install Python packages system-wide, try apt install           python3-xyz, where xyz is the package you are trying to           install.                                                                                                                            If you wish to install a non-Debian-packaged Python package,      create a virtual environment using python3 -m venv path/to/venv.                                                                    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make                                                                     sure you have python3-full installed.                                                                                               If you wish to install a non-Debian packaged Python application,                                                                    it may be easiest to use pipx install xyz, which will manage a    virtual environment for you. Make sure you have pipx installed.                                                                                                                                       See /usr/share/doc/python3.11/README.venv for more information.                                                                                                                                   note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.                                         hint: See PEP 668 for the detailed specification. \r\n",
+        "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/2",
+        "state": "open",
+        "labels": [],
+        "created_at": "2023-12-26T17:15:17Z",
+        "updated_at": "2024-02-14T11:46:05Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+        "repository": {
+          "name": "Andro-CLI",
+          "full_name": "AryanVBW/Andro-CLI",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "ANDROID1010",
+          "avatar_url": "https://avatars.githubusercontent.com/u/153999368?v=4",
+          "html_url": "https://github.com/ANDROID1010"
+        }
       }
     ]
   },
@@ -5532,7 +5788,7 @@
         }
       ],
       "created_at": "2025-10-02T21:18:57Z",
-      "updated_at": "2025-10-02T21:18:57Z",
+      "updated_at": "2025-10-18T12:10:56Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
       "repository": {
         "name": "TermiFlux",
@@ -5843,6 +6099,214 @@
       "repository": {
         "name": "AUTO-blogger",
         "full_name": "AryanVBW/AUTO-blogger",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478956520,
+      "number": 7,
+      "title": "🧪 Add Unit Tests for Core Functions",
+      "body": "## Description\nImplement unit tests to ensure code reliability and prevent regressions.\n\n## Tasks\n- [ ] Set up pytest framework\n- [ ] Write tests for core functions\n- [ ] Achieve at least 70% code coverage\n- [ ] Add GitHub Actions for automated testing\n- [ ] Document testing procedures\n\n## Expected Outcome\nAutomated tests that run on every commit.\n\n## Skills Required\n- Python testing (pytest)\n- Unit testing concepts\n- GitHub Actions\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing*",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/7",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9392725841,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392726171,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392728473,
+          "name": "testing",
+          "color": "EDEDED",
+          "description": "Testing related improvements"
+        },
+        {
+          "id": 9392728616,
+          "name": "ci-cd",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:17:57Z",
+      "updated_at": "2025-10-02T21:17:57Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478956197,
+      "number": 6,
+      "title": "🔧 Add Configuration File Support (JSON/YAML)",
+      "body": "## Description\nAllow users to save their preferences and configurations in a config file instead of passing command-line arguments every time.\n\n## Tasks\n- [ ] Design configuration file structure\n- [ ] Implement config file parser (JSON or YAML)\n- [ ] Add --config flag to load settings\n- [ ] Create default config template\n- [ ] Document configuration options\n\n## Expected Outcome\nUsers can save and reuse configurations easily.\n\n## Skills Required\n- Python programming\n- JSON/YAML parsing\n- File I/O operations\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 5261132509,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392725841,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392726171,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392727855,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:17:49Z",
+      "updated_at": "2025-10-02T21:17:49Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478955636,
+      "number": 5,
+      "title": "📖 Create Step-by-Step Tutorial for Beginners",
+      "body": "## Description\nCreate a beginner-friendly tutorial that walks users through their first use of Andro-CLI.\n\n## Tasks\n- [x] Write a 'Getting Started' guide\n- [ ] Include screenshots for each step\n- [x] Add common use cases with examples\n- [ ] Create troubleshooting section\n- [ ] Add video tutorial (optional)\n\n## Expected Outcome\nNew users can successfully use Andro-CLI within 15 minutes.\n\n## Skills Required\n- Technical writing\n- Screenshot/screen recording\n- Understanding of the tool\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 5261132499,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 5261132520,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392726171,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392726906,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        },
+        {
+          "id": 9392727253,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T21:17:41Z",
+      "updated_at": "2025-10-18T11:18:25Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478955367,
+      "number": 4,
+      "title": "🐍 Refactor Python Code to Follow PEP 8 Standards",
+      "body": "## Description\nImprove code quality by ensuring all Python code follows PEP 8 style guidelines.\n\n## Tasks\n- [ ] Run pylint/flake8 on all Python files\n- [ ] Fix style violations\n- [ ] Add .pylintrc configuration file\n- [ ] Update code to use type hints\n- [ ] Add pre-commit hooks for style checking\n\n## Expected Outcome\nClean, consistent Python code that follows industry standards.\n\n## Skills Required\n- Python programming\n- PEP 8 knowledge\n- Code linting tools\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Code quality improvement*",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 5261132509,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 5261132514,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9392725841,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392726060,
+          "name": "code-quality",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392726171,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        }
+      ],
+      "created_at": "2025-10-02T21:17:33Z",
+      "updated_at": "2025-10-08T19:00:19Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
         "owner": {
           "login": "AryanVBW"
         }
@@ -8451,6 +8915,54 @@
         "login": "AryanVBW",
         "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
         "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2056961074,
+      "number": 3,
+      "title": "support dns ?",
+      "body": "support dns conecction ?\r\n\r\nex: mydns.ddns.net\r\n\r\nno use ngrok, not like me",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/3",
+      "state": "open",
+      "labels": [],
+      "created_at": "2023-12-27T06:16:05Z",
+      "updated_at": "2024-02-14T11:43:57Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "Dazmed707",
+        "avatar_url": "https://avatars.githubusercontent.com/u/35184132?v=4",
+        "html_url": "https://github.com/Dazmed707"
+      }
+    },
+    {
+      "id": 2056575547,
+      "number": 2,
+      "title": "I have a issue ",
+      "body": "pip install -r requirements.txt                               error: externally-managed-environment                                                                                               × This environment is externally managed                          ╰─> To install Python packages system-wide, try apt install           python3-xyz, where xyz is the package you are trying to           install.                                                                                                                            If you wish to install a non-Debian-packaged Python package,      create a virtual environment using python3 -m venv path/to/venv.                                                                    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make                                                                     sure you have python3-full installed.                                                                                               If you wish to install a non-Debian packaged Python application,                                                                    it may be easiest to use pipx install xyz, which will manage a    virtual environment for you. Make sure you have pipx installed.                                                                                                                                       See /usr/share/doc/python3.11/README.venv for more information.                                                                                                                                   note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.                                         hint: See PEP 668 for the detailed specification. \r\n",
+      "html_url": "https://github.com/AryanVBW/Andro-CLI/issues/2",
+      "state": "open",
+      "labels": [],
+      "created_at": "2023-12-26T17:15:17Z",
+      "updated_at": "2024-02-14T11:46:05Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/Andro-CLI",
+      "repository": {
+        "name": "Andro-CLI",
+        "full_name": "AryanVBW/Andro-CLI",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "ANDROID1010",
+        "avatar_url": "https://avatars.githubusercontent.com/u/153999368?v=4",
+        "html_url": "https://github.com/ANDROID1010"
       }
     }
   ]
