@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-21T01:27:05.732Z",
-  "totalIssues": 124,
+  "lastUpdated": "2025-10-21T06:30:10.439Z",
+  "totalIssues": 127,
   "categories": {
     "beginner": [
       {
@@ -147,7 +147,7 @@
           }
         ],
         "created_at": "2025-10-02T23:00:08Z",
-        "updated_at": "2025-10-14T03:49:24Z",
+        "updated_at": "2025-10-21T04:27:58Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
         "repository": {
           "name": "Kali-Linux-for-Android",
@@ -213,6 +213,67 @@
         "repository": {
           "name": "Kali-Linux-for-Android",
           "full_name": "AryanVBW/Kali-Linux-for-Android",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478969802,
+        "number": 1,
+        "title": "📚 Create Comprehensive Installation Guide",
+        "body": "## Description\nWrite detailed installation documentation for PrismOS on Apple Silicon Macs.\n\n## Tasks\n- [ ] Document system requirements\n- [ ] Write step-by-step installation guide\n- [ ] Add screenshots for each step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ\n- [ ] Create video tutorial\n\n## Expected Outcome\nClear documentation helping users install PrismOS successfully.\n\n## Skills Required\n- Technical writing\n- macOS/Linux knowledge\n- Screen recording\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/PrismOS/issues/1",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9298626095,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 9298626106,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392743215,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          },
+          {
+            "id": 9392743303,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392743400,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          },
+          {
+            "id": 9392743501,
+            "name": "macos",
+            "color": "999999",
+            "description": "macOS specific"
+          }
+        ],
+        "created_at": "2025-10-02T21:21:11Z",
+        "updated_at": "2025-10-11T16:55:41Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+        "repository": {
+          "name": "PrismOS",
+          "full_name": "AryanVBW/PrismOS",
           "owner": {
             "login": "AryanVBW"
           }
@@ -312,7 +373,7 @@
           }
         ],
         "created_at": "2025-10-02T21:18:40Z",
-        "updated_at": "2025-10-19T10:27:26Z",
+        "updated_at": "2025-10-21T04:46:58Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
         "repository": {
           "name": "TermiFlux",
@@ -361,7 +422,7 @@
           }
         ],
         "created_at": "2025-10-02T21:18:07Z",
-        "updated_at": "2025-10-19T06:25:25Z",
+        "updated_at": "2025-10-21T04:40:16Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
         "repository": {
           "name": "AUTO-blogger",
@@ -1310,6 +1371,67 @@
         }
       },
       {
+        "id": 3478970236,
+        "number": 2,
+        "title": "🔧 Add Support for Additional Linux Distributions",
+        "body": "## Description\nExtend PrismOS to support more Linux distributions beyond the current offerings.\n\n## Tasks\n- [ ] Research compatible distributions\n- [ ] Test on Apple Silicon hardware\n- [ ] Create installation scripts\n- [ ] Update documentation\n- [ ] Add to distribution list\n\n## Expected Outcome\nMore Linux distribution options for Apple Silicon users.\n\n## Skills Required\n- Python programming\n- Linux system administration\n- Apple Silicon knowledge\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/PrismOS/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9298626101,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392743303,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392743501,
+            "name": "macos",
+            "color": "999999",
+            "description": "macOS specific"
+          },
+          {
+            "id": 9392743851,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392743955,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392744093,
+            "name": "linux",
+            "color": "26A641",
+            "description": "Linux specific"
+          }
+        ],
+        "created_at": "2025-10-02T21:21:21Z",
+        "updated_at": "2025-10-02T21:21:21Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+        "repository": {
+          "name": "PrismOS",
+          "full_name": "AryanVBW/PrismOS",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 3478968194,
         "number": 5,
         "title": "📊 Implement Learning Analytics Dashboard",
@@ -1476,55 +1598,6 @@
         "repository": {
           "name": "Hintify-app",
           "full_name": "AryanVBW/Hintify-app",
-          "owner": {
-            "login": "AryanVBW"
-          }
-        },
-        "user": {
-          "login": "AryanVBW",
-          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-          "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
-        "id": 3478960194,
-        "number": 3,
-        "title": "🎨 Create Interactive TUI (Text User Interface)",
-        "body": "## Description\nReplace command-line arguments with an interactive text-based UI for better user experience.\n\n## Tasks\n- [ ] Choose TUI framework (dialog, whiptail, or similar)\n- [ ] Design menu structure\n- [ ] Implement interactive selection\n- [ ] Add keyboard shortcuts\n- [ ] Maintain backward compatibility with CLI\n\n## Expected Outcome\nUser-friendly interactive interface for terminal switching.\n\n## Skills Required\n- Shell scripting\n- TUI frameworks\n- UX design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Enhancement*",
-        "html_url": "https://github.com/AryanVBW/TermiFlux/issues/3",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8221020006,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9392732714,
-            "name": "hacktoberfest",
-            "color": "FF6B6B",
-            "description": "Hacktoberfest participating issue"
-          },
-          {
-            "id": 9392733281,
-            "name": "shell",
-            "color": "FBCA04",
-            "description": ""
-          },
-          {
-            "id": 9392734098,
-            "name": "ui",
-            "color": "FBCA04",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-02T21:18:57Z",
-        "updated_at": "2025-10-18T12:10:56Z",
-        "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
-        "repository": {
-          "name": "TermiFlux",
-          "full_name": "AryanVBW/TermiFlux",
           "owner": {
             "login": "AryanVBW"
           }
@@ -2566,6 +2639,104 @@
         "repository": {
           "name": "AiVoiceClonerPRO",
           "full_name": "AryanVBW/AiVoiceClonerPRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478971865,
+        "number": 5,
+        "title": "🎨 Design Project Logo and Branding",
+        "body": "## Description\nCreate a unique visual identity for PrismOS.\n\n## Tasks\n- [ ] Design project logo\n- [ ] Create color palette\n- [ ] Design banner for GitHub\n- [ ] Create social media graphics\n- [ ] Develop brand guidelines\n\n## Expected Outcome\nProfessional branding materials for PrismOS.\n\n## Skills Required\n- Graphic design\n- Branding\n- Design tools\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+        "html_url": "https://github.com/AryanVBW/PrismOS/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9298626105,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9392743303,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392745459,
+            "name": "design",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392745537,
+            "name": "branding",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:21:45Z",
+        "updated_at": "2025-10-07T19:24:54Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+        "repository": {
+          "name": "PrismOS",
+          "full_name": "AryanVBW/PrismOS",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478971202,
+        "number": 4,
+        "title": "🧪 Implement Automated Testing for Installation Scripts",
+        "body": "## Description\nAdd automated tests to ensure installation scripts work correctly.\n\n## Tasks\n- [ ] Set up testing framework\n- [ ] Write unit tests for core functions\n- [ ] Create integration tests\n- [ ] Add CI/CD pipeline\n- [ ] Document testing procedures\n\n## Expected Outcome\nAutomated tests ensuring reliable installations.\n\n## Skills Required\n- Python testing\n- CI/CD (GitHub Actions)\n- Shell scripting\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Testing*",
+        "html_url": "https://github.com/AryanVBW/PrismOS/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9392743303,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392743851,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392745079,
+            "name": "testing",
+            "color": "EDEDED",
+            "description": "Testing related improvements"
+          },
+          {
+            "id": 9392745169,
+            "name": "ci-cd",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:21:37Z",
+        "updated_at": "2025-10-19T06:45:40Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+        "repository": {
+          "name": "PrismOS",
+          "full_name": "AryanVBW/PrismOS",
           "owner": {
             "login": "AryanVBW"
           }
@@ -5391,7 +5562,7 @@
         }
       ],
       "created_at": "2025-10-02T23:00:08Z",
-      "updated_at": "2025-10-14T03:49:24Z",
+      "updated_at": "2025-10-21T04:27:58Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/Kali-Linux-for-Android",
       "repository": {
         "name": "Kali-Linux-for-Android",
@@ -5457,6 +5628,226 @@
       "repository": {
         "name": "Kali-Linux-for-Android",
         "full_name": "AryanVBW/Kali-Linux-for-Android",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478971865,
+      "number": 5,
+      "title": "🎨 Design Project Logo and Branding",
+      "body": "## Description\nCreate a unique visual identity for PrismOS.\n\n## Tasks\n- [ ] Design project logo\n- [ ] Create color palette\n- [ ] Design banner for GitHub\n- [ ] Create social media graphics\n- [ ] Develop brand guidelines\n\n## Expected Outcome\nProfessional branding materials for PrismOS.\n\n## Skills Required\n- Graphic design\n- Branding\n- Design tools\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+      "html_url": "https://github.com/AryanVBW/PrismOS/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9298626105,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9392743303,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392745459,
+          "name": "design",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392745537,
+          "name": "branding",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:21:45Z",
+      "updated_at": "2025-10-07T19:24:54Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+      "repository": {
+        "name": "PrismOS",
+        "full_name": "AryanVBW/PrismOS",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478971202,
+      "number": 4,
+      "title": "🧪 Implement Automated Testing for Installation Scripts",
+      "body": "## Description\nAdd automated tests to ensure installation scripts work correctly.\n\n## Tasks\n- [ ] Set up testing framework\n- [ ] Write unit tests for core functions\n- [ ] Create integration tests\n- [ ] Add CI/CD pipeline\n- [ ] Document testing procedures\n\n## Expected Outcome\nAutomated tests ensuring reliable installations.\n\n## Skills Required\n- Python testing\n- CI/CD (GitHub Actions)\n- Shell scripting\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Testing*",
+      "html_url": "https://github.com/AryanVBW/PrismOS/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9392743303,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392743851,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392745079,
+          "name": "testing",
+          "color": "EDEDED",
+          "description": "Testing related improvements"
+        },
+        {
+          "id": 9392745169,
+          "name": "ci-cd",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:21:37Z",
+      "updated_at": "2025-10-19T06:45:40Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+      "repository": {
+        "name": "PrismOS",
+        "full_name": "AryanVBW/PrismOS",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478970236,
+      "number": 2,
+      "title": "🔧 Add Support for Additional Linux Distributions",
+      "body": "## Description\nExtend PrismOS to support more Linux distributions beyond the current offerings.\n\n## Tasks\n- [ ] Research compatible distributions\n- [ ] Test on Apple Silicon hardware\n- [ ] Create installation scripts\n- [ ] Update documentation\n- [ ] Add to distribution list\n\n## Expected Outcome\nMore Linux distribution options for Apple Silicon users.\n\n## Skills Required\n- Python programming\n- Linux system administration\n- Apple Silicon knowledge\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/PrismOS/issues/2",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9298626101,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392743303,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392743501,
+          "name": "macos",
+          "color": "999999",
+          "description": "macOS specific"
+        },
+        {
+          "id": 9392743851,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392743955,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392744093,
+          "name": "linux",
+          "color": "26A641",
+          "description": "Linux specific"
+        }
+      ],
+      "created_at": "2025-10-02T21:21:21Z",
+      "updated_at": "2025-10-02T21:21:21Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+      "repository": {
+        "name": "PrismOS",
+        "full_name": "AryanVBW/PrismOS",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478969802,
+      "number": 1,
+      "title": "📚 Create Comprehensive Installation Guide",
+      "body": "## Description\nWrite detailed installation documentation for PrismOS on Apple Silicon Macs.\n\n## Tasks\n- [ ] Document system requirements\n- [ ] Write step-by-step installation guide\n- [ ] Add screenshots for each step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ\n- [ ] Create video tutorial\n\n## Expected Outcome\nClear documentation helping users install PrismOS successfully.\n\n## Skills Required\n- Technical writing\n- macOS/Linux knowledge\n- Screen recording\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/PrismOS/issues/1",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9298626095,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 9298626106,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392743215,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        },
+        {
+          "id": 9392743303,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392743400,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        },
+        {
+          "id": 9392743501,
+          "name": "macos",
+          "color": "999999",
+          "description": "macOS specific"
+        }
+      ],
+      "created_at": "2025-10-02T21:21:11Z",
+      "updated_at": "2025-10-11T16:55:41Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/PrismOS",
+      "repository": {
+        "name": "PrismOS",
+        "full_name": "AryanVBW/PrismOS",
         "owner": {
           "login": "AryanVBW"
         }
@@ -5755,55 +6146,6 @@
       }
     },
     {
-      "id": 3478960194,
-      "number": 3,
-      "title": "🎨 Create Interactive TUI (Text User Interface)",
-      "body": "## Description\nReplace command-line arguments with an interactive text-based UI for better user experience.\n\n## Tasks\n- [ ] Choose TUI framework (dialog, whiptail, or similar)\n- [ ] Design menu structure\n- [ ] Implement interactive selection\n- [ ] Add keyboard shortcuts\n- [ ] Maintain backward compatibility with CLI\n\n## Expected Outcome\nUser-friendly interactive interface for terminal switching.\n\n## Skills Required\n- Shell scripting\n- TUI frameworks\n- UX design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Enhancement*",
-      "html_url": "https://github.com/AryanVBW/TermiFlux/issues/3",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8221020006,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9392732714,
-          "name": "hacktoberfest",
-          "color": "FF6B6B",
-          "description": "Hacktoberfest participating issue"
-        },
-        {
-          "id": 9392733281,
-          "name": "shell",
-          "color": "FBCA04",
-          "description": ""
-        },
-        {
-          "id": 9392734098,
-          "name": "ui",
-          "color": "FBCA04",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-02T21:18:57Z",
-      "updated_at": "2025-10-18T12:10:56Z",
-      "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
-      "repository": {
-        "name": "TermiFlux",
-        "full_name": "AryanVBW/TermiFlux",
-        "owner": {
-          "login": "AryanVBW"
-        }
-      },
-      "user": {
-        "login": "AryanVBW",
-        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
-        "html_url": "https://github.com/AryanVBW"
-      }
-    },
-    {
       "id": 3478959885,
       "number": 2,
       "title": "🔧 Add Support for Additional Terminal Emulators",
@@ -5892,7 +6234,7 @@
         }
       ],
       "created_at": "2025-10-02T21:18:40Z",
-      "updated_at": "2025-10-19T10:27:26Z",
+      "updated_at": "2025-10-21T04:46:58Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
       "repository": {
         "name": "TermiFlux",
@@ -6094,7 +6436,7 @@
         }
       ],
       "created_at": "2025-10-02T21:18:07Z",
-      "updated_at": "2025-10-19T06:25:25Z",
+      "updated_at": "2025-10-21T04:40:16Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/AUTO-blogger",
       "repository": {
         "name": "AUTO-blogger",
