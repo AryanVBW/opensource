@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-21T06:30:10.439Z",
-  "totalIssues": 127,
+  "lastUpdated": "2025-10-21T12:42:07.183Z",
+  "totalIssues": 126,
   "categories": {
     "beginner": [
       {
@@ -373,7 +373,7 @@
           }
         ],
         "created_at": "2025-10-02T21:18:40Z",
-        "updated_at": "2025-10-21T04:46:58Z",
+        "updated_at": "2025-10-21T10:15:59Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
         "repository": {
           "name": "TermiFlux",
@@ -949,49 +949,6 @@
     ],
     "intermediate": [
       {
-        "id": 3505383538,
-        "number": 108,
-        "title": "Add Plugin Integration Support (GitHub, Lint, Testing Tools)",
-        "body": "Allow users to access GitHub commits, lint results, or test runner outputs inside StackMate without switching tabs.\n\nTasks:\n\n- Add plugin system architecture.\n- Integrate GitHub REST API to fetch repo data.\n- Add ESLint integration for real-time lint issues.\n- Add a testing tool placeholder (like Jest / Mocha).\n- UI tabs to switch between plugins.",
-        "html_url": "https://github.com/nst-sdc/StackMate/issues/108",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770719171,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9441792541,
-            "name": "hactoberfest",
-            "color": "5d7bcb",
-            "description": ""
-          },
-          {
-            "id": 9441793172,
-            "name": "hactoberfest2025",
-            "color": "6964e0",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-11T07:50:51Z",
-        "updated_at": "2025-10-12T04:59:03Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
-        "repository": {
-          "name": "StackMate",
-          "full_name": "nst-sdc/StackMate",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "sakina1303",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
-          "html_url": "https://github.com/sakina1303"
-        }
-      },
-      {
         "id": 3505375962,
         "number": 106,
         "title": "Add Smart Dev Tips Panel Based on Errors and Code Patterns",
@@ -1019,7 +976,7 @@
           }
         ],
         "created_at": "2025-10-11T07:41:48Z",
-        "updated_at": "2025-10-12T18:17:38Z",
+        "updated_at": "2025-10-21T10:41:45Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -1068,7 +1025,7 @@
           }
         ],
         "created_at": "2025-10-11T07:40:19Z",
-        "updated_at": "2025-10-13T06:46:44Z",
+        "updated_at": "2025-10-21T10:41:12Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -4688,49 +4645,6 @@
       }
     },
     {
-      "id": 3505383538,
-      "number": 108,
-      "title": "Add Plugin Integration Support (GitHub, Lint, Testing Tools)",
-      "body": "Allow users to access GitHub commits, lint results, or test runner outputs inside StackMate without switching tabs.\n\nTasks:\n\n- Add plugin system architecture.\n- Integrate GitHub REST API to fetch repo data.\n- Add ESLint integration for real-time lint issues.\n- Add a testing tool placeholder (like Jest / Mocha).\n- UI tabs to switch between plugins.",
-      "html_url": "https://github.com/nst-sdc/StackMate/issues/108",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770719171,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9441792541,
-          "name": "hactoberfest",
-          "color": "5d7bcb",
-          "description": ""
-        },
-        {
-          "id": 9441793172,
-          "name": "hactoberfest2025",
-          "color": "6964e0",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-11T07:50:51Z",
-      "updated_at": "2025-10-12T04:59:03Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
-      "repository": {
-        "name": "StackMate",
-        "full_name": "nst-sdc/StackMate",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "sakina1303",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184861570?v=4",
-        "html_url": "https://github.com/sakina1303"
-      }
-    },
-    {
       "id": 3505382051,
       "number": 107,
       "title": "AI Auto-Generate Notes from Code & StackOverflow Queries",
@@ -4801,7 +4715,7 @@
         }
       ],
       "created_at": "2025-10-11T07:41:48Z",
-      "updated_at": "2025-10-12T18:17:38Z",
+      "updated_at": "2025-10-21T10:41:45Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -4850,7 +4764,7 @@
         }
       ],
       "created_at": "2025-10-11T07:40:19Z",
-      "updated_at": "2025-10-13T06:46:44Z",
+      "updated_at": "2025-10-21T10:41:12Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -6234,7 +6148,7 @@
         }
       ],
       "created_at": "2025-10-02T21:18:40Z",
-      "updated_at": "2025-10-21T04:46:58Z",
+      "updated_at": "2025-10-21T10:15:59Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/TermiFlux",
       "repository": {
         "name": "TermiFlux",
