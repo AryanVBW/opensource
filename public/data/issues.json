@@ -1,55 +1,43 @@
 {
-  "lastUpdated": "2025-10-22T12:42:40.369Z",
-  "totalIssues": 129,
+  "lastUpdated": "2025-10-22T18:30:45.383Z",
+  "totalIssues": 130,
   "categories": {
     "beginner": [
       {
-        "id": 3538019556,
-        "number": 12,
-        "title": "💡[Feature]: Add Show/Hide Password Toggle",
-        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nThe password fields on the login screens should have a toggle button (an \"eye\" icon) that allows the user to show or hide the password they are typing\n\n## Acceptance Criteria:\n\n- Add an  \"eye\" icon button inside the password TextInput on ` StudentLoginScreen.js ` and  `DriverLoginScreen.js.`\n\n- When the icon is pressed, it should toggle the secureTextEntry prop of the TextInput between true and false.\n\n- The icon should change (e.g., from an \"eye\" to an \"eye-slash\") to indicate the current state.\n\n- Use a state variable (useState) within each screen to manage the toggle\n\n### Use Case\n\nThis feature enhances the user experience by allowing users to verify their password while typing.\nIt helps prevent login errors and improves accessibility on mobile devices\n\n### Benefits\n\nMakes login more user-friendly and accessible.\n\n- Great first issue for new contributors because it’s: \n    - Low-context: No need to understand Firebase or geofencing.\n    - Impactful: Adds visible and meaningful improvement to the app UI.\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/12",
+        "id": 3541708121,
+        "number": 187,
+        "title": "add button for ATS Score in resume builder tab in AI Assist",
+        "body": "Want to add ATS score checker in our website make a button according to the ui and add it in \"Resume Builder\" present in \"AI Assist\" tab",
+        "html_url": "https://github.com/nst-sdc/LinkUp.AI/issues/187",
         "state": "open",
         "labels": [
           {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147818,
+            "id": 8770725807,
             "name": "good first issue",
             "color": "7057ff",
             "description": "Good for newcomers"
           },
           {
-            "id": 9389147822,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktober-fest",
-            "color": "aaaaaa",
-            "description": null
+            "id": 9508028578,
+            "name": "Hacktober",
+            "color": "f5d770",
+            "description": ""
           }
         ],
-        "created_at": "2025-10-21T20:10:22Z",
-        "updated_at": "2025-10-22T04:31:30Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "created_at": "2025-10-22T17:26:50Z",
+        "updated_at": "2025-10-22T17:27:57Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
         "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "name": "LinkUp.AI",
+          "full_name": "nst-sdc/LinkUp.AI",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
+          "login": "ananyapandey9895",
+          "avatar_url": "https://avatars.githubusercontent.com/u/185022899?v=4",
+          "html_url": "https://github.com/ananyapandey9895"
         }
       },
       {
@@ -80,7 +68,7 @@
           }
         ],
         "created_at": "2025-10-21T19:58:05Z",
-        "updated_at": "2025-10-22T04:28:27Z",
+        "updated_at": "2025-10-22T15:03:33Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -2402,6 +2390,30 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3541459079,
+        "number": 16,
+        "title": "mv images from folder",
+        "body": "move images into proper structure ,so it can look clean.",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/16",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-22T15:59:46Z",
+        "updated_at": "2025-10-22T16:00:22Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "gubbahrudhay",
+          "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
+          "html_url": "https://github.com/gubbahrudhay"
+        }
+      },
       {
         "id": 3505906818,
         "number": 109,
@@ -4750,40 +4762,52 @@
   ],
   "issues": [
     {
-      "id": 3538019556,
-      "number": 12,
-      "title": "💡[Feature]: Add Show/Hide Password Toggle",
-      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nThe password fields on the login screens should have a toggle button (an \"eye\" icon) that allows the user to show or hide the password they are typing\n\n## Acceptance Criteria:\n\n- Add an  \"eye\" icon button inside the password TextInput on ` StudentLoginScreen.js ` and  `DriverLoginScreen.js.`\n\n- When the icon is pressed, it should toggle the secureTextEntry prop of the TextInput between true and false.\n\n- The icon should change (e.g., from an \"eye\" to an \"eye-slash\") to indicate the current state.\n\n- Use a state variable (useState) within each screen to manage the toggle\n\n### Use Case\n\nThis feature enhances the user experience by allowing users to verify their password while typing.\nIt helps prevent login errors and improves accessibility on mobile devices\n\n### Benefits\n\nMakes login more user-friendly and accessible.\n\n- Great first issue for new contributors because it’s: \n    - Low-context: No need to understand Firebase or geofencing.\n    - Impactful: Adds visible and meaningful improvement to the app UI.\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/12",
+      "id": 3541708121,
+      "number": 187,
+      "title": "add button for ATS Score in resume builder tab in AI Assist",
+      "body": "Want to add ATS score checker in our website make a button according to the ui and add it in \"Resume Builder\" present in \"AI Assist\" tab",
+      "html_url": "https://github.com/nst-sdc/LinkUp.AI/issues/187",
       "state": "open",
       "labels": [
         {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147818,
+          "id": 8770725807,
           "name": "good first issue",
           "color": "7057ff",
           "description": "Good for newcomers"
         },
         {
-          "id": 9389147822,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktober-fest",
-          "color": "aaaaaa",
-          "description": null
+          "id": 9508028578,
+          "name": "Hacktober",
+          "color": "f5d770",
+          "description": ""
         }
       ],
-      "created_at": "2025-10-21T20:10:22Z",
-      "updated_at": "2025-10-22T04:31:30Z",
+      "created_at": "2025-10-22T17:26:50Z",
+      "updated_at": "2025-10-22T17:27:57Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
+      "repository": {
+        "name": "LinkUp.AI",
+        "full_name": "nst-sdc/LinkUp.AI",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "ananyapandey9895",
+        "avatar_url": "https://avatars.githubusercontent.com/u/185022899?v=4",
+        "html_url": "https://github.com/ananyapandey9895"
+      }
+    },
+    {
+      "id": 3541459079,
+      "number": 16,
+      "title": "mv images from folder",
+      "body": "move images into proper structure ,so it can look clean.",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/16",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-22T15:59:46Z",
+      "updated_at": "2025-10-22T16:00:22Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -4793,9 +4817,9 @@
         }
       },
       "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
+        "login": "gubbahrudhay",
+        "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
+        "html_url": "https://github.com/gubbahrudhay"
       }
     },
     {
@@ -4826,7 +4850,7 @@
         }
       ],
       "created_at": "2025-10-21T19:58:05Z",
-      "updated_at": "2025-10-22T04:28:27Z",
+      "updated_at": "2025-10-22T15:03:33Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
