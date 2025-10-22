@@ -1,21 +1,70 @@
 {
-  "lastUpdated": "2025-10-21T18:29:01.275Z",
+  "lastUpdated": "2025-10-22T01:28:46.294Z",
   "totalIssues": 129,
   "categories": {
     "beginner": [
       {
-        "id": 3537263080,
-        "number": 7,
-        "title": "Add License.md",
-        "body": null,
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/7",
+        "id": 3538019556,
+        "number": 12,
+        "title": "💡[Feature]: Add Show/Hide Password Toggle",
+        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nThe password fields on the login screens should have a toggle button (an \"eye\" icon) that allows the user to show or hide the password they are typing\n\n## Acceptance Criteria:\n\n- Add an  \"eye\" icon button inside the password TextInput on ` StudentLoginScreen.js ` and  `DriverLoginScreen.js.`\n\n- When the icon is pressed, it should toggle the secureTextEntry prop of the TextInput between true and false.\n\n- The icon should change (e.g., from an \"eye\" to an \"eye-slash\") to indicate the current state.\n\n- Use a state variable (useState) within each screen to manage the toggle\n\n### Use Case\n\nThis feature enhances the user experience by allowing users to verify their password while typing.\nIt helps prevent login errors and improves accessibility on mobile devices\n\n### Benefits\n\nMakes login more user-friendly and accessible.\n\n- Great first issue for new contributors because it’s: \n    - Low-context: No need to understand Firebase or geofencing.\n    - Impactful: Adds visible and meaningful improvement to the app UI.\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/12",
         "state": "open",
         "labels": [
           {
-            "id": 9389147810,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktober-fest",
+            "color": "aaaaaa",
+            "description": null
+          }
+        ],
+        "created_at": "2025-10-21T20:10:22Z",
+        "updated_at": "2025-10-21T20:10:22Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
+      {
+        "id": 3537989261,
+        "number": 11,
+        "title": "💡[Feature]: Create Student Signup Screen",
+        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nWe need to build the UI for the Student Signup screen. This screen will allow new students to create an account using their email and a password\n\n### Use Case\n\ninside the file: ```src/screens/auth/StudentSignupScreen.js.```\n- The screen should have the following input fields: \"Full Name\", \"Student ID\", \"Email\", and \"Password\".\n- Include a \"Create Account\" button.\n- Include a \"Back\" button to return to the login screen.\n- Include a link at the bottom that says \"Already have an account? Log In\"\n- This is a UI-only task. The \"Create Account\" button can just have a console.log() for now\n\n### Benefits\n\nThis feature enables new students to actually use the app, making the project a functional and valuable tool for the entire campus community\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/11",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
           },
           {
             "id": 9389147818,
@@ -30,8 +79,8 @@
             "description": null
           }
         ],
-        "created_at": "2025-10-21T16:20:36Z",
-        "updated_at": "2025-10-21T16:22:35Z",
+        "created_at": "2025-10-21T19:58:05Z",
+        "updated_at": "2025-10-21T19:58:05Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -68,7 +117,7 @@
           }
         ],
         "created_at": "2025-10-20T17:08:15Z",
-        "updated_at": "2025-10-21T16:15:39Z",
+        "updated_at": "2025-10-21T19:31:44Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -2353,30 +2402,6 @@
     ],
     "advanced": [],
     "uncategorized": [
-      {
-        "id": 3537373083,
-        "number": 9,
-        "title": "Duplicate Assets Folder and Unnecessary README File Inside CampusShuttleapp",
-        "body": "Currently, there are two assets folders one located outside the campusshuttleapp directory and another inside it. This causes confusion and redundancy in managing project resources. Additionally, there is an unnecessary README.md file inside the campusshuttleapp folder that should be removed to maintain a clean project structure.\n\nThe goal is to keep only one assets folder (preferably inside campusshuttleapp) and delete the redundant README.md to ensure a consistent and organized project hierarchy.",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/9",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-21T16:47:04Z",
-        "updated_at": "2025-10-21T16:51:51Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
-        }
-      },
       {
         "id": 3505906818,
         "number": 109,
@@ -4725,15 +4750,40 @@
   ],
   "issues": [
     {
-      "id": 3537373083,
-      "number": 9,
-      "title": "Duplicate Assets Folder and Unnecessary README File Inside CampusShuttleapp",
-      "body": "Currently, there are two assets folders one located outside the campusshuttleapp directory and another inside it. This causes confusion and redundancy in managing project resources. Additionally, there is an unnecessary README.md file inside the campusshuttleapp folder that should be removed to maintain a clean project structure.\n\nThe goal is to keep only one assets folder (preferably inside campusshuttleapp) and delete the redundant README.md to ensure a consistent and organized project hierarchy.",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/9",
+      "id": 3538019556,
+      "number": 12,
+      "title": "💡[Feature]: Add Show/Hide Password Toggle",
+      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nThe password fields on the login screens should have a toggle button (an \"eye\" icon) that allows the user to show or hide the password they are typing\n\n## Acceptance Criteria:\n\n- Add an  \"eye\" icon button inside the password TextInput on ` StudentLoginScreen.js ` and  `DriverLoginScreen.js.`\n\n- When the icon is pressed, it should toggle the secureTextEntry prop of the TextInput between true and false.\n\n- The icon should change (e.g., from an \"eye\" to an \"eye-slash\") to indicate the current state.\n\n- Use a state variable (useState) within each screen to manage the toggle\n\n### Use Case\n\nThis feature enhances the user experience by allowing users to verify their password while typing.\nIt helps prevent login errors and improves accessibility on mobile devices\n\n### Benefits\n\nMakes login more user-friendly and accessible.\n\n- Great first issue for new contributors because it’s: \n    - Low-context: No need to understand Firebase or geofencing.\n    - Impactful: Adds visible and meaningful improvement to the app UI.\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/12",
       "state": "open",
-      "labels": [],
-      "created_at": "2025-10-21T16:47:04Z",
-      "updated_at": "2025-10-21T16:51:51Z",
+      "labels": [
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktober-fest",
+          "color": "aaaaaa",
+          "description": null
+        }
+      ],
+      "created_at": "2025-10-21T20:10:22Z",
+      "updated_at": "2025-10-21T20:10:22Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -4749,18 +4799,18 @@
       }
     },
     {
-      "id": 3537263080,
-      "number": 7,
-      "title": "Add License.md",
-      "body": null,
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/7",
+      "id": 3537989261,
+      "number": 11,
+      "title": "💡[Feature]: Create Student Signup Screen",
+      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nWe need to build the UI for the Student Signup screen. This screen will allow new students to create an account using their email and a password\n\n### Use Case\n\ninside the file: ```src/screens/auth/StudentSignupScreen.js.```\n- The screen should have the following input fields: \"Full Name\", \"Student ID\", \"Email\", and \"Password\".\n- Include a \"Create Account\" button.\n- Include a \"Back\" button to return to the login screen.\n- Include a link at the bottom that says \"Already have an account? Log In\"\n- This is a UI-only task. The \"Create Account\" button can just have a console.log() for now\n\n### Benefits\n\nThis feature enables new students to actually use the app, making the project a functional and valuable tool for the entire campus community\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/11",
       "state": "open",
       "labels": [
         {
-          "id": 9389147810,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
         },
         {
           "id": 9389147818,
@@ -4775,8 +4825,8 @@
           "description": null
         }
       ],
-      "created_at": "2025-10-21T16:20:36Z",
-      "updated_at": "2025-10-21T16:22:35Z",
+      "created_at": "2025-10-21T19:58:05Z",
+      "updated_at": "2025-10-21T19:58:05Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -4813,7 +4863,7 @@
         }
       ],
       "created_at": "2025-10-20T17:08:15Z",
-      "updated_at": "2025-10-21T16:15:39Z",
+      "updated_at": "2025-10-21T19:31:44Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
