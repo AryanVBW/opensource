@@ -1,8 +1,130 @@
 {
-  "lastUpdated": "2025-10-23T06:30:00.022Z",
-  "totalIssues": 152,
+  "lastUpdated": "2025-10-23T12:42:25.064Z",
+  "totalIssues": 155,
   "categories": {
     "beginner": [
+      {
+        "id": 3543928500,
+        "number": 24,
+        "title": "chore: Implement and Verify Tamagui Setup",
+        "body": "### Objective\n\nThis project aims to use the Tamagui UI library for a modern, high-performance user interface.\nThe goal of this issue is to successfully integrate Tamagui and its related dependencies into the project and demonstrate that the basic setup is working correctly without configuration errors.\n\n### ✅ Tasks\n\n#### 1. Install Dependencies\n\nEnsure the following libraries (and their necessary peer dependencies) are installed correctly using **npm**\n\n> ⚠️ All `@tamagui/*` packages must be **pinned to the exact same version** to avoid compatibility issues.\n\n##### Required Packages\n\n- `tamagui`  \n- `@tamagui/config`  \n- `@tamagui/babel-plugin`  \n- `babel-plugin-transform-inline-environment-variables`  \n- `@tamagui/font-inter`  \n- `expo-font`  \n- `react-native-reanimated`  \n- `@react-navigation/native`  \n- `@react-navigation/native-stack`  \n- `react-native-screens`  \n- `react-native-safe-area-context`  \n- `@tamagui/lucide-icons`\n---\n## 2. Configure Project\n\nSet up the necessary configuration files:\n\n### 📁 `babel.config.js`\nMust include the required **Tamagui** and **Reanimated** plugins.\n\n### 📁 `tamagui.config.ts`\nMust correctly import and export a valid **Tamagui configuration** (e.g., using `@tamagui/config/v3`).\n\n---\n\n## 3. Implement Basic Screens\n\nUse the provided code to create a minimal runnable example:\n\n- **`App.js`** → Root component with `TamaguiProvider` and `NavigationContainer`  \n- **`src/navigation/AuthStack.js`** → Basic stack navigator  \n- **`src/screens/auth/RoleSelectionScreen.js`** → Screen must use Tamagui components (`YStack`, `Button`, etc.) as per previous designs\n\n---\n\n## 🧩 Acceptance Criteria\n\n- [ ] Application builds and runs successfully (`npx expo start`) without any **Tamagui configuration errors** (e.g., “Can't find Tamagui configuration”, “mismatched versions”, or module resolution issues).  \n- [ ] `RoleSelectionScreen` renders correctly, displaying the **“Welcome”** text and two buttons styled using **Tamagui components** (`YStack`, `Button`, `theme`, `variant`, `icon`, etc.).  \n- [ ] Provide proof of success:\n  - ✅ **Screenshot** of `RoleSelectionScreen` running successfully  \n  - ✅ **Short screen recording (GIF or video)** showing the app loading and rendering the styled screen without errors  \n\n---\n\n## 💡 Contribution Notes\n\n- This task requires **careful attention to dependency versions** and configuration file setup.  \n- Refer to the official [Tamagui Expo Setup Guide](https://tamagui.dev/docs/intro/installation) if needed.  \n- Completing this setup is **essential for enabling further UI development** in the project.\n",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/24",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147806,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T09:42:46Z",
+        "updated_at": "2025-10-23T09:42:46Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
+      {
+        "id": 3543872335,
+        "number": 23,
+        "title": "Update Folder Structure for Better Organization",
+        "body": "### Description\nThe current project folder structure needs reorganization to make the repository cleaner and easier to navigate.  \n---\n\n### Tasks\n- Keep only one consistent and organized structure.\n- Move related files into appropriate directories.\n- Delete unused or redundant files.\n- Ensure all file paths are updated accordingly.\n\n---\n\n### Expected Outcome\nA well-structured and tidy repository that improves readability, maintainability, and ease of collaboration.\n",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/23",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T09:27:11Z",
+        "updated_at": "2025-10-23T10:08:58Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
       {
         "id": 3542069841,
         "number": 140,
@@ -86,7 +208,7 @@
           }
         ],
         "created_at": "2025-10-22T19:01:46Z",
-        "updated_at": "2025-10-23T03:51:41Z",
+        "updated_at": "2025-10-23T10:30:13Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
         "repository": {
           "name": "NotesShaaring-Platform",
@@ -139,59 +261,10 @@
         }
       },
       {
-        "id": 3541953390,
-        "number": 19,
-        "title": "Add Contributors.md",
-        "body": null,
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/19",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147810,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9500967649,
-            "name": "hacktober",
-            "color": "aaaaaa",
-            "description": null
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktober-fest",
-            "color": "aaaaaa",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-22T18:37:10Z",
-        "updated_at": "2025-10-23T05:45:48Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
-        }
-      },
-      {
         "id": 3541951289,
         "number": 18,
-        "title": "💡[Feature]:",
-        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+        "title": "💡 Feature : Toggle Theme",
+        "body": "### Is there an existing issue for this?\n\n- [ ] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [ ] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
         "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/18",
         "state": "open",
         "labels": [
@@ -208,20 +281,26 @@
             "description": "Good for newcomers"
           },
           {
-            "id": 9500967649,
-            "name": "hacktober",
-            "color": "aaaaaa",
-            "description": null
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
           },
           {
-            "id": 9501170385,
-            "name": "hacktober-fest",
-            "color": "aaaaaa",
-            "description": null
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
           }
         ],
         "created_at": "2025-10-22T18:36:34Z",
-        "updated_at": "2025-10-22T18:36:34Z",
+        "updated_at": "2025-10-23T09:22:54Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -274,6 +353,61 @@
         }
       },
       {
+        "id": 3541459079,
+        "number": 16,
+        "title": "mv images from folder",
+        "body": "move images into proper structure ,so it can look clean.",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/16",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T15:59:46Z",
+        "updated_at": "2025-10-23T09:05:30Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "gubbahrudhay",
+          "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
+          "html_url": "https://github.com/gubbahrudhay"
+        }
+      },
+      {
         "id": 3537989261,
         "number": 11,
         "title": "💡[Feature]: Create Student Signup Screen",
@@ -295,9 +429,9 @@
           },
           {
             "id": 9501170385,
-            "name": "hacktober-fest",
-            "color": "aaaaaa",
-            "description": null
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
           }
         ],
         "created_at": "2025-10-21T19:58:05Z",
@@ -331,14 +465,32 @@
             "description": "Improvements or additions to documentation"
           },
           {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
             "id": 9501170385,
-            "name": "hacktober-fest",
-            "color": "aaaaaa",
-            "description": null
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
           }
         ],
         "created_at": "2025-10-20T17:08:15Z",
-        "updated_at": "2025-10-22T19:00:47Z",
+        "updated_at": "2025-10-23T11:52:25Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -1381,7 +1533,7 @@
           }
         ],
         "created_at": "2025-10-22T19:32:41Z",
-        "updated_at": "2025-10-22T20:32:07Z",
+        "updated_at": "2025-10-23T06:43:41Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -1436,7 +1588,7 @@
           }
         ],
         "created_at": "2025-10-22T19:20:08Z",
-        "updated_at": "2025-10-23T04:10:50Z",
+        "updated_at": "2025-10-23T06:44:11Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -1577,7 +1729,7 @@
           }
         ],
         "created_at": "2025-10-22T19:08:46Z",
-        "updated_at": "2025-10-22T19:09:13Z",
+        "updated_at": "2025-10-23T10:18:36Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
         "repository": {
           "name": "NotesShaaring-Platform",
@@ -1632,7 +1784,7 @@
           }
         ],
         "created_at": "2025-10-22T19:08:37Z",
-        "updated_at": "2025-10-22T19:34:43Z",
+        "updated_at": "2025-10-23T10:19:35Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
         "repository": {
           "name": "NotesShaaring-Platform",
@@ -3120,6 +3272,79 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3544180081,
+        "number": 25,
+        "title": "Problem When running `npm install` in the CampusShuttleApp directory",
+        "body": "\nCause\nThere's a version conflict between React and React DOM:\n- The project requires `react@18.2.0`\n- But `react-dom@19.2.0` is trying to be installed, which requires `react@^19.2.0`\n\n Current Workarounds\nThe error can be temporarily bypassed using:\n- `npm install --legacy-peer-deps` OR\n- `npm install --force`\n\nHowever, this may lead to unstable behavior in the application.\n\nProposed Solution\nWe need to update the `package.json` to ensure consistent versions across all React-related dependencies. \n\nSuggested approaches:\n1. Either pin React DOM to version 18.x to match our React version\n2. Or upgrade React to version 19.x to match React DOM\n\n",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/25",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147806,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T10:56:36Z",
+        "updated_at": "2025-10-23T11:03:09Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "sammy200-ui",
+          "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
+          "html_url": "https://github.com/sammy200-ui"
+        }
+      },
+      {
+        "id": 3543709158,
+        "number": 153,
+        "title": "creating code_of_conduct.md file",
+        "body": "Hi  👋\n\nI’d love to work on creating a CODE_OF_CONDUCT.md file for this repository ✨\n\n💡 Why This Matters\nA well-defined Code of Conduct ensures that every contributor, new or experienced, feels welcome, safe, and respected while collaborating on the project.\nIt sets the tone for inclusive communication, defines expected behavior, and outlines ways to report or address concerns — helping build a healthy open-source community 💬🌍\nI plan to design a professional, clear, and community-friendly Code of Conduct based on the Contributor Covenant v2.1, which is widely recognized across the open-source ecosystem.\n\n🛠️ Proposed Structure\nHere’s what I’ll include in the CODE_OF_CONDUCT.md file:\nOur Pledge – Promoting a harassment-free, inclusive, and respectful environment.\nOur Standards – Examples of both positive and unacceptable behavior.\nEnforcement Responsibilities – How maintainers should uphold the standards.\nScope – Where and when this Code of Conduct applies.\nEnforcement – Clear guidelines for reporting violations.\nAttribution – Acknowledging the original Contributor Covenant template.\nI’ll make sure the tone aligns with the project’s collaborative culture while maintaining a professional, empathetic voice. 🌱\n\n💪 Why Me?\nI’ve contributed to several open-source projects during Hacktoberfest and community-driven initiatives, where I’ve successfully:\nDrafted and improved Code of Conduct, Contributing, and Readme files.\nHelped standardize community behavior guidelines using Contributor Covenant.\nCollaborated with maintainers to make documentation more inclusive and beginner-friendly.\nI’m well-versed in Markdown formatting, open-source community standards, and maintainer communication ethics — ensuring the file will be concise, consistent, and aligned with industry best practices 🧩\n\n⚙️ My Commitment\nIf assigned, I’ll:\nCreate a professional and readable CODE_OF_CONDUCT.md file.\nUse the latest Contributor Covenant version.\nEnsure tone consistency with other project docs (README, Contributing Guide, etc.).\nKeep the PR descriptive, clean, and compliant with repository contribution standards.\n\nI’d love to contribute to strengthening the community side of this project and make it even more welcoming 💚\nPlease consider assigning this issue to me — I’m ready to start right away 🚀\nThank you for your time and for maintaining such an amazing open-source project! 🙏✨",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/153",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-23T08:37:14Z",
+        "updated_at": "2025-10-23T08:37:14Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "iamvasim",
+          "avatar_url": "https://avatars.githubusercontent.com/u/156228482?v=4",
+          "html_url": "https://github.com/iamvasim"
+        }
+      },
+      {
         "id": 3542284919,
         "number": 148,
         "title": "Poor text visibility on button hover due to low color contrast",
@@ -3362,30 +3587,6 @@
           "login": "QUBITABHAY",
           "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
           "html_url": "https://github.com/QUBITABHAY"
-        }
-      },
-      {
-        "id": 3541459079,
-        "number": 16,
-        "title": "mv images from folder",
-        "body": "move images into proper structure ,so it can look clean.",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/16",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-22T15:59:46Z",
-        "updated_at": "2025-10-22T16:00:22Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "gubbahrudhay",
-          "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
-          "html_url": "https://github.com/gubbahrudhay"
         }
       },
       {
@@ -5847,6 +6048,201 @@
   ],
   "issues": [
     {
+      "id": 3544180081,
+      "number": 25,
+      "title": "Problem When running `npm install` in the CampusShuttleApp directory",
+      "body": "\nCause\nThere's a version conflict between React and React DOM:\n- The project requires `react@18.2.0`\n- But `react-dom@19.2.0` is trying to be installed, which requires `react@^19.2.0`\n\n Current Workarounds\nThe error can be temporarily bypassed using:\n- `npm install --legacy-peer-deps` OR\n- `npm install --force`\n\nHowever, this may lead to unstable behavior in the application.\n\nProposed Solution\nWe need to update the `package.json` to ensure consistent versions across all React-related dependencies. \n\nSuggested approaches:\n1. Either pin React DOM to version 18.x to match our React version\n2. Or upgrade React to version 19.x to match React DOM\n\n",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/25",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147806,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T10:56:36Z",
+      "updated_at": "2025-10-23T11:03:09Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "sammy200-ui",
+        "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
+        "html_url": "https://github.com/sammy200-ui"
+      }
+    },
+    {
+      "id": 3543928500,
+      "number": 24,
+      "title": "chore: Implement and Verify Tamagui Setup",
+      "body": "### Objective\n\nThis project aims to use the Tamagui UI library for a modern, high-performance user interface.\nThe goal of this issue is to successfully integrate Tamagui and its related dependencies into the project and demonstrate that the basic setup is working correctly without configuration errors.\n\n### ✅ Tasks\n\n#### 1. Install Dependencies\n\nEnsure the following libraries (and their necessary peer dependencies) are installed correctly using **npm**\n\n> ⚠️ All `@tamagui/*` packages must be **pinned to the exact same version** to avoid compatibility issues.\n\n##### Required Packages\n\n- `tamagui`  \n- `@tamagui/config`  \n- `@tamagui/babel-plugin`  \n- `babel-plugin-transform-inline-environment-variables`  \n- `@tamagui/font-inter`  \n- `expo-font`  \n- `react-native-reanimated`  \n- `@react-navigation/native`  \n- `@react-navigation/native-stack`  \n- `react-native-screens`  \n- `react-native-safe-area-context`  \n- `@tamagui/lucide-icons`\n---\n## 2. Configure Project\n\nSet up the necessary configuration files:\n\n### 📁 `babel.config.js`\nMust include the required **Tamagui** and **Reanimated** plugins.\n\n### 📁 `tamagui.config.ts`\nMust correctly import and export a valid **Tamagui configuration** (e.g., using `@tamagui/config/v3`).\n\n---\n\n## 3. Implement Basic Screens\n\nUse the provided code to create a minimal runnable example:\n\n- **`App.js`** → Root component with `TamaguiProvider` and `NavigationContainer`  \n- **`src/navigation/AuthStack.js`** → Basic stack navigator  \n- **`src/screens/auth/RoleSelectionScreen.js`** → Screen must use Tamagui components (`YStack`, `Button`, etc.) as per previous designs\n\n---\n\n## 🧩 Acceptance Criteria\n\n- [ ] Application builds and runs successfully (`npx expo start`) without any **Tamagui configuration errors** (e.g., “Can't find Tamagui configuration”, “mismatched versions”, or module resolution issues).  \n- [ ] `RoleSelectionScreen` renders correctly, displaying the **“Welcome”** text and two buttons styled using **Tamagui components** (`YStack`, `Button`, `theme`, `variant`, `icon`, etc.).  \n- [ ] Provide proof of success:\n  - ✅ **Screenshot** of `RoleSelectionScreen` running successfully  \n  - ✅ **Short screen recording (GIF or video)** showing the app loading and rendering the styled screen without errors  \n\n---\n\n## 💡 Contribution Notes\n\n- This task requires **careful attention to dependency versions** and configuration file setup.  \n- Refer to the official [Tamagui Expo Setup Guide](https://tamagui.dev/docs/intro/installation) if needed.  \n- Completing this setup is **essential for enabling further UI development** in the project.\n",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/24",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147806,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T09:42:46Z",
+      "updated_at": "2025-10-23T09:42:46Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
+      "id": 3543872335,
+      "number": 23,
+      "title": "Update Folder Structure for Better Organization",
+      "body": "### Description\nThe current project folder structure needs reorganization to make the repository cleaner and easier to navigate.  \n---\n\n### Tasks\n- Keep only one consistent and organized structure.\n- Move related files into appropriate directories.\n- Delete unused or redundant files.\n- Ensure all file paths are updated accordingly.\n\n---\n\n### Expected Outcome\nA well-structured and tidy repository that improves readability, maintainability, and ease of collaboration.\n",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/23",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T09:27:11Z",
+      "updated_at": "2025-10-23T10:08:58Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
+      "id": 3543709158,
+      "number": 153,
+      "title": "creating code_of_conduct.md file",
+      "body": "Hi  👋\n\nI’d love to work on creating a CODE_OF_CONDUCT.md file for this repository ✨\n\n💡 Why This Matters\nA well-defined Code of Conduct ensures that every contributor, new or experienced, feels welcome, safe, and respected while collaborating on the project.\nIt sets the tone for inclusive communication, defines expected behavior, and outlines ways to report or address concerns — helping build a healthy open-source community 💬🌍\nI plan to design a professional, clear, and community-friendly Code of Conduct based on the Contributor Covenant v2.1, which is widely recognized across the open-source ecosystem.\n\n🛠️ Proposed Structure\nHere’s what I’ll include in the CODE_OF_CONDUCT.md file:\nOur Pledge – Promoting a harassment-free, inclusive, and respectful environment.\nOur Standards – Examples of both positive and unacceptable behavior.\nEnforcement Responsibilities – How maintainers should uphold the standards.\nScope – Where and when this Code of Conduct applies.\nEnforcement – Clear guidelines for reporting violations.\nAttribution – Acknowledging the original Contributor Covenant template.\nI’ll make sure the tone aligns with the project’s collaborative culture while maintaining a professional, empathetic voice. 🌱\n\n💪 Why Me?\nI’ve contributed to several open-source projects during Hacktoberfest and community-driven initiatives, where I’ve successfully:\nDrafted and improved Code of Conduct, Contributing, and Readme files.\nHelped standardize community behavior guidelines using Contributor Covenant.\nCollaborated with maintainers to make documentation more inclusive and beginner-friendly.\nI’m well-versed in Markdown formatting, open-source community standards, and maintainer communication ethics — ensuring the file will be concise, consistent, and aligned with industry best practices 🧩\n\n⚙️ My Commitment\nIf assigned, I’ll:\nCreate a professional and readable CODE_OF_CONDUCT.md file.\nUse the latest Contributor Covenant version.\nEnsure tone consistency with other project docs (README, Contributing Guide, etc.).\nKeep the PR descriptive, clean, and compliant with repository contribution standards.\n\nI’d love to contribute to strengthening the community side of this project and make it even more welcoming 💚\nPlease consider assigning this issue to me — I’m ready to start right away 🚀\nThank you for your time and for maintaining such an amazing open-source project! 🙏✨",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/153",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-23T08:37:14Z",
+      "updated_at": "2025-10-23T08:37:14Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "iamvasim",
+        "avatar_url": "https://avatars.githubusercontent.com/u/156228482?v=4",
+        "html_url": "https://github.com/iamvasim"
+      }
+    },
+    {
       "id": 3542284919,
       "number": 148,
       "title": "Poor text visibility on button hover due to low color contrast",
@@ -5971,7 +6367,7 @@
         }
       ],
       "created_at": "2025-10-22T19:32:41Z",
-      "updated_at": "2025-10-22T20:32:07Z",
+      "updated_at": "2025-10-23T06:43:41Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -6026,7 +6422,7 @@
         }
       ],
       "created_at": "2025-10-22T19:20:08Z",
-      "updated_at": "2025-10-23T04:10:50Z",
+      "updated_at": "2025-10-23T06:44:11Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -6210,7 +6606,7 @@
         }
       ],
       "created_at": "2025-10-22T19:08:46Z",
-      "updated_at": "2025-10-22T19:09:13Z",
+      "updated_at": "2025-10-23T10:18:36Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -6265,7 +6661,7 @@
         }
       ],
       "created_at": "2025-10-22T19:08:37Z",
-      "updated_at": "2025-10-22T19:34:43Z",
+      "updated_at": "2025-10-23T10:19:35Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -6320,7 +6716,7 @@
         }
       ],
       "created_at": "2025-10-22T19:01:46Z",
-      "updated_at": "2025-10-23T03:51:41Z",
+      "updated_at": "2025-10-23T10:30:13Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -6693,59 +7089,10 @@
       }
     },
     {
-      "id": 3541953390,
-      "number": 19,
-      "title": "Add Contributors.md",
-      "body": null,
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/19",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147810,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9500967649,
-          "name": "hacktober",
-          "color": "aaaaaa",
-          "description": null
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktober-fest",
-          "color": "aaaaaa",
-          "description": null
-        }
-      ],
-      "created_at": "2025-10-22T18:37:10Z",
-      "updated_at": "2025-10-23T05:45:48Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
-      }
-    },
-    {
       "id": 3541951289,
       "number": 18,
-      "title": "💡[Feature]:",
-      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+      "title": "💡 Feature : Toggle Theme",
+      "body": "### Is there an existing issue for this?\n\n- [ ] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [ ] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
       "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/18",
       "state": "open",
       "labels": [
@@ -6762,20 +7109,26 @@
           "description": "Good for newcomers"
         },
         {
-          "id": 9500967649,
-          "name": "hacktober",
-          "color": "aaaaaa",
-          "description": null
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
         },
         {
-          "id": 9501170385,
-          "name": "hacktober-fest",
-          "color": "aaaaaa",
-          "description": null
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
         }
       ],
       "created_at": "2025-10-22T18:36:34Z",
-      "updated_at": "2025-10-22T18:36:34Z",
+      "updated_at": "2025-10-23T09:22:54Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -6834,9 +7187,40 @@
       "body": "move images into proper structure ,so it can look clean.",
       "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/16",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
       "created_at": "2025-10-22T15:59:46Z",
-      "updated_at": "2025-10-22T16:00:22Z",
+      "updated_at": "2025-10-23T09:05:30Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -6873,9 +7257,9 @@
         },
         {
           "id": 9501170385,
-          "name": "hacktober-fest",
-          "color": "aaaaaa",
-          "description": null
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
         }
       ],
       "created_at": "2025-10-21T19:58:05Z",
@@ -6909,14 +7293,32 @@
           "description": "Improvements or additions to documentation"
         },
         {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
           "id": 9501170385,
-          "name": "hacktober-fest",
-          "color": "aaaaaa",
-          "description": null
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
         }
       ],
       "created_at": "2025-10-20T17:08:15Z",
-      "updated_at": "2025-10-22T19:00:47Z",
+      "updated_at": "2025-10-23T11:52:25Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
