@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-23T01:26:45.499Z",
+  "lastUpdated": "2025-10-23T06:30:00.022Z",
   "totalIssues": 152,
   "categories": {
     "beginner": [
@@ -86,7 +86,7 @@
           }
         ],
         "created_at": "2025-10-22T19:01:46Z",
-        "updated_at": "2025-10-22T20:42:48Z",
+        "updated_at": "2025-10-23T03:51:41Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
         "repository": {
           "name": "NotesShaaring-Platform",
@@ -172,7 +172,7 @@
           }
         ],
         "created_at": "2025-10-22T18:37:10Z",
-        "updated_at": "2025-10-22T18:37:10Z",
+        "updated_at": "2025-10-23T05:45:48Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -1436,7 +1436,7 @@
           }
         ],
         "created_at": "2025-10-22T19:20:08Z",
-        "updated_at": "2025-10-22T19:20:08Z",
+        "updated_at": "2025-10-23T04:10:50Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -4428,7 +4428,7 @@
           }
         ],
         "created_at": "2025-09-28T18:16:08Z",
-        "updated_at": "2025-10-22T18:43:32Z",
+        "updated_at": "2025-10-23T03:37:00Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6026,7 +6026,7 @@
         }
       ],
       "created_at": "2025-10-22T19:20:08Z",
-      "updated_at": "2025-10-22T19:20:08Z",
+      "updated_at": "2025-10-23T04:10:50Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -6320,7 +6320,7 @@
         }
       ],
       "created_at": "2025-10-22T19:01:46Z",
-      "updated_at": "2025-10-22T20:42:48Z",
+      "updated_at": "2025-10-23T03:51:41Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -6726,7 +6726,7 @@
         }
       ],
       "created_at": "2025-10-22T18:37:10Z",
-      "updated_at": "2025-10-22T18:37:10Z",
+      "updated_at": "2025-10-23T05:45:48Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -9615,7 +9615,7 @@
         }
       ],
       "created_at": "2025-09-28T18:16:08Z",
-      "updated_at": "2025-10-22T18:43:32Z",
+      "updated_at": "2025-10-23T03:37:00Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
