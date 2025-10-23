@@ -1,8 +1,241 @@
 {
-  "lastUpdated": "2025-10-22T18:30:45.383Z",
-  "totalIssues": 130,
+  "lastUpdated": "2025-10-23T01:26:45.499Z",
+  "totalIssues": 152,
   "categories": {
     "beginner": [
+      {
+        "id": 3542069841,
+        "number": 140,
+        "title": "Add Email Verification and Password Reset Features",
+        "body": "### Problem\nCurrently, the application supports local registration and login, but lacks user email verification and password reset functionality. This can pose security risks and affect user experience. Email verification ensures users are genuine, and password reset is crucial for account recovery.\n\n### Suggested Improvements\n- Implement email verification for new local accounts. Send a verification link upon registration and restrict login until verified.\n- Add password reset functionality allowing users to request a reset link to their email.\n- Update authentication flows and documentation to reflect these changes.\n- Add related backend and frontend tests.\n\n### Acceptance Criteria\n- New users must verify their email before accessing their account.\n- Users can initiate password reset and set a new password via email.\n- Documentation is updated with setup and usage instructions.\n- Automated tests cover these new flows.\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/140",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733679,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:12:47Z",
+        "updated_at": "2025-10-22T19:35:20Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542035255,
+        "number": 166,
+        "title": "CONTRIBUTING.md, issue & PR templates, and roadmap",
+        "body": "Add clear contributor docs and templates to make onboarding contributors easier.\n\n**Acceptance Criteria:**\n- CONTRIBUTING.md with dev setup, coding conventions, and commit guidelines.\n- Issue and PR templates added in .github/.\n- Simple public roadmap or project board section.\n\n\n**Labels:** documentation, good first issue, help wanted, hacktoberfest\n",
+        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/166",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770739212,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 8770739227,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8770739234,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9508469163,
+            "name": "hacktoberfest",
+            "color": "257250",
+            "description": ""
+          },
+          {
+            "id": 9508470084,
+            "name": "hacktoberfest-accepted",
+            "color": "611aaf",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:01:46Z",
+        "updated_at": "2025-10-22T20:42:48Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+        "repository": {
+          "name": "NotesShaaring-Platform",
+          "full_name": "nst-sdc/NotesShaaring-Platform",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "codervipul775",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+          "html_url": "https://github.com/codervipul775"
+        }
+      },
+      {
+        "id": 3541957875,
+        "number": 134,
+        "title": "Improve project documentation",
+        "body": "The current documentation lacks comprehensive setup instructions and usage examples. Enhance the README and add more details about project configuration, dependencies, and step-by-step usage.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/134",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733679,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:38:39Z",
+        "updated_at": "2025-10-22T19:35:09Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3541953390,
+        "number": 19,
+        "title": "Add Contributors.md",
+        "body": null,
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/19",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147810,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9500967649,
+            "name": "hacktober",
+            "color": "aaaaaa",
+            "description": null
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktober-fest",
+            "color": "aaaaaa",
+            "description": null
+          }
+        ],
+        "created_at": "2025-10-22T18:37:10Z",
+        "updated_at": "2025-10-22T18:37:10Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
+      {
+        "id": 3541951289,
+        "number": 18,
+        "title": "💡[Feature]:",
+        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/18",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9500967649,
+            "name": "hacktober",
+            "color": "aaaaaa",
+            "description": null
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktober-fest",
+            "color": "aaaaaa",
+            "description": null
+          }
+        ],
+        "created_at": "2025-10-22T18:36:34Z",
+        "updated_at": "2025-10-22T18:36:34Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
       {
         "id": 3541708121,
         "number": 187,
@@ -105,7 +338,7 @@
           }
         ],
         "created_at": "2025-10-20T17:08:15Z",
-        "updated_at": "2025-10-21T19:31:44Z",
+        "updated_at": "2025-10-22T19:00:47Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -805,10 +1038,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-08T06:17:51Z",
-        "updated_at": "2025-09-08T06:17:51Z",
+        "updated_at": "2025-10-22T19:56:20Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -1065,6 +1304,472 @@
       }
     ],
     "intermediate": [
+      {
+        "id": 3542146834,
+        "number": 146,
+        "title": "Improve Recent Activity Summary Section in Dashboard",
+        "body": "### Problem\nThe 'Recent Activity Summary' section in the Dashboard (`client/src/pages/Dashboard.jsx`) provides a summary of tracked user activities but has several limitations:\n- Only displays a limited number of items (maxItems=8)\n- Sorting is fixed by duration, with no user control for sorting or filtering\n- No grouping by category, domain, or productivity score\n- Lacks visual cues for productivity or focus\n- Does not allow export or detailed breakdown for each activity\n- No error handling for empty states or failed data loads\n- Lacks accessibility and responsive design for mobile\n- No integration with goal tracking or productivity analytics\n\n### Suggested Improvements\n- Add sorting and filtering options (category, domain, productivity)\n- Allow users to change maxItems displayed\n- Add grouping and drill-down features for categories/domains\n- Provide export functionality for activity data (CSV, JSON)\n- Add visual cues for productivity/focus (e.g., color badges, icons)\n- Handle empty states and errors gracefully\n- Improve responsive design and accessibility (ARIA labels, keyboard navigation)\n- Integrate with goal tracking and productivity insights\n- Add unit and integration tests for summary rendering logic\n\n### Relevant Code\n- [client/src/pages/Dashboard.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/pages/Dashboard.jsx)\n- [client/src/components/charts/AppList.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/components/charts/AppList.jsx)\n\n### Acceptance Criteria\n- Users can sort and filter recent activities\n- Summary can be grouped and drilled-down by category/domain\n- Export options for activity data are available\n- Visual cues for productivity/focus are added\n- Mobile and accessibility enhancements verified\n- Integration with productivity analytics\n- Error and empty states are handled\n- Comprehensive tests for summary features\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/146",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8791599906,
+            "name": "ui/ux",
+            "color": "30214f",
+            "description": ""
+          },
+          {
+            "id": 8791602688,
+            "name": "frontend",
+            "color": "d44f28",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:37:31Z",
+        "updated_at": "2025-10-22T19:37:31Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542134016,
+        "number": 145,
+        "title": "Improve Activity Heatmap Visualization and Performance",
+        "body": "### Problem\nThe current Activity Heatmap implementation provides basic time tracking visualization, but has several limitations:\n- Performance may degrade with large datasets due to inefficient data transformation and rendering\n- No support for dynamic time ranges or custom filters (e.g., by category, productivity, domain)\n- Insights (peak hours, most active day, consistency, work pattern) are rudimentary and could be improved with more analytics\n- Accessibility and responsiveness can be enhanced for mobile and dark mode\n- Lacks interactivity features (tooltip, click to filter, zoom)\n\n### Suggested Improvements\n- Optimize data transformation and rendering logic in `client/src/components/charts/ActivityHeatmap.jsx`\n- Add support for dynamic/custom time ranges (day, week, month, custom)\n- Add filter options (by category, domain, productivity score) to let users drill down into specific activity types\n- Enhance insights section with more advanced analytics (e.g., productivity trends, focus intervals, time spent per category)\n- Improve accessibility (ARIA labels, keyboard navigation, color contrast)\n- Make heatmap fully responsive and visually consistent in dark mode\n- Add interactive features: tooltips, click-to-filter, zoom-in on hours/days\n- Document the feature and its API for contributors\n- Add unit and integration tests for heatmap data transformation and rendering logic\n\n### Relevant Code\n- [client/src/components/charts/ActivityHeatmap.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/components/charts/ActivityHeatmap.jsx)\n- [client/src/services/dashboardService.js](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/services/dashboardService.js)\n\n### Acceptance Criteria\n- Activity Heatmap is performant and responsive for large datasets\n- Users can filter heatmap data by custom time ranges, categories, domains\n- Insights section provides advanced, actionable analytics\n- Accessibility improvements verified\n- Interactive features (tooltips, click-to-filter, zoom) are implemented\n- Documentation and tests are updated\n\n### Labels\n- enhancement\n- frontend\n- visualization\n- priority:high\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/145",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8791602688,
+            "name": "frontend",
+            "color": "d44f28",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:32:41Z",
+        "updated_at": "2025-10-22T20:32:07Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542092970,
+        "number": 143,
+        "title": "Optimize Database Indexes and Query Performance",
+        "body": "### Problem\nThe Activity model and related aggregation queries in the backend are not fully optimized. Multiple queries lack composite indexes and result caching, leading to potential performance bottlenecks as data scales. Aggregation pipelines in activity analytics endpoints can be improved for speed and efficiency, and database connection pooling is not configured.\n\n### Suggested Improvements\n- Add composite indexes to the Activity model for frequently queried fields (userId, domain, startTime, sessionId, category)\n- Review and optimize MongoDB aggregation pipelines in activity analytics endpoints\n- Implement in-memory caching or Redis for frequently accessed data\n- Configure MongoDB connection pooling for backend\n- Profile database queries and monitor query performance in production\n\n### Relevant Code Files\n- server/models/activity.model.js\n- server/controllers/activity.controller.js\n- server/routes/activity.route.js\n- server/config/db.js\n\n### Acceptance Criteria\n- Composite indexes added to Activity and other frequently queried models\n- Aggregation pipelines are optimized for speed\n- Caching implemented for heavy endpoints\n- Connection pooling enabled\n- Query performance is monitored\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/143",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8770733702,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 8803441227,
+            "name": "priority:high",
+            "color": "8e0f3a",
+            "description": ""
+          },
+          {
+            "id": 8805823130,
+            "name": "tooling",
+            "color": "9c827f",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:20:08Z",
+        "updated_at": "2025-10-22T19:20:08Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542090705,
+        "number": 142,
+        "title": "Remove Excessive Console Logging in Production",
+        "body": "### Problem\nThe codebase contains excessive use of console.log and console.error throughout both frontend and backend. This can expose sensitive data, impact performance, flood logs, and complicate debugging in production environments.\n\n### Suggested Improvements\n- Audit all console.log and console.error statements in the codebase\n- Remove or replace with proper logging (e.g., Winston, Morgan, etc.)\n- Ensure sensitive data is never logged\n- Use environment-based logging levels (verbose in dev, minimal in prod)\n- Update documentation with guidelines on logging best practices\n\n### Relevant Code Files\n- All files across server and client directories\n\n### Acceptance Criteria\n- All unnecessary console statements removed\n- Logging replaced with configurable logger\n- Sensitive information is never logged\n- Logging guidelines added to documentation\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/142",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8803441227,
+            "name": "priority:high",
+            "color": "8e0f3a",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:19:41Z",
+        "updated_at": "2025-10-22T20:32:33Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542088539,
+        "number": 141,
+        "title": "Add API Request Timeout and Retry Logic",
+        "body": "### Problem\nAPI requests made by the frontend, browser extension, and backend (Gemini service, etc.) lack proper timeout handling and retry logic. This can cause the application to hang indefinitely or fail silently on network errors, impacting user experience and reliability.\n\n### Suggested Improvements\n- Add timeout configuration for all API requests (client, extension, Gemini service)\n- Implement retry logic with exponential backoff for key endpoints\n- Add circuit breaker pattern for failing endpoints\n- Update documentation to include API reliability best practices\n- Add tests to simulate network failures and ensure graceful handling\n\n### Relevant Code Files\n- client/src/services/dashboardService.js\n- client/src/utils/apiConfig.js\n- extension/background.js\n- server/services/geminiService.js\n\n### Acceptance Criteria\n- All API requests have timeout and retry logic\n- Circuit breaker pattern implemented for critical endpoints\n- Documentation updated\n- Automated tests exist for network failure handling",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/141",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8803441227,
+            "name": "priority:high",
+            "color": "8e0f3a",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:19:05Z",
+        "updated_at": "2025-10-22T19:34:56Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3542056246,
+        "number": 168,
+        "title": "Tagging UI improvements: add tag input with autocomplete",
+        "body": "Improve the note upload and edit flows by adding a tagging UI with autocomplete. Users should be able to add multiple tags to each note and get suggestions from existing tags or subjects to keep tags consistent.\n\n**Acceptance Criteria:**\n- Add a tag input component with autocomplete suggestions in the upload and edit note forms.\n- Suggestions are loaded from the backend or a static list of existing tags/subjects.\n- Tags are saved with note metadata and displayed on note cards and detail pages.\n- UI is accessible, mobile-friendly, and easy to use.\n\n**Labels:** frontend, enhancement, help wanted\n",
+        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/168",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770739227,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8770739239,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 8790087760,
+            "name": "frontend",
+            "color": "d03304",
+            "description": ""
+          },
+          {
+            "id": 9508469163,
+            "name": "hacktoberfest",
+            "color": "257250",
+            "description": ""
+          },
+          {
+            "id": 9508470084,
+            "name": "hacktoberfest-accepted",
+            "color": "611aaf",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:08:46Z",
+        "updated_at": "2025-10-22T19:09:13Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+        "repository": {
+          "name": "NotesShaaring-Platform",
+          "full_name": "nst-sdc/NotesShaaring-Platform",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "codervipul775",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+          "html_url": "https://github.com/codervipul775"
+        }
+      },
+      {
+        "id": 3542055548,
+        "number": 167,
+        "title": "Implement pagination / infinite scroll for notes listing",
+        "body": "Currently, the notes listing page loads all results at once, which can be slow and inefficient for large datasets. Implement pagination or infinite scroll to improve performance and user experience.\n\n**Acceptance Criteria:**\n- The backend API supports pagination (page/limit) or cursor-based loading for notes queries.\n- The frontend notes browsing page is updated to use pagination controls or infinite scrolling to fetch more notes as the user scrolls.\n- Existing filters and sorting options continue to work with paginated results.\n- Loading indicators and graceful error handling are present during data loads.\n- UI is responsive and works on mobile and desktop.\n\n**Labels:** frontend, enhancement, help wanted\n",
+        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/167",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770739227,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8770739239,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 8790087760,
+            "name": "frontend",
+            "color": "d03304",
+            "description": ""
+          },
+          {
+            "id": 9508469163,
+            "name": "hacktoberfest",
+            "color": "257250",
+            "description": ""
+          },
+          {
+            "id": 9508470084,
+            "name": "hacktoberfest-accepted",
+            "color": "611aaf",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T19:08:37Z",
+        "updated_at": "2025-10-22T19:34:43Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+        "repository": {
+          "name": "NotesShaaring-Platform",
+          "full_name": "nst-sdc/NotesShaaring-Platform",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "codervipul775",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+          "html_url": "https://github.com/codervipul775"
+        }
+      },
+      {
+        "id": 3542002956,
+        "number": 164,
+        "title": "Create a “Top Contributors” Leaderboard",
+        "body": "Description:\nCreate a user profile page showing name, email, uploaded notes, and a profile picture. Allow editing user details and updating profile image.\n\nExpected Outcome: Personalized user experience.",
+        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/164",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770739227,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8790087760,
+            "name": "frontend",
+            "color": "d03304",
+            "description": ""
+          },
+          {
+            "id": 9508469163,
+            "name": "hacktoberfest",
+            "color": "257250",
+            "description": ""
+          },
+          {
+            "id": 9508470084,
+            "name": "hacktoberfest-accepted",
+            "color": "611aaf",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:51:30Z",
+        "updated_at": "2025-10-22T18:51:30Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+        "repository": {
+          "name": "NotesShaaring-Platform",
+          "full_name": "nst-sdc/NotesShaaring-Platform",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "codervipul775",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+          "html_url": "https://github.com/codervipul775"
+        }
+      },
+      {
+        "id": 3541978615,
+        "number": 136,
+        "title": "Add reminder feature to reinforce productive study habits",
+        "body": "Feature request to implement a reminder system that notifies users to stay focused and take breaks at appropriate intervals. This would help reinforce productive study habits and improve overall usage of the Screen Time Recorder.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/136",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:43:59Z",
+        "updated_at": "2025-10-22T18:43:59Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3541975033,
+        "number": 135,
+        "title": "Add block site after an interval",
+        "body": "Feature request to add the ability to block distracting websites after a user-defined interval. This will help users maintain focus during study sessions by automatically restricting access to specified sites after a set period.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/135",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:42:57Z",
+        "updated_at": "2025-10-22T18:42:57Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
       {
         "id": 3505375962,
         "number": 106,
@@ -2092,10 +2797,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-15T17:44:46Z",
-        "updated_at": "2025-09-15T17:44:46Z",
+        "updated_at": "2025-10-22T19:44:14Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -2141,10 +2852,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-15T17:40:08Z",
-        "updated_at": "2025-09-15T17:40:08Z",
+        "updated_at": "2025-10-22T19:44:38Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -2190,10 +2907,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-08T10:30:34Z",
-        "updated_at": "2025-09-08T10:30:34Z",
+        "updated_at": "2025-10-22T18:42:41Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -2239,10 +2962,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-08T10:25:42Z",
-        "updated_at": "2025-09-08T10:25:42Z",
+        "updated_at": "2025-10-22T18:42:29Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -2390,6 +3119,251 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3542284919,
+        "number": 148,
+        "title": "Poor text visibility on button hover due to low color contrast",
+        "body": "<img width=\"1430\" height=\"538\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ab0ac95c-90ba-4fb1-ac5e-fec8b76fc64f\" />\n\n<img width=\"553\" height=\"132\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e0e2d881-442d-4b9f-a01d-a7df5307c979\" />\n\n<img width=\"500\" height=\"126\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e6e8b9df-e629-4d48-972d-5cd52c100e58\" />\n\n<img width=\"570\" height=\"122\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0464b3e6-edfa-4a97-945c-77a59e5ef401\" />\n\nThese color combinations look odd when hovering over buttons because the text color doesn’t contrast well with the button’s background ... I plan to fix this by adding proper, accessible color combinations that ensure clear visibility, balanced contrast, and consistent styling in both light and dark themes.\n\n<img width=\"481\" height=\"184\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/29051ba0-6ee9-4468-a06f-d9ab718ee270\" />\n\n<img width=\"631\" height=\"198\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/208acd86-a47e-484b-938f-5414c19d2315\" />\n\nIn the light theme, the navbar’s hover background is not clear because it matches the navbar’s background color.\nThis makes the button blend in, so adjusting the hover color for better contrast will fix the issue.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/148",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-22T20:25:45Z",
+        "updated_at": "2025-10-22T20:47:27Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Surya-5555",
+          "avatar_url": "https://avatars.githubusercontent.com/u/188958697?v=4",
+          "html_url": "https://github.com/Surya-5555"
+        }
+      },
+      {
+        "id": 3542197379,
+        "number": 147,
+        "title": "Add new unit test section",
+        "body": "The repository lacks the collection of unit tests to verify the positive and negative scenarios are all considered before adding new features",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/147",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-22T19:56:17Z",
+        "updated_at": "2025-10-22T19:56:50Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "arshitas",
+          "avatar_url": "https://avatars.githubusercontent.com/u/71453910?v=4",
+          "html_url": "https://github.com/arshitas"
+        }
+      },
+      {
+        "id": 3542016715,
+        "number": 165,
+        "title": "Bug: Handle file upload errors gracefully",
+        "body": "Improve error handling during note file uploads so users see clear messages when uploads fail (e.g., due to size limits, unsupported formats, or network issues). Log errors for debugging.\n\n**Acceptance Criteria:**\n- Show user-friendly error messages on upload failures.\n- Log error details for admins.\n- Prevent partial/incomplete uploads from being stored.\n\n**Labels:** bug, hacktoberfest\n",
+        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/165",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770739204,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9508469163,
+            "name": "hacktoberfest",
+            "color": "257250",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:55:59Z",
+        "updated_at": "2025-10-22T18:55:59Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+        "repository": {
+          "name": "NotesShaaring-Platform",
+          "full_name": "nst-sdc/NotesShaaring-Platform",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "codervipul775",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+          "html_url": "https://github.com/codervipul775"
+        }
+      },
+      {
+        "id": 3542014960,
+        "number": 139,
+        "title": "Improve Gemini-based activity labeling for accuracy and clarity",
+        "body": "### Problem\n\nThe current implementation for labeling user activities using Gemini AI sometimes results in ambiguous, inconsistent, or incomplete category assignments. Activity labels are generated in `server/services/geminiService.js` (see the `categorizeActivity` and `batchCategorize` methods), and used in several places in the backend (see `server/controllers/activity.controller.js`). However, there are cases where:\n- The AI categorization fails or returns low confidence, and fallback logic applies generic or 'Unknown' categories.\n- Similar activities (by domain or title) may receive inconsistent categories or tags due to insufficient normalization or context.\n- Some activities remain uncategorized (`categoryName: { $exists: false }`) and require recategorization (see `recategorizeActivities` and batch logic).\n\n### Suggested Improvements\n\n- Enhance Gemini prompt engineering in `categorizeActivity` to force more precise, context-aware responses, especially for edge cases such as multi-purpose domains (e.g., YouTube, Reddit).\n- Improve normalization and deduplication logic for titles/domains before sending to Gemini, to reduce inconsistent labeling.\n- Track and report the rate of fallback categorizations and 'Unknown' assignments; consider alerting or logging for review.\n- Add or update tests to simulate ambiguous activities and verify that Gemini consistently produces correct, specific labels.\n- Ensure batch recategorization (`batchCategorize`) can handle and correct existing unlabeled or miscategorized activities.\n- Document expected label structure and Gemini's response contract in code comments.\n\n### Relevant code files:\n- [server/services/geminiService.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/services/geminiService.js) — core Gemini logic, fallback, and batch.\n- [server/controllers/activity.controller.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/controllers/activity.controller.js) — handles activity creation, logging, and recategorization with Gemini.\n- [server/models/activity.model.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/models/activity.model.js) — schema for categories and AI analysis fields.\n\n### Acceptance Criteria\n- Activities are consistently labeled with clear, context-aware categories.\n- Fallbacks and 'Unknown' assignments are minimized and logged.\n- New or updated tests exist for edge cases and batch recategorization.\n- Documentation is updated for developers.\n\n### Priority\nThis is important for accurate analytics and productivity insights.\n\n----\n**Key code snippets:**\n\n**Gemini categorization logic** ([server/services/geminiService.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/services/geminiService.js)):\n```js\nclass GeminiCategorizationService {\n  async categorizeActivity(url, title, domain) {\n    // ...\n    const prompt = `You are a classification AI. Categorize the following web activity...`;\n    // ...\n    const result = await this.model.generateContent(prompt);\n    // ...handle response, fallback, caching, etc.\n  }\n  async batchCategorize(activities) {\n    // ...batch logic with error handling\n  }\n}\n```\n\n**Activity creation with Gemini** ([server/controllers/activity.controller.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/controllers/activity.controller.js)):\n```js\nasync function createActivityWithGemini(userId, tabId, url, domain, title, duration, tabName) {\n  let analysis = null;\n  try {\n    analysis = await geminiService.categorizeActivity(url, title, domain);\n    // ...\n  } catch (error) {\n    // ...fallback assignment\n  }\n  const newActivity = new Activity({\n    // ...labels, analysis, etc.\n  });\n  await newActivity.save();\n}\n```\n",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/139",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8791603702,
+            "name": "backend",
+            "color": "425510",
+            "description": ""
+          },
+          {
+            "id": 8803441227,
+            "name": "priority:high",
+            "color": "8e0f3a",
+            "description": ""
+          },
+          {
+            "id": 8805823130,
+            "name": "tooling",
+            "color": "9c827f",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:55:17Z",
+        "updated_at": "2025-10-22T19:03:12Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3541995256,
+        "number": 138,
+        "title": "Test frontend functionality",
+        "body": "Develop and run tests specifically for the frontend UI and components. Validate user interactions, UI logic, and consistency across browsers and devices. Document test coverage and any issues found.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/138",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8791602688,
+            "name": "frontend",
+            "color": "d44f28",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:48:56Z",
+        "updated_at": "2025-10-22T18:48:56Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3541993697,
+        "number": 137,
+        "title": "Test backend functionality",
+        "body": "Create and execute a suite of tests to verify the backend functionality independently. Ensure all endpoints, business logic, and data handling are robust and reliable. Document the testing process and results.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/137",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8791603702,
+            "name": "backend",
+            "color": "425510",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:48:27Z",
+        "updated_at": "2025-10-22T18:48:27Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
+      {
+        "id": 3541954417,
+        "number": 133,
+        "title": "Fix screentime data not recording accurately",
+        "body": "There is a bug where the screentime data is sometimes not recorded accurately. Investigate and fix the data collection logic to ensure precise tracking.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/133",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733672,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-22T18:37:27Z",
+        "updated_at": "2025-10-22T18:37:27Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
       {
         "id": 3541459079,
         "number": 16,
@@ -3042,9 +4016,16 @@
         "body": "In the Campus Clubs section on the club cards, the social media icons (YouTube, Instagram, and Mail) are displayed but currently do not reference or link to any social media profiles or email addresses.\n\nAdd proper href attributes to the icons, linking to the correct social media URLs and mailto link.\nEnsure the icons are clickable and accessible.\n\n<img width=\"868\" height=\"720\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e247125d-967c-4662-bae3-904eb6e5f273\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/166",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-29T14:45:07Z",
-        "updated_at": "2025-09-29T14:45:07Z",
+        "updated_at": "2025-10-22T21:25:56Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3066,9 +4047,16 @@
         "body": "The footer currently contains incorrect contact information such as the phone number and email address. Please update it with the correct details, and consider adding any additional relevant contact information as needed.",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/165",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-29T14:28:53Z",
-        "updated_at": "2025-09-29T14:28:53Z",
+        "updated_at": "2025-10-22T22:36:07Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3090,9 +4078,16 @@
         "body": "When the events are being fetched (during the loading state), the footer appears misaligned or floats above the bottom of the page. This happens because there isn't enough content on the page to push the footer down.\n\n**Fix -**\nThe layout should be adjusted so that the footer stays at the bottom of the viewport even when content is loading or minimal. This can be handled with layout styling improvements.\n\n<img width=\"3024\" height=\"1726\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/098024b0-e42d-4e66-b2de-36f1bfd2e6ed\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/164",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-29T14:25:07Z",
-        "updated_at": "2025-09-29T14:25:34Z",
+        "updated_at": "2025-10-22T18:46:21Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3114,9 +4109,16 @@
         "body": "The text inside the feature cards on the “Why Choose CampusBuddy?” section is not vertically aligned consistently. The spacing between icons, headings, and descriptions varies slightly across the cards.\nAll cards should have uniform alignment and spacing for a better look.\n\n<img width=\"3024\" height=\"1224\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b7aa8039-509a-4784-ba35-11eb8f29680f\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/163",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T19:38:10Z",
-        "updated_at": "2025-09-28T19:38:10Z",
+        "updated_at": "2025-10-22T18:45:53Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3138,9 +4140,16 @@
         "body": "The events page when viewed on the mobile is too zoomed and the UI is not optimized for vertical screens .\n\nThe filter section protrude out too much , the ongoing events section past event section comes in between the Events and footer is also not optimized for the device width.",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/162",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T19:33:01Z",
-        "updated_at": "2025-09-28T19:33:01Z",
+        "updated_at": "2025-10-22T18:45:23Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3162,9 +4171,16 @@
         "body": "**Description:**\nThe repository currently contains empty files and unused/unnecessary files that do not contribute to the project’s functionality.\nThese files create unwanted bulk, make the repo harder to navigate, and may confuse developers about which files are relevant.\nThey also increase repo size, which impacts cloning, builds, and maintainability.\n\nIdentify and remove all empty files that serve no purpose.\nClean up unused files or empty files(for ex. react.svg present in assets folder).",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/161",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T19:03:43Z",
-        "updated_at": "2025-09-28T19:03:43Z",
+        "updated_at": "2025-10-22T19:39:57Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3186,9 +4202,16 @@
         "body": "**Description:**\nOn the /clubpage, some old/deactivated clubs (e.g., Astro Club) are still being displayed even though they are no longer active.\nAt the same time, newly created clubs (e.g., AI Club) are not visible in the listing.\nThis creates confusion for users because they see clubs that don’t exist anymore while missing out on opportunities to discover new and active clubs.\n\nEnsure /clubpage only shows currently active clubs.\nRemove deactivated clubs (like Astro Club) from the display.\nAdd new and recently formed clubs (like AI Club) ",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/160",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:59:33Z",
-        "updated_at": "2025-09-28T18:59:33Z",
+        "updated_at": "2025-10-22T19:38:49Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3210,9 +4233,16 @@
         "body": "**Description:**\nIn the mobile version, the hamburger menu is not well-positioned.\nOptions like \"My Events\" and \"Login/Profile\" are missing from the hamburger dropdown, rather they are on the right of the hamburger making everything very cramped up.\n\nFix the location/placement of the hamburger menu so it appears in a more standard and easily accessible spot (top-right corner of the mobile navbar).\nMove key navigation items such as “My Events” and “Login/Profile” inside the hamburger menu.\nEnsure the hamburger menu expands smoothly and closes properly after selecting an option.\n",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/159",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:57:43Z",
-        "updated_at": "2025-09-28T18:57:43Z",
+        "updated_at": "2025-10-22T18:44:54Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3234,9 +4264,16 @@
         "body": "Description:\n\nCurrently, clicking on a club card does nothing, just shows a mouse pointer.\n\n**Either :**\n- Club cards should redirect to the respective Club Page (already available on /clubpage) so that users can explore full details about the club.\n- Make a \"more info\" button either in the club cards or at the bottom which would navigate the user to the **/clubpage** for detailed info.\n\nThis will make navigation more intuitive and allow users to learn more about clubs directly from the main listing.\n",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/158",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:44:56Z",
-        "updated_at": "2025-09-28T18:44:56Z",
+        "updated_at": "2025-10-22T18:44:46Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3258,9 +4295,16 @@
         "body": "**Description:**\n\n- The number of members displayed for clubs is not accurate or up to date.\n- The club descriptions are too short, vague, and do not properly represent what the club actually does.\n\n\nShow the real-time, correct member count for each club.\nProvide detailed and informative descriptions that give users a clear idea about the club’s purpose, activities, and achievements.\nThis is especially important for Top Clubs, as their information should feel reliable and well-presented.",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/157",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:40:18Z",
-        "updated_at": "2025-09-28T18:40:18Z",
+        "updated_at": "2025-10-22T22:37:38Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3282,9 +4326,16 @@
         "body": "Currently, all events are marked as upcoming even though they are already completed in the past.\n\nTasks:\n1. Update the state of past events from upcoming → past.\n2. Add new events with correct upcoming status.\n3. Ensure event status updates automatically based on the event date.\n\n\nPast events should show under Past Events.\n\nUpcoming events should be visible in a separate section with correct details.",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/156",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:26:33Z",
-        "updated_at": "2025-09-28T18:26:33Z",
+        "updated_at": "2025-10-22T18:44:26Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3306,9 +4357,16 @@
         "body": "This particular event organised by debate soceity in the Events Page are displaying gibberish text for the name and description.\n\nEvent name and description should be properly fetched and displayed in readable text.\n\nIf data is missing or corrupted, show a placeholder (e.g., “No description available”).\n\n<img width=\"3024\" height=\"1724\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/402ab989-c20a-4fd1-bb2b-43610d365d7c\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/155",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:23:42Z",
-        "updated_at": "2025-09-28T18:23:42Z",
+        "updated_at": "2025-10-22T20:29:56Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3330,9 +4388,16 @@
         "body": "Currently, if a student has not attended any events, the Events Page gets stuck on loading and never resolves.\n\nIf no events are found, give a pop up of “No events attended yet” message or an empty state illustration.\n\nEnsure the page does not remain in a loading state indefinitely.",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/154",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:19:01Z",
-        "updated_at": "2025-09-28T18:32:09Z",
+        "updated_at": "2025-10-22T18:43:47Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3354,9 +4419,16 @@
         "body": "The Cancel button in the profile edit popup has inconsistent styling compared to the Save button (different background, size, and alignment).\n\nBoth buttons should have consistent styles (padding, border-radius, background color).\n\nCancel button can use a neutral color (e.g., red) to differentiate from Save but still match in shape and size.\n\n<img width=\"1080\" height=\"492\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/f460b919-7a4e-4da3-a2c4-b12a326940ae\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/153",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:16:08Z",
-        "updated_at": "2025-09-28T18:16:27Z",
+        "updated_at": "2025-10-22T18:43:32Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3378,9 +4450,16 @@
         "body": "Currently, the profile opens in a popup. Replace it with a dedicated Profile Page where users can:\n\nView and edit their details.\n\nUpload/change their profile photo.\n\nSee events attended, attendance rate, and membership info in a cleaner layout.\n\nThis will improve usability and personalization.\n\n<img width=\"3024\" height=\"1722\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/14b9a7d8-7834-4bd8-aa72-d7bbc0d0b577\" />",
         "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/152",
         "state": "open",
-        "labels": [],
+        "labels": [
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
+          }
+        ],
         "created_at": "2025-09-28T18:12:30Z",
-        "updated_at": "2025-09-28T18:13:52Z",
+        "updated_at": "2025-10-22T20:30:39Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3450,10 +4529,16 @@
             "name": "ux",
             "color": "5319e7",
             "description": ""
+          },
+          {
+            "id": 9508397772,
+            "name": "hacktoberfest",
+            "color": "1d76db",
+            "description": ""
           }
         ],
         "created_at": "2025-09-08T06:57:05Z",
-        "updated_at": "2025-09-08T06:57:05Z",
+        "updated_at": "2025-10-22T18:42:15Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -4762,6 +5847,950 @@
   ],
   "issues": [
     {
+      "id": 3542284919,
+      "number": 148,
+      "title": "Poor text visibility on button hover due to low color contrast",
+      "body": "<img width=\"1430\" height=\"538\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ab0ac95c-90ba-4fb1-ac5e-fec8b76fc64f\" />\n\n<img width=\"553\" height=\"132\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e0e2d881-442d-4b9f-a01d-a7df5307c979\" />\n\n<img width=\"500\" height=\"126\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e6e8b9df-e629-4d48-972d-5cd52c100e58\" />\n\n<img width=\"570\" height=\"122\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0464b3e6-edfa-4a97-945c-77a59e5ef401\" />\n\nThese color combinations look odd when hovering over buttons because the text color doesn’t contrast well with the button’s background ... I plan to fix this by adding proper, accessible color combinations that ensure clear visibility, balanced contrast, and consistent styling in both light and dark themes.\n\n<img width=\"481\" height=\"184\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/29051ba0-6ee9-4468-a06f-d9ab718ee270\" />\n\n<img width=\"631\" height=\"198\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/208acd86-a47e-484b-938f-5414c19d2315\" />\n\nIn the light theme, the navbar’s hover background is not clear because it matches the navbar’s background color.\nThis makes the button blend in, so adjusting the hover color for better contrast will fix the issue.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/148",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-22T20:25:45Z",
+      "updated_at": "2025-10-22T20:47:27Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Surya-5555",
+        "avatar_url": "https://avatars.githubusercontent.com/u/188958697?v=4",
+        "html_url": "https://github.com/Surya-5555"
+      }
+    },
+    {
+      "id": 3542197379,
+      "number": 147,
+      "title": "Add new unit test section",
+      "body": "The repository lacks the collection of unit tests to verify the positive and negative scenarios are all considered before adding new features",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/147",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-22T19:56:17Z",
+      "updated_at": "2025-10-22T19:56:50Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "arshitas",
+        "avatar_url": "https://avatars.githubusercontent.com/u/71453910?v=4",
+        "html_url": "https://github.com/arshitas"
+      }
+    },
+    {
+      "id": 3542146834,
+      "number": 146,
+      "title": "Improve Recent Activity Summary Section in Dashboard",
+      "body": "### Problem\nThe 'Recent Activity Summary' section in the Dashboard (`client/src/pages/Dashboard.jsx`) provides a summary of tracked user activities but has several limitations:\n- Only displays a limited number of items (maxItems=8)\n- Sorting is fixed by duration, with no user control for sorting or filtering\n- No grouping by category, domain, or productivity score\n- Lacks visual cues for productivity or focus\n- Does not allow export or detailed breakdown for each activity\n- No error handling for empty states or failed data loads\n- Lacks accessibility and responsive design for mobile\n- No integration with goal tracking or productivity analytics\n\n### Suggested Improvements\n- Add sorting and filtering options (category, domain, productivity)\n- Allow users to change maxItems displayed\n- Add grouping and drill-down features for categories/domains\n- Provide export functionality for activity data (CSV, JSON)\n- Add visual cues for productivity/focus (e.g., color badges, icons)\n- Handle empty states and errors gracefully\n- Improve responsive design and accessibility (ARIA labels, keyboard navigation)\n- Integrate with goal tracking and productivity insights\n- Add unit and integration tests for summary rendering logic\n\n### Relevant Code\n- [client/src/pages/Dashboard.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/pages/Dashboard.jsx)\n- [client/src/components/charts/AppList.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/components/charts/AppList.jsx)\n\n### Acceptance Criteria\n- Users can sort and filter recent activities\n- Summary can be grouped and drilled-down by category/domain\n- Export options for activity data are available\n- Visual cues for productivity/focus are added\n- Mobile and accessibility enhancements verified\n- Integration with productivity analytics\n- Error and empty states are handled\n- Comprehensive tests for summary features\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/146",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8791599906,
+          "name": "ui/ux",
+          "color": "30214f",
+          "description": ""
+        },
+        {
+          "id": 8791602688,
+          "name": "frontend",
+          "color": "d44f28",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:37:31Z",
+      "updated_at": "2025-10-22T19:37:31Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542134016,
+      "number": 145,
+      "title": "Improve Activity Heatmap Visualization and Performance",
+      "body": "### Problem\nThe current Activity Heatmap implementation provides basic time tracking visualization, but has several limitations:\n- Performance may degrade with large datasets due to inefficient data transformation and rendering\n- No support for dynamic time ranges or custom filters (e.g., by category, productivity, domain)\n- Insights (peak hours, most active day, consistency, work pattern) are rudimentary and could be improved with more analytics\n- Accessibility and responsiveness can be enhanced for mobile and dark mode\n- Lacks interactivity features (tooltip, click to filter, zoom)\n\n### Suggested Improvements\n- Optimize data transformation and rendering logic in `client/src/components/charts/ActivityHeatmap.jsx`\n- Add support for dynamic/custom time ranges (day, week, month, custom)\n- Add filter options (by category, domain, productivity score) to let users drill down into specific activity types\n- Enhance insights section with more advanced analytics (e.g., productivity trends, focus intervals, time spent per category)\n- Improve accessibility (ARIA labels, keyboard navigation, color contrast)\n- Make heatmap fully responsive and visually consistent in dark mode\n- Add interactive features: tooltips, click-to-filter, zoom-in on hours/days\n- Document the feature and its API for contributors\n- Add unit and integration tests for heatmap data transformation and rendering logic\n\n### Relevant Code\n- [client/src/components/charts/ActivityHeatmap.jsx](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/components/charts/ActivityHeatmap.jsx)\n- [client/src/services/dashboardService.js](https://github.com/nst-sdc/Screentime-recoder/blob/main/client/src/services/dashboardService.js)\n\n### Acceptance Criteria\n- Activity Heatmap is performant and responsive for large datasets\n- Users can filter heatmap data by custom time ranges, categories, domains\n- Insights section provides advanced, actionable analytics\n- Accessibility improvements verified\n- Interactive features (tooltips, click-to-filter, zoom) are implemented\n- Documentation and tests are updated\n\n### Labels\n- enhancement\n- frontend\n- visualization\n- priority:high\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/145",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8791602688,
+          "name": "frontend",
+          "color": "d44f28",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:32:41Z",
+      "updated_at": "2025-10-22T20:32:07Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542092970,
+      "number": 143,
+      "title": "Optimize Database Indexes and Query Performance",
+      "body": "### Problem\nThe Activity model and related aggregation queries in the backend are not fully optimized. Multiple queries lack composite indexes and result caching, leading to potential performance bottlenecks as data scales. Aggregation pipelines in activity analytics endpoints can be improved for speed and efficiency, and database connection pooling is not configured.\n\n### Suggested Improvements\n- Add composite indexes to the Activity model for frequently queried fields (userId, domain, startTime, sessionId, category)\n- Review and optimize MongoDB aggregation pipelines in activity analytics endpoints\n- Implement in-memory caching or Redis for frequently accessed data\n- Configure MongoDB connection pooling for backend\n- Profile database queries and monitor query performance in production\n\n### Relevant Code Files\n- server/models/activity.model.js\n- server/controllers/activity.controller.js\n- server/routes/activity.route.js\n- server/config/db.js\n\n### Acceptance Criteria\n- Composite indexes added to Activity and other frequently queried models\n- Aggregation pipelines are optimized for speed\n- Caching implemented for heavy endpoints\n- Connection pooling enabled\n- Query performance is monitored\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/143",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8770733702,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 8803441227,
+          "name": "priority:high",
+          "color": "8e0f3a",
+          "description": ""
+        },
+        {
+          "id": 8805823130,
+          "name": "tooling",
+          "color": "9c827f",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:20:08Z",
+      "updated_at": "2025-10-22T19:20:08Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542090705,
+      "number": 142,
+      "title": "Remove Excessive Console Logging in Production",
+      "body": "### Problem\nThe codebase contains excessive use of console.log and console.error throughout both frontend and backend. This can expose sensitive data, impact performance, flood logs, and complicate debugging in production environments.\n\n### Suggested Improvements\n- Audit all console.log and console.error statements in the codebase\n- Remove or replace with proper logging (e.g., Winston, Morgan, etc.)\n- Ensure sensitive data is never logged\n- Use environment-based logging levels (verbose in dev, minimal in prod)\n- Update documentation with guidelines on logging best practices\n\n### Relevant Code Files\n- All files across server and client directories\n\n### Acceptance Criteria\n- All unnecessary console statements removed\n- Logging replaced with configurable logger\n- Sensitive information is never logged\n- Logging guidelines added to documentation\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/142",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8803441227,
+          "name": "priority:high",
+          "color": "8e0f3a",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:19:41Z",
+      "updated_at": "2025-10-22T20:32:33Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542088539,
+      "number": 141,
+      "title": "Add API Request Timeout and Retry Logic",
+      "body": "### Problem\nAPI requests made by the frontend, browser extension, and backend (Gemini service, etc.) lack proper timeout handling and retry logic. This can cause the application to hang indefinitely or fail silently on network errors, impacting user experience and reliability.\n\n### Suggested Improvements\n- Add timeout configuration for all API requests (client, extension, Gemini service)\n- Implement retry logic with exponential backoff for key endpoints\n- Add circuit breaker pattern for failing endpoints\n- Update documentation to include API reliability best practices\n- Add tests to simulate network failures and ensure graceful handling\n\n### Relevant Code Files\n- client/src/services/dashboardService.js\n- client/src/utils/apiConfig.js\n- extension/background.js\n- server/services/geminiService.js\n\n### Acceptance Criteria\n- All API requests have timeout and retry logic\n- Circuit breaker pattern implemented for critical endpoints\n- Documentation updated\n- Automated tests exist for network failure handling",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/141",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8803441227,
+          "name": "priority:high",
+          "color": "8e0f3a",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:19:05Z",
+      "updated_at": "2025-10-22T19:34:56Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542069841,
+      "number": 140,
+      "title": "Add Email Verification and Password Reset Features",
+      "body": "### Problem\nCurrently, the application supports local registration and login, but lacks user email verification and password reset functionality. This can pose security risks and affect user experience. Email verification ensures users are genuine, and password reset is crucial for account recovery.\n\n### Suggested Improvements\n- Implement email verification for new local accounts. Send a verification link upon registration and restrict login until verified.\n- Add password reset functionality allowing users to request a reset link to their email.\n- Update authentication flows and documentation to reflect these changes.\n- Add related backend and frontend tests.\n\n### Acceptance Criteria\n- New users must verify their email before accessing their account.\n- Users can initiate password reset and set a new password via email.\n- Documentation is updated with setup and usage instructions.\n- Automated tests cover these new flows.\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/140",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733679,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:12:47Z",
+      "updated_at": "2025-10-22T19:35:20Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542056246,
+      "number": 168,
+      "title": "Tagging UI improvements: add tag input with autocomplete",
+      "body": "Improve the note upload and edit flows by adding a tagging UI with autocomplete. Users should be able to add multiple tags to each note and get suggestions from existing tags or subjects to keep tags consistent.\n\n**Acceptance Criteria:**\n- Add a tag input component with autocomplete suggestions in the upload and edit note forms.\n- Suggestions are loaded from the backend or a static list of existing tags/subjects.\n- Tags are saved with note metadata and displayed on note cards and detail pages.\n- UI is accessible, mobile-friendly, and easy to use.\n\n**Labels:** frontend, enhancement, help wanted\n",
+      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/168",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770739227,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8770739239,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 8790087760,
+          "name": "frontend",
+          "color": "d03304",
+          "description": ""
+        },
+        {
+          "id": 9508469163,
+          "name": "hacktoberfest",
+          "color": "257250",
+          "description": ""
+        },
+        {
+          "id": 9508470084,
+          "name": "hacktoberfest-accepted",
+          "color": "611aaf",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:08:46Z",
+      "updated_at": "2025-10-22T19:09:13Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+      "repository": {
+        "name": "NotesShaaring-Platform",
+        "full_name": "nst-sdc/NotesShaaring-Platform",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "codervipul775",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+        "html_url": "https://github.com/codervipul775"
+      }
+    },
+    {
+      "id": 3542055548,
+      "number": 167,
+      "title": "Implement pagination / infinite scroll for notes listing",
+      "body": "Currently, the notes listing page loads all results at once, which can be slow and inefficient for large datasets. Implement pagination or infinite scroll to improve performance and user experience.\n\n**Acceptance Criteria:**\n- The backend API supports pagination (page/limit) or cursor-based loading for notes queries.\n- The frontend notes browsing page is updated to use pagination controls or infinite scrolling to fetch more notes as the user scrolls.\n- Existing filters and sorting options continue to work with paginated results.\n- Loading indicators and graceful error handling are present during data loads.\n- UI is responsive and works on mobile and desktop.\n\n**Labels:** frontend, enhancement, help wanted\n",
+      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/167",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770739227,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8770739239,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 8790087760,
+          "name": "frontend",
+          "color": "d03304",
+          "description": ""
+        },
+        {
+          "id": 9508469163,
+          "name": "hacktoberfest",
+          "color": "257250",
+          "description": ""
+        },
+        {
+          "id": 9508470084,
+          "name": "hacktoberfest-accepted",
+          "color": "611aaf",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:08:37Z",
+      "updated_at": "2025-10-22T19:34:43Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+      "repository": {
+        "name": "NotesShaaring-Platform",
+        "full_name": "nst-sdc/NotesShaaring-Platform",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "codervipul775",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+        "html_url": "https://github.com/codervipul775"
+      }
+    },
+    {
+      "id": 3542035255,
+      "number": 166,
+      "title": "CONTRIBUTING.md, issue & PR templates, and roadmap",
+      "body": "Add clear contributor docs and templates to make onboarding contributors easier.\n\n**Acceptance Criteria:**\n- CONTRIBUTING.md with dev setup, coding conventions, and commit guidelines.\n- Issue and PR templates added in .github/.\n- Simple public roadmap or project board section.\n\n\n**Labels:** documentation, good first issue, help wanted, hacktoberfest\n",
+      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/166",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770739212,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 8770739227,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8770739234,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9508469163,
+          "name": "hacktoberfest",
+          "color": "257250",
+          "description": ""
+        },
+        {
+          "id": 9508470084,
+          "name": "hacktoberfest-accepted",
+          "color": "611aaf",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T19:01:46Z",
+      "updated_at": "2025-10-22T20:42:48Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+      "repository": {
+        "name": "NotesShaaring-Platform",
+        "full_name": "nst-sdc/NotesShaaring-Platform",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "codervipul775",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+        "html_url": "https://github.com/codervipul775"
+      }
+    },
+    {
+      "id": 3542016715,
+      "number": 165,
+      "title": "Bug: Handle file upload errors gracefully",
+      "body": "Improve error handling during note file uploads so users see clear messages when uploads fail (e.g., due to size limits, unsupported formats, or network issues). Log errors for debugging.\n\n**Acceptance Criteria:**\n- Show user-friendly error messages on upload failures.\n- Log error details for admins.\n- Prevent partial/incomplete uploads from being stored.\n\n**Labels:** bug, hacktoberfest\n",
+      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/165",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770739204,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9508469163,
+          "name": "hacktoberfest",
+          "color": "257250",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:55:59Z",
+      "updated_at": "2025-10-22T18:55:59Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+      "repository": {
+        "name": "NotesShaaring-Platform",
+        "full_name": "nst-sdc/NotesShaaring-Platform",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "codervipul775",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+        "html_url": "https://github.com/codervipul775"
+      }
+    },
+    {
+      "id": 3542014960,
+      "number": 139,
+      "title": "Improve Gemini-based activity labeling for accuracy and clarity",
+      "body": "### Problem\n\nThe current implementation for labeling user activities using Gemini AI sometimes results in ambiguous, inconsistent, or incomplete category assignments. Activity labels are generated in `server/services/geminiService.js` (see the `categorizeActivity` and `batchCategorize` methods), and used in several places in the backend (see `server/controllers/activity.controller.js`). However, there are cases where:\n- The AI categorization fails or returns low confidence, and fallback logic applies generic or 'Unknown' categories.\n- Similar activities (by domain or title) may receive inconsistent categories or tags due to insufficient normalization or context.\n- Some activities remain uncategorized (`categoryName: { $exists: false }`) and require recategorization (see `recategorizeActivities` and batch logic).\n\n### Suggested Improvements\n\n- Enhance Gemini prompt engineering in `categorizeActivity` to force more precise, context-aware responses, especially for edge cases such as multi-purpose domains (e.g., YouTube, Reddit).\n- Improve normalization and deduplication logic for titles/domains before sending to Gemini, to reduce inconsistent labeling.\n- Track and report the rate of fallback categorizations and 'Unknown' assignments; consider alerting or logging for review.\n- Add or update tests to simulate ambiguous activities and verify that Gemini consistently produces correct, specific labels.\n- Ensure batch recategorization (`batchCategorize`) can handle and correct existing unlabeled or miscategorized activities.\n- Document expected label structure and Gemini's response contract in code comments.\n\n### Relevant code files:\n- [server/services/geminiService.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/services/geminiService.js) — core Gemini logic, fallback, and batch.\n- [server/controllers/activity.controller.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/controllers/activity.controller.js) — handles activity creation, logging, and recategorization with Gemini.\n- [server/models/activity.model.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/models/activity.model.js) — schema for categories and AI analysis fields.\n\n### Acceptance Criteria\n- Activities are consistently labeled with clear, context-aware categories.\n- Fallbacks and 'Unknown' assignments are minimized and logged.\n- New or updated tests exist for edge cases and batch recategorization.\n- Documentation is updated for developers.\n\n### Priority\nThis is important for accurate analytics and productivity insights.\n\n----\n**Key code snippets:**\n\n**Gemini categorization logic** ([server/services/geminiService.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/services/geminiService.js)):\n```js\nclass GeminiCategorizationService {\n  async categorizeActivity(url, title, domain) {\n    // ...\n    const prompt = `You are a classification AI. Categorize the following web activity...`;\n    // ...\n    const result = await this.model.generateContent(prompt);\n    // ...handle response, fallback, caching, etc.\n  }\n  async batchCategorize(activities) {\n    // ...batch logic with error handling\n  }\n}\n```\n\n**Activity creation with Gemini** ([server/controllers/activity.controller.js](https://github.com/nst-sdc/Screentime-recoder/blob/3f3ea550b08b5517028f263e67302099e0912b4c/server/controllers/activity.controller.js)):\n```js\nasync function createActivityWithGemini(userId, tabId, url, domain, title, duration, tabName) {\n  let analysis = null;\n  try {\n    analysis = await geminiService.categorizeActivity(url, title, domain);\n    // ...\n  } catch (error) {\n    // ...fallback assignment\n  }\n  const newActivity = new Activity({\n    // ...labels, analysis, etc.\n  });\n  await newActivity.save();\n}\n```\n",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/139",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8791603702,
+          "name": "backend",
+          "color": "425510",
+          "description": ""
+        },
+        {
+          "id": 8803441227,
+          "name": "priority:high",
+          "color": "8e0f3a",
+          "description": ""
+        },
+        {
+          "id": 8805823130,
+          "name": "tooling",
+          "color": "9c827f",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:55:17Z",
+      "updated_at": "2025-10-22T19:03:12Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3542002956,
+      "number": 164,
+      "title": "Create a “Top Contributors” Leaderboard",
+      "body": "Description:\nCreate a user profile page showing name, email, uploaded notes, and a profile picture. Allow editing user details and updating profile image.\n\nExpected Outcome: Personalized user experience.",
+      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/164",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770739227,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8790087760,
+          "name": "frontend",
+          "color": "d03304",
+          "description": ""
+        },
+        {
+          "id": 9508469163,
+          "name": "hacktoberfest",
+          "color": "257250",
+          "description": ""
+        },
+        {
+          "id": 9508470084,
+          "name": "hacktoberfest-accepted",
+          "color": "611aaf",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:51:30Z",
+      "updated_at": "2025-10-22T18:51:30Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
+      "repository": {
+        "name": "NotesShaaring-Platform",
+        "full_name": "nst-sdc/NotesShaaring-Platform",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "codervipul775",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
+        "html_url": "https://github.com/codervipul775"
+      }
+    },
+    {
+      "id": 3541995256,
+      "number": 138,
+      "title": "Test frontend functionality",
+      "body": "Develop and run tests specifically for the frontend UI and components. Validate user interactions, UI logic, and consistency across browsers and devices. Document test coverage and any issues found.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/138",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8791602688,
+          "name": "frontend",
+          "color": "d44f28",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:48:56Z",
+      "updated_at": "2025-10-22T18:48:56Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541993697,
+      "number": 137,
+      "title": "Test backend functionality",
+      "body": "Create and execute a suite of tests to verify the backend functionality independently. Ensure all endpoints, business logic, and data handling are robust and reliable. Document the testing process and results.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/137",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8791603702,
+          "name": "backend",
+          "color": "425510",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:48:27Z",
+      "updated_at": "2025-10-22T18:48:27Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541978615,
+      "number": 136,
+      "title": "Add reminder feature to reinforce productive study habits",
+      "body": "Feature request to implement a reminder system that notifies users to stay focused and take breaks at appropriate intervals. This would help reinforce productive study habits and improve overall usage of the Screen Time Recorder.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/136",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:43:59Z",
+      "updated_at": "2025-10-22T18:43:59Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541975033,
+      "number": 135,
+      "title": "Add block site after an interval",
+      "body": "Feature request to add the ability to block distracting websites after a user-defined interval. This will help users maintain focus during study sessions by automatically restricting access to specified sites after a set period.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/135",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:42:57Z",
+      "updated_at": "2025-10-22T18:42:57Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541957875,
+      "number": 134,
+      "title": "Improve project documentation",
+      "body": "The current documentation lacks comprehensive setup instructions and usage examples. Enhance the README and add more details about project configuration, dependencies, and step-by-step usage.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/134",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733679,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:38:39Z",
+      "updated_at": "2025-10-22T19:35:09Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541954417,
+      "number": 133,
+      "title": "Fix screentime data not recording accurately",
+      "body": "There is a bug where the screentime data is sometimes not recorded accurately. Investigate and fix the data collection logic to ensure precise tracking.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/133",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733672,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-22T18:37:27Z",
+      "updated_at": "2025-10-22T18:37:27Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
+      }
+    },
+    {
+      "id": 3541953390,
+      "number": 19,
+      "title": "Add Contributors.md",
+      "body": null,
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/19",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147810,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9500967649,
+          "name": "hacktober",
+          "color": "aaaaaa",
+          "description": null
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktober-fest",
+          "color": "aaaaaa",
+          "description": null
+        }
+      ],
+      "created_at": "2025-10-22T18:37:10Z",
+      "updated_at": "2025-10-22T18:37:10Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
+      "id": 3541951289,
+      "number": 18,
+      "title": "💡[Feature]:",
+      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nToggle Theme \n\n### Use Case\n\nNeed a toogle button for light mode and darkmode\n\n### Benefits\n\n_No response_\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nHigh\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/18",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9500967649,
+          "name": "hacktober",
+          "color": "aaaaaa",
+          "description": null
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktober-fest",
+          "color": "aaaaaa",
+          "description": null
+        }
+      ],
+      "created_at": "2025-10-22T18:36:34Z",
+      "updated_at": "2025-10-22T18:36:34Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
       "id": 3541708121,
       "number": 187,
       "title": "add button for ATS Score in resume builder tab in AI Assist",
@@ -4887,7 +6916,7 @@
         }
       ],
       "created_at": "2025-10-20T17:08:15Z",
-      "updated_at": "2025-10-21T19:31:44Z",
+      "updated_at": "2025-10-22T19:00:47Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -7174,9 +9203,16 @@
       "body": "In the Campus Clubs section on the club cards, the social media icons (YouTube, Instagram, and Mail) are displayed but currently do not reference or link to any social media profiles or email addresses.\n\nAdd proper href attributes to the icons, linking to the correct social media URLs and mailto link.\nEnsure the icons are clickable and accessible.\n\n<img width=\"868\" height=\"720\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e247125d-967c-4662-bae3-904eb6e5f273\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/166",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-29T14:45:07Z",
-      "updated_at": "2025-09-29T14:45:07Z",
+      "updated_at": "2025-10-22T21:25:56Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7198,9 +9234,16 @@
       "body": "The footer currently contains incorrect contact information such as the phone number and email address. Please update it with the correct details, and consider adding any additional relevant contact information as needed.",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/165",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-29T14:28:53Z",
-      "updated_at": "2025-09-29T14:28:53Z",
+      "updated_at": "2025-10-22T22:36:07Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7222,9 +9265,16 @@
       "body": "When the events are being fetched (during the loading state), the footer appears misaligned or floats above the bottom of the page. This happens because there isn't enough content on the page to push the footer down.\n\n**Fix -**\nThe layout should be adjusted so that the footer stays at the bottom of the viewport even when content is loading or minimal. This can be handled with layout styling improvements.\n\n<img width=\"3024\" height=\"1726\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/098024b0-e42d-4e66-b2de-36f1bfd2e6ed\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/164",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-29T14:25:07Z",
-      "updated_at": "2025-09-29T14:25:34Z",
+      "updated_at": "2025-10-22T18:46:21Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7246,9 +9296,16 @@
       "body": "The text inside the feature cards on the “Why Choose CampusBuddy?” section is not vertically aligned consistently. The spacing between icons, headings, and descriptions varies slightly across the cards.\nAll cards should have uniform alignment and spacing for a better look.\n\n<img width=\"3024\" height=\"1224\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b7aa8039-509a-4784-ba35-11eb8f29680f\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/163",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T19:38:10Z",
-      "updated_at": "2025-09-28T19:38:10Z",
+      "updated_at": "2025-10-22T18:45:53Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7270,9 +9327,16 @@
       "body": "The events page when viewed on the mobile is too zoomed and the UI is not optimized for vertical screens .\n\nThe filter section protrude out too much , the ongoing events section past event section comes in between the Events and footer is also not optimized for the device width.",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/162",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T19:33:01Z",
-      "updated_at": "2025-09-28T19:33:01Z",
+      "updated_at": "2025-10-22T18:45:23Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7294,9 +9358,16 @@
       "body": "**Description:**\nThe repository currently contains empty files and unused/unnecessary files that do not contribute to the project’s functionality.\nThese files create unwanted bulk, make the repo harder to navigate, and may confuse developers about which files are relevant.\nThey also increase repo size, which impacts cloning, builds, and maintainability.\n\nIdentify and remove all empty files that serve no purpose.\nClean up unused files or empty files(for ex. react.svg present in assets folder).",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/161",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T19:03:43Z",
-      "updated_at": "2025-09-28T19:03:43Z",
+      "updated_at": "2025-10-22T19:39:57Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7318,9 +9389,16 @@
       "body": "**Description:**\nOn the /clubpage, some old/deactivated clubs (e.g., Astro Club) are still being displayed even though they are no longer active.\nAt the same time, newly created clubs (e.g., AI Club) are not visible in the listing.\nThis creates confusion for users because they see clubs that don’t exist anymore while missing out on opportunities to discover new and active clubs.\n\nEnsure /clubpage only shows currently active clubs.\nRemove deactivated clubs (like Astro Club) from the display.\nAdd new and recently formed clubs (like AI Club) ",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/160",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:59:33Z",
-      "updated_at": "2025-09-28T18:59:33Z",
+      "updated_at": "2025-10-22T19:38:49Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7342,9 +9420,16 @@
       "body": "**Description:**\nIn the mobile version, the hamburger menu is not well-positioned.\nOptions like \"My Events\" and \"Login/Profile\" are missing from the hamburger dropdown, rather they are on the right of the hamburger making everything very cramped up.\n\nFix the location/placement of the hamburger menu so it appears in a more standard and easily accessible spot (top-right corner of the mobile navbar).\nMove key navigation items such as “My Events” and “Login/Profile” inside the hamburger menu.\nEnsure the hamburger menu expands smoothly and closes properly after selecting an option.\n",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/159",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:57:43Z",
-      "updated_at": "2025-09-28T18:57:43Z",
+      "updated_at": "2025-10-22T18:44:54Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7366,9 +9451,16 @@
       "body": "Description:\n\nCurrently, clicking on a club card does nothing, just shows a mouse pointer.\n\n**Either :**\n- Club cards should redirect to the respective Club Page (already available on /clubpage) so that users can explore full details about the club.\n- Make a \"more info\" button either in the club cards or at the bottom which would navigate the user to the **/clubpage** for detailed info.\n\nThis will make navigation more intuitive and allow users to learn more about clubs directly from the main listing.\n",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/158",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:44:56Z",
-      "updated_at": "2025-09-28T18:44:56Z",
+      "updated_at": "2025-10-22T18:44:46Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7390,9 +9482,16 @@
       "body": "**Description:**\n\n- The number of members displayed for clubs is not accurate or up to date.\n- The club descriptions are too short, vague, and do not properly represent what the club actually does.\n\n\nShow the real-time, correct member count for each club.\nProvide detailed and informative descriptions that give users a clear idea about the club’s purpose, activities, and achievements.\nThis is especially important for Top Clubs, as their information should feel reliable and well-presented.",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/157",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:40:18Z",
-      "updated_at": "2025-09-28T18:40:18Z",
+      "updated_at": "2025-10-22T22:37:38Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7414,9 +9513,16 @@
       "body": "Currently, all events are marked as upcoming even though they are already completed in the past.\n\nTasks:\n1. Update the state of past events from upcoming → past.\n2. Add new events with correct upcoming status.\n3. Ensure event status updates automatically based on the event date.\n\n\nPast events should show under Past Events.\n\nUpcoming events should be visible in a separate section with correct details.",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/156",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:26:33Z",
-      "updated_at": "2025-09-28T18:26:33Z",
+      "updated_at": "2025-10-22T18:44:26Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7438,9 +9544,16 @@
       "body": "This particular event organised by debate soceity in the Events Page are displaying gibberish text for the name and description.\n\nEvent name and description should be properly fetched and displayed in readable text.\n\nIf data is missing or corrupted, show a placeholder (e.g., “No description available”).\n\n<img width=\"3024\" height=\"1724\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/402ab989-c20a-4fd1-bb2b-43610d365d7c\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/155",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:23:42Z",
-      "updated_at": "2025-09-28T18:23:42Z",
+      "updated_at": "2025-10-22T20:29:56Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7462,9 +9575,16 @@
       "body": "Currently, if a student has not attended any events, the Events Page gets stuck on loading and never resolves.\n\nIf no events are found, give a pop up of “No events attended yet” message or an empty state illustration.\n\nEnsure the page does not remain in a loading state indefinitely.",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/154",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:19:01Z",
-      "updated_at": "2025-09-28T18:32:09Z",
+      "updated_at": "2025-10-22T18:43:47Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7486,9 +9606,16 @@
       "body": "The Cancel button in the profile edit popup has inconsistent styling compared to the Save button (different background, size, and alignment).\n\nBoth buttons should have consistent styles (padding, border-radius, background color).\n\nCancel button can use a neutral color (e.g., red) to differentiate from Save but still match in shape and size.\n\n<img width=\"1080\" height=\"492\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/f460b919-7a4e-4da3-a2c4-b12a326940ae\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/153",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:16:08Z",
-      "updated_at": "2025-09-28T18:16:27Z",
+      "updated_at": "2025-10-22T18:43:32Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7510,9 +9637,16 @@
       "body": "Currently, the profile opens in a popup. Replace it with a dedicated Profile Page where users can:\n\nView and edit their details.\n\nUpload/change their profile photo.\n\nSee events attended, attendance rate, and membership info in a cleaner layout.\n\nThis will improve usability and personalization.\n\n<img width=\"3024\" height=\"1722\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/14b9a7d8-7834-4bd8-aa72-d7bbc0d0b577\" />",
       "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/152",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
+        }
+      ],
       "created_at": "2025-09-28T18:12:30Z",
-      "updated_at": "2025-09-28T18:13:52Z",
+      "updated_at": "2025-10-22T20:30:39Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7558,10 +9692,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-15T17:44:46Z",
-      "updated_at": "2025-09-15T17:44:46Z",
+      "updated_at": "2025-10-22T19:44:14Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7607,10 +9747,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-15T17:40:08Z",
-      "updated_at": "2025-09-15T17:40:08Z",
+      "updated_at": "2025-10-22T19:44:38Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7680,10 +9826,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-08T10:30:34Z",
-      "updated_at": "2025-09-08T10:30:34Z",
+      "updated_at": "2025-10-22T18:42:41Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7729,10 +9881,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-08T10:25:42Z",
-      "updated_at": "2025-09-08T10:25:42Z",
+      "updated_at": "2025-10-22T18:42:29Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7778,10 +9936,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-08T06:57:05Z",
-      "updated_at": "2025-09-08T06:57:05Z",
+      "updated_at": "2025-10-22T18:42:15Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -7833,10 +9997,16 @@
           "name": "ux",
           "color": "5319e7",
           "description": ""
+        },
+        {
+          "id": 9508397772,
+          "name": "hacktoberfest",
+          "color": "1d76db",
+          "description": ""
         }
       ],
       "created_at": "2025-09-08T06:17:51Z",
-      "updated_at": "2025-09-08T06:17:51Z",
+      "updated_at": "2025-10-22T19:56:20Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
