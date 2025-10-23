@@ -1,8 +1,167 @@
 {
-  "lastUpdated": "2025-10-23T12:42:25.064Z",
-  "totalIssues": 155,
+  "lastUpdated": "2025-10-23T18:29:24.141Z",
+  "totalIssues": 156,
   "categories": {
     "beginner": [
+      {
+        "id": 3545607900,
+        "number": 2,
+        "title": "Build Basic Home Page UI",
+        "body": "- [ ] Create HomePage.js inside src/pages/.\n\n- [ ] Create reusable Navbar.js and Footer.js components inside src/components/.\n\n- [ ] Add navigation links (Home, Login, Register, About).\n\n- [ ] Style with Tailwind CSS (responsive and modern).\n- [ ]  Add hero section with short tagline and CTA buttons.\n- [ ]  Integrate React Router for page navigation.\n- [ ] Test layout responsiveness (mobile, tablet, desktop).",
+        "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/2",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9512854971,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9512854974,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9514186861,
+            "name": "API",
+            "color": "182797",
+            "description": ""
+          },
+          {
+            "id": 9514224252,
+            "name": "frontend",
+            "color": "757abb",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T16:44:47Z",
+        "updated_at": "2025-10-23T16:44:47Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+        "repository": {
+          "name": "GSOC-REVIEW-PLATFORM",
+          "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Aditya-Prakash14",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
+          "html_url": "https://github.com/Aditya-Prakash14"
+        }
+      },
+      {
+        "id": 3545578479,
+        "number": 1,
+        "title": "Setup REST API for Proposals",
+        "body": "### **Create RESTful API endpoints in the Django backend (server/gsoc_review) to manage student proposals. This includes creating, retrieving, updating, and deleting proposals. The API will serve as the backend for the React frontend, allowing students to submit proposals and mentors/admins to review them.**\n\n> **Endpoint: _GET /proposals/_ → fetch all proposals\n> Endpoint: _POST /proposals/_ → submit a proposal\n> Endpoint: _GET /proposals/:id/_ → get proposal details**",
+        "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/1",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9512854971,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9512854974,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9512854976,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9514186861,
+            "name": "API",
+            "color": "182797",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T16:37:57Z",
+        "updated_at": "2025-10-23T16:55:40Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+        "repository": {
+          "name": "GSOC-REVIEW-PLATFORM",
+          "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Aditya-Prakash14",
+          "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
+          "html_url": "https://github.com/Aditya-Prakash14"
+        }
+      },
+      {
+        "id": 3545081816,
+        "number": 30,
+        "title": "Update Contributing.md",
+        "body": null,
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/30",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147810,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T14:59:11Z",
+        "updated_at": "2025-10-23T16:50:52Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
       {
         "id": 3543928500,
         "number": 24,
@@ -50,67 +209,6 @@
         ],
         "created_at": "2025-10-23T09:42:46Z",
         "updated_at": "2025-10-23T09:42:46Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
-        }
-      },
-      {
-        "id": 3543872335,
-        "number": 23,
-        "title": "Update Folder Structure for Better Organization",
-        "body": "### Description\nThe current project folder structure needs reorganization to make the repository cleaner and easier to navigate.  \n---\n\n### Tasks\n- Keep only one consistent and organized structure.\n- Move related files into appropriate directories.\n- Delete unused or redundant files.\n- Ensure all file paths are updated accordingly.\n\n---\n\n### Expected Outcome\nA well-structured and tidy repository that improves readability, maintainability, and ease of collaboration.\n",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/23",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9389147822,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-23T09:27:11Z",
-        "updated_at": "2025-10-23T10:08:58Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -300,7 +398,7 @@
           }
         ],
         "created_at": "2025-10-22T18:36:34Z",
-        "updated_at": "2025-10-23T09:22:54Z",
+        "updated_at": "2025-10-23T14:15:43Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -435,62 +533,7 @@
           }
         ],
         "created_at": "2025-10-21T19:58:05Z",
-        "updated_at": "2025-10-22T15:03:33Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
-        }
-      },
-      {
-        "id": 3533232437,
-        "number": 5,
-        "title": "Add Readme.md",
-        "body": null,
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/5",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147810,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-20T17:08:15Z",
-        "updated_at": "2025-10-23T11:52:25Z",
+        "updated_at": "2025-10-23T14:08:47Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -1456,6 +1499,61 @@
       }
     ],
     "intermediate": [
+      {
+        "id": 3544815740,
+        "number": 154,
+        "title": "Secure API endpoints with API Key authentication",
+        "body": "## Summary\nThe API endpoints are currently accessible without authentication, which poses a security risk. To enhance the protection of our API, implement an API key mechanism that restricts access to authorized clients only.\n\n## Proposed Solution\n- Introduce API key verification for all sensitive endpoints.\n- Store valid API keys securely (e.g., environment variables or a secrets manager).\n- Reject requests with missing or invalid API keys with a 401 Unauthorized response.\n\n## Tasks\n- [ ] Design the API key authentication flow\n- [ ] Implement middleware for API key validation\n- [ ] Update API documentation to include authentication details\n- [ ] Test endpoint access with and without valid API keys\n\n## Impact\nThis enhancement will greatly improve the security of our API, preventing unauthorized access and potential data leaks.",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/154",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8770733692,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 8791603702,
+            "name": "backend",
+            "color": "425510",
+            "description": ""
+          },
+          {
+            "id": 8791639899,
+            "name": "auth",
+            "color": "ef49a7",
+            "description": ""
+          },
+          {
+            "id": 8803441227,
+            "name": "priority:high",
+            "color": "8e0f3a",
+            "description": ""
+          },
+          {
+            "id": 9508388453,
+            "name": "Hacktoberfest",
+            "color": "448988",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-23T13:54:54Z",
+        "updated_at": "2025-10-23T13:54:54Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
+        }
+      },
       {
         "id": 3542146834,
         "number": 146,
@@ -3123,7 +3221,7 @@
           }
         ],
         "created_at": "2025-09-08T10:25:42Z",
-        "updated_at": "2025-10-22T18:42:29Z",
+        "updated_at": "2025-10-23T18:28:35Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3271,55 +3369,6 @@
     ],
     "advanced": [],
     "uncategorized": [
-      {
-        "id": 3544180081,
-        "number": 25,
-        "title": "Problem When running `npm install` in the CampusShuttleApp directory",
-        "body": "\nCause\nThere's a version conflict between React and React DOM:\n- The project requires `react@18.2.0`\n- But `react-dom@19.2.0` is trying to be installed, which requires `react@^19.2.0`\n\n Current Workarounds\nThe error can be temporarily bypassed using:\n- `npm install --legacy-peer-deps` OR\n- `npm install --force`\n\nHowever, this may lead to unstable behavior in the application.\n\nProposed Solution\nWe need to update the `package.json` to ensure consistent versions across all React-related dependencies. \n\nSuggested approaches:\n1. Either pin React DOM to version 18.x to match our React version\n2. Or upgrade React to version 19.x to match React DOM\n\n",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/25",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147806,
-            "name": "bug",
-            "color": "d73a4a",
-            "description": "Something isn't working"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-23T10:56:36Z",
-        "updated_at": "2025-10-23T11:03:09Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "sammy200-ui",
-          "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
-          "html_url": "https://github.com/sammy200-ui"
-        }
-      },
       {
         "id": 3543709158,
         "number": 153,
@@ -4257,7 +4306,7 @@
           }
         ],
         "created_at": "2025-09-29T14:28:53Z",
-        "updated_at": "2025-10-22T22:36:07Z",
+        "updated_at": "2025-10-23T13:09:52Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -4288,7 +4337,7 @@
           }
         ],
         "created_at": "2025-09-29T14:25:07Z",
-        "updated_at": "2025-10-22T18:46:21Z",
+        "updated_at": "2025-10-23T17:35:24Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6048,18 +6097,128 @@
   ],
   "issues": [
     {
-      "id": 3544180081,
-      "number": 25,
-      "title": "Problem When running `npm install` in the CampusShuttleApp directory",
-      "body": "\nCause\nThere's a version conflict between React and React DOM:\n- The project requires `react@18.2.0`\n- But `react-dom@19.2.0` is trying to be installed, which requires `react@^19.2.0`\n\n Current Workarounds\nThe error can be temporarily bypassed using:\n- `npm install --legacy-peer-deps` OR\n- `npm install --force`\n\nHowever, this may lead to unstable behavior in the application.\n\nProposed Solution\nWe need to update the `package.json` to ensure consistent versions across all React-related dependencies. \n\nSuggested approaches:\n1. Either pin React DOM to version 18.x to match our React version\n2. Or upgrade React to version 19.x to match React DOM\n\n",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/25",
+      "id": 3545607900,
+      "number": 2,
+      "title": "Build Basic Home Page UI",
+      "body": "- [ ] Create HomePage.js inside src/pages/.\n\n- [ ] Create reusable Navbar.js and Footer.js components inside src/components/.\n\n- [ ] Add navigation links (Home, Login, Register, About).\n\n- [ ] Style with Tailwind CSS (responsive and modern).\n- [ ]  Add hero section with short tagline and CTA buttons.\n- [ ]  Integrate React Router for page navigation.\n- [ ] Test layout responsiveness (mobile, tablet, desktop).",
+      "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/2",
       "state": "open",
       "labels": [
         {
-          "id": 9389147806,
-          "name": "bug",
-          "color": "d73a4a",
-          "description": "Something isn't working"
+          "id": 9512854971,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9512854974,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9514186861,
+          "name": "API",
+          "color": "182797",
+          "description": ""
+        },
+        {
+          "id": 9514224252,
+          "name": "frontend",
+          "color": "757abb",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T16:44:47Z",
+      "updated_at": "2025-10-23T16:44:47Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+      "repository": {
+        "name": "GSOC-REVIEW-PLATFORM",
+        "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Aditya-Prakash14",
+        "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
+        "html_url": "https://github.com/Aditya-Prakash14"
+      }
+    },
+    {
+      "id": 3545578479,
+      "number": 1,
+      "title": "Setup REST API for Proposals",
+      "body": "### **Create RESTful API endpoints in the Django backend (server/gsoc_review) to manage student proposals. This includes creating, retrieving, updating, and deleting proposals. The API will serve as the backend for the React frontend, allowing students to submit proposals and mentors/admins to review them.**\n\n> **Endpoint: _GET /proposals/_ → fetch all proposals\n> Endpoint: _POST /proposals/_ → submit a proposal\n> Endpoint: _GET /proposals/:id/_ → get proposal details**",
+      "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/1",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9512854971,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9512854974,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9512854976,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9514186861,
+          "name": "API",
+          "color": "182797",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T16:37:57Z",
+      "updated_at": "2025-10-23T16:55:40Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+      "repository": {
+        "name": "GSOC-REVIEW-PLATFORM",
+        "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Aditya-Prakash14",
+        "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
+        "html_url": "https://github.com/Aditya-Prakash14"
+      }
+    },
+    {
+      "id": 3545081816,
+      "number": 30,
+      "title": "Update Contributing.md",
+      "body": null,
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/30",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147810,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
         },
         {
           "id": 9501170385,
@@ -6080,8 +6239,8 @@
           "description": ""
         }
       ],
-      "created_at": "2025-10-23T10:56:36Z",
-      "updated_at": "2025-10-23T11:03:09Z",
+      "created_at": "2025-10-23T14:59:11Z",
+      "updated_at": "2025-10-23T16:50:52Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -6091,9 +6250,64 @@
         }
       },
       "user": {
-        "login": "sammy200-ui",
-        "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
-        "html_url": "https://github.com/sammy200-ui"
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
+      "id": 3544815740,
+      "number": 154,
+      "title": "Secure API endpoints with API Key authentication",
+      "body": "## Summary\nThe API endpoints are currently accessible without authentication, which poses a security risk. To enhance the protection of our API, implement an API key mechanism that restricts access to authorized clients only.\n\n## Proposed Solution\n- Introduce API key verification for all sensitive endpoints.\n- Store valid API keys securely (e.g., environment variables or a secrets manager).\n- Reject requests with missing or invalid API keys with a 401 Unauthorized response.\n\n## Tasks\n- [ ] Design the API key authentication flow\n- [ ] Implement middleware for API key validation\n- [ ] Update API documentation to include authentication details\n- [ ] Test endpoint access with and without valid API keys\n\n## Impact\nThis enhancement will greatly improve the security of our API, preventing unauthorized access and potential data leaks.",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/154",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8770733692,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 8791603702,
+          "name": "backend",
+          "color": "425510",
+          "description": ""
+        },
+        {
+          "id": 8791639899,
+          "name": "auth",
+          "color": "ef49a7",
+          "description": ""
+        },
+        {
+          "id": 8803441227,
+          "name": "priority:high",
+          "color": "8e0f3a",
+          "description": ""
+        },
+        {
+          "id": 9508388453,
+          "name": "Hacktoberfest",
+          "color": "448988",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-23T13:54:54Z",
+      "updated_at": "2025-10-23T13:54:54Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "repository": {
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
       }
     },
     {
@@ -6143,67 +6357,6 @@
       ],
       "created_at": "2025-10-23T09:42:46Z",
       "updated_at": "2025-10-23T09:42:46Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
-      }
-    },
-    {
-      "id": 3543872335,
-      "number": 23,
-      "title": "Update Folder Structure for Better Organization",
-      "body": "### Description\nThe current project folder structure needs reorganization to make the repository cleaner and easier to navigate.  \n---\n\n### Tasks\n- Keep only one consistent and organized structure.\n- Move related files into appropriate directories.\n- Delete unused or redundant files.\n- Ensure all file paths are updated accordingly.\n\n---\n\n### Expected Outcome\nA well-structured and tidy repository that improves readability, maintainability, and ease of collaboration.\n",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/23",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9389147822,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-23T09:27:11Z",
-      "updated_at": "2025-10-23T10:08:58Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -7128,7 +7281,7 @@
         }
       ],
       "created_at": "2025-10-22T18:36:34Z",
-      "updated_at": "2025-10-23T09:22:54Z",
+      "updated_at": "2025-10-23T14:15:43Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -7263,62 +7416,7 @@
         }
       ],
       "created_at": "2025-10-21T19:58:05Z",
-      "updated_at": "2025-10-22T15:03:33Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
-      }
-    },
-    {
-      "id": 3533232437,
-      "number": 5,
-      "title": "Add Readme.md",
-      "body": null,
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/5",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147810,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-20T17:08:15Z",
-      "updated_at": "2025-10-23T11:52:25Z",
+      "updated_at": "2025-10-23T14:08:47Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -9645,7 +9743,7 @@
         }
       ],
       "created_at": "2025-09-29T14:28:53Z",
-      "updated_at": "2025-10-22T22:36:07Z",
+      "updated_at": "2025-10-23T13:09:52Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -9676,7 +9774,7 @@
         }
       ],
       "created_at": "2025-09-29T14:25:07Z",
-      "updated_at": "2025-10-22T18:46:21Z",
+      "updated_at": "2025-10-23T17:35:24Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -10292,7 +10390,7 @@
         }
       ],
       "created_at": "2025-09-08T10:25:42Z",
-      "updated_at": "2025-10-22T18:42:29Z",
+      "updated_at": "2025-10-23T18:28:35Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
