@@ -1,8 +1,173 @@
 {
-  "lastUpdated": "2025-10-24T06:29:32.197Z",
-  "totalIssues": 156,
+  "lastUpdated": "2025-10-24T12:42:21.687Z",
+  "totalIssues": 157,
   "categories": {
     "beginner": [
+      {
+        "id": 3549289126,
+        "number": 36,
+        "title": "Remove Duplicate Files and link rightly",
+        "body": null,
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/36",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147812,
+            "name": "duplicate",
+            "color": "cfd3d7",
+            "description": "This issue or pull request already exists"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-24T12:38:13Z",
+        "updated_at": "2025-10-24T12:38:13Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "NssGourav",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+          "html_url": "https://github.com/NssGourav"
+        }
+      },
+      {
+        "id": 3549177069,
+        "number": 35,
+        "title": "Remove a login form student",
+        "body": "## Description\n\nBased on our app's user flow, the **student experience** should be immediate and not require any login. The login screen is intended **only for drivers**.\n\nCurrently, the main welcome screen (from the initial design) presents two options:\n1.  \"I'm a Student\"\n2.  \"I'm a Driver\"\n\nThis issue is to implement the correct navigation for the \"I'm a Student\" button.\n\n## Expected Behavior\n\nWhen a user taps the **\"I'm a Student\"** button on the welcome screen, they should be immediately navigated directly to the main **Home Page** (the screen that shows \"Active Routes,\" etc.).\n\nThey should **not** see a login or signup page.\n\n> [!IMPORTANT]\n> add screenshot while raised a PR ",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/35",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-24T12:13:55Z",
+        "updated_at": "2025-10-24T12:30:49Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Parth10P",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+          "html_url": "https://github.com/Parth10P"
+        }
+      },
+      {
+        "id": 3549091910,
+        "number": 33,
+        "title": "Home Page for App",
+        "body": "### need a home page for the app \n### bottom bar feild\n- home \n- routes (map)\n- alert\n\n\n> refeence screenshot  : just take a idea from this for bottom bar\n<img width=\"863\" height=\"875\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9e006008-4843-4d99-bd1f-593f91d1d640\" />",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/33",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-24T11:54:01Z",
+        "updated_at": "2025-10-24T12:29:34Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Parth10P",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+          "html_url": "https://github.com/Parth10P"
+        }
+      },
       {
         "id": 3545607900,
         "number": 2,
@@ -102,67 +267,6 @@
         }
       },
       {
-        "id": 3545081816,
-        "number": 30,
-        "title": "Update Contributing.md",
-        "body": null,
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/30",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147810,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147822,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-23T14:59:11Z",
-        "updated_at": "2025-10-23T16:50:52Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
-        }
-      },
-      {
         "id": 3543928500,
         "number": 24,
         "title": "chore: Implement and Verify Tamagui Setup",
@@ -208,7 +312,7 @@
           }
         ],
         "created_at": "2025-10-23T09:42:46Z",
-        "updated_at": "2025-10-23T09:42:46Z",
+        "updated_at": "2025-10-24T11:08:42Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -503,49 +607,6 @@
           "login": "gubbahrudhay",
           "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
           "html_url": "https://github.com/gubbahrudhay"
-        }
-      },
-      {
-        "id": 3537989261,
-        "number": 11,
-        "title": "💡[Feature]: Create Student Signup Screen",
-        "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nWe need to build the UI for the Student Signup screen. This screen will allow new students to create an account using their email and a password\n\n### Use Case\n\ninside the file: ```src/screens/auth/StudentSignupScreen.js.```\n- The screen should have the following input fields: \"Full Name\", \"Student ID\", \"Email\", and \"Password\".\n- Include a \"Create Account\" button.\n- Include a \"Back\" button to return to the login screen.\n- Include a link at the bottom that says \"Already have an account? Log In\"\n- This is a UI-only task. The \"Create Account\" button can just have a console.log() for now\n\n### Benefits\n\nThis feature enables new students to actually use the app, making the project a functional and valuable tool for the entire campus community\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/11",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-21T19:58:05Z",
-        "updated_at": "2025-10-23T14:08:47Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "NssGourav",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-          "html_url": "https://github.com/NssGourav"
         }
       },
       {
@@ -1931,7 +1992,7 @@
           }
         ],
         "created_at": "2025-10-22T18:51:30Z",
-        "updated_at": "2025-10-22T18:51:30Z",
+        "updated_at": "2025-10-24T07:08:28Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
         "repository": {
           "name": "NotesShaaring-Platform",
@@ -1968,7 +2029,7 @@
           }
         ],
         "created_at": "2025-10-22T18:43:59Z",
-        "updated_at": "2025-10-23T23:11:20Z",
+        "updated_at": "2025-10-24T08:45:26Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -3111,7 +3172,7 @@
           }
         ],
         "created_at": "2025-09-15T17:40:08Z",
-        "updated_at": "2025-10-22T19:44:38Z",
+        "updated_at": "2025-10-24T06:37:42Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3166,7 +3227,7 @@
           }
         ],
         "created_at": "2025-09-08T10:30:34Z",
-        "updated_at": "2025-10-22T18:42:41Z",
+        "updated_at": "2025-10-24T06:36:02Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -4368,7 +4429,7 @@
           }
         ],
         "created_at": "2025-09-28T19:38:10Z",
-        "updated_at": "2025-10-22T18:45:53Z",
+        "updated_at": "2025-10-24T09:04:50Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6097,6 +6158,171 @@
   ],
   "issues": [
     {
+      "id": 3549289126,
+      "number": 36,
+      "title": "Remove Duplicate Files and link rightly",
+      "body": null,
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/36",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147812,
+          "name": "duplicate",
+          "color": "cfd3d7",
+          "description": "This issue or pull request already exists"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-24T12:38:13Z",
+      "updated_at": "2025-10-24T12:38:13Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "NssGourav",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
+        "html_url": "https://github.com/NssGourav"
+      }
+    },
+    {
+      "id": 3549177069,
+      "number": 35,
+      "title": "Remove a login form student",
+      "body": "## Description\n\nBased on our app's user flow, the **student experience** should be immediate and not require any login. The login screen is intended **only for drivers**.\n\nCurrently, the main welcome screen (from the initial design) presents two options:\n1.  \"I'm a Student\"\n2.  \"I'm a Driver\"\n\nThis issue is to implement the correct navigation for the \"I'm a Student\" button.\n\n## Expected Behavior\n\nWhen a user taps the **\"I'm a Student\"** button on the welcome screen, they should be immediately navigated directly to the main **Home Page** (the screen that shows \"Active Routes,\" etc.).\n\nThey should **not** see a login or signup page.\n\n> [!IMPORTANT]\n> add screenshot while raised a PR ",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/35",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-24T12:13:55Z",
+      "updated_at": "2025-10-24T12:30:49Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Parth10P",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+        "html_url": "https://github.com/Parth10P"
+      }
+    },
+    {
+      "id": 3549091910,
+      "number": 33,
+      "title": "Home Page for App",
+      "body": "### need a home page for the app \n### bottom bar feild\n- home \n- routes (map)\n- alert\n\n\n> refeence screenshot  : just take a idea from this for bottom bar\n<img width=\"863\" height=\"875\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9e006008-4843-4d99-bd1f-593f91d1d640\" />",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/33",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-24T11:54:01Z",
+      "updated_at": "2025-10-24T12:29:34Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Parth10P",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+        "html_url": "https://github.com/Parth10P"
+      }
+    },
+    {
       "id": 3545607900,
       "number": 2,
       "title": "Build Basic Home Page UI",
@@ -6192,67 +6418,6 @@
         "login": "Aditya-Prakash14",
         "avatar_url": "https://avatars.githubusercontent.com/u/176183687?v=4",
         "html_url": "https://github.com/Aditya-Prakash14"
-      }
-    },
-    {
-      "id": 3545081816,
-      "number": 30,
-      "title": "Update Contributing.md",
-      "body": null,
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/30",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147810,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147822,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-23T14:59:11Z",
-      "updated_at": "2025-10-23T16:50:52Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
       }
     },
     {
@@ -6356,7 +6521,7 @@
         }
       ],
       "created_at": "2025-10-23T09:42:46Z",
-      "updated_at": "2025-10-23T09:42:46Z",
+      "updated_at": "2025-10-24T11:08:42Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -7004,7 +7169,7 @@
         }
       ],
       "created_at": "2025-10-22T18:51:30Z",
-      "updated_at": "2025-10-22T18:51:30Z",
+      "updated_at": "2025-10-24T07:08:28Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -7115,7 +7280,7 @@
         }
       ],
       "created_at": "2025-10-22T18:43:59Z",
-      "updated_at": "2025-10-23T23:11:20Z",
+      "updated_at": "2025-10-24T08:45:26Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -7386,49 +7551,6 @@
         "login": "gubbahrudhay",
         "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
         "html_url": "https://github.com/gubbahrudhay"
-      }
-    },
-    {
-      "id": 3537989261,
-      "number": 11,
-      "title": "💡[Feature]: Create Student Signup Screen",
-      "body": "### Is there an existing issue for this?\n\n- [x] I have searched the existing issues\n\n### Feature Description\n\nWe need to build the UI for the Student Signup screen. This screen will allow new students to create an account using their email and a password\n\n### Use Case\n\ninside the file: ```src/screens/auth/StudentSignupScreen.js.```\n- The screen should have the following input fields: \"Full Name\", \"Student ID\", \"Email\", and \"Password\".\n- Include a \"Create Account\" button.\n- Include a \"Back\" button to return to the login screen.\n- Include a link at the bottom that says \"Already have an account? Log In\"\n- This is a UI-only task. The \"Create Account\" button can just have a console.log() for now\n\n### Benefits\n\nThis feature enables new students to actually use the app, making the project a functional and valuable tool for the entire campus community\n\n### Add ScreenShots\n\n_No response_\n\n### Priority\n\nMedium\n\n### Record\n\n- [x] I have read the Contributing Guidelines\n- [ ] Are you a GSSOC'25 contributor\n- [ ] I want to work on this issue",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/11",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-21T19:58:05Z",
-      "updated_at": "2025-10-23T14:08:47Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "NssGourav",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
-        "html_url": "https://github.com/NssGourav"
       }
     },
     {
@@ -9805,7 +9927,7 @@
         }
       ],
       "created_at": "2025-09-28T19:38:10Z",
-      "updated_at": "2025-10-22T18:45:53Z",
+      "updated_at": "2025-10-24T09:04:50Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -10256,7 +10378,7 @@
         }
       ],
       "created_at": "2025-09-15T17:40:08Z",
-      "updated_at": "2025-10-22T19:44:38Z",
+      "updated_at": "2025-10-24T06:37:42Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -10335,7 +10457,7 @@
         }
       ],
       "created_at": "2025-09-08T10:30:34Z",
-      "updated_at": "2025-10-22T18:42:41Z",
+      "updated_at": "2025-10-24T06:36:02Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
