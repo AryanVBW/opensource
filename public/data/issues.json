@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-10-24T18:30:40.655Z",
+  "lastUpdated": "2025-10-25T01:24:00.976Z",
   "totalIssues": 156,
   "categories": {
     "beginner": [
@@ -1248,7 +1248,7 @@
           }
         ],
         "created_at": "2025-09-08T06:17:51Z",
-        "updated_at": "2025-10-22T19:56:20Z",
+        "updated_at": "2025-10-24T22:09:34Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3172,62 +3172,7 @@
           }
         ],
         "created_at": "2025-09-08T10:30:34Z",
-        "updated_at": "2025-10-24T06:36:02Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
-        "repository": {
-          "name": "Campus-Buddy",
-          "full_name": "nst-sdc/Campus-Buddy",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "krishx06",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184501743?v=4",
-          "html_url": "https://github.com/krishx06"
-        }
-      },
-      {
-        "id": 3393591919,
-        "number": 148,
-        "title": "Add Dark Mode Toggle",
-        "body": "Provide a toggle (🌙/☀️) in the navbar.\nSmoothly switch between light and dark themes across all pages.\nEnsure all components (navbar, cards, buttons, backgrounds, animations) adapt correctly.\nUse CSS styling",
-        "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/148",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770722800,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 8801522862,
-            "name": "frontend",
-            "color": "67dc70",
-            "description": ""
-          },
-          {
-            "id": 8801538298,
-            "name": "ui",
-            "color": "1626e2",
-            "description": ""
-          },
-          {
-            "id": 8801541395,
-            "name": "ux",
-            "color": "5319e7",
-            "description": ""
-          },
-          {
-            "id": 9508397772,
-            "name": "hacktoberfest",
-            "color": "1d76db",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-09-08T10:25:42Z",
-        "updated_at": "2025-10-24T04:51:10Z",
+        "updated_at": "2025-10-24T19:51:01Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -3375,6 +3320,30 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3550564505,
+        "number": 38,
+        "title": "Setup instructions needs improvements in README.md",
+        "body": "when i was trying to run on local \nit shows that react and react-native dependencies collides\nbut when i run \n`npm install --legacy-peer-deps` it creates the node_modules folder \n\nso maybe the setup instructions could be written more elaborate .\n\nplease review this if its happening on my system only.",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/38",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-24T18:32:19Z",
+        "updated_at": "2025-10-24T18:32:19Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "yashpss01",
+          "avatar_url": "https://avatars.githubusercontent.com/u/182481808?v=4",
+          "html_url": "https://github.com/yashpss01"
+        }
+      },
       {
         "id": 3543709158,
         "number": 153,
@@ -4343,7 +4312,7 @@
           }
         ],
         "created_at": "2025-09-29T14:25:07Z",
-        "updated_at": "2025-10-23T17:35:24Z",
+        "updated_at": "2025-10-24T19:51:25Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -4467,7 +4436,7 @@
           }
         ],
         "created_at": "2025-09-28T18:59:33Z",
-        "updated_at": "2025-10-23T18:37:40Z",
+        "updated_at": "2025-10-24T19:54:32Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6102,6 +6071,30 @@
     "shell"
   ],
   "issues": [
+    {
+      "id": 3550564505,
+      "number": 38,
+      "title": "Setup instructions needs improvements in README.md",
+      "body": "when i was trying to run on local \nit shows that react and react-native dependencies collides\nbut when i run \n`npm install --legacy-peer-deps` it creates the node_modules folder \n\nso maybe the setup instructions could be written more elaborate .\n\nplease review this if its happening on my system only.",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/38",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-24T18:32:19Z",
+      "updated_at": "2025-10-24T18:32:19Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "yashpss01",
+        "avatar_url": "https://avatars.githubusercontent.com/u/182481808?v=4",
+        "html_url": "https://github.com/yashpss01"
+      }
+    },
     {
       "id": 3549177069,
       "number": 35,
@@ -9786,7 +9779,7 @@
         }
       ],
       "created_at": "2025-09-29T14:25:07Z",
-      "updated_at": "2025-10-23T17:35:24Z",
+      "updated_at": "2025-10-24T19:51:25Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -9910,7 +9903,7 @@
         }
       ],
       "created_at": "2025-09-28T18:59:33Z",
-      "updated_at": "2025-10-23T18:37:40Z",
+      "updated_at": "2025-10-24T19:54:32Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -10347,62 +10340,7 @@
         }
       ],
       "created_at": "2025-09-08T10:30:34Z",
-      "updated_at": "2025-10-24T06:36:02Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
-      "repository": {
-        "name": "Campus-Buddy",
-        "full_name": "nst-sdc/Campus-Buddy",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "krishx06",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184501743?v=4",
-        "html_url": "https://github.com/krishx06"
-      }
-    },
-    {
-      "id": 3393591919,
-      "number": 148,
-      "title": "Add Dark Mode Toggle",
-      "body": "Provide a toggle (🌙/☀️) in the navbar.\nSmoothly switch between light and dark themes across all pages.\nEnsure all components (navbar, cards, buttons, backgrounds, animations) adapt correctly.\nUse CSS styling",
-      "html_url": "https://github.com/nst-sdc/Campus-Buddy/issues/148",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770722800,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 8801522862,
-          "name": "frontend",
-          "color": "67dc70",
-          "description": ""
-        },
-        {
-          "id": 8801538298,
-          "name": "ui",
-          "color": "1626e2",
-          "description": ""
-        },
-        {
-          "id": 8801541395,
-          "name": "ux",
-          "color": "5319e7",
-          "description": ""
-        },
-        {
-          "id": 9508397772,
-          "name": "hacktoberfest",
-          "color": "1d76db",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-09-08T10:25:42Z",
-      "updated_at": "2025-10-24T04:51:10Z",
+      "updated_at": "2025-10-24T19:51:01Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -10518,7 +10456,7 @@
         }
       ],
       "created_at": "2025-09-08T06:17:51Z",
-      "updated_at": "2025-10-22T19:56:20Z",
+      "updated_at": "2025-10-24T22:09:34Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
