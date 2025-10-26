@@ -1,14 +1,16 @@
 {
-  "lastUpdated": "2025-10-26T06:28:06.403Z",
-  "totalIssues": 174,
+  "lastUpdated": "2025-10-26T12:37:05.347Z",
+  "totalIssues": 178,
   "byDifficulty": {
     "beginner": 32,
-    "intermediate": 46,
+    "intermediate": 48,
     "advanced": 0,
-    "uncategorized": 96
+    "uncategorized": 98
   },
   "languages": [
+    "css",
     "go",
+    "html",
     "java",
     "javascript",
     "python",

@@ -1,87 +1,8 @@
 {
-  "lastUpdated": "2025-10-26T06:28:06.403Z",
-  "totalIssues": 174,
+  "lastUpdated": "2025-10-26T12:37:05.347Z",
+  "totalIssues": 178,
   "categories": {
     "beginner": [
-      {
-        "id": 3552872132,
-        "number": 43,
-        "title": "add back button (navigation)",
-        "body": "\n\nAfter clicking the “I am Student” button, the user is redirected to the home page. However, there is currently no option to navigate back. Add a back button to allow users to return to the selection page (where they can choose between Student or Driver).\n\nExpected Behavior:\nUsers should be able to go back to the selection page easily using the new back button.\n\n<img width=\"445\" height=\"910\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b596ef24-8828-439e-870d-f937b974f1ff\" />",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/43",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147806,
-            "name": "bug",
-            "color": "d73a4a",
-            "description": "Something isn't working"
-          },
-          {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9389147822,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          },
-          {
-            "id": 9518933572,
-            "name": "UI/UX",
-            "color": "c41be5",
-            "description": ""
-          },
-          {
-            "id": 9518934638,
-            "name": "frontend",
-            "color": "b14276",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-25T19:05:33Z",
-        "updated_at": "2025-10-25T19:06:47Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Parth10P",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-          "html_url": "https://github.com/Parth10P"
-        }
-      },
       {
         "id": 3551739293,
         "number": 31,
@@ -435,7 +356,7 @@
           }
         ],
         "created_at": "2025-10-22T19:12:47Z",
-        "updated_at": "2025-10-22T19:35:20Z",
+        "updated_at": "2025-10-26T11:17:29Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -448,61 +369,6 @@
           "login": "QUBITABHAY",
           "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
           "html_url": "https://github.com/QUBITABHAY"
-        }
-      },
-      {
-        "id": 3542035255,
-        "number": 166,
-        "title": "CONTRIBUTING.md, issue & PR templates, and roadmap",
-        "body": "Add clear contributor docs and templates to make onboarding contributors easier.\n\n**Acceptance Criteria:**\n- CONTRIBUTING.md with dev setup, coding conventions, and commit guidelines.\n- Issue and PR templates added in .github/.\n- Simple public roadmap or project board section.\n\n\n**Labels:** documentation, good first issue, help wanted, hacktoberfest\n",
-        "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/166",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770739212,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 8770739227,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 8770739234,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9508469163,
-            "name": "hacktoberfest",
-            "color": "257250",
-            "description": ""
-          },
-          {
-            "id": 9508470084,
-            "name": "hacktoberfest-accepted",
-            "color": "611aaf",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-22T19:01:46Z",
-        "updated_at": "2025-10-23T10:30:13Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
-        "repository": {
-          "name": "NotesShaaring-Platform",
-          "full_name": "nst-sdc/NotesShaaring-Platform",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "codervipul775",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
-          "html_url": "https://github.com/codervipul775"
         }
       },
       {
@@ -632,6 +498,122 @@
           "login": "gubbahrudhay",
           "avatar_url": "https://avatars.githubusercontent.com/u/196506140?v=4",
           "html_url": "https://github.com/gubbahrudhay"
+        }
+      },
+      {
+        "id": 3479226156,
+        "number": 4,
+        "title": "📚 Write Educational Tutorial on WiFi Security",
+        "body": "## Description\nCreate educational content teaching WiFi security concepts.\n\n## Tasks\n- [ ] Explain WiFi security protocols (WPA2, WPA3)\n- [ ] Document common vulnerabilities\n- [ ] Create defensive security guide\n- [ ] Add network hardening tips\n- [ ] Include detection methods\n- [ ] Create interactive examples\n\n## Expected Outcome\nEducational resource helping users understand WiFi security.\n\n## Skills Required\n- Technical writing\n- Network security knowledge\n- WiFi protocols understanding\n- Educational content creation\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/WIFIjam/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468915447,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 4468915451,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9393064802,
+            "name": "security",
+            "color": "D73A4A",
+            "description": "Security related"
+          },
+          {
+            "id": 9393064900,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393065123,
+            "name": "education",
+            "color": "95B8D1",
+            "description": "Educational content"
+          },
+          {
+            "id": 9393065291,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T23:02:45Z",
+        "updated_at": "2025-10-03T17:54:16Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+        "repository": {
+          "name": "WIFIjam",
+          "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479225648,
+        "number": 3,
+        "title": "🔒 Create Ethical Usage and Legal Disclaimer Documentation",
+        "body": "## Description\nWrite comprehensive documentation on ethical usage and legal implications.\n\n## Tasks\n- [ ] Create detailed legal disclaimer\n- [ ] Document ethical hacking principles\n- [ ] Add responsible usage guidelines\n- [ ] Include legal consequences of misuse\n- [ ] Add educational use cases\n- [ ] Create SECURITY.md file\n\n## Expected Outcome\nClear documentation ensuring users understand legal and ethical boundaries.\n\n## Skills Required\n- Technical writing\n- Cybersecurity ethics\n- Legal awareness\n- Risk communication\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/WIFIjam/issues/3",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468915447,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 4468915450,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9393064802,
+            "name": "security",
+            "color": "D73A4A",
+            "description": "Security related"
+          },
+          {
+            "id": 9393064847,
+            "name": "legal",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393064900,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          }
+        ],
+        "created_at": "2025-10-02T23:02:36Z",
+        "updated_at": "2025-10-08T19:10:09Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+        "repository": {
+          "name": "WIFIjam",
+          "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
         }
       },
       {
@@ -2618,6 +2600,128 @@
         }
       },
       {
+        "id": 3479226697,
+        "number": 6,
+        "title": "🔧 Add Network Analysis Features",
+        "body": "## Description\nImplement features to analyze and visualize network traffic patterns.\n\n## Tasks\n- [ ] Add packet capture analysis\n- [ ] Implement traffic visualization\n- [ ] Create network mapping\n- [ ] Add device fingerprinting\n- [ ] Implement anomaly detection\n- [ ] Create analysis reports\n\n## Expected Outcome\nAdvanced network analysis capabilities for security research.\n\n## Skills Required\n- Python programming\n- Network protocols\n- Packet analysis\n- Data visualization\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/WIFIjam/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468915449,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9393064900,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393065964,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9393066257,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393066390,
+            "name": "networking",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:03:06Z",
+        "updated_at": "2025-10-02T23:03:06Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+        "repository": {
+          "name": "WIFIjam",
+          "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479226406,
+        "number": 5,
+        "title": "🎨 Design Modern Web Interface",
+        "body": "## Description\nCreate a modern, user-friendly web interface for the tool.\n\n## Tasks\n- [ ] Design UI mockups\n- [ ] Implement responsive frontend\n- [ ] Add network scanning visualization\n- [ ] Create status dashboard\n- [ ] Add configuration panel\n- [ ] Implement real-time updates\n\n## Expected Outcome\nProfessional web interface making the tool more accessible.\n\n## Skills Required\n- Frontend development\n- HTML/CSS/JavaScript\n- UI/UX design\n- WebSocket (for real-time updates)\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/WIFIjam/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4468915449,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9393064900,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393065684,
+            "name": "javascript",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393065746,
+            "name": "html",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393065816,
+            "name": "css",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393065865,
+            "name": "ui",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393065964,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          }
+        ],
+        "created_at": "2025-10-02T23:02:57Z",
+        "updated_at": "2025-10-04T16:06:21Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+        "repository": {
+          "name": "WIFIjam",
+          "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 3479225264,
         "number": 10,
         "title": "📊 Add Metadata Statistics and Visualization",
@@ -3765,6 +3869,30 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3553846047,
+        "number": 159,
+        "title": "enhance readme with full file structure , table of contents , back to top  button",
+        "body": "1. add a full file structure current is not full structure.\n2. add table of contents for faster navigation to any part of readme \n3. add back to top button at the end of the file for instant navigation to the top of the readme (no need to scroll again and again",
+        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/159",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-26T12:09:39Z",
+        "updated_at": "2025-10-26T12:09:59Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "repository": {
+          "name": "Screentime-recoder",
+          "full_name": "nst-sdc/Screentime-recoder",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "vishalsorout0",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202536345?v=4",
+          "html_url": "https://github.com/vishalsorout0"
+        }
+      },
+      {
         "id": 3552735617,
         "number": 176,
         "title": "The nav bar opened with hamburger (on a minimized browser window) does not goes away upon maximizing",
@@ -4158,7 +4286,7 @@
           }
         ],
         "created_at": "2025-10-22T18:48:56Z",
-        "updated_at": "2025-10-22T18:48:56Z",
+        "updated_at": "2025-10-26T12:07:38Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -4480,6 +4608,55 @@
           "login": "VedantAnand17",
           "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
           "html_url": "https://github.com/VedantAnand17"
+        }
+      },
+      {
+        "id": 3479227171,
+        "number": 7,
+        "title": "🧪 Add Comprehensive Testing and Safety Checks",
+        "body": "## Description\nImplement tests and safety mechanisms to prevent misuse.\n\n## Tasks\n- [ ] Add unit tests for core functions\n- [ ] Implement safety checks\n- [ ] Add usage logging\n- [ ] Create test environment setup\n- [ ] Add permission verification\n- [ ] Implement rate limiting\n\n## Expected Outcome\nRobust testing and safety mechanisms ensuring responsible usage.\n\n## Skills Required\n- Python testing\n- Security best practices\n- pytest\n- Safety mechanism design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing & Security*",
+        "html_url": "https://github.com/AryanVBW/WIFIjam/issues/7",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9393064802,
+            "name": "security",
+            "color": "D73A4A",
+            "description": "Security related"
+          },
+          {
+            "id": 9393064900,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393066257,
+            "name": "python",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393066685,
+            "name": "testing",
+            "color": "EDEDED",
+            "description": "Testing related improvements"
+          }
+        ],
+        "created_at": "2025-10-02T23:03:13Z",
+        "updated_at": "2025-10-02T23:03:13Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+        "repository": {
+          "name": "WIFIjam",
+          "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
         }
       },
       {
@@ -5194,7 +5371,7 @@
           }
         ],
         "created_at": "2025-09-28T18:26:33Z",
-        "updated_at": "2025-10-22T18:44:26Z",
+        "updated_at": "2025-10-26T07:11:46Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -5397,7 +5574,7 @@
           }
         ],
         "created_at": "2025-09-08T06:57:05Z",
-        "updated_at": "2025-10-22T18:42:15Z",
+        "updated_at": "2025-10-26T07:50:17Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6697,7 +6874,9 @@
     ]
   },
   "languages": [
+    "css",
     "go",
+    "html",
     "java",
     "javascript",
     "python",
@@ -6706,82 +6885,27 @@
   ],
   "issues": [
     {
-      "id": 3552872132,
-      "number": 43,
-      "title": "add back button (navigation)",
-      "body": "\n\nAfter clicking the “I am Student” button, the user is redirected to the home page. However, there is currently no option to navigate back. Add a back button to allow users to return to the selection page (where they can choose between Student or Driver).\n\nExpected Behavior:\nUsers should be able to go back to the selection page easily using the new back button.\n\n<img width=\"445\" height=\"910\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b596ef24-8828-439e-870d-f937b974f1ff\" />",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/43",
+      "id": 3553846047,
+      "number": 159,
+      "title": "enhance readme with full file structure , table of contents , back to top  button",
+      "body": "1. add a full file structure current is not full structure.\n2. add table of contents for faster navigation to any part of readme \n3. add back to top button at the end of the file for instant navigation to the top of the readme (no need to scroll again and again",
+      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/159",
       "state": "open",
-      "labels": [
-        {
-          "id": 9389147806,
-          "name": "bug",
-          "color": "d73a4a",
-          "description": "Something isn't working"
-        },
-        {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9389147822,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        },
-        {
-          "id": 9518933572,
-          "name": "UI/UX",
-          "color": "c41be5",
-          "description": ""
-        },
-        {
-          "id": 9518934638,
-          "name": "frontend",
-          "color": "b14276",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-25T19:05:33Z",
-      "updated_at": "2025-10-25T19:06:47Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "labels": [],
+      "created_at": "2025-10-26T12:09:39Z",
+      "updated_at": "2025-10-26T12:09:59Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "name": "Screentime-recoder",
+        "full_name": "nst-sdc/Screentime-recoder",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "Parth10P",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-        "html_url": "https://github.com/Parth10P"
+        "login": "vishalsorout0",
+        "avatar_url": "https://avatars.githubusercontent.com/u/202536345?v=4",
+        "html_url": "https://github.com/vishalsorout0"
       }
     },
     {
@@ -8130,7 +8254,7 @@
         }
       ],
       "created_at": "2025-10-22T19:12:47Z",
-      "updated_at": "2025-10-22T19:35:20Z",
+      "updated_at": "2025-10-26T11:17:29Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -8241,61 +8365,6 @@
       ],
       "created_at": "2025-10-22T19:08:37Z",
       "updated_at": "2025-10-23T21:24:27Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
-      "repository": {
-        "name": "NotesShaaring-Platform",
-        "full_name": "nst-sdc/NotesShaaring-Platform",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "codervipul775",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184411035?v=4",
-        "html_url": "https://github.com/codervipul775"
-      }
-    },
-    {
-      "id": 3542035255,
-      "number": 166,
-      "title": "CONTRIBUTING.md, issue & PR templates, and roadmap",
-      "body": "Add clear contributor docs and templates to make onboarding contributors easier.\n\n**Acceptance Criteria:**\n- CONTRIBUTING.md with dev setup, coding conventions, and commit guidelines.\n- Issue and PR templates added in .github/.\n- Simple public roadmap or project board section.\n\n\n**Labels:** documentation, good first issue, help wanted, hacktoberfest\n",
-      "html_url": "https://github.com/nst-sdc/NotesShaaring-Platform/issues/166",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770739212,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 8770739227,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 8770739234,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9508469163,
-          "name": "hacktoberfest",
-          "color": "257250",
-          "description": ""
-        },
-        {
-          "id": 9508470084,
-          "name": "hacktoberfest-accepted",
-          "color": "611aaf",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-22T19:01:46Z",
-      "updated_at": "2025-10-23T10:30:13Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/NotesShaaring-Platform",
       "repository": {
         "name": "NotesShaaring-Platform",
@@ -8467,7 +8536,7 @@
         }
       ],
       "created_at": "2025-10-22T18:48:56Z",
-      "updated_at": "2025-10-22T18:48:56Z",
+      "updated_at": "2025-10-26T12:07:38Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -9084,6 +9153,293 @@
         "login": "VedantAnand17",
         "avatar_url": "https://avatars.githubusercontent.com/u/136731196?v=4",
         "html_url": "https://github.com/VedantAnand17"
+      }
+    },
+    {
+      "id": 3479227171,
+      "number": 7,
+      "title": "🧪 Add Comprehensive Testing and Safety Checks",
+      "body": "## Description\nImplement tests and safety mechanisms to prevent misuse.\n\n## Tasks\n- [ ] Add unit tests for core functions\n- [ ] Implement safety checks\n- [ ] Add usage logging\n- [ ] Create test environment setup\n- [ ] Add permission verification\n- [ ] Implement rate limiting\n\n## Expected Outcome\nRobust testing and safety mechanisms ensuring responsible usage.\n\n## Skills Required\n- Python testing\n- Security best practices\n- pytest\n- Safety mechanism design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Testing & Security*",
+      "html_url": "https://github.com/AryanVBW/WIFIjam/issues/7",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9393064802,
+          "name": "security",
+          "color": "D73A4A",
+          "description": "Security related"
+        },
+        {
+          "id": 9393064900,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393066257,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393066685,
+          "name": "testing",
+          "color": "EDEDED",
+          "description": "Testing related improvements"
+        }
+      ],
+      "created_at": "2025-10-02T23:03:13Z",
+      "updated_at": "2025-10-02T23:03:13Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+      "repository": {
+        "name": "WIFIjam",
+        "full_name": "AryanVBW/WIFIjam",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479226697,
+      "number": 6,
+      "title": "🔧 Add Network Analysis Features",
+      "body": "## Description\nImplement features to analyze and visualize network traffic patterns.\n\n## Tasks\n- [ ] Add packet capture analysis\n- [ ] Implement traffic visualization\n- [ ] Create network mapping\n- [ ] Add device fingerprinting\n- [ ] Implement anomaly detection\n- [ ] Create analysis reports\n\n## Expected Outcome\nAdvanced network analysis capabilities for security research.\n\n## Skills Required\n- Python programming\n- Network protocols\n- Packet analysis\n- Data visualization\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/WIFIjam/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468915449,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9393064900,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393065964,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9393066257,
+          "name": "python",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393066390,
+          "name": "networking",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:03:06Z",
+      "updated_at": "2025-10-02T23:03:06Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+      "repository": {
+        "name": "WIFIjam",
+        "full_name": "AryanVBW/WIFIjam",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479226406,
+      "number": 5,
+      "title": "🎨 Design Modern Web Interface",
+      "body": "## Description\nCreate a modern, user-friendly web interface for the tool.\n\n## Tasks\n- [ ] Design UI mockups\n- [ ] Implement responsive frontend\n- [ ] Add network scanning visualization\n- [ ] Create status dashboard\n- [ ] Add configuration panel\n- [ ] Implement real-time updates\n\n## Expected Outcome\nProfessional web interface making the tool more accessible.\n\n## Skills Required\n- Frontend development\n- HTML/CSS/JavaScript\n- UI/UX design\n- WebSocket (for real-time updates)\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/WIFIjam/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468915449,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9393064900,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393065684,
+          "name": "javascript",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393065746,
+          "name": "html",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393065816,
+          "name": "css",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393065865,
+          "name": "ui",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393065964,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        }
+      ],
+      "created_at": "2025-10-02T23:02:57Z",
+      "updated_at": "2025-10-04T16:06:21Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+      "repository": {
+        "name": "WIFIjam",
+        "full_name": "AryanVBW/WIFIjam",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479226156,
+      "number": 4,
+      "title": "📚 Write Educational Tutorial on WiFi Security",
+      "body": "## Description\nCreate educational content teaching WiFi security concepts.\n\n## Tasks\n- [ ] Explain WiFi security protocols (WPA2, WPA3)\n- [ ] Document common vulnerabilities\n- [ ] Create defensive security guide\n- [ ] Add network hardening tips\n- [ ] Include detection methods\n- [ ] Create interactive examples\n\n## Expected Outcome\nEducational resource helping users understand WiFi security.\n\n## Skills Required\n- Technical writing\n- Network security knowledge\n- WiFi protocols understanding\n- Educational content creation\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/WIFIjam/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468915447,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 4468915451,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9393064802,
+          "name": "security",
+          "color": "D73A4A",
+          "description": "Security related"
+        },
+        {
+          "id": 9393064900,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393065123,
+          "name": "education",
+          "color": "95B8D1",
+          "description": "Educational content"
+        },
+        {
+          "id": 9393065291,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T23:02:45Z",
+      "updated_at": "2025-10-03T17:54:16Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+      "repository": {
+        "name": "WIFIjam",
+        "full_name": "AryanVBW/WIFIjam",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479225648,
+      "number": 3,
+      "title": "🔒 Create Ethical Usage and Legal Disclaimer Documentation",
+      "body": "## Description\nWrite comprehensive documentation on ethical usage and legal implications.\n\n## Tasks\n- [ ] Create detailed legal disclaimer\n- [ ] Document ethical hacking principles\n- [ ] Add responsible usage guidelines\n- [ ] Include legal consequences of misuse\n- [ ] Add educational use cases\n- [ ] Create SECURITY.md file\n\n## Expected Outcome\nClear documentation ensuring users understand legal and ethical boundaries.\n\n## Skills Required\n- Technical writing\n- Cybersecurity ethics\n- Legal awareness\n- Risk communication\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/WIFIjam/issues/3",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4468915447,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 4468915450,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9393064802,
+          "name": "security",
+          "color": "D73A4A",
+          "description": "Security related"
+        },
+        {
+          "id": 9393064847,
+          "name": "legal",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393064900,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        }
+      ],
+      "created_at": "2025-10-02T23:02:36Z",
+      "updated_at": "2025-10-08T19:10:09Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/WIFIjam",
+      "repository": {
+        "name": "WIFIjam",
+        "full_name": "AryanVBW/WIFIjam",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
       }
     },
     {
@@ -11350,7 +11706,7 @@
         }
       ],
       "created_at": "2025-09-28T18:26:33Z",
-      "updated_at": "2025-10-22T18:44:26Z",
+      "updated_at": "2025-10-26T07:11:46Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -11663,7 +12019,7 @@
         }
       ],
       "created_at": "2025-09-08T06:57:05Z",
-      "updated_at": "2025-10-22T18:42:15Z",
+      "updated_at": "2025-10-26T07:50:17Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
