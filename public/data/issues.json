@@ -1,8 +1,87 @@
 {
-  "lastUpdated": "2025-10-25T18:26:02.257Z",
+  "lastUpdated": "2025-10-26T01:38:56.524Z",
   "totalIssues": 174,
   "categories": {
     "beginner": [
+      {
+        "id": 3552872132,
+        "number": 43,
+        "title": "add back button (navigation)",
+        "body": "\n\nAfter clicking the “I am Student” button, the user is redirected to the home page. However, there is currently no option to navigate back. Add a back button to allow users to return to the selection page (where they can choose between Student or Driver).\n\nExpected Behavior:\nUsers should be able to go back to the selection page easily using the new back button.\n\n<img width=\"445\" height=\"910\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b596ef24-8828-439e-870d-f937b974f1ff\" />",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/43",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147806,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9389147822,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          },
+          {
+            "id": 9518933572,
+            "name": "UI/UX",
+            "color": "c41be5",
+            "description": ""
+          },
+          {
+            "id": 9518934638,
+            "name": "frontend",
+            "color": "b14276",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-25T19:05:33Z",
+        "updated_at": "2025-10-25T19:06:47Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Parth10P",
+          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+          "html_url": "https://github.com/Parth10P"
+        }
+      },
       {
         "id": 3551739293,
         "number": 31,
@@ -118,67 +197,6 @@
           "login": "CodeMaverick-143",
           "avatar_url": "https://avatars.githubusercontent.com/u/182847716?v=4",
           "html_url": "https://github.com/CodeMaverick-143"
-        }
-      },
-      {
-        "id": 3549177069,
-        "number": 35,
-        "title": "Remove a login form student",
-        "body": "## Description\n\nBased on our app's user flow, the **student experience** should be immediate and not require any login. The login screen is intended **only for drivers**.\n\nCurrently, the main welcome screen (from the initial design) presents two options:\n1.  \"I'm a Student\"\n2.  \"I'm a Driver\"\n\nThis issue is to implement the correct navigation for the \"I'm a Student\" button.\n\n## Expected Behavior\n\nWhen a user taps the **\"I'm a Student\"** button on the welcome screen, they should be immediately navigated directly to the main **Home Page** (the screen that shows \"Active Routes,\" etc.).\n\nThey should **not** see a login or signup page.\n\n> [!IMPORTANT]\n> add screenshot while raised a PR ",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/35",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147816,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9389147822,
-            "name": "help wanted",
-            "color": "008672",
-            "description": "Extra attention is needed"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-24T12:13:55Z",
-        "updated_at": "2025-10-24T13:10:16Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Parth10P",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-          "html_url": "https://github.com/Parth10P"
         }
       },
       {
@@ -3598,7 +3616,7 @@
           }
         ],
         "created_at": "2025-09-15T17:40:08Z",
-        "updated_at": "2025-10-25T16:57:17Z",
+        "updated_at": "2025-10-25T18:52:15Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6688,6 +6706,85 @@
   ],
   "issues": [
     {
+      "id": 3552872132,
+      "number": 43,
+      "title": "add back button (navigation)",
+      "body": "\n\nAfter clicking the “I am Student” button, the user is redirected to the home page. However, there is currently no option to navigate back. Add a back button to allow users to return to the selection page (where they can choose between Student or Driver).\n\nExpected Behavior:\nUsers should be able to go back to the selection page easily using the new back button.\n\n<img width=\"445\" height=\"910\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/b596ef24-8828-439e-870d-f937b974f1ff\" />",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/43",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147806,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9389147822,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        },
+        {
+          "id": 9518933572,
+          "name": "UI/UX",
+          "color": "c41be5",
+          "description": ""
+        },
+        {
+          "id": 9518934638,
+          "name": "frontend",
+          "color": "b14276",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-25T19:05:33Z",
+      "updated_at": "2025-10-25T19:06:47Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Parth10P",
+        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
+        "html_url": "https://github.com/Parth10P"
+      }
+    },
+    {
       "id": 3552735617,
       "number": 176,
       "title": "The nav bar opened with hamburger (on a minimized browser window) does not goes away upon maximizing",
@@ -7435,67 +7532,6 @@
         "login": "CodeMaverick-143",
         "avatar_url": "https://avatars.githubusercontent.com/u/182847716?v=4",
         "html_url": "https://github.com/CodeMaverick-143"
-      }
-    },
-    {
-      "id": 3549177069,
-      "number": 35,
-      "title": "Remove a login form student",
-      "body": "## Description\n\nBased on our app's user flow, the **student experience** should be immediate and not require any login. The login screen is intended **only for drivers**.\n\nCurrently, the main welcome screen (from the initial design) presents two options:\n1.  \"I'm a Student\"\n2.  \"I'm a Driver\"\n\nThis issue is to implement the correct navigation for the \"I'm a Student\" button.\n\n## Expected Behavior\n\nWhen a user taps the **\"I'm a Student\"** button on the welcome screen, they should be immediately navigated directly to the main **Home Page** (the screen that shows \"Active Routes,\" etc.).\n\nThey should **not** see a login or signup page.\n\n> [!IMPORTANT]\n> add screenshot while raised a PR ",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/35",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147816,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9389147822,
-          "name": "help wanted",
-          "color": "008672",
-          "description": "Extra attention is needed"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-24T12:13:55Z",
-      "updated_at": "2025-10-24T13:10:16Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Parth10P",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-        "html_url": "https://github.com/Parth10P"
       }
     },
     {
@@ -11548,7 +11584,7 @@
         }
       ],
       "created_at": "2025-09-15T17:40:08Z",
-      "updated_at": "2025-10-25T16:57:17Z",
+      "updated_at": "2025-10-25T18:52:15Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
