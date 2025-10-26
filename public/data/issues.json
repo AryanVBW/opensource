@@ -1,8 +1,63 @@
 {
-  "lastUpdated": "2025-10-26T12:37:05.347Z",
-  "totalIssues": 178,
+  "lastUpdated": "2025-10-26T18:26:39.550Z",
+  "totalIssues": 179,
   "categories": {
     "beginner": [
+      {
+        "id": 3553934056,
+        "number": 45,
+        "title": "Enhancement / UI/UX Improvement",
+        "body": "Currently, the app uses hardcoded emoji characters for interactive UI elements like theme toggle buttons and password visibility toggles.\n\nReplace all hardcoded emoji icons with a professional icon library that provides:\n- Consistent cross-platform appearance\n- Proper theming support\n- Scalable vector icons\n- Industry-standard icon design\n\nEnsure icons:\n  - Match the app's color scheme and theme\n  - Support both light and dark themes\n\n\nAcceptance Criteria\n- Install and configure an appropriate icon library (recommend one of the following):\n  - `@expo/vector-icons` (already included with Expo)\n  - `react-native-vector-icons`\n  - `@tamagui/lucide-icons` (already in dependencies)\n\nAttach a screenshot of the same",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/45",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          },
+          {
+            "id": 9518933572,
+            "name": "UI/UX",
+            "color": "c41be5",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-26T13:17:23Z",
+        "updated_at": "2025-10-26T13:19:10Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "sammy200-ui",
+          "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
+          "html_url": "https://github.com/sammy200-ui"
+        }
+      },
       {
         "id": 3551739293,
         "number": 31,
@@ -105,7 +160,7 @@
           }
         ],
         "created_at": "2025-10-25T04:04:57Z",
-        "updated_at": "2025-10-25T04:04:57Z",
+        "updated_at": "2025-10-26T15:41:05Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/site",
         "repository": {
           "name": "site",
@@ -485,7 +540,7 @@
           }
         ],
         "created_at": "2025-10-22T15:59:46Z",
-        "updated_at": "2025-10-23T09:05:30Z",
+        "updated_at": "2025-10-26T16:34:18Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
           "name": "Shuttle-Tracker-App",
@@ -2026,7 +2081,7 @@
           }
         ],
         "created_at": "2025-10-23T13:54:54Z",
-        "updated_at": "2025-10-23T13:54:54Z",
+        "updated_at": "2025-10-26T17:43:42Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -3869,27 +3924,27 @@
     "advanced": [],
     "uncategorized": [
       {
-        "id": 3553846047,
-        "number": 159,
-        "title": "enhance readme with full file structure , table of contents , back to top  button",
-        "body": "1. add a full file structure current is not full structure.\n2. add table of contents for faster navigation to any part of readme \n3. add back to top button at the end of the file for instant navigation to the top of the readme (no need to scroll again and again",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/159",
+        "id": 3554002553,
+        "number": 47,
+        "title": "Back arrow icon is not center-aligned with text",
+        "body": "The left arrow icon used for the back button is not vertically center-aligned with the “Back” text. This makes the UI look slightly off-balance and visually inconsistent with other headers or buttons.\n\n![Image](https://github.com/user-attachments/assets/8ae38855-e506-46e7-a9d7-37caeaadcd02)",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/47",
         "state": "open",
         "labels": [],
-        "created_at": "2025-10-26T12:09:39Z",
-        "updated_at": "2025-10-26T12:09:59Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+        "created_at": "2025-10-26T14:04:42Z",
+        "updated_at": "2025-10-26T17:44:28Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
         "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "vishalsorout0",
-          "avatar_url": "https://avatars.githubusercontent.com/u/202536345?v=4",
-          "html_url": "https://github.com/vishalsorout0"
+          "login": "AkshatKumar10",
+          "avatar_url": "https://avatars.githubusercontent.com/u/139448665?v=4",
+          "html_url": "https://github.com/AkshatKumar10"
         }
       },
       {
@@ -3949,7 +4004,7 @@
         "state": "open",
         "labels": [],
         "created_at": "2025-10-25T05:45:44Z",
-        "updated_at": "2025-10-25T05:45:44Z",
+        "updated_at": "2025-10-26T17:47:06Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -6885,27 +6940,82 @@
   ],
   "issues": [
     {
-      "id": 3553846047,
-      "number": 159,
-      "title": "enhance readme with full file structure , table of contents , back to top  button",
-      "body": "1. add a full file structure current is not full structure.\n2. add table of contents for faster navigation to any part of readme \n3. add back to top button at the end of the file for instant navigation to the top of the readme (no need to scroll again and again",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/159",
+      "id": 3554002553,
+      "number": 47,
+      "title": "Back arrow icon is not center-aligned with text",
+      "body": "The left arrow icon used for the back button is not vertically center-aligned with the “Back” text. This makes the UI look slightly off-balance and visually inconsistent with other headers or buttons.\n\n![Image](https://github.com/user-attachments/assets/8ae38855-e506-46e7-a9d7-37caeaadcd02)",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/47",
       "state": "open",
       "labels": [],
-      "created_at": "2025-10-26T12:09:39Z",
-      "updated_at": "2025-10-26T12:09:59Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
+      "created_at": "2025-10-26T14:04:42Z",
+      "updated_at": "2025-10-26T17:44:28Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "vishalsorout0",
-        "avatar_url": "https://avatars.githubusercontent.com/u/202536345?v=4",
-        "html_url": "https://github.com/vishalsorout0"
+        "login": "AkshatKumar10",
+        "avatar_url": "https://avatars.githubusercontent.com/u/139448665?v=4",
+        "html_url": "https://github.com/AkshatKumar10"
+      }
+    },
+    {
+      "id": 3553934056,
+      "number": 45,
+      "title": "Enhancement / UI/UX Improvement",
+      "body": "Currently, the app uses hardcoded emoji characters for interactive UI elements like theme toggle buttons and password visibility toggles.\n\nReplace all hardcoded emoji icons with a professional icon library that provides:\n- Consistent cross-platform appearance\n- Proper theming support\n- Scalable vector icons\n- Industry-standard icon design\n\nEnsure icons:\n  - Match the app's color scheme and theme\n  - Support both light and dark themes\n\n\nAcceptance Criteria\n- Install and configure an appropriate icon library (recommend one of the following):\n  - `@expo/vector-icons` (already included with Expo)\n  - `react-native-vector-icons`\n  - `@tamagui/lucide-icons` (already in dependencies)\n\nAttach a screenshot of the same",
+      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/45",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        },
+        {
+          "id": 9518933572,
+          "name": "UI/UX",
+          "color": "c41be5",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-26T13:17:23Z",
+      "updated_at": "2025-10-26T13:19:10Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+      "repository": {
+        "name": "Shuttle-Tracker-App",
+        "full_name": "nst-sdc/Shuttle-Tracker-App",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "sammy200-ui",
+        "avatar_url": "https://avatars.githubusercontent.com/u/187490777?v=4",
+        "html_url": "https://github.com/sammy200-ui"
       }
     },
     {
@@ -6965,7 +7075,7 @@
       "state": "open",
       "labels": [],
       "created_at": "2025-10-25T05:45:44Z",
-      "updated_at": "2025-10-25T05:45:44Z",
+      "updated_at": "2025-10-26T17:47:06Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -7643,7 +7753,7 @@
         }
       ],
       "created_at": "2025-10-25T04:04:57Z",
-      "updated_at": "2025-10-25T04:04:57Z",
+      "updated_at": "2025-10-26T15:41:05Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/site",
       "repository": {
         "name": "site",
@@ -7845,7 +7955,7 @@
         }
       ],
       "created_at": "2025-10-23T13:54:54Z",
-      "updated_at": "2025-10-23T13:54:54Z",
+      "updated_at": "2025-10-26T17:43:42Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -8813,7 +8923,7 @@
         }
       ],
       "created_at": "2025-10-22T15:59:46Z",
-      "updated_at": "2025-10-23T09:05:30Z",
+      "updated_at": "2025-10-26T16:34:18Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
