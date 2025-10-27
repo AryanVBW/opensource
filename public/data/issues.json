@@ -1,8 +1,81 @@
 {
-  "lastUpdated": "2025-10-27T12:42:52.205Z",
+  "lastUpdated": "2025-10-27T18:29:35.504Z",
   "totalIssues": 176,
   "categories": {
     "beginner": [
+      {
+        "id": 3555666281,
+        "number": 53,
+        "title": "Replace manual paddingTop with react-native-safe-area-context",
+        "body": "## Description:\n\nCurrently, we’re using paddingTop to push the content down so it’s visible below the status bar. This approach isn’t ideal since it may vary across devices and screen sizes.\n\nWe can fix this by using react-native-safe-area-context, which automatically handles spacing for the status bar and ensures the UI renders correctly on all devices without manually adding padding.",
+        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/53",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9389147806,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          },
+          {
+            "id": 9389147816,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9389147818,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9501170385,
+            "name": "hacktoberfest",
+            "color": "21e9ca",
+            "description": ""
+          },
+          {
+            "id": 9511687569,
+            "name": "hactoberfest2025",
+            "color": "5da334",
+            "description": ""
+          },
+          {
+            "id": 9511697015,
+            "name": "hacktoberfest-accepted",
+            "color": "25d984",
+            "description": ""
+          },
+          {
+            "id": 9518933572,
+            "name": "UI/UX",
+            "color": "c41be5",
+            "description": ""
+          },
+          {
+            "id": 9518934638,
+            "name": "frontend",
+            "color": "b14276",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-27T08:40:22Z",
+        "updated_at": "2025-10-27T17:04:51Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
+        "repository": {
+          "name": "Shuttle-Tracker-App",
+          "full_name": "nst-sdc/Shuttle-Tracker-App",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "AkshatKumar10",
+          "avatar_url": "https://avatars.githubusercontent.com/u/139448665?v=4",
+          "html_url": "https://github.com/AkshatKumar10"
+        }
+      },
       {
         "id": 3551739293,
         "number": 31,
@@ -3814,30 +3887,6 @@
     "advanced": [],
     "uncategorized": [
       {
-        "id": 3555666281,
-        "number": 53,
-        "title": "Replace manual paddingTop with react-native-safe-area-context",
-        "body": "## Description:\n\nCurrently, we’re using paddingTop to push the content down so it’s visible below the status bar. This approach isn’t ideal since it may vary across devices and screen sizes.\n\nWe can fix this by using react-native-safe-area-context, which automatically handles spacing for the status bar and ensures the UI renders correctly on all devices without manually adding padding.",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/53",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-27T08:40:22Z",
-        "updated_at": "2025-10-27T10:22:16Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "AkshatKumar10",
-          "avatar_url": "https://avatars.githubusercontent.com/u/139448665?v=4",
-          "html_url": "https://github.com/AkshatKumar10"
-        }
-      },
-      {
         "id": 3552735617,
         "number": 176,
         "title": "The nav bar opened with hamburger (on a minimized browser window) does not goes away upon maximizing",
@@ -4951,7 +5000,7 @@
           }
         ],
         "created_at": "2025-09-30T06:32:51Z",
-        "updated_at": "2025-10-13T03:59:55Z",
+        "updated_at": "2025-10-27T17:46:28Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -5230,7 +5279,7 @@
           }
         ],
         "created_at": "2025-09-28T18:44:56Z",
-        "updated_at": "2025-10-22T18:44:46Z",
+        "updated_at": "2025-10-27T17:35:19Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6812,9 +6861,58 @@
       "body": "## Description:\n\nCurrently, we’re using paddingTop to push the content down so it’s visible below the status bar. This approach isn’t ideal since it may vary across devices and screen sizes.\n\nWe can fix this by using react-native-safe-area-context, which automatically handles spacing for the status bar and ensures the UI renders correctly on all devices without manually adding padding.",
       "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/53",
       "state": "open",
-      "labels": [],
+      "labels": [
+        {
+          "id": 9389147806,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "id": 9389147816,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9389147818,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9501170385,
+          "name": "hacktoberfest",
+          "color": "21e9ca",
+          "description": ""
+        },
+        {
+          "id": 9511687569,
+          "name": "hactoberfest2025",
+          "color": "5da334",
+          "description": ""
+        },
+        {
+          "id": 9511697015,
+          "name": "hacktoberfest-accepted",
+          "color": "25d984",
+          "description": ""
+        },
+        {
+          "id": 9518933572,
+          "name": "UI/UX",
+          "color": "c41be5",
+          "description": ""
+        },
+        {
+          "id": 9518934638,
+          "name": "frontend",
+          "color": "b14276",
+          "description": ""
+        }
+      ],
       "created_at": "2025-10-27T08:40:22Z",
-      "updated_at": "2025-10-27T10:22:16Z",
+      "updated_at": "2025-10-27T17:04:51Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
       "repository": {
         "name": "Shuttle-Tracker-App",
@@ -11207,7 +11305,7 @@
         }
       ],
       "created_at": "2025-09-30T06:32:51Z",
-      "updated_at": "2025-10-13T03:59:55Z",
+      "updated_at": "2025-10-27T17:46:28Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
@@ -11486,7 +11584,7 @@
         }
       ],
       "created_at": "2025-09-28T18:44:56Z",
-      "updated_at": "2025-10-22T18:44:46Z",
+      "updated_at": "2025-10-27T17:35:19Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
