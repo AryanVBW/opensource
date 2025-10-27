@@ -1,11 +1,11 @@
 {
-  "lastUpdated": "2025-10-27T01:42:25.419Z",
-  "totalIssues": 179,
+  "lastUpdated": "2025-10-27T06:33:18.299Z",
+  "totalIssues": 177,
   "byDifficulty": {
-    "beginner": 33,
-    "intermediate": 48,
+    "beginner": 31,
+    "intermediate": 49,
     "advanced": 0,
-    "uncategorized": 98
+    "uncategorized": 97
   },
   "languages": [
     "css",
