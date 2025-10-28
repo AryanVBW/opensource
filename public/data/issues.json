@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-28T12:41:06.279Z",
-  "totalIssues": 176,
+  "lastUpdated": "2025-10-28T18:31:09.108Z",
+  "totalIssues": 175,
   "categories": {
     "beginner": [
       {
@@ -148,98 +148,6 @@
           "login": "CodeMaverick-143",
           "avatar_url": "https://avatars.githubusercontent.com/u/182847716?v=4",
           "html_url": "https://github.com/CodeMaverick-143"
-        }
-      },
-      {
-        "id": 3551709108,
-        "number": 14,
-        "title": "Align Connect section links with NST Pune resources",
-        "body": "**Description:**\n- The Connect page still references IIT Bombay properties instead of NST Pune channels, and several URLs appear outdated. Audit the content in `src/components/pages/Connect.js` to replace links, copy, and calls-to-action with NST Pune-specific assets. Consider centralising these URLs in configuration so they are easier to maintain.",
-        "html_url": "https://github.com/nst-sdc/site/issues/14",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9277301716,
-            "name": "bug",
-            "color": "d73a4a",
-            "description": "Something isn't working"
-          },
-          {
-            "id": 9277301722,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9522591724,
-            "name": "frontend",
-            "color": "aaaaaa",
-            "description": null
-          }
-        ],
-        "created_at": "2025-10-25T04:04:57Z",
-        "updated_at": "2025-10-26T15:41:05Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/site",
-        "repository": {
-          "name": "site",
-          "full_name": "nst-sdc/site",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "CodeMaverick-143",
-          "avatar_url": "https://avatars.githubusercontent.com/u/182847716?v=4",
-          "html_url": "https://github.com/CodeMaverick-143"
-        }
-      },
-      {
-        "id": 3549091910,
-        "number": 33,
-        "title": "Home Page for App",
-        "body": "### need a home page for the app \n### bottom bar feild\n- home \n- routes (map)\n- alert\n\n\n> refeence screenshot  : just take a idea from this for bottom bar\n<img width=\"863\" height=\"875\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9e006008-4843-4d99-bd1f-593f91d1d640\" />",
-        "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/33",
-        "state": "open",
-        "labels": [
-          {
-            "id": 9389147818,
-            "name": "good first issue",
-            "color": "7057ff",
-            "description": "Good for newcomers"
-          },
-          {
-            "id": 9501170385,
-            "name": "hacktoberfest",
-            "color": "21e9ca",
-            "description": ""
-          },
-          {
-            "id": 9511687569,
-            "name": "hactoberfest2025",
-            "color": "5da334",
-            "description": ""
-          },
-          {
-            "id": 9511697015,
-            "name": "hacktoberfest-accepted",
-            "color": "25d984",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-24T11:54:01Z",
-        "updated_at": "2025-10-24T13:17:47Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-        "repository": {
-          "name": "Shuttle-Tracker-App",
-          "full_name": "nst-sdc/Shuttle-Tracker-App",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Parth10P",
-          "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-          "html_url": "https://github.com/Parth10P"
         }
       },
       {
@@ -2093,7 +2001,7 @@
           }
         ],
         "created_at": "2025-10-22T19:37:31Z",
-        "updated_at": "2025-10-28T04:53:21Z",
+        "updated_at": "2025-10-28T18:11:04Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -2602,7 +2510,7 @@
           }
         ],
         "created_at": "2025-10-11T07:40:19Z",
-        "updated_at": "2025-10-26T20:04:40Z",
+        "updated_at": "2025-10-28T17:58:34Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
         "repository": {
           "name": "StackMate",
@@ -3886,6 +3794,30 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3561791227,
+        "number": 3,
+        "title": "Add “About Us” Section to the Website",
+        "body": "Create an engaging About Us section with team details, mission, and vision. I want to work on this issue @codervipul775 ",
+        "html_url": "https://github.com/nst-sdc/iris/issues/3",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-10-28T14:15:15Z",
+        "updated_at": "2025-10-28T14:28:28Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/iris",
+        "repository": {
+          "name": "iris",
+          "full_name": "nst-sdc/iris",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "AbhimanRajCoder",
+          "avatar_url": "https://avatars.githubusercontent.com/u/222979369?v=4",
+          "html_url": "https://github.com/AbhimanRajCoder"
+        }
+      },
       {
         "id": 3552735617,
         "number": 176,
@@ -6855,6 +6787,30 @@
   ],
   "issues": [
     {
+      "id": 3561791227,
+      "number": 3,
+      "title": "Add “About Us” Section to the Website",
+      "body": "Create an engaging About Us section with team details, mission, and vision. I want to work on this issue @codervipul775 ",
+      "html_url": "https://github.com/nst-sdc/iris/issues/3",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-10-28T14:15:15Z",
+      "updated_at": "2025-10-28T14:28:28Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/iris",
+      "repository": {
+        "name": "iris",
+        "full_name": "nst-sdc/iris",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "AbhimanRajCoder",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222979369?v=4",
+        "html_url": "https://github.com/AbhimanRajCoder"
+      }
+    },
+    {
       "id": 3555666281,
       "number": 53,
       "title": "Replace manual paddingTop with react-native-safe-area-context",
@@ -7635,98 +7591,6 @@
       }
     },
     {
-      "id": 3551709108,
-      "number": 14,
-      "title": "Align Connect section links with NST Pune resources",
-      "body": "**Description:**\n- The Connect page still references IIT Bombay properties instead of NST Pune channels, and several URLs appear outdated. Audit the content in `src/components/pages/Connect.js` to replace links, copy, and calls-to-action with NST Pune-specific assets. Consider centralising these URLs in configuration so they are easier to maintain.",
-      "html_url": "https://github.com/nst-sdc/site/issues/14",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9277301716,
-          "name": "bug",
-          "color": "d73a4a",
-          "description": "Something isn't working"
-        },
-        {
-          "id": 9277301722,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9522591724,
-          "name": "frontend",
-          "color": "aaaaaa",
-          "description": null
-        }
-      ],
-      "created_at": "2025-10-25T04:04:57Z",
-      "updated_at": "2025-10-26T15:41:05Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/site",
-      "repository": {
-        "name": "site",
-        "full_name": "nst-sdc/site",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "CodeMaverick-143",
-        "avatar_url": "https://avatars.githubusercontent.com/u/182847716?v=4",
-        "html_url": "https://github.com/CodeMaverick-143"
-      }
-    },
-    {
-      "id": 3549091910,
-      "number": 33,
-      "title": "Home Page for App",
-      "body": "### need a home page for the app \n### bottom bar feild\n- home \n- routes (map)\n- alert\n\n\n> refeence screenshot  : just take a idea from this for bottom bar\n<img width=\"863\" height=\"875\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/9e006008-4843-4d99-bd1f-593f91d1d640\" />",
-      "html_url": "https://github.com/nst-sdc/Shuttle-Tracker-App/issues/33",
-      "state": "open",
-      "labels": [
-        {
-          "id": 9389147818,
-          "name": "good first issue",
-          "color": "7057ff",
-          "description": "Good for newcomers"
-        },
-        {
-          "id": 9501170385,
-          "name": "hacktoberfest",
-          "color": "21e9ca",
-          "description": ""
-        },
-        {
-          "id": 9511687569,
-          "name": "hactoberfest2025",
-          "color": "5da334",
-          "description": ""
-        },
-        {
-          "id": 9511697015,
-          "name": "hacktoberfest-accepted",
-          "color": "25d984",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-24T11:54:01Z",
-      "updated_at": "2025-10-24T13:17:47Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Shuttle-Tracker-App",
-      "repository": {
-        "name": "Shuttle-Tracker-App",
-        "full_name": "nst-sdc/Shuttle-Tracker-App",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Parth10P",
-        "avatar_url": "https://avatars.githubusercontent.com/u/184498541?v=4",
-        "html_url": "https://github.com/Parth10P"
-      }
-    },
-    {
       "id": 3545607900,
       "number": 2,
       "title": "Build Basic Home Page UI",
@@ -8022,7 +7886,7 @@
         }
       ],
       "created_at": "2025-10-22T19:37:31Z",
-      "updated_at": "2025-10-28T04:53:21Z",
+      "updated_at": "2025-10-28T18:11:04Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -8912,7 +8776,7 @@
         }
       ],
       "created_at": "2025-10-11T07:40:19Z",
-      "updated_at": "2025-10-26T20:04:40Z",
+      "updated_at": "2025-10-28T17:58:34Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/StackMate",
       "repository": {
         "name": "StackMate",
