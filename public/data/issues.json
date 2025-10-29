@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-29T01:39:33.133Z",
-  "totalIssues": 180,
+  "lastUpdated": "2025-10-29T06:32:09.422Z",
+  "totalIssues": 193,
   "categories": {
     "beginner": [
       {
@@ -1082,6 +1082,104 @@
         "repository": {
           "name": "Andro-CLI",
           "full_name": "AryanVBW/Andro-CLI",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478952361,
+        "number": 25,
+        "title": "📝 Add Comprehensive Code Comments and Documentation",
+        "body": "## Description\nThe codebase needs better inline comments to help new contributors understand the code structure.\n\n## Tasks\n- [ ] Add docstrings to all functions\n- [ ] Comment complex code sections\n- [ ] Create architecture documentation\n- [ ] Add code examples in comments\n\n## Expected Outcome\nWell-documented codebase that's easy for new contributors to understand.\n\n## Skills Required\n- Code reading comprehension\n- Technical writing\n- Smali/Java knowledge (helpful)\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Great for first-time contributors!*",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/25",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4609318603,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 4609318608,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392719367,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392720527,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T21:16:40Z",
+        "updated_at": "2025-10-02T21:16:40Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478952096,
+        "number": 24,
+        "title": "🔒 Create Comprehensive Security Best Practices Guide",
+        "body": "## Description\nANDRO is a powerful security tool. We need comprehensive documentation on ethical usage and security best practices.\n\n## Tasks\n- [ ] Create SECURITY.md with responsible disclosure policy\n- [ ] Document ethical hacking guidelines\n- [ ] Add legal disclaimer and usage warnings\n- [ ] Include case studies of proper usage\n- [ ] Create FAQ section for security concerns\n\n## Expected Outcome\nClear guidelines ensuring ANDRO is used ethically and legally.\n\n## Skills Required\n- Technical writing\n- Cybersecurity knowledge\n- Legal awareness (helpful)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation contribution*",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/24",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4609318603,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 4609318607,
+            "name": "help wanted",
+            "color": "008672",
+            "description": "Extra attention is needed"
+          },
+          {
+            "id": 9392719146,
+            "name": "security",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392719367,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          }
+        ],
+        "created_at": "2025-10-02T21:16:33Z",
+        "updated_at": "2025-10-02T21:16:33Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
           "owner": {
             "login": "AryanVBW"
           }
@@ -5349,7 +5447,7 @@
           }
         ],
         "created_at": "2025-09-28T19:38:10Z",
-        "updated_at": "2025-10-24T09:04:50Z",
+        "updated_at": "2025-10-29T04:32:47Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -6024,6 +6122,229 @@
           "login": "hk2166",
           "avatar_url": "https://avatars.githubusercontent.com/u/133942800?v=4",
           "html_url": "https://github.com/hk2166"
+        }
+      },
+      {
+        "id": 2974668919,
+        "number": 23,
+        "title": "Implement APK Optimization Process",
+        "body": "### Description\nThe current APK building process does not include optimization steps to reduce APK size and improve performance. This results in potentially larger and slower APKs than necessary.\n\n### Current Behavior\n- APKs are built without optimization steps\n- No code minification or resource optimization\n- Potential for larger APK sizes and slower performance\n\n### Expected Behavior\n- Optimize APK size and performance during the build process\n- Implement zipalign to optimize data alignment\n- Remove unused resources when possible\n\n### Proposed Solution\nEnhance the APK building process with optimization steps:\n\n1. Add zipalign step to the build process:\n```javascript\nfunction optimizeApk(inputPath, outputPath, cb) {\n  const zipalignCommand = `zipalign -v -p 4 \"${inputPath}\" \"${outputPath}\"`;\n  \n  console.log('Running optimization: zipalign');\n  cp.exec(zipalignCommand, (error, stdout, stderr) => {\n    if (error) {\n      console.error('zipalign failed:', stderr);\n      // Fall back to unoptimized APK\n      fs.copyFileSync(inputPath, outputPath);\n      return cb(null, false); // Indicate optimization failed but build continues\n    }\n    return cb(null, true); // Optimization succeeded\n  });\n}\n```\n\n2. Update the build function to include optimization:\n```javascript\nfunction buildAPK(cb) {\n  // First clean up and build\n  // ...existing build code...\n  \n  // After successful build, optimize\n  const unoptimizedApk = CONST.apkBuildPath;\n  const optimizedApk = CONST.apkBuildPath + '.opt';\n  \n  optimizeApk(unoptimizedApk, optimizedApk, (err, optimized) => {\n    if (err) return cb(err);\n    \n    if (optimized) {\n      fs.renameSync(optimizedApk, unoptimizedApk);\n      console.log('APK optimized successfully');\n    } else {\n      console.log('APK optimization skipped, using standard build');\n    }\n    \n    // Continue with signing\n    signAPK(cb);\n  });\n}\n```\n\n### Additional Context\nAPK optimization can significantly improve app performance and user experience, especially on lower-end devices.\n\n---\n\n## Issue 9: Fix MainActivity.smali Backtick Character Issues\n\n### Description\nThe decompiled `MainActivity.smali` file contains backtick characters that cause syntax errors when attempting to rebuild the APK.\n\n### Current Behavior\nBuilding the APK fails with:\n```\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,0] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,1] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,2] Error for input '`': Invalid text\nCould not smali file: com/etechd/l3mon/MainActivity.smali\n```\n\n### Expected Behavior\nThe `MainActivity.smali` file should be automatically cleaned of invalid characters during the build process.\n\n### Proposed Fix\nImplement a pre-build cleaning function in `apkBuilder.js`:\n\n```javascript\n/**\n * Fix invalid characters in smali files\n */\nfunction fixSmaliSyntax(cb) {\n  const mainActivityPath = path.join(CONST.decompileDir, 'smali/com/etechd/l3mon/MainActivity.smali');\n  \n  fs.access(mainActivityPath, fs.constants.F_OK, (err) => {\n    if (err) {\n      // File doesn't exist, nothing to fix\n      return cb(null);\n    }\n    \n    fs.readFile(mainActivityPath, 'utf8', (err, data) => {\n      if (err) return cb(`Failed to read MainActivity.smali: ${err.message}`);\n      \n      // Replace invalid backtick characters\n      const cleanedData = data.replace(/```/g, '').replace(/`/g, '\\'');\n      \n      fs.writeFile(mainActivityPath, cleanedData, 'utf8', (err) => {\n        if (err) return cb(`Failed to write fixed MainActivity.smali: ${err.message}`);\n        return cb(null);\n      });\n    });\n  });\n}\n```\n\nThen call this function before running the build command.\n\n### Additional Context\nThis issue is likely caused by the decompilation process incorrectly handling certain characters in the original APK.\n\n---\n\n## Issue 10: Create Missing Dependencies Directory\n\n### Description\nThe APK building process fails because it tries to use a directory for framework dependencies that doesn't exist.\n\n### Current Behavior\nWhen building the APK, the following warning is shown:\n```\nS: WARNING: Could not write to (/Users/username/Library/apktool/framework), using /var/folders/... instead...\nS: Please be aware this is a volatile directory and frameworks could go missing\n```\n\n### Expected Behavior\nThe system should create and use a stable directory for APK framework dependencies.\n\n### Proposed Fix\nCreate a dedicated directory for framework files and ensure it exists before building:\n\n```javascript\n// In const.js\nexports.frameworkDir = path.join(__dirname, '../app/factory/framework');\n\n// In initialization code\nfunction ensureDirectoriesExist() {\n  const directories = [\n    CONST.downloadsFullPath,\n    CONST.frameworkDir,\n    path.dirname(CONST.apkBuildPath)\n  ];\n  \n  directories.forEach(dir => {\n    if (!fs.existsSync(dir)) {\n      fs.mkdirSync(dir, { recursive: true });\n      console.log(`Created directory: ${dir}`);\n    }\n  });\n}\n\n// Call this function during app startup\nensureDirectoriesExist();\n```\n\n### Additional Context\nHaving a stable framework directory will prevent APKTool from using temporary directories that might be deleted between builds.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/23",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:57:42Z",
+        "updated_at": "2025-04-06T03:57:42Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974668523,
+        "number": 22,
+        "title": "Create Automated Cleanup and Build Scripts",
+        "body": "### Description\nThe current APK building process lacks automated scripts for cleaning up and properly rebuilding APKs, making the process error-prone and difficult to maintain.\n\n### Current Behavior\n- Manual cleanup of decompiled files is required before building\n- No automated handling of common errors and fixes\n- No systematic approach to the build, signing, and verification process\n\n### Expected Behavior\n- Automated scripts for cleaning decompiled files\n- Consistent build and signing process\n- Better error detection and recovery\n\n### Proposed Solution\nCreate two new scripts:\n\n#### 1. clean-decompiled.sh\n```bash\n#!/bin/bash\n\n# Script to clean up and fix common issues in decompiled APK files\nDECOMPILED_DIR=\"$1\"\n\nif [ -z \"$DECOMPILED_DIR\" ]; then\n    echo \"Usage: $0 <decompiled-directory>\"\n    exit 1\nfi\n\necho \"Cleaning up decompiled directory: $DECOMPILED_DIR\"\n\n# Remove files with problematic names\nfind \"$DECOMPILED_DIR\" -name \"# *\" -type f -delete\nfind \"$DECOMPILED_DIR\" -name \"* *\" -type f | while read file; do\n    new_name=$(echo \"$file\" | sed 's/ /_/g')\n    echo \"Renaming $file to $new_name\"\n    mv \"$file\" \"$new_name\"\ndone\n\n# Fix common syntax issues in smali files\nMAIN_ACTIVITY_PATH=\"$DECOMPILED_DIR/smali/com/etechd/l3mon/MainActivity.smali\"\nif [ -f \"$MAIN_ACTIVITY_PATH\" ]; then\n    echo \"Fixing MainActivity.smali file\"\n    sed -i '' 's/```//g' \"$MAIN_ACTIVITY_PATH\"\n    sed -i '' \"s/\\`/'/g\" \"$MAIN_ACTIVITY_PATH\"\nfi\n\necho \"Cleanup complete\"\n```\n\n#### 2. rebuild-apk.sh\n```bash\n#!/bin/bash\n\n# Script to safely rebuild an APK from decompiled sources\nBASE_DIR=\"$(dirname \"$(cd \"$(dirname \"$0\")\" && pwd)\")\"\nDECOMPILED_DIR=\"$BASE_DIR/app/factory/decompiled\"\nOUTPUT_APK=\"$BASE_DIR/assets/webpublic/build.apk\"\nAPKTOOL_JAR=\"$BASE_DIR/app/factory/apktool.jar\"\nSIGN_JAR=\"$BASE_DIR/app/factory/sign.jar\"\nTESTKEY_PK8=\"$BASE_DIR/app/factory/testkey.pk8\"\nTESTKEY_X509=\"$BASE_DIR/app/factory/testkey.x509.pem\"\n\necho \"Starting APK rebuild process...\"\n\n# Clean up decompiled directory\necho \"Cleaning up decompiled directory...\"\nbash \"$BASE_DIR/scripts/clean-decompiled.sh\" \"$DECOMPILED_DIR\"\n\n# Backup apktool.yml to restore later if needed\ncp \"$DECOMPILED_DIR/apktool.yml\" \"$DECOMPILED_DIR/apktool.yml.backup\"\n\n# Build the APK\necho \"Building APK...\"\njava -jar \"$APKTOOL_JAR\" b \"$DECOMPILED_DIR\" -o \"$OUTPUT_APK\" -f\n\n# Check if build was successful\nif [ $? -ne 0 ]; then\n    echo \"Build failed. Trying again with --use-aapt2 option...\"\n    java -jar \"$APKTOOL_JAR\" b \"$DECOMPILED_DIR\" -o \"$OUTPUT_APK\" -f --use-aapt2\n    \n    if [ $? -ne 0 ]; then\n        echo \"Build failed again. Exiting.\"\n        exit 1\n    fi\nfi\n\n# Sign the APK\necho \"Signing APK...\"\njava -jar \"$SIGN_JAR\" \"$OUTPUT_APK\" \"$TESTKEY_PK8\" \"$TESTKEY_X509\"\n\necho \"APK rebuild complete: $OUTPUT_APK\"\n```\n\n### Additional Context\nThese scripts should be made executable (`chmod +x`) and integrated into the APK building process to improve reliability.\n\n---\n\n## Issue 7: Improve Build Error Reporting in Web Interface\n\n### Description\nCurrently, when an APK build fails, the error messages displayed in the web interface are too technical and not user-friendly. Users often see raw error outputs that are difficult to understand and don't provide clear guidance on how to resolve the issue.\n\n### Current Behavior\nError messages like the following are shown directly to users:\n```\nbrut.androlib.AndrolibException: brut.common.BrutException: could not exec (exit code = 1): [...]\nW: Unknown file type, ignoring: [...]/# Code Citations.md\nError for input '`': Invalid text\n```\n\n### Expected Behavior\n1. User-friendly error messages that explain the problem in simple terms\n2. Categorized errors (e.g., \"Resource error\", \"File format error\", \"Permissions error\")\n3. Suggested solutions for common errors\n4. Detailed technical logs available for developers but not shown by default to users\n\n### Proposed Solution\nCreate an error handling middleware that intercepts build errors, categorizes them, and displays user-friendly messages:\n\n```javascript\n// Error categorization and user-friendly messages\nfunction formatBuildError(error) {\n  if (error.includes('Error for input')) {\n    return {\n      type: 'Syntax Error',\n      message: 'The app code contains invalid characters that need to be fixed.',\n      suggestion: 'Try rebuilding after the system automatically fixes these issues.',\n      technical: error\n    };\n  } else if (error.includes('Unknown file type')) {\n    return {\n      type: 'File Error',\n      message: 'Some files in the project have names that are causing problems.',\n      suggestion: 'The system will try to automatically rename these files.',\n      technical: error\n    };\n  } else if (error.includes('No resource found')) {\n    return {\n      type: 'Resource Error',\n      message: 'The app is missing some required design elements.',\n      suggestion: 'The system will try to provide alternative design elements.',\n      technical: error\n    };\n  }\n  \n  // Default case\n  return {\n    type: 'Build Error',\n    message: 'There was a problem building your app.',\n    suggestion: 'Please try again or contact support.',\n    technical: error\n  };\n}\n```\n\nThen update the UI to show these user-friendly messages with an option to view technical details.\n\n### Additional Context\nMaking error messages more user-friendly will improve the overall user experience and reduce confusion when builds fail.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/22",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:56:52Z",
+        "updated_at": "2025-04-06T03:56:52Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974667914,
+        "number": 21,
+        "title": "Implement Framework Path Storage for APKTool",
+        "body": "### Description\nThe APKTool currently attempts to use a default framework directory that may be inaccessible, resulting in warnings and potential build issues.\n\n### Current Behavior\nWhen running the build process, the following warning appears:\n```\nWARNING: Could not write to (/Users/username/Library/apktool/framework), using /var/folders/f_/5mq0p_fs5p12fcpp9mfzdjfw0000gn/T/ instead...\nPlease be aware this is a volatile directory and frameworks could go missing, please utilize --frame-path if the default storage directory is unavailable\n```\n\n### Expected Behavior\nThe APKTool should use a stable, persistent directory for framework files to ensure consistent builds.\n\n### Reproduction Steps\n1. Run the APK build process\n2. Observe warnings about using a temporary directory for framework files\n\n### Proposed Fix\n1. Update the build command in `const.js` to include a stable framework path:\n\n```javascript\n// Add new constants to better organize paths\nexports.frameworkDir = path.join(__dirname, '../app/factory/framework');\n\n// Improve build command with better framework path\nexports.buildCommand = 'java -jar \"' + exports.apktool + '\" b \"' + \n  exports.decompileDir + '\" -o \"' + exports.apkBuildPath + \n  '\" -f --frame-path \"' + exports.frameworkDir + '\"';\n```\n\n2. Create the framework directory if it doesn't exist:\n\n```javascript\n// In the initialization code\nconst fs = require('fs');\nif (!fs.existsSync(CONST.frameworkDir)) {\n    fs.mkdirSync(CONST.frameworkDir, { recursive: true });\n}\n```\n\n### Additional Context\nUsing a stable framework directory will improve build consistency and reduce warnings.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/21",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:55:22Z",
+        "updated_at": "2025-04-06T03:55:22Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974667428,
+        "number": 20,
+        "title": "Improve APK Building Process with Better Error Handling",
+        "body": "### Description\nThe current APK building process lacks robust error handling and fallback mechanisms. When build errors occur, there's no attempt to recover or provide meaningful information to the user about the failure.\n\n### Current Behavior\nWhen an error occurs during the APK building process:\n1. The error is logged but without specific details for troubleshooting\n2. No fallback building options are attempted\n3. Users see a generic \"Build Command Failed\" message\n\n### Expected Behavior\n1. Better error messages with specific information about what failed\n2. Automatic fallback to alternative build methods when the primary method fails\n3. Detailed logs for troubleshooting\n\n### Proposed Solution\n1. Enhance the build process to include multiple fallback options:\n\n```javascript\nfunction buildAPK(cb) {\n    // First clean up the decompiled directory\n    cleanupDecompiledDirectory((err) => {\n        if (err) return cb(`Cleanup failed: ${err}`);\n        \n        console.log('Running build command:', CONST.buildCommand);\n        cp.exec(CONST.buildCommand, (error, stdout, stderr) => {\n            if (error) {\n                console.error('Build output:', stdout);\n                console.error('Build errors:', stderr);\n                \n                // Try alternative build options\n                console.log('Initial build failed, trying with --use-aapt2 option...');\n                const altBuildCommand = CONST.buildCommand + ' --use-aapt2';\n                \n                cp.exec(altBuildCommand, (altError, altStdout, altStderr) => {\n                    if (altError) {\n                        console.error('Alternative build also failed');\n                        console.error('Alt build output:', altStdout);\n                        console.error('Alt build errors:', altStderr);\n                        return cb(`Build Command Failed - ${error.message}`);\n                    }\n                    \n                    // Continue with signing if alternative build succeeds\n                    signAPK(cb);\n                });\n                \n                return;\n            }\n            \n            // Continue with signing if initial build succeeds\n            signAPK(cb);\n        });\n    });\n}\n\nfunction signAPK(cb) {\n    console.log('Running sign command:', CONST.signCommand);\n    cp.exec(CONST.signCommand, (error, stdout, stderr) => {\n        if (error) {\n            console.error('Sign output:', stdout);\n            console.error('Sign errors:', stderr);\n            return cb(`Sign Command Failed - ${error.message}`);\n        }\n        return cb(false);\n    });\n}\n```\n\n2. Create a more detailed logging system for build errors\n\n### Additional Context\nImproving the error handling will make the system more robust and easier to debug when issues occur.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/20",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:54:25Z",
+        "updated_at": "2025-04-06T03:54:25Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974667143,
+        "number": 19,
+        "title": "Invalid Characters in MainActivity.smali File",
+        "body": "### Description\nThe `MainActivity.smali` file contains invalid backtick (`) characters that cause parsing errors during the APK build process.\n\n### Current Behavior\nWhen building the APK, the following error occurs:\n```\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,0] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,1] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,2] Error for input '`': Invalid text\nCould not smali file: com/etechd/l3mon/MainActivity.smali\n```\n\n### Expected Behavior\nThe `MainActivity.smali` file should contain valid syntax without unsupported characters.\n\n### Reproduction Steps\n1. Examine the `MainActivity.smali` file in the decompiled directory\n2. Notice the presence of backtick characters (```) around line 743\n3. Attempt to build the APK\n\n### Proposed Fix\nCreate a script to automatically clean the smali files of invalid characters:\n\n```bash\n#!/bin/bash\nDECOMPILED_DIR=\"/path/to/decompiled\"\n\n# Fix syntax issues in MainActivity.smali\nMAIN_ACTIVITY_PATH=\"$DECOMPILED_DIR/smali/com/etechd/l3mon/MainActivity.smali\"\nif [ -f \"$MAIN_ACTIVITY_PATH\" ]; then\n    # Replace backtick characters with valid ones (single quotes)\n    sed -i '' 's/```//g' \"$MAIN_ACTIVITY_PATH\"\n    sed -i '' \"s/\\`/'/g\" \"$MAIN_ACTIVITY_PATH\"\nfi\n```\n\n### Additional Context\nThese invalid characters might be introduced during the decompilation process or as a result of code comments in the original source.\n",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/19",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:53:42Z",
+        "updated_at": "2025-04-06T03:53:42Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974666561,
+        "number": 18,
+        "title": "Problematic Filenames in Decompiled APK Directory",
+        "body": "### Description\nCertain files in the decompiled APK directory contain special characters or spaces that cause build failures when attempting to recompile. Specifically, files like \"# Code Citations.md\" within the smali directory cause APK build errors.\n\n### Current Behavior\nWhen running the build command, files with names containing special characters or spaces produce errors:\n```\nW: Unknown file type, ignoring: ANDRO-webpannel/app/factory/decompiled/smali/com/etechd/l3mon/# Code Citations.md\n```\n\n### Expected Behavior\nAll files in the decompiled directory should have valid names that don't interfere with the APK building process.\n\n### Reproduction Steps\n1. Decompile an APK using the system\n2. Inspect the decompiled directory for files with special characters\n3. Attempt to build the APK\n\n### Proposed Fix\nCreate a cleanup script that automatically removes or renames problematic files before the build process:\n\n```bash\n#!/bin/bash\nDECOMPILED_DIR=\"/path/to/decompiled\"\n\n# Remove files with problematic names\nfind \"$DECOMPILED_DIR\" -name \"# *\" -type f -delete\nfind \"$DECOMPILED_DIR\" -name \"* *\" -type f | while read file; do\n    new_name=$(echo \"$file\" | sed 's/ /_/g')\n    mv \"$file\" \"$new_name\"\ndone\n```\n\n### Additional Context\nThese problematic filenames are likely introduced during the decompilation process or from source control comments in the original APK.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/18",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-04-06T03:52:34Z",
+        "updated_at": "2025-04-06T03:52:34Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2974665795,
+        "number": 17,
+        "title": "APK Building Process Fails with Missing AppCompat Resources",
+        "body": "### Description\nThe APK building process consistently fails due to missing AppCompat and MaterialComponents resources referenced in the `styles.xml` file. This causes build errors when attempting to recompile decompiled APKs.\n\n### Current Behavior\nWhen running the build command:\n```\njava -jar \"/path/to/apktool.jar\" b \"/path/to/decompiled\" -o \"/path/to/build.apk\"\n```\n\nThe following errors are produced:\n```\nW: Error retrieving parent for item: No resource found that matches the given name 'Theme.AppCompat.Light.NoActionBar'.\nW: Error: No resource found that matches the given name: attr 'colorAccent'.\nW: Error: No resource found that matches the given name: attr 'colorPrimary'.\nW: Error: No resource found that matches the given name: attr 'colorPrimaryDark'.\n```\n\n### Expected Behavior\nThe APK should build successfully with appropriate fallback styles that don't rely on external resources.\n\n### Reproduction Steps\n1. Use the web panel interface to build an APK\n2. Check the error log in the build history section\n3. Observe the build failure with missing resource errors\n\n### Proposed Fix\nModify the `styles.xml` file to use simplified style definitions that don't rely on AppCompat or MaterialComponents themes:\n\n```xml\n<style name=\"AppTheme\">\n    <item name=\"android:windowBackground\">@android:color/white</item>\n    <item name=\"android:windowNoTitle\">true</item>\n    <item name=\"android:windowFullscreen\">false</item>\n    <item name=\"android:windowContentOverlay\">@null</item>\n    <item name=\"android:windowActionBar\">false</item>\n</style>\n```\n\n### Additional Context\nThis error occurs because the decompiled APK is referencing resources from Android support libraries that are not included in the decompiled files.",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/17",
+        "state": "open",
+        "labels": [
+          {
+            "id": 4609318595,
+            "name": "bug",
+            "color": "d73a4a",
+            "description": "Something isn't working"
+          }
+        ],
+        "created_at": "2025-04-06T03:51:00Z",
+        "updated_at": "2025-04-06T03:51:00Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2957989742,
+        "number": 16,
+        "title": "add wget auto installwhen not found",
+        "body": null,
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/16",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-03-29T12:27:55Z",
+        "updated_at": "2025-03-29T12:27:55Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 2922619508,
+        "number": 15,
+        "title": "Does it require any any installation in the phone?",
+        "body": null,
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/15",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-03-15T23:05:06Z",
+        "updated_at": "2025-08-06T03:36:20Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "Ana131254",
+          "avatar_url": "https://avatars.githubusercontent.com/u/202358265?v=4",
+          "html_url": "https://github.com/Ana131254"
         }
       },
       {
@@ -6899,6 +7220,30 @@
         }
       },
       {
+        "id": 2406595735,
+        "number": 9,
+        "title": "App not building (java not installed error)",
+        "body": "Actually i have installed java on my termux but when I build an apk on my ip it stucks on finalizing by vivak .\r\nAnd a red error comes that java not installed.\r\nPlease help \r\n![Screenshot_20240713-063156](https://github.com/user-attachments/assets/b2120a4b-d93a-4e06-80f5-897aec5d9b08)\r\n",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/9",
+        "state": "open",
+        "labels": [],
+        "created_at": "2024-07-13T01:33:10Z",
+        "updated_at": "2024-07-13T01:33:10Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "Jjyyttrr",
+          "avatar_url": "https://avatars.githubusercontent.com/u/131448791?v=4",
+          "html_url": "https://github.com/Jjyyttrr"
+        }
+      },
+      {
         "id": 2393165501,
         "number": 15,
         "title": "is there a discord server related to linux on android",
@@ -7064,6 +7409,30 @@
           "login": "ANDROID1010",
           "avatar_url": "https://avatars.githubusercontent.com/u/153999368?v=4",
           "html_url": "https://github.com/ANDROID1010"
+        }
+      },
+      {
+        "id": 2043559739,
+        "number": 6,
+        "title": "Every thinks nicd but",
+        "body": "I don't know what the problem is. I've tried everything, but the the New device isn't appearing. Maybe the APK builder isn't working because when I install the APK, the new device isn't shown.\" Ports 8080 is open ..  Cant Figure out what the Problem is what requiements for attacked device?",
+        "html_url": "https://github.com/AryanVBW/ANDRO/issues/6",
+        "state": "open",
+        "labels": [],
+        "created_at": "2023-12-15T11:29:38Z",
+        "updated_at": "2023-12-17T11:26:03Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+        "repository": {
+          "name": "ANDRO",
+          "full_name": "AryanVBW/ANDRO",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "benji11221",
+          "avatar_url": "https://avatars.githubusercontent.com/u/153687970?v=4",
+          "html_url": "https://github.com/benji11221"
         }
       }
     ]
@@ -11460,6 +11829,104 @@
       }
     },
     {
+      "id": 3478952361,
+      "number": 25,
+      "title": "📝 Add Comprehensive Code Comments and Documentation",
+      "body": "## Description\nThe codebase needs better inline comments to help new contributors understand the code structure.\n\n## Tasks\n- [ ] Add docstrings to all functions\n- [ ] Comment complex code sections\n- [ ] Create architecture documentation\n- [ ] Add code examples in comments\n\n## Expected Outcome\nWell-documented codebase that's easy for new contributors to understand.\n\n## Skills Required\n- Code reading comprehension\n- Technical writing\n- Smali/Java knowledge (helpful)\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Great for first-time contributors!*",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/25",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4609318603,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 4609318608,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392719367,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392720527,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T21:16:40Z",
+      "updated_at": "2025-10-02T21:16:40Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478952096,
+      "number": 24,
+      "title": "🔒 Create Comprehensive Security Best Practices Guide",
+      "body": "## Description\nANDRO is a powerful security tool. We need comprehensive documentation on ethical usage and security best practices.\n\n## Tasks\n- [ ] Create SECURITY.md with responsible disclosure policy\n- [ ] Document ethical hacking guidelines\n- [ ] Add legal disclaimer and usage warnings\n- [ ] Include case studies of proper usage\n- [ ] Create FAQ section for security concerns\n\n## Expected Outcome\nClear guidelines ensuring ANDRO is used ethically and legally.\n\n## Skills Required\n- Technical writing\n- Cybersecurity knowledge\n- Legal awareness (helpful)\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Documentation contribution*",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/24",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4609318603,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 4609318607,
+          "name": "help wanted",
+          "color": "008672",
+          "description": "Extra attention is needed"
+        },
+        {
+          "id": 9392719146,
+          "name": "security",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392719367,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        }
+      ],
+      "created_at": "2025-10-02T21:16:33Z",
+      "updated_at": "2025-10-02T21:16:33Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
       "id": 3478951760,
       "number": 43,
       "title": "🎨 Design Alternative Logo Variations for LinuxDroid",
@@ -11880,7 +12347,7 @@
         }
       ],
       "created_at": "2025-09-28T19:38:10Z",
-      "updated_at": "2025-10-24T09:04:50Z",
+      "updated_at": "2025-10-29T04:32:47Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
@@ -12911,6 +13378,229 @@
         "login": "hk2166",
         "avatar_url": "https://avatars.githubusercontent.com/u/133942800?v=4",
         "html_url": "https://github.com/hk2166"
+      }
+    },
+    {
+      "id": 2974668919,
+      "number": 23,
+      "title": "Implement APK Optimization Process",
+      "body": "### Description\nThe current APK building process does not include optimization steps to reduce APK size and improve performance. This results in potentially larger and slower APKs than necessary.\n\n### Current Behavior\n- APKs are built without optimization steps\n- No code minification or resource optimization\n- Potential for larger APK sizes and slower performance\n\n### Expected Behavior\n- Optimize APK size and performance during the build process\n- Implement zipalign to optimize data alignment\n- Remove unused resources when possible\n\n### Proposed Solution\nEnhance the APK building process with optimization steps:\n\n1. Add zipalign step to the build process:\n```javascript\nfunction optimizeApk(inputPath, outputPath, cb) {\n  const zipalignCommand = `zipalign -v -p 4 \"${inputPath}\" \"${outputPath}\"`;\n  \n  console.log('Running optimization: zipalign');\n  cp.exec(zipalignCommand, (error, stdout, stderr) => {\n    if (error) {\n      console.error('zipalign failed:', stderr);\n      // Fall back to unoptimized APK\n      fs.copyFileSync(inputPath, outputPath);\n      return cb(null, false); // Indicate optimization failed but build continues\n    }\n    return cb(null, true); // Optimization succeeded\n  });\n}\n```\n\n2. Update the build function to include optimization:\n```javascript\nfunction buildAPK(cb) {\n  // First clean up and build\n  // ...existing build code...\n  \n  // After successful build, optimize\n  const unoptimizedApk = CONST.apkBuildPath;\n  const optimizedApk = CONST.apkBuildPath + '.opt';\n  \n  optimizeApk(unoptimizedApk, optimizedApk, (err, optimized) => {\n    if (err) return cb(err);\n    \n    if (optimized) {\n      fs.renameSync(optimizedApk, unoptimizedApk);\n      console.log('APK optimized successfully');\n    } else {\n      console.log('APK optimization skipped, using standard build');\n    }\n    \n    // Continue with signing\n    signAPK(cb);\n  });\n}\n```\n\n### Additional Context\nAPK optimization can significantly improve app performance and user experience, especially on lower-end devices.\n\n---\n\n## Issue 9: Fix MainActivity.smali Backtick Character Issues\n\n### Description\nThe decompiled `MainActivity.smali` file contains backtick characters that cause syntax errors when attempting to rebuild the APK.\n\n### Current Behavior\nBuilding the APK fails with:\n```\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,0] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,1] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,2] Error for input '`': Invalid text\nCould not smali file: com/etechd/l3mon/MainActivity.smali\n```\n\n### Expected Behavior\nThe `MainActivity.smali` file should be automatically cleaned of invalid characters during the build process.\n\n### Proposed Fix\nImplement a pre-build cleaning function in `apkBuilder.js`:\n\n```javascript\n/**\n * Fix invalid characters in smali files\n */\nfunction fixSmaliSyntax(cb) {\n  const mainActivityPath = path.join(CONST.decompileDir, 'smali/com/etechd/l3mon/MainActivity.smali');\n  \n  fs.access(mainActivityPath, fs.constants.F_OK, (err) => {\n    if (err) {\n      // File doesn't exist, nothing to fix\n      return cb(null);\n    }\n    \n    fs.readFile(mainActivityPath, 'utf8', (err, data) => {\n      if (err) return cb(`Failed to read MainActivity.smali: ${err.message}`);\n      \n      // Replace invalid backtick characters\n      const cleanedData = data.replace(/```/g, '').replace(/`/g, '\\'');\n      \n      fs.writeFile(mainActivityPath, cleanedData, 'utf8', (err) => {\n        if (err) return cb(`Failed to write fixed MainActivity.smali: ${err.message}`);\n        return cb(null);\n      });\n    });\n  });\n}\n```\n\nThen call this function before running the build command.\n\n### Additional Context\nThis issue is likely caused by the decompilation process incorrectly handling certain characters in the original APK.\n\n---\n\n## Issue 10: Create Missing Dependencies Directory\n\n### Description\nThe APK building process fails because it tries to use a directory for framework dependencies that doesn't exist.\n\n### Current Behavior\nWhen building the APK, the following warning is shown:\n```\nS: WARNING: Could not write to (/Users/username/Library/apktool/framework), using /var/folders/... instead...\nS: Please be aware this is a volatile directory and frameworks could go missing\n```\n\n### Expected Behavior\nThe system should create and use a stable directory for APK framework dependencies.\n\n### Proposed Fix\nCreate a dedicated directory for framework files and ensure it exists before building:\n\n```javascript\n// In const.js\nexports.frameworkDir = path.join(__dirname, '../app/factory/framework');\n\n// In initialization code\nfunction ensureDirectoriesExist() {\n  const directories = [\n    CONST.downloadsFullPath,\n    CONST.frameworkDir,\n    path.dirname(CONST.apkBuildPath)\n  ];\n  \n  directories.forEach(dir => {\n    if (!fs.existsSync(dir)) {\n      fs.mkdirSync(dir, { recursive: true });\n      console.log(`Created directory: ${dir}`);\n    }\n  });\n}\n\n// Call this function during app startup\nensureDirectoriesExist();\n```\n\n### Additional Context\nHaving a stable framework directory will prevent APKTool from using temporary directories that might be deleted between builds.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/23",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:57:42Z",
+      "updated_at": "2025-04-06T03:57:42Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974668523,
+      "number": 22,
+      "title": "Create Automated Cleanup and Build Scripts",
+      "body": "### Description\nThe current APK building process lacks automated scripts for cleaning up and properly rebuilding APKs, making the process error-prone and difficult to maintain.\n\n### Current Behavior\n- Manual cleanup of decompiled files is required before building\n- No automated handling of common errors and fixes\n- No systematic approach to the build, signing, and verification process\n\n### Expected Behavior\n- Automated scripts for cleaning decompiled files\n- Consistent build and signing process\n- Better error detection and recovery\n\n### Proposed Solution\nCreate two new scripts:\n\n#### 1. clean-decompiled.sh\n```bash\n#!/bin/bash\n\n# Script to clean up and fix common issues in decompiled APK files\nDECOMPILED_DIR=\"$1\"\n\nif [ -z \"$DECOMPILED_DIR\" ]; then\n    echo \"Usage: $0 <decompiled-directory>\"\n    exit 1\nfi\n\necho \"Cleaning up decompiled directory: $DECOMPILED_DIR\"\n\n# Remove files with problematic names\nfind \"$DECOMPILED_DIR\" -name \"# *\" -type f -delete\nfind \"$DECOMPILED_DIR\" -name \"* *\" -type f | while read file; do\n    new_name=$(echo \"$file\" | sed 's/ /_/g')\n    echo \"Renaming $file to $new_name\"\n    mv \"$file\" \"$new_name\"\ndone\n\n# Fix common syntax issues in smali files\nMAIN_ACTIVITY_PATH=\"$DECOMPILED_DIR/smali/com/etechd/l3mon/MainActivity.smali\"\nif [ -f \"$MAIN_ACTIVITY_PATH\" ]; then\n    echo \"Fixing MainActivity.smali file\"\n    sed -i '' 's/```//g' \"$MAIN_ACTIVITY_PATH\"\n    sed -i '' \"s/\\`/'/g\" \"$MAIN_ACTIVITY_PATH\"\nfi\n\necho \"Cleanup complete\"\n```\n\n#### 2. rebuild-apk.sh\n```bash\n#!/bin/bash\n\n# Script to safely rebuild an APK from decompiled sources\nBASE_DIR=\"$(dirname \"$(cd \"$(dirname \"$0\")\" && pwd)\")\"\nDECOMPILED_DIR=\"$BASE_DIR/app/factory/decompiled\"\nOUTPUT_APK=\"$BASE_DIR/assets/webpublic/build.apk\"\nAPKTOOL_JAR=\"$BASE_DIR/app/factory/apktool.jar\"\nSIGN_JAR=\"$BASE_DIR/app/factory/sign.jar\"\nTESTKEY_PK8=\"$BASE_DIR/app/factory/testkey.pk8\"\nTESTKEY_X509=\"$BASE_DIR/app/factory/testkey.x509.pem\"\n\necho \"Starting APK rebuild process...\"\n\n# Clean up decompiled directory\necho \"Cleaning up decompiled directory...\"\nbash \"$BASE_DIR/scripts/clean-decompiled.sh\" \"$DECOMPILED_DIR\"\n\n# Backup apktool.yml to restore later if needed\ncp \"$DECOMPILED_DIR/apktool.yml\" \"$DECOMPILED_DIR/apktool.yml.backup\"\n\n# Build the APK\necho \"Building APK...\"\njava -jar \"$APKTOOL_JAR\" b \"$DECOMPILED_DIR\" -o \"$OUTPUT_APK\" -f\n\n# Check if build was successful\nif [ $? -ne 0 ]; then\n    echo \"Build failed. Trying again with --use-aapt2 option...\"\n    java -jar \"$APKTOOL_JAR\" b \"$DECOMPILED_DIR\" -o \"$OUTPUT_APK\" -f --use-aapt2\n    \n    if [ $? -ne 0 ]; then\n        echo \"Build failed again. Exiting.\"\n        exit 1\n    fi\nfi\n\n# Sign the APK\necho \"Signing APK...\"\njava -jar \"$SIGN_JAR\" \"$OUTPUT_APK\" \"$TESTKEY_PK8\" \"$TESTKEY_X509\"\n\necho \"APK rebuild complete: $OUTPUT_APK\"\n```\n\n### Additional Context\nThese scripts should be made executable (`chmod +x`) and integrated into the APK building process to improve reliability.\n\n---\n\n## Issue 7: Improve Build Error Reporting in Web Interface\n\n### Description\nCurrently, when an APK build fails, the error messages displayed in the web interface are too technical and not user-friendly. Users often see raw error outputs that are difficult to understand and don't provide clear guidance on how to resolve the issue.\n\n### Current Behavior\nError messages like the following are shown directly to users:\n```\nbrut.androlib.AndrolibException: brut.common.BrutException: could not exec (exit code = 1): [...]\nW: Unknown file type, ignoring: [...]/# Code Citations.md\nError for input '`': Invalid text\n```\n\n### Expected Behavior\n1. User-friendly error messages that explain the problem in simple terms\n2. Categorized errors (e.g., \"Resource error\", \"File format error\", \"Permissions error\")\n3. Suggested solutions for common errors\n4. Detailed technical logs available for developers but not shown by default to users\n\n### Proposed Solution\nCreate an error handling middleware that intercepts build errors, categorizes them, and displays user-friendly messages:\n\n```javascript\n// Error categorization and user-friendly messages\nfunction formatBuildError(error) {\n  if (error.includes('Error for input')) {\n    return {\n      type: 'Syntax Error',\n      message: 'The app code contains invalid characters that need to be fixed.',\n      suggestion: 'Try rebuilding after the system automatically fixes these issues.',\n      technical: error\n    };\n  } else if (error.includes('Unknown file type')) {\n    return {\n      type: 'File Error',\n      message: 'Some files in the project have names that are causing problems.',\n      suggestion: 'The system will try to automatically rename these files.',\n      technical: error\n    };\n  } else if (error.includes('No resource found')) {\n    return {\n      type: 'Resource Error',\n      message: 'The app is missing some required design elements.',\n      suggestion: 'The system will try to provide alternative design elements.',\n      technical: error\n    };\n  }\n  \n  // Default case\n  return {\n    type: 'Build Error',\n    message: 'There was a problem building your app.',\n    suggestion: 'Please try again or contact support.',\n    technical: error\n  };\n}\n```\n\nThen update the UI to show these user-friendly messages with an option to view technical details.\n\n### Additional Context\nMaking error messages more user-friendly will improve the overall user experience and reduce confusion when builds fail.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/22",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:56:52Z",
+      "updated_at": "2025-04-06T03:56:52Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974667914,
+      "number": 21,
+      "title": "Implement Framework Path Storage for APKTool",
+      "body": "### Description\nThe APKTool currently attempts to use a default framework directory that may be inaccessible, resulting in warnings and potential build issues.\n\n### Current Behavior\nWhen running the build process, the following warning appears:\n```\nWARNING: Could not write to (/Users/username/Library/apktool/framework), using /var/folders/f_/5mq0p_fs5p12fcpp9mfzdjfw0000gn/T/ instead...\nPlease be aware this is a volatile directory and frameworks could go missing, please utilize --frame-path if the default storage directory is unavailable\n```\n\n### Expected Behavior\nThe APKTool should use a stable, persistent directory for framework files to ensure consistent builds.\n\n### Reproduction Steps\n1. Run the APK build process\n2. Observe warnings about using a temporary directory for framework files\n\n### Proposed Fix\n1. Update the build command in `const.js` to include a stable framework path:\n\n```javascript\n// Add new constants to better organize paths\nexports.frameworkDir = path.join(__dirname, '../app/factory/framework');\n\n// Improve build command with better framework path\nexports.buildCommand = 'java -jar \"' + exports.apktool + '\" b \"' + \n  exports.decompileDir + '\" -o \"' + exports.apkBuildPath + \n  '\" -f --frame-path \"' + exports.frameworkDir + '\"';\n```\n\n2. Create the framework directory if it doesn't exist:\n\n```javascript\n// In the initialization code\nconst fs = require('fs');\nif (!fs.existsSync(CONST.frameworkDir)) {\n    fs.mkdirSync(CONST.frameworkDir, { recursive: true });\n}\n```\n\n### Additional Context\nUsing a stable framework directory will improve build consistency and reduce warnings.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/21",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:55:22Z",
+      "updated_at": "2025-04-06T03:55:22Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974667428,
+      "number": 20,
+      "title": "Improve APK Building Process with Better Error Handling",
+      "body": "### Description\nThe current APK building process lacks robust error handling and fallback mechanisms. When build errors occur, there's no attempt to recover or provide meaningful information to the user about the failure.\n\n### Current Behavior\nWhen an error occurs during the APK building process:\n1. The error is logged but without specific details for troubleshooting\n2. No fallback building options are attempted\n3. Users see a generic \"Build Command Failed\" message\n\n### Expected Behavior\n1. Better error messages with specific information about what failed\n2. Automatic fallback to alternative build methods when the primary method fails\n3. Detailed logs for troubleshooting\n\n### Proposed Solution\n1. Enhance the build process to include multiple fallback options:\n\n```javascript\nfunction buildAPK(cb) {\n    // First clean up the decompiled directory\n    cleanupDecompiledDirectory((err) => {\n        if (err) return cb(`Cleanup failed: ${err}`);\n        \n        console.log('Running build command:', CONST.buildCommand);\n        cp.exec(CONST.buildCommand, (error, stdout, stderr) => {\n            if (error) {\n                console.error('Build output:', stdout);\n                console.error('Build errors:', stderr);\n                \n                // Try alternative build options\n                console.log('Initial build failed, trying with --use-aapt2 option...');\n                const altBuildCommand = CONST.buildCommand + ' --use-aapt2';\n                \n                cp.exec(altBuildCommand, (altError, altStdout, altStderr) => {\n                    if (altError) {\n                        console.error('Alternative build also failed');\n                        console.error('Alt build output:', altStdout);\n                        console.error('Alt build errors:', altStderr);\n                        return cb(`Build Command Failed - ${error.message}`);\n                    }\n                    \n                    // Continue with signing if alternative build succeeds\n                    signAPK(cb);\n                });\n                \n                return;\n            }\n            \n            // Continue with signing if initial build succeeds\n            signAPK(cb);\n        });\n    });\n}\n\nfunction signAPK(cb) {\n    console.log('Running sign command:', CONST.signCommand);\n    cp.exec(CONST.signCommand, (error, stdout, stderr) => {\n        if (error) {\n            console.error('Sign output:', stdout);\n            console.error('Sign errors:', stderr);\n            return cb(`Sign Command Failed - ${error.message}`);\n        }\n        return cb(false);\n    });\n}\n```\n\n2. Create a more detailed logging system for build errors\n\n### Additional Context\nImproving the error handling will make the system more robust and easier to debug when issues occur.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/20",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:54:25Z",
+      "updated_at": "2025-04-06T03:54:25Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974667143,
+      "number": 19,
+      "title": "Invalid Characters in MainActivity.smali File",
+      "body": "### Description\nThe `MainActivity.smali` file contains invalid backtick (`) characters that cause parsing errors during the APK build process.\n\n### Current Behavior\nWhen building the APK, the following error occurs:\n```\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,0] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,1] Error for input '`': Invalid text\napp/factory/decompiled/smali/com/etechd/l3mon/MainActivity.smali[743,2] Error for input '`': Invalid text\nCould not smali file: com/etechd/l3mon/MainActivity.smali\n```\n\n### Expected Behavior\nThe `MainActivity.smali` file should contain valid syntax without unsupported characters.\n\n### Reproduction Steps\n1. Examine the `MainActivity.smali` file in the decompiled directory\n2. Notice the presence of backtick characters (```) around line 743\n3. Attempt to build the APK\n\n### Proposed Fix\nCreate a script to automatically clean the smali files of invalid characters:\n\n```bash\n#!/bin/bash\nDECOMPILED_DIR=\"/path/to/decompiled\"\n\n# Fix syntax issues in MainActivity.smali\nMAIN_ACTIVITY_PATH=\"$DECOMPILED_DIR/smali/com/etechd/l3mon/MainActivity.smali\"\nif [ -f \"$MAIN_ACTIVITY_PATH\" ]; then\n    # Replace backtick characters with valid ones (single quotes)\n    sed -i '' 's/```//g' \"$MAIN_ACTIVITY_PATH\"\n    sed -i '' \"s/\\`/'/g\" \"$MAIN_ACTIVITY_PATH\"\nfi\n```\n\n### Additional Context\nThese invalid characters might be introduced during the decompilation process or as a result of code comments in the original source.\n",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/19",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:53:42Z",
+      "updated_at": "2025-04-06T03:53:42Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974666561,
+      "number": 18,
+      "title": "Problematic Filenames in Decompiled APK Directory",
+      "body": "### Description\nCertain files in the decompiled APK directory contain special characters or spaces that cause build failures when attempting to recompile. Specifically, files like \"# Code Citations.md\" within the smali directory cause APK build errors.\n\n### Current Behavior\nWhen running the build command, files with names containing special characters or spaces produce errors:\n```\nW: Unknown file type, ignoring: ANDRO-webpannel/app/factory/decompiled/smali/com/etechd/l3mon/# Code Citations.md\n```\n\n### Expected Behavior\nAll files in the decompiled directory should have valid names that don't interfere with the APK building process.\n\n### Reproduction Steps\n1. Decompile an APK using the system\n2. Inspect the decompiled directory for files with special characters\n3. Attempt to build the APK\n\n### Proposed Fix\nCreate a cleanup script that automatically removes or renames problematic files before the build process:\n\n```bash\n#!/bin/bash\nDECOMPILED_DIR=\"/path/to/decompiled\"\n\n# Remove files with problematic names\nfind \"$DECOMPILED_DIR\" -name \"# *\" -type f -delete\nfind \"$DECOMPILED_DIR\" -name \"* *\" -type f | while read file; do\n    new_name=$(echo \"$file\" | sed 's/ /_/g')\n    mv \"$file\" \"$new_name\"\ndone\n```\n\n### Additional Context\nThese problematic filenames are likely introduced during the decompilation process or from source control comments in the original APK.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/18",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-04-06T03:52:34Z",
+      "updated_at": "2025-04-06T03:52:34Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2974665795,
+      "number": 17,
+      "title": "APK Building Process Fails with Missing AppCompat Resources",
+      "body": "### Description\nThe APK building process consistently fails due to missing AppCompat and MaterialComponents resources referenced in the `styles.xml` file. This causes build errors when attempting to recompile decompiled APKs.\n\n### Current Behavior\nWhen running the build command:\n```\njava -jar \"/path/to/apktool.jar\" b \"/path/to/decompiled\" -o \"/path/to/build.apk\"\n```\n\nThe following errors are produced:\n```\nW: Error retrieving parent for item: No resource found that matches the given name 'Theme.AppCompat.Light.NoActionBar'.\nW: Error: No resource found that matches the given name: attr 'colorAccent'.\nW: Error: No resource found that matches the given name: attr 'colorPrimary'.\nW: Error: No resource found that matches the given name: attr 'colorPrimaryDark'.\n```\n\n### Expected Behavior\nThe APK should build successfully with appropriate fallback styles that don't rely on external resources.\n\n### Reproduction Steps\n1. Use the web panel interface to build an APK\n2. Check the error log in the build history section\n3. Observe the build failure with missing resource errors\n\n### Proposed Fix\nModify the `styles.xml` file to use simplified style definitions that don't rely on AppCompat or MaterialComponents themes:\n\n```xml\n<style name=\"AppTheme\">\n    <item name=\"android:windowBackground\">@android:color/white</item>\n    <item name=\"android:windowNoTitle\">true</item>\n    <item name=\"android:windowFullscreen\">false</item>\n    <item name=\"android:windowContentOverlay\">@null</item>\n    <item name=\"android:windowActionBar\">false</item>\n</style>\n```\n\n### Additional Context\nThis error occurs because the decompiled APK is referencing resources from Android support libraries that are not included in the decompiled files.",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/17",
+      "state": "open",
+      "labels": [
+        {
+          "id": 4609318595,
+          "name": "bug",
+          "color": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "created_at": "2025-04-06T03:51:00Z",
+      "updated_at": "2025-04-06T03:51:00Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2957989742,
+      "number": 16,
+      "title": "add wget auto installwhen not found",
+      "body": null,
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/16",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-03-29T12:27:55Z",
+      "updated_at": "2025-03-29T12:27:55Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 2922619508,
+      "number": 15,
+      "title": "Does it require any any installation in the phone?",
+      "body": null,
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/15",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-03-15T23:05:06Z",
+      "updated_at": "2025-08-06T03:36:20Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "Ana131254",
+        "avatar_url": "https://avatars.githubusercontent.com/u/202358265?v=4",
+        "html_url": "https://github.com/Ana131254"
       }
     },
     {
@@ -13971,6 +14661,30 @@
       }
     },
     {
+      "id": 2406595735,
+      "number": 9,
+      "title": "App not building (java not installed error)",
+      "body": "Actually i have installed java on my termux but when I build an apk on my ip it stucks on finalizing by vivak .\r\nAnd a red error comes that java not installed.\r\nPlease help \r\n![Screenshot_20240713-063156](https://github.com/user-attachments/assets/b2120a4b-d93a-4e06-80f5-897aec5d9b08)\r\n",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/9",
+      "state": "open",
+      "labels": [],
+      "created_at": "2024-07-13T01:33:10Z",
+      "updated_at": "2024-07-13T01:33:10Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "Jjyyttrr",
+        "avatar_url": "https://avatars.githubusercontent.com/u/131448791?v=4",
+        "html_url": "https://github.com/Jjyyttrr"
+      }
+    },
+    {
       "id": 2393165501,
       "number": 15,
       "title": "is there a discord server related to linux on android",
@@ -14136,6 +14850,30 @@
         "login": "ANDROID1010",
         "avatar_url": "https://avatars.githubusercontent.com/u/153999368?v=4",
         "html_url": "https://github.com/ANDROID1010"
+      }
+    },
+    {
+      "id": 2043559739,
+      "number": 6,
+      "title": "Every thinks nicd but",
+      "body": "I don't know what the problem is. I've tried everything, but the the New device isn't appearing. Maybe the APK builder isn't working because when I install the APK, the new device isn't shown.\" Ports 8080 is open ..  Cant Figure out what the Problem is what requiements for attacked device?",
+      "html_url": "https://github.com/AryanVBW/ANDRO/issues/6",
+      "state": "open",
+      "labels": [],
+      "created_at": "2023-12-15T11:29:38Z",
+      "updated_at": "2023-12-17T11:26:03Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/ANDRO",
+      "repository": {
+        "name": "ANDRO",
+        "full_name": "AryanVBW/ANDRO",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "benji11221",
+        "avatar_url": "https://avatars.githubusercontent.com/u/153687970?v=4",
+        "html_url": "https://github.com/benji11221"
       }
     }
   ]
