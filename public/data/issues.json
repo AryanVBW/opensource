@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-29T12:42:52.260Z",
-  "totalIssues": 193,
+  "lastUpdated": "2025-10-29T18:30:42.215Z",
+  "totalIssues": 190,
   "categories": {
     "beginner": [
       {
@@ -325,7 +325,7 @@
           }
         ],
         "created_at": "2025-10-22T18:38:39Z",
-        "updated_at": "2025-10-27T06:27:23Z",
+        "updated_at": "2025-10-29T17:29:40Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -4258,30 +4258,6 @@
         }
       },
       {
-        "id": 3551880441,
-        "number": 156,
-        "title": "enhance coc",
-        "body": "Description:\nCurrently, the Code of Conduct is plain text and could be more engaging and easier to read. To improve clarity and accessibility, we can enhance it by:\n\nAdding GIF-themed emojis (🌍🗺️📌) to highlight key sections and make the document visually engaging.\n\nApplying consistent formatting (headings, bullet points, emphasis) to ensure better readability.\n\nStructuring sections with clear separation for guidelines, examples, and consequences.\n\nEnsuring that the formatting aligns with Leadby’s professional yet welcoming tone.\n\nThis enhancement will make the Code of Conduct more approachable for participants, ensuring that key points are noticed and remembered.",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/156",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-25T05:45:44Z",
-        "updated_at": "2025-10-26T17:47:06Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "alizahh-7",
-          "avatar_url": "https://avatars.githubusercontent.com/u/182430176?v=4",
-          "html_url": "https://github.com/alizahh-7"
-        }
-      },
-      {
         "id": 3551734577,
         "number": 27,
         "title": "Convert inline styles to CSS modules or variables",
@@ -4424,54 +4400,6 @@
         }
       },
       {
-        "id": 3543709158,
-        "number": 153,
-        "title": "creating code_of_conduct.md file",
-        "body": "Hi  👋\n\nI’d love to work on creating a CODE_OF_CONDUCT.md file for this repository ✨\n\n💡 Why This Matters\nA well-defined Code of Conduct ensures that every contributor, new or experienced, feels welcome, safe, and respected while collaborating on the project.\nIt sets the tone for inclusive communication, defines expected behavior, and outlines ways to report or address concerns — helping build a healthy open-source community 💬🌍\nI plan to design a professional, clear, and community-friendly Code of Conduct based on the Contributor Covenant v2.1, which is widely recognized across the open-source ecosystem.\n\n🛠️ Proposed Structure\nHere’s what I’ll include in the CODE_OF_CONDUCT.md file:\nOur Pledge – Promoting a harassment-free, inclusive, and respectful environment.\nOur Standards – Examples of both positive and unacceptable behavior.\nEnforcement Responsibilities – How maintainers should uphold the standards.\nScope – Where and when this Code of Conduct applies.\nEnforcement – Clear guidelines for reporting violations.\nAttribution – Acknowledging the original Contributor Covenant template.\nI’ll make sure the tone aligns with the project’s collaborative culture while maintaining a professional, empathetic voice. 🌱\n\n💪 Why Me?\nI’ve contributed to several open-source projects during Hacktoberfest and community-driven initiatives, where I’ve successfully:\nDrafted and improved Code of Conduct, Contributing, and Readme files.\nHelped standardize community behavior guidelines using Contributor Covenant.\nCollaborated with maintainers to make documentation more inclusive and beginner-friendly.\nI’m well-versed in Markdown formatting, open-source community standards, and maintainer communication ethics — ensuring the file will be concise, consistent, and aligned with industry best practices 🧩\n\n⚙️ My Commitment\nIf assigned, I’ll:\nCreate a professional and readable CODE_OF_CONDUCT.md file.\nUse the latest Contributor Covenant version.\nEnsure tone consistency with other project docs (README, Contributing Guide, etc.).\nKeep the PR descriptive, clean, and compliant with repository contribution standards.\n\nI’d love to contribute to strengthening the community side of this project and make it even more welcoming 💚\nPlease consider assigning this issue to me — I’m ready to start right away 🚀\nThank you for your time and for maintaining such an amazing open-source project! 🙏✨",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/153",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-23T08:37:14Z",
-        "updated_at": "2025-10-23T08:37:14Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "iamvasim",
-          "avatar_url": "https://avatars.githubusercontent.com/u/156228482?v=4",
-          "html_url": "https://github.com/iamvasim"
-        }
-      },
-      {
-        "id": 3542197379,
-        "number": 147,
-        "title": "Add new unit test section",
-        "body": "The repository lacks the collection of unit tests to verify the positive and negative scenarios are all considered before adding new features",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/147",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-22T19:56:17Z",
-        "updated_at": "2025-10-22T19:56:50Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "arshitas",
-          "avatar_url": "https://avatars.githubusercontent.com/u/71453910?v=4",
-          "html_url": "https://github.com/arshitas"
-        }
-      },
-      {
         "id": 3542016715,
         "number": 165,
         "title": "Bug: Handle file upload errors gracefully",
@@ -4542,7 +4470,7 @@
           }
         ],
         "created_at": "2025-10-22T18:55:17Z",
-        "updated_at": "2025-10-22T19:03:12Z",
+        "updated_at": "2025-10-29T17:29:55Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
         "repository": {
           "name": "Screentime-recoder",
@@ -5478,7 +5406,7 @@
           }
         ],
         "created_at": "2025-09-28T19:33:01Z",
-        "updated_at": "2025-10-22T18:45:23Z",
+        "updated_at": "2025-10-29T13:32:56Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
         "repository": {
           "name": "Campus-Buddy",
@@ -7595,30 +7523,6 @@
       }
     },
     {
-      "id": 3551880441,
-      "number": 156,
-      "title": "enhance coc",
-      "body": "Description:\nCurrently, the Code of Conduct is plain text and could be more engaging and easier to read. To improve clarity and accessibility, we can enhance it by:\n\nAdding GIF-themed emojis (🌍🗺️📌) to highlight key sections and make the document visually engaging.\n\nApplying consistent formatting (headings, bullet points, emphasis) to ensure better readability.\n\nStructuring sections with clear separation for guidelines, examples, and consequences.\n\nEnsuring that the formatting aligns with Leadby’s professional yet welcoming tone.\n\nThis enhancement will make the Code of Conduct more approachable for participants, ensuring that key points are noticed and remembered.",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/156",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-25T05:45:44Z",
-      "updated_at": "2025-10-26T17:47:06Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "alizahh-7",
-        "avatar_url": "https://avatars.githubusercontent.com/u/182430176?v=4",
-        "html_url": "https://github.com/alizahh-7"
-      }
-    },
-    {
       "id": 3551739293,
       "number": 31,
       "title": "Establish contribution templates",
@@ -8419,30 +8323,6 @@
       }
     },
     {
-      "id": 3543709158,
-      "number": 153,
-      "title": "creating code_of_conduct.md file",
-      "body": "Hi  👋\n\nI’d love to work on creating a CODE_OF_CONDUCT.md file for this repository ✨\n\n💡 Why This Matters\nA well-defined Code of Conduct ensures that every contributor, new or experienced, feels welcome, safe, and respected while collaborating on the project.\nIt sets the tone for inclusive communication, defines expected behavior, and outlines ways to report or address concerns — helping build a healthy open-source community 💬🌍\nI plan to design a professional, clear, and community-friendly Code of Conduct based on the Contributor Covenant v2.1, which is widely recognized across the open-source ecosystem.\n\n🛠️ Proposed Structure\nHere’s what I’ll include in the CODE_OF_CONDUCT.md file:\nOur Pledge – Promoting a harassment-free, inclusive, and respectful environment.\nOur Standards – Examples of both positive and unacceptable behavior.\nEnforcement Responsibilities – How maintainers should uphold the standards.\nScope – Where and when this Code of Conduct applies.\nEnforcement – Clear guidelines for reporting violations.\nAttribution – Acknowledging the original Contributor Covenant template.\nI’ll make sure the tone aligns with the project’s collaborative culture while maintaining a professional, empathetic voice. 🌱\n\n💪 Why Me?\nI’ve contributed to several open-source projects during Hacktoberfest and community-driven initiatives, where I’ve successfully:\nDrafted and improved Code of Conduct, Contributing, and Readme files.\nHelped standardize community behavior guidelines using Contributor Covenant.\nCollaborated with maintainers to make documentation more inclusive and beginner-friendly.\nI’m well-versed in Markdown formatting, open-source community standards, and maintainer communication ethics — ensuring the file will be concise, consistent, and aligned with industry best practices 🧩\n\n⚙️ My Commitment\nIf assigned, I’ll:\nCreate a professional and readable CODE_OF_CONDUCT.md file.\nUse the latest Contributor Covenant version.\nEnsure tone consistency with other project docs (README, Contributing Guide, etc.).\nKeep the PR descriptive, clean, and compliant with repository contribution standards.\n\nI’d love to contribute to strengthening the community side of this project and make it even more welcoming 💚\nPlease consider assigning this issue to me — I’m ready to start right away 🚀\nThank you for your time and for maintaining such an amazing open-source project! 🙏✨",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/153",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-23T08:37:14Z",
-      "updated_at": "2025-10-23T08:37:14Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "iamvasim",
-        "avatar_url": "https://avatars.githubusercontent.com/u/156228482?v=4",
-        "html_url": "https://github.com/iamvasim"
-      }
-    },
-    {
       "id": 3542284919,
       "number": 148,
       "title": "Poor text visibility on button hover due to low color contrast",
@@ -8489,30 +8369,6 @@
         "login": "Surya-5555",
         "avatar_url": "https://avatars.githubusercontent.com/u/188958697?v=4",
         "html_url": "https://github.com/Surya-5555"
-      }
-    },
-    {
-      "id": 3542197379,
-      "number": 147,
-      "title": "Add new unit test section",
-      "body": "The repository lacks the collection of unit tests to verify the positive and negative scenarios are all considered before adding new features",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/147",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-22T19:56:17Z",
-      "updated_at": "2025-10-22T19:56:50Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "arshitas",
-        "avatar_url": "https://avatars.githubusercontent.com/u/71453910?v=4",
-        "html_url": "https://github.com/arshitas"
       }
     },
     {
@@ -8972,7 +8828,7 @@
         }
       ],
       "created_at": "2025-10-22T18:55:17Z",
-      "updated_at": "2025-10-22T19:03:12Z",
+      "updated_at": "2025-10-29T17:29:55Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -9206,7 +9062,7 @@
         }
       ],
       "created_at": "2025-10-22T18:38:39Z",
-      "updated_at": "2025-10-27T06:27:23Z",
+      "updated_at": "2025-10-29T17:29:40Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
       "repository": {
         "name": "Screentime-recoder",
@@ -12378,7 +12234,7 @@
         }
       ],
       "created_at": "2025-09-28T19:33:01Z",
-      "updated_at": "2025-10-22T18:45:23Z",
+      "updated_at": "2025-10-29T13:32:56Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/Campus-Buddy",
       "repository": {
         "name": "Campus-Buddy",
