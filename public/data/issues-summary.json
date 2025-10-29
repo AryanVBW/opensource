@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2025-10-28T18:31:09.108Z",
-  "totalIssues": 175,
+  "lastUpdated": "2025-10-29T01:39:33.133Z",
+  "totalIssues": 180,
   "byDifficulty": {
-    "beginner": 29,
-    "intermediate": 49,
+    "beginner": 31,
+    "intermediate": 52,
     "advanced": 0,
     "uncategorized": 97
   },
@@ -13,6 +13,7 @@
     "html",
     "java",
     "javascript",
+    "kotlin",
     "python",
     "r",
     "shell"

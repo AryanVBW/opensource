@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-28T18:31:09.108Z",
-  "totalIssues": 175,
+  "lastUpdated": "2025-10-29T01:39:33.133Z",
+  "totalIssues": 180,
   "categories": {
     "beginner": [
       {
@@ -819,6 +819,116 @@
         "repository": {
           "name": "Hintify-app",
           "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478965752,
+        "number": 9,
+        "title": "📖 Write User Guide and Tutorial",
+        "body": "## Description\nCreate comprehensive documentation to help users get the most out of the focus app.\n\n## Tasks\n- [ ] Write getting started guide\n- [ ] Document all features\n- [ ] Create video tutorials\n- [ ] Add tips and best practices\n- [ ] Include FAQ section\n- [ ] Add troubleshooting guide\n\n## Expected Outcome\nComplete user documentation that helps users maximize productivity.\n\n## Skills Required\n- Technical writing\n- Screen recording\n- Understanding of the app\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/focus/issues/9",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8532258288,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 8532258297,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392738055,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392739611,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          },
+          {
+            "id": 9392739829,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          }
+        ],
+        "created_at": "2025-10-02T21:20:15Z",
+        "updated_at": "2025-10-07T19:11:23Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+        "repository": {
+          "name": "focus",
+          "full_name": "AryanVBW/focus",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478965472,
+        "number": 8,
+        "title": "🌐 Create Landing Page for the App",
+        "body": "## Description\nDesign and develop a landing page to showcase the focus app and its features.\n\n## Tasks\n- [ ] Design landing page layout\n- [ ] Add feature highlights\n- [ ] Include screenshots/demo video\n- [ ] Add download links\n- [ ] Implement responsive design\n- [ ] Add contact/feedback form\n\n## Expected Outcome\nProfessional landing page hosted on GitHub Pages.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- Responsive design\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Web development*",
+        "html_url": "https://github.com/AryanVBW/focus/issues/8",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8532258288,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 8532258297,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9392738055,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392739521,
+            "name": "website",
+            "color": "FBCA04",
+            "description": "Website related changes"
+          },
+          {
+            "id": 9392739611,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T21:20:08Z",
+        "updated_at": "2025-10-02T21:20:08Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+        "repository": {
+          "name": "focus",
+          "full_name": "AryanVBW/focus",
           "owner": {
             "login": "AryanVBW"
           }
@@ -3162,6 +3272,189 @@
         "repository": {
           "name": "Hintify-app",
           "full_name": "AryanVBW/Hintify-app",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478964867,
+        "number": 7,
+        "title": "🔔 Implement Smart Notifications System",
+        "body": "## Description\nAdd intelligent notifications that remind users to take breaks and stay focused.\n\n## Tasks\n- [ ] Implement notification service\n- [ ] Add customizable notification settings\n- [ ] Create break reminders\n- [ ] Add motivational quotes/messages\n- [ ] Implement do-not-disturb mode\n- [ ] Test notification delivery\n\n## Expected Outcome\nSmart notification system that helps users maintain healthy focus habits.\n\n## Skills Required\n- Kotlin/Android development\n- Android notifications API\n- Background services\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/focus/issues/7",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8532258292,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392737853,
+            "name": "kotlin",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392737896,
+            "name": "android",
+            "color": "3DDC84",
+            "description": "Android specific"
+          },
+          {
+            "id": 9392737994,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392738055,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392739200,
+            "name": "notifications",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:19:59Z",
+        "updated_at": "2025-10-02T21:19:59Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+        "repository": {
+          "name": "focus",
+          "full_name": "AryanVBW/focus",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478964312,
+        "number": 6,
+        "title": "📊 Add Statistics and Progress Tracking",
+        "body": "## Description\nImplement analytics to help users track their focus time and productivity patterns.\n\n## Tasks\n- [ ] Design statistics screen\n- [ ] Implement data collection\n- [ ] Create charts/graphs for visualization\n- [ ] Add daily/weekly/monthly views\n- [ ] Export statistics feature\n- [ ] Add achievements/milestones\n\n## Expected Outcome\nUsers can see their productivity trends and improvements over time.\n\n## Skills Required\n- Kotlin/Android development\n- Data visualization\n- Local database (Room)\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/focus/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8532258292,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392737853,
+            "name": "kotlin",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392737896,
+            "name": "android",
+            "color": "3DDC84",
+            "description": "Android specific"
+          },
+          {
+            "id": 9392737994,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392738055,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392738672,
+            "name": "analytics",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:19:51Z",
+        "updated_at": "2025-10-02T21:19:51Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+        "repository": {
+          "name": "focus",
+          "full_name": "AryanVBW/focus",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3478963431,
+        "number": 5,
+        "title": "📱 Add Dark Mode Support to the App",
+        "body": "## Description\nImplement dark mode theme for better user experience, especially during nighttime usage.\n\n## Tasks\n- [ ] Design dark mode color scheme\n- [ ] Implement theme switching functionality\n- [ ] Add toggle in settings\n- [ ] Ensure all screens support dark mode\n- [ ] Test on different devices\n- [ ] Save user preference\n\n## Expected Outcome\nUsers can switch between light and dark themes seamlessly.\n\n## Skills Required\n- Kotlin/Android development\n- Material Design\n- Theme implementation\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/focus/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 8532258292,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9392737853,
+            "name": "kotlin",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392737896,
+            "name": "android",
+            "color": "3DDC84",
+            "description": "Android specific"
+          },
+          {
+            "id": 9392737994,
+            "name": "feature",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9392738055,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9392738113,
+            "name": "ui",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T21:19:43Z",
+        "updated_at": "2025-10-07T19:59:28Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+        "repository": {
+          "name": "focus",
+          "full_name": "AryanVBW/focus",
           "owner": {
             "login": "AryanVBW"
           }
@@ -6781,6 +7074,7 @@
     "html",
     "java",
     "javascript",
+    "kotlin",
     "python",
     "r",
     "shell"
@@ -10348,6 +10642,299 @@
       "repository": {
         "name": "Hintify-app",
         "full_name": "AryanVBW/Hintify-app",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478965752,
+      "number": 9,
+      "title": "📖 Write User Guide and Tutorial",
+      "body": "## Description\nCreate comprehensive documentation to help users get the most out of the focus app.\n\n## Tasks\n- [ ] Write getting started guide\n- [ ] Document all features\n- [ ] Create video tutorials\n- [ ] Add tips and best practices\n- [ ] Include FAQ section\n- [ ] Add troubleshooting guide\n\n## Expected Outcome\nComplete user documentation that helps users maximize productivity.\n\n## Skills Required\n- Technical writing\n- Screen recording\n- Understanding of the app\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/focus/issues/9",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8532258288,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 8532258297,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392738055,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392739611,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        },
+        {
+          "id": 9392739829,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        }
+      ],
+      "created_at": "2025-10-02T21:20:15Z",
+      "updated_at": "2025-10-07T19:11:23Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+      "repository": {
+        "name": "focus",
+        "full_name": "AryanVBW/focus",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478965472,
+      "number": 8,
+      "title": "🌐 Create Landing Page for the App",
+      "body": "## Description\nDesign and develop a landing page to showcase the focus app and its features.\n\n## Tasks\n- [ ] Design landing page layout\n- [ ] Add feature highlights\n- [ ] Include screenshots/demo video\n- [ ] Add download links\n- [ ] Implement responsive design\n- [ ] Add contact/feedback form\n\n## Expected Outcome\nProfessional landing page hosted on GitHub Pages.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- Responsive design\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Web development*",
+      "html_url": "https://github.com/AryanVBW/focus/issues/8",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8532258288,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 8532258297,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9392738055,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392739521,
+          "name": "website",
+          "color": "FBCA04",
+          "description": "Website related changes"
+        },
+        {
+          "id": 9392739611,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T21:20:08Z",
+      "updated_at": "2025-10-02T21:20:08Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+      "repository": {
+        "name": "focus",
+        "full_name": "AryanVBW/focus",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478964867,
+      "number": 7,
+      "title": "🔔 Implement Smart Notifications System",
+      "body": "## Description\nAdd intelligent notifications that remind users to take breaks and stay focused.\n\n## Tasks\n- [ ] Implement notification service\n- [ ] Add customizable notification settings\n- [ ] Create break reminders\n- [ ] Add motivational quotes/messages\n- [ ] Implement do-not-disturb mode\n- [ ] Test notification delivery\n\n## Expected Outcome\nSmart notification system that helps users maintain healthy focus habits.\n\n## Skills Required\n- Kotlin/Android development\n- Android notifications API\n- Background services\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/focus/issues/7",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8532258292,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392737853,
+          "name": "kotlin",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392737896,
+          "name": "android",
+          "color": "3DDC84",
+          "description": "Android specific"
+        },
+        {
+          "id": 9392737994,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392738055,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392739200,
+          "name": "notifications",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:19:59Z",
+      "updated_at": "2025-10-02T21:19:59Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+      "repository": {
+        "name": "focus",
+        "full_name": "AryanVBW/focus",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478964312,
+      "number": 6,
+      "title": "📊 Add Statistics and Progress Tracking",
+      "body": "## Description\nImplement analytics to help users track their focus time and productivity patterns.\n\n## Tasks\n- [ ] Design statistics screen\n- [ ] Implement data collection\n- [ ] Create charts/graphs for visualization\n- [ ] Add daily/weekly/monthly views\n- [ ] Export statistics feature\n- [ ] Add achievements/milestones\n\n## Expected Outcome\nUsers can see their productivity trends and improvements over time.\n\n## Skills Required\n- Kotlin/Android development\n- Data visualization\n- Local database (Room)\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/focus/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8532258292,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392737853,
+          "name": "kotlin",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392737896,
+          "name": "android",
+          "color": "3DDC84",
+          "description": "Android specific"
+        },
+        {
+          "id": 9392737994,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392738055,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392738672,
+          "name": "analytics",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:19:51Z",
+      "updated_at": "2025-10-02T21:19:51Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+      "repository": {
+        "name": "focus",
+        "full_name": "AryanVBW/focus",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3478963431,
+      "number": 5,
+      "title": "📱 Add Dark Mode Support to the App",
+      "body": "## Description\nImplement dark mode theme for better user experience, especially during nighttime usage.\n\n## Tasks\n- [ ] Design dark mode color scheme\n- [ ] Implement theme switching functionality\n- [ ] Add toggle in settings\n- [ ] Ensure all screens support dark mode\n- [ ] Test on different devices\n- [ ] Save user preference\n\n## Expected Outcome\nUsers can switch between light and dark themes seamlessly.\n\n## Skills Required\n- Kotlin/Android development\n- Material Design\n- Theme implementation\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/focus/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 8532258292,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9392737853,
+          "name": "kotlin",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392737896,
+          "name": "android",
+          "color": "3DDC84",
+          "description": "Android specific"
+        },
+        {
+          "id": 9392737994,
+          "name": "feature",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9392738055,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9392738113,
+          "name": "ui",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T21:19:43Z",
+      "updated_at": "2025-10-07T19:59:28Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/focus",
+      "repository": {
+        "name": "focus",
+        "full_name": "AryanVBW/focus",
         "owner": {
           "login": "AryanVBW"
         }
