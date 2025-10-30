@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-30T06:30:09.108Z",
-  "totalIssues": 190,
+  "lastUpdated": "2025-10-30T12:41:21.875Z",
+  "totalIssues": 189,
   "categories": {
     "beginner": [
       {
@@ -4186,30 +4186,6 @@
     "advanced": [],
     "uncategorized": [
       {
-        "id": 3561791227,
-        "number": 3,
-        "title": "Add “About Us” Section to the Website",
-        "body": "Create an engaging About Us section with team details, mission, and vision. I want to work on this issue @codervipul775 ",
-        "html_url": "https://github.com/nst-sdc/iris/issues/3",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-28T14:15:15Z",
-        "updated_at": "2025-10-28T14:28:28Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/iris",
-        "repository": {
-          "name": "iris",
-          "full_name": "nst-sdc/iris",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "AbhimanRajCoder",
-          "avatar_url": "https://avatars.githubusercontent.com/u/222979369?v=4",
-          "html_url": "https://github.com/AbhimanRajCoder"
-        }
-      },
-      {
         "id": 3552735617,
         "number": 176,
         "title": "The nav bar opened with hamburger (on a minimized browser window) does not goes away upon maximizing",
@@ -7377,30 +7353,6 @@
     "shell"
   ],
   "issues": [
-    {
-      "id": 3561791227,
-      "number": 3,
-      "title": "Add “About Us” Section to the Website",
-      "body": "Create an engaging About Us section with team details, mission, and vision. I want to work on this issue @codervipul775 ",
-      "html_url": "https://github.com/nst-sdc/iris/issues/3",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-28T14:15:15Z",
-      "updated_at": "2025-10-28T14:28:28Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/iris",
-      "repository": {
-        "name": "iris",
-        "full_name": "nst-sdc/iris",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "AbhimanRajCoder",
-        "avatar_url": "https://avatars.githubusercontent.com/u/222979369?v=4",
-        "html_url": "https://github.com/AbhimanRajCoder"
-      }
-    },
     {
       "id": 3555666281,
       "number": 53,
