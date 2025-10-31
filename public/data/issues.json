@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-10-31T06:30:56.370Z",
-  "totalIssues": 192,
+  "lastUpdated": "2025-10-31T12:41:30.937Z",
+  "totalIssues": 191,
   "categories": {
     "beginner": [
       {
@@ -4186,51 +4186,27 @@
     "advanced": [],
     "uncategorized": [
       {
-        "id": 3572143941,
-        "number": 38,
-        "title": "Feature: A “Members” Page (Fetching from GitHub API)",
-        "body": "Build a Members page that dynamically displays all members of our GitHub organization using the GitHub API. Each member will be shown through a card that includes their profile picture, name, username, and a button to visit their GitHub profile.",
-        "html_url": "https://github.com/nst-sdc/site/issues/38",
+        "id": 3574410815,
+        "number": 8,
+        "title": "Make proper Readme",
+        "body": "Make a detailed `README.md` file to get an overview of the project.",
+        "html_url": "https://github.com/nst-sdc/iris/issues/8",
         "state": "open",
         "labels": [],
-        "created_at": "2025-10-30T19:10:14Z",
-        "updated_at": "2025-10-30T19:10:19Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/site",
+        "created_at": "2025-10-31T10:44:07Z",
+        "updated_at": "2025-10-31T10:44:07Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/iris",
         "repository": {
-          "name": "site",
-          "full_name": "nst-sdc/site",
+          "name": "iris",
+          "full_name": "nst-sdc/iris",
           "owner": {
             "login": "nst-sdc"
           }
         },
         "user": {
-          "login": "Prabhav1437",
-          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
-          "html_url": "https://github.com/Prabhav1437"
-        }
-      },
-      {
-        "id": 3572133393,
-        "number": 37,
-        "title": "Feature Request: Add PR and Issue Templates",
-        "body": "Currently, the repository lacks Pull Request and Issue Templates. Adding templates will help collaboration and make the project more contributor-friendly.",
-        "html_url": "https://github.com/nst-sdc/site/issues/37",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-30T19:06:44Z",
-        "updated_at": "2025-10-30T19:10:26Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/site",
-        "repository": {
-          "name": "site",
-          "full_name": "nst-sdc/site",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Prabhav1437",
-          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
-          "html_url": "https://github.com/Prabhav1437"
+          "login": "QUBITABHAY",
+          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+          "html_url": "https://github.com/QUBITABHAY"
         }
       },
       {
@@ -7426,51 +7402,27 @@
   ],
   "issues": [
     {
-      "id": 3572143941,
-      "number": 38,
-      "title": "Feature: A “Members” Page (Fetching from GitHub API)",
-      "body": "Build a Members page that dynamically displays all members of our GitHub organization using the GitHub API. Each member will be shown through a card that includes their profile picture, name, username, and a button to visit their GitHub profile.",
-      "html_url": "https://github.com/nst-sdc/site/issues/38",
+      "id": 3574410815,
+      "number": 8,
+      "title": "Make proper Readme",
+      "body": "Make a detailed `README.md` file to get an overview of the project.",
+      "html_url": "https://github.com/nst-sdc/iris/issues/8",
       "state": "open",
       "labels": [],
-      "created_at": "2025-10-30T19:10:14Z",
-      "updated_at": "2025-10-30T19:10:19Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/site",
+      "created_at": "2025-10-31T10:44:07Z",
+      "updated_at": "2025-10-31T10:44:07Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/iris",
       "repository": {
-        "name": "site",
-        "full_name": "nst-sdc/site",
+        "name": "iris",
+        "full_name": "nst-sdc/iris",
         "owner": {
           "login": "nst-sdc"
         }
       },
       "user": {
-        "login": "Prabhav1437",
-        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
-        "html_url": "https://github.com/Prabhav1437"
-      }
-    },
-    {
-      "id": 3572133393,
-      "number": 37,
-      "title": "Feature Request: Add PR and Issue Templates",
-      "body": "Currently, the repository lacks Pull Request and Issue Templates. Adding templates will help collaboration and make the project more contributor-friendly.",
-      "html_url": "https://github.com/nst-sdc/site/issues/37",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-30T19:06:44Z",
-      "updated_at": "2025-10-30T19:10:26Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/site",
-      "repository": {
-        "name": "site",
-        "full_name": "nst-sdc/site",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Prabhav1437",
-        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
-        "html_url": "https://github.com/Prabhav1437"
+        "login": "QUBITABHAY",
+        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
+        "html_url": "https://github.com/QUBITABHAY"
       }
     },
     {
