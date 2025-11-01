@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-01T06:27:18.030Z",
-  "totalIssues": 191,
+  "lastUpdated": "2025-11-01T12:36:30.267Z",
+  "totalIssues": 192,
   "categories": {
     "beginner": [
       {
@@ -4186,6 +4186,30 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3577677494,
+        "number": 4,
+        "title": "Feature Request: Add User Roles Management Interface",
+        "body": "## Feature Request: Add User Roles Management Interface\n\n### Description\nCurrently, the platform supports role-based access control (RBAC) for Students, Mentors, and Admins, but it lacks a user-friendly interface for managing these roles. It would be beneficial to have a dedicated admin interface that allows for easy assignment and modification of user roles.\n\n### Benefits\n- **Enhanced Usability**: Admins can manage user roles without needing direct database access or code changes, reducing potential errors.\n- **Dynamic Role Management**: Easily update user roles as project needs evolve, improving access control and security.\n- **Transparency**: A clear overview of user roles can help in audit processes and ensure that permissions are correctly assigned.\n\n### Proposed Solution\n1. Create an admin page that lists all users and their current roles.\n2. Allow the admin to assign or change roles via a simple dropdown menu.\n3. Implement backend logic to handle these changes and update the database accordingly.\n\nI believe this feature will improve the overall effectiveness of the GSoC Review Platform and streamline the role management process.",
+        "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/4",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-01T09:36:59Z",
+        "updated_at": "2025-11-01T09:36:59Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+        "repository": {
+          "name": "GSOC-REVIEW-PLATFORM",
+          "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "loxneshow2003",
+          "avatar_url": "https://avatars.githubusercontent.com/u/220996324?v=4",
+          "html_url": "https://github.com/loxneshow2003"
+        }
+      },
+      {
         "id": 3574410815,
         "number": 8,
         "title": "Make proper Readme",
@@ -7401,6 +7425,30 @@
     "shell"
   ],
   "issues": [
+    {
+      "id": 3577677494,
+      "number": 4,
+      "title": "Feature Request: Add User Roles Management Interface",
+      "body": "## Feature Request: Add User Roles Management Interface\n\n### Description\nCurrently, the platform supports role-based access control (RBAC) for Students, Mentors, and Admins, but it lacks a user-friendly interface for managing these roles. It would be beneficial to have a dedicated admin interface that allows for easy assignment and modification of user roles.\n\n### Benefits\n- **Enhanced Usability**: Admins can manage user roles without needing direct database access or code changes, reducing potential errors.\n- **Dynamic Role Management**: Easily update user roles as project needs evolve, improving access control and security.\n- **Transparency**: A clear overview of user roles can help in audit processes and ensure that permissions are correctly assigned.\n\n### Proposed Solution\n1. Create an admin page that lists all users and their current roles.\n2. Allow the admin to assign or change roles via a simple dropdown menu.\n3. Implement backend logic to handle these changes and update the database accordingly.\n\nI believe this feature will improve the overall effectiveness of the GSoC Review Platform and streamline the role management process.",
+      "html_url": "https://github.com/nst-sdc/GSOC-REVIEW-PLATFORM/issues/4",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-01T09:36:59Z",
+      "updated_at": "2025-11-01T09:36:59Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
+      "repository": {
+        "name": "GSOC-REVIEW-PLATFORM",
+        "full_name": "nst-sdc/GSOC-REVIEW-PLATFORM",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "loxneshow2003",
+        "avatar_url": "https://avatars.githubusercontent.com/u/220996324?v=4",
+        "html_url": "https://github.com/loxneshow2003"
+      }
+    },
     {
       "id": 3574410815,
       "number": 8,
