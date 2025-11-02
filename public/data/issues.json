@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2025-11-02T06:28:46.738Z",
+  "lastUpdated": "2025-11-02T12:36:12.472Z",
   "totalIssues": 192,
   "categories": {
     "beginner": [
@@ -184,7 +184,7 @@
           }
         ],
         "created_at": "2025-10-23T16:44:47Z",
-        "updated_at": "2025-10-23T16:44:47Z",
+        "updated_at": "2025-11-02T07:10:48Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
         "repository": {
           "name": "GSOC-REVIEW-PLATFORM",
@@ -8287,7 +8287,7 @@
         }
       ],
       "created_at": "2025-10-23T16:44:47Z",
-      "updated_at": "2025-10-23T16:44:47Z",
+      "updated_at": "2025-11-02T07:10:48Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/GSOC-REVIEW-PLATFORM",
       "repository": {
         "name": "GSOC-REVIEW-PLATFORM",
