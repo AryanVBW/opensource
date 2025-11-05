@@ -3,10 +3,10 @@ import HomePageClient from './HomePageClient';
 
 export const metadata: Metadata = {
   title: 'Home',
-  description: 'Join Hacktoberfest 2025 with AryanVBW! Contribute to open source projects, find beginner-friendly issues, and become part of the global developer community.',
+  description: 'Your comprehensive guide to open source contribution programs including Hacktoberfest, Google Summer of Code (GSoC), and more. Find beginner-friendly projects and start your open source journey today!',
   openGraph: {
-    title: 'Hacktoberfest 2025 - AryanVBW | Join the Open Source Revolution',
-    description: 'Discover beginner-friendly open source projects, contribute to real-world code, and earn your Hacktoberfest swag!',
+    title: 'Open Source Contribution Guide | Hacktoberfest, GSoC & More',
+    description: 'Discover beginner-friendly open source projects, learn about contribution programs like Hacktoberfest and GSoC, and start your open source journey!',
   },
 };
 

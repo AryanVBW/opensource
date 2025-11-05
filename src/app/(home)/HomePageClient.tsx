@@ -78,23 +78,23 @@ export default function HomePageClient() {
           <div className="max-w-4xl mx-auto space-y-6 z-10">
             {/* Main heading - Positioned below LaserFlow effect */}
             <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 bg-clip-text text-transparent animate-gradient mt-8">
-              Hacktoberfest 2025
+              Open Source Contribution Guide
             </h1>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-              Your complete guide to making your <span className="font-bold text-orange-500">first open source contribution</span>
+              Your complete guide to <span className="font-bold text-orange-500">Hacktoberfest, Google Summer of Code, and more</span>
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
               <Link
-                href="/docs/getting-started"
+                href="/docs"
                 className="px-8 py-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold rounded-lg hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-orange-500/50 flex items-center justify-center gap-2"
               >
                 <RocketLaunchIcon /> Start Your Journey
               </Link>
               <Link
-                href="/issues"
+                href="/docs/hacktoberfest/issues"
                 className="px-8 py-4 bg-card border-2 border-blue-500 text-blue-500 font-bold rounded-lg hover:bg-blue-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2"
               >
                 <AssignmentIcon /> Browse Issues
@@ -344,10 +344,10 @@ export default function HomePageClient() {
               Ready to Make Your First Contribution?
             </h2>
             <p className="text-xl text-muted-foreground mb-8">
-              Join thousands of developers making their first open source contribution to AryanVBW projects this Hacktoberfest!
+              Join thousands of developers making their first open source contribution through programs like Hacktoberfest and Google Summer of Code!
             </p>
             <Link
-              href="/docs/getting-started"
+              href="/docs"
               className="inline-flex items-center gap-3 px-12 py-6 bg-gradient-to-r from-orange-500 via-red-500 to-blue-500 text-white text-xl font-bold rounded-lg hover:scale-105 transition-transform duration-300 shadow-2xl"
             >
               Let's Get Started! <RocketLaunchIcon sx={{ fontSize: 32 }} />

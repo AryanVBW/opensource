@@ -14,7 +14,7 @@ export function baseOptions(): BaseLayoutProps {
       title: (
         <>
           <CelebrationIcon size={28} color="#FF6B35" className="mr-1" />
-          <span className="font-bold">Hacktoberfest 2025</span>
+          <span className="font-bold">Open Source Guide</span>
         </>
       ),
     },
@@ -26,15 +26,15 @@ export function baseOptions(): BaseLayoutProps {
       },
       {
         text: 'Repositories',
-        url: '/docs/repositories',
+        url: '/docs/hacktoberfest/repositories',
       },
       {
         text: 'Issues',
-        url: '/docs/issues',
+        url: '/docs/hacktoberfest/issues',
       },
       {
         text: 'Tutorials',
-        url: '/docs/tutorials',
+        url: '/docs/hacktoberfest/tutorials',
       },
       {
         text: 'Contributors',
