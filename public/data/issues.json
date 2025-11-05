@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-05T12:42:01.197Z",
-  "totalIssues": 174,
+  "lastUpdated": "2025-11-05T18:29:36.308Z",
+  "totalIssues": 173,
   "categories": {
     "beginner": [
       {
@@ -3717,30 +3717,6 @@
         }
       },
       {
-        "id": 3574410815,
-        "number": 8,
-        "title": "Make proper Readme",
-        "body": "Make a detailed `README.md` file to get an overview of the project.",
-        "html_url": "https://github.com/nst-sdc/iris/issues/8",
-        "state": "open",
-        "labels": [],
-        "created_at": "2025-10-31T10:44:07Z",
-        "updated_at": "2025-10-31T10:44:07Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/iris",
-        "repository": {
-          "name": "iris",
-          "full_name": "nst-sdc/iris",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "QUBITABHAY",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-          "html_url": "https://github.com/QUBITABHAY"
-        }
-      },
-      {
         "id": 3552735617,
         "number": 176,
         "title": "The nav bar opened with hamburger (on a minimized browser window) does not goes away upon maximizing",
@@ -6788,30 +6764,6 @@
         "login": "loxneshow2003",
         "avatar_url": "https://avatars.githubusercontent.com/u/220996324?v=4",
         "html_url": "https://github.com/loxneshow2003"
-      }
-    },
-    {
-      "id": 3574410815,
-      "number": 8,
-      "title": "Make proper Readme",
-      "body": "Make a detailed `README.md` file to get an overview of the project.",
-      "html_url": "https://github.com/nst-sdc/iris/issues/8",
-      "state": "open",
-      "labels": [],
-      "created_at": "2025-10-31T10:44:07Z",
-      "updated_at": "2025-10-31T10:44:07Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/iris",
-      "repository": {
-        "name": "iris",
-        "full_name": "nst-sdc/iris",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "QUBITABHAY",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-        "html_url": "https://github.com/QUBITABHAY"
       }
     },
     {
