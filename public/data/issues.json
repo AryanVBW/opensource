@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-06T01:29:35.475Z",
-  "totalIssues": 173,
+  "lastUpdated": "2025-11-06T06:31:43.069Z",
+  "totalIssues": 176,
   "categories": {
     "beginner": [
       {
@@ -409,6 +409,61 @@
         "repository": {
           "name": "WIFIjam",
           "full_name": "AryanVBW/WIFIjam",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479223119,
+        "number": 5,
+        "title": "📚 Create Step-by-Step Setup Guide",
+        "body": "## Description\nWrite a comprehensive guide for setting up free RDP on Google Cloud.\n\n## Tasks\n- [ ] Document Google Cloud account setup\n- [ ] Create step-by-step RDP setup instructions\n- [ ] Add screenshots for each step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ\n- [ ] Create video tutorial (optional)\n\n## Expected Outcome\nClear guide enabling users to set up their own free RDP.\n\n## Skills Required\n- Technical writing\n- Google Cloud knowledge\n- RDP experience\n- Screenshot/screen recording\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+        "html_url": "https://github.com/AryanVBW/RDPtown/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6153127866,
+            "name": "documentation",
+            "color": "0075ca",
+            "description": "Improvements or additions to documentation"
+          },
+          {
+            "id": 6153127877,
+            "name": "good first issue",
+            "color": "7057ff",
+            "description": "Good for newcomers"
+          },
+          {
+            "id": 9393060961,
+            "name": "tutorial",
+            "color": "FEF2C0",
+            "description": "Tutorial or guide creation"
+          },
+          {
+            "id": 9393061014,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393061126,
+            "name": "beginner-friendly",
+            "color": "00D084",
+            "description": "Easy to start, perfect for beginners"
+          }
+        ],
+        "created_at": "2025-10-02T23:01:10Z",
+        "updated_at": "2025-10-08T18:15:21Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+        "repository": {
+          "name": "RDPtown",
+          "full_name": "AryanVBW/RDPtown",
           "owner": {
             "login": "AryanVBW"
           }
@@ -2540,6 +2595,61 @@
         }
       },
       {
+        "id": 3479223299,
+        "number": 6,
+        "title": "🔧 Add Automated Setup Script",
+        "body": "## Description\nCreate an automated script to simplify the RDP setup process.\n\n## Tasks\n- [ ] Write setup automation script\n- [ ] Add error handling\n- [ ] Implement progress indicators\n- [ ] Add configuration options\n- [ ] Test on different environments\n- [ ] Document script usage\n\n## Expected Outcome\nOne-click setup script for RDP on Google Cloud.\n\n## Skills Required\n- Shell scripting\n- Google Cloud API\n- Automation\n- Error handling\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+        "html_url": "https://github.com/AryanVBW/RDPtown/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 6153127871,
+            "name": "enhancement",
+            "color": "a2eeef",
+            "description": "New feature or request"
+          },
+          {
+            "id": 9393061014,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393061351,
+            "name": "shell",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393061415,
+            "name": "automation",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393061482,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          }
+        ],
+        "created_at": "2025-10-02T23:01:19Z",
+        "updated_at": "2025-10-02T23:01:19Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+        "repository": {
+          "name": "RDPtown",
+          "full_name": "AryanVBW/RDPtown",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
         "id": 3479222890,
         "number": 21,
         "title": "📊 Add Voice Quality Metrics Dashboard",
@@ -4284,6 +4394,67 @@
         "repository": {
           "name": "Exif",
           "full_name": "AryanVBW/Exif",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3479223540,
+        "number": 7,
+        "title": "🎨 Redesign Landing Page with Modern UI",
+        "body": "## Description\nModernize the landing page with better design and user experience.\n\n## Tasks\n- [ ] Create new design mockups\n- [ ] Implement responsive layout\n- [ ] Add feature showcase section\n- [ ] Include testimonials/reviews\n- [ ] Add call-to-action buttons\n- [ ] Optimize for mobile devices\n\n## Expected Outcome\nModern, attractive landing page that converts visitors.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- UI/UX principles\n- Responsive design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+        "html_url": "https://github.com/AryanVBW/RDPtown/issues/7",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9393061014,
+            "name": "hacktoberfest",
+            "color": "FF6B6B",
+            "description": "Hacktoberfest participating issue"
+          },
+          {
+            "id": 9393061717,
+            "name": "design",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393061806,
+            "name": "website",
+            "color": "FBCA04",
+            "description": "Website related changes"
+          },
+          {
+            "id": 9393061859,
+            "name": "html",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393061915,
+            "name": "css",
+            "color": "FBCA04",
+            "description": ""
+          },
+          {
+            "id": 9393061979,
+            "name": "ui-ux",
+            "color": "FBCA04",
+            "description": ""
+          }
+        ],
+        "created_at": "2025-10-02T23:01:29Z",
+        "updated_at": "2025-10-08T19:01:23Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+        "repository": {
+          "name": "RDPtown",
+          "full_name": "AryanVBW/RDPtown",
           "owner": {
             "login": "AryanVBW"
           }
@@ -8711,6 +8882,177 @@
       "repository": {
         "name": "Exif",
         "full_name": "AryanVBW/Exif",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479223540,
+      "number": 7,
+      "title": "🎨 Redesign Landing Page with Modern UI",
+      "body": "## Description\nModernize the landing page with better design and user experience.\n\n## Tasks\n- [ ] Create new design mockups\n- [ ] Implement responsive layout\n- [ ] Add feature showcase section\n- [ ] Include testimonials/reviews\n- [ ] Add call-to-action buttons\n- [ ] Optimize for mobile devices\n\n## Expected Outcome\nModern, attractive landing page that converts visitors.\n\n## Skills Required\n- HTML/CSS/JavaScript\n- Web design\n- UI/UX principles\n- Responsive design\n\n## Difficulty Level\n🟡 Intermediate\n\n---\n*Hacktoberfest 2025 - Design*",
+      "html_url": "https://github.com/AryanVBW/RDPtown/issues/7",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9393061014,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393061717,
+          "name": "design",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393061806,
+          "name": "website",
+          "color": "FBCA04",
+          "description": "Website related changes"
+        },
+        {
+          "id": 9393061859,
+          "name": "html",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393061915,
+          "name": "css",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393061979,
+          "name": "ui-ux",
+          "color": "FBCA04",
+          "description": ""
+        }
+      ],
+      "created_at": "2025-10-02T23:01:29Z",
+      "updated_at": "2025-10-08T19:01:23Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+      "repository": {
+        "name": "RDPtown",
+        "full_name": "AryanVBW/RDPtown",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479223299,
+      "number": 6,
+      "title": "🔧 Add Automated Setup Script",
+      "body": "## Description\nCreate an automated script to simplify the RDP setup process.\n\n## Tasks\n- [ ] Write setup automation script\n- [ ] Add error handling\n- [ ] Implement progress indicators\n- [ ] Add configuration options\n- [ ] Test on different environments\n- [ ] Document script usage\n\n## Expected Outcome\nOne-click setup script for RDP on Google Cloud.\n\n## Skills Required\n- Shell scripting\n- Google Cloud API\n- Automation\n- Error handling\n\n## Difficulty Level\n🔴 Advanced\n\n---\n*Hacktoberfest 2025 - Feature enhancement*",
+      "html_url": "https://github.com/AryanVBW/RDPtown/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6153127871,
+          "name": "enhancement",
+          "color": "a2eeef",
+          "description": "New feature or request"
+        },
+        {
+          "id": 9393061014,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393061351,
+          "name": "shell",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393061415,
+          "name": "automation",
+          "color": "FBCA04",
+          "description": ""
+        },
+        {
+          "id": 9393061482,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        }
+      ],
+      "created_at": "2025-10-02T23:01:19Z",
+      "updated_at": "2025-10-02T23:01:19Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+      "repository": {
+        "name": "RDPtown",
+        "full_name": "AryanVBW/RDPtown",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3479223119,
+      "number": 5,
+      "title": "📚 Create Step-by-Step Setup Guide",
+      "body": "## Description\nWrite a comprehensive guide for setting up free RDP on Google Cloud.\n\n## Tasks\n- [ ] Document Google Cloud account setup\n- [ ] Create step-by-step RDP setup instructions\n- [ ] Add screenshots for each step\n- [ ] Include troubleshooting section\n- [ ] Add FAQ\n- [ ] Create video tutorial (optional)\n\n## Expected Outcome\nClear guide enabling users to set up their own free RDP.\n\n## Skills Required\n- Technical writing\n- Google Cloud knowledge\n- RDP experience\n- Screenshot/screen recording\n\n## Difficulty Level\n🟢 Beginner Friendly\n\n---\n*Hacktoberfest 2025 - Documentation*",
+      "html_url": "https://github.com/AryanVBW/RDPtown/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 6153127866,
+          "name": "documentation",
+          "color": "0075ca",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "id": 6153127877,
+          "name": "good first issue",
+          "color": "7057ff",
+          "description": "Good for newcomers"
+        },
+        {
+          "id": 9393060961,
+          "name": "tutorial",
+          "color": "FEF2C0",
+          "description": "Tutorial or guide creation"
+        },
+        {
+          "id": 9393061014,
+          "name": "hacktoberfest",
+          "color": "FF6B6B",
+          "description": "Hacktoberfest participating issue"
+        },
+        {
+          "id": 9393061126,
+          "name": "beginner-friendly",
+          "color": "00D084",
+          "description": "Easy to start, perfect for beginners"
+        }
+      ],
+      "created_at": "2025-10-02T23:01:10Z",
+      "updated_at": "2025-10-08T18:15:21Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/RDPtown",
+      "repository": {
+        "name": "RDPtown",
+        "full_name": "AryanVBW/RDPtown",
         "owner": {
           "login": "AryanVBW"
         }
