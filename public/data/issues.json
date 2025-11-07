@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-07T12:40:34.162Z",
-  "totalIssues": 176,
+  "lastUpdated": "2025-11-07T18:28:53.783Z",
+  "totalIssues": 175,
   "categories": {
     "beginner": [
       {
@@ -288,7 +288,7 @@
           }
         ],
         "created_at": "2025-10-22T17:26:50Z",
-        "updated_at": "2025-10-22T17:27:57Z",
+        "updated_at": "2025-11-07T13:22:14Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
         "repository": {
           "name": "LinkUp.AI",
@@ -1633,61 +1633,6 @@
       }
     ],
     "intermediate": [
-      {
-        "id": 3544815740,
-        "number": 154,
-        "title": "Secure API endpoints with API Key authentication",
-        "body": "## Summary\nThe API endpoints are currently accessible without authentication, which poses a security risk. To enhance the protection of our API, implement an API key mechanism that restricts access to authorized clients only.\n\n## Proposed Solution\n- Introduce API key verification for all sensitive endpoints.\n- Store valid API keys securely (e.g., environment variables or a secrets manager).\n- Reject requests with missing or invalid API keys with a 401 Unauthorized response.\n\n## Tasks\n- [ ] Design the API key authentication flow\n- [ ] Implement middleware for API key validation\n- [ ] Update API documentation to include authentication details\n- [ ] Test endpoint access with and without valid API keys\n\n## Impact\nThis enhancement will greatly improve the security of our API, preventing unauthorized access and potential data leaks.",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/154",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770733692,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 8791603702,
-            "name": "backend",
-            "color": "425510",
-            "description": ""
-          },
-          {
-            "id": 8791639899,
-            "name": "auth",
-            "color": "ef49a7",
-            "description": ""
-          },
-          {
-            "id": 8803441227,
-            "name": "priority:high",
-            "color": "8e0f3a",
-            "description": ""
-          },
-          {
-            "id": 9508388453,
-            "name": "Hacktoberfest",
-            "color": "448988",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-23T13:54:54Z",
-        "updated_at": "2025-10-28T03:28:33Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "QUBITABHAY",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-          "html_url": "https://github.com/QUBITABHAY"
-        }
-      },
       {
         "id": 3542284919,
         "number": 148,
@@ -7108,61 +7053,6 @@
       }
     },
     {
-      "id": 3544815740,
-      "number": 154,
-      "title": "Secure API endpoints with API Key authentication",
-      "body": "## Summary\nThe API endpoints are currently accessible without authentication, which poses a security risk. To enhance the protection of our API, implement an API key mechanism that restricts access to authorized clients only.\n\n## Proposed Solution\n- Introduce API key verification for all sensitive endpoints.\n- Store valid API keys securely (e.g., environment variables or a secrets manager).\n- Reject requests with missing or invalid API keys with a 401 Unauthorized response.\n\n## Tasks\n- [ ] Design the API key authentication flow\n- [ ] Implement middleware for API key validation\n- [ ] Update API documentation to include authentication details\n- [ ] Test endpoint access with and without valid API keys\n\n## Impact\nThis enhancement will greatly improve the security of our API, preventing unauthorized access and potential data leaks.",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/154",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770733692,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 8791603702,
-          "name": "backend",
-          "color": "425510",
-          "description": ""
-        },
-        {
-          "id": 8791639899,
-          "name": "auth",
-          "color": "ef49a7",
-          "description": ""
-        },
-        {
-          "id": 8803441227,
-          "name": "priority:high",
-          "color": "8e0f3a",
-          "description": ""
-        },
-        {
-          "id": 9508388453,
-          "name": "Hacktoberfest",
-          "color": "448988",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-23T13:54:54Z",
-      "updated_at": "2025-10-28T03:28:33Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "QUBITABHAY",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-        "html_url": "https://github.com/QUBITABHAY"
-      }
-    },
-    {
       "id": 3543928500,
       "number": 24,
       "title": "chore: Implement and Verify Tamagui Setup",
@@ -8037,7 +7927,7 @@
         }
       ],
       "created_at": "2025-10-22T17:26:50Z",
-      "updated_at": "2025-10-22T17:27:57Z",
+      "updated_at": "2025-11-07T13:22:14Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
       "repository": {
         "name": "LinkUp.AI",
