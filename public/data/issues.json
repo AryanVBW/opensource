@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-07T18:28:53.783Z",
-  "totalIssues": 175,
+  "lastUpdated": "2025-11-08T01:24:32.702Z",
+  "totalIssues": 199,
   "categories": {
     "beginner": [
       {
@@ -1633,6 +1633,845 @@
       }
     ],
     "intermediate": [
+      {
+        "id": 3601900119,
+        "number": 26,
+        "title": "🔔 In-app Notifications Center",
+        "body": "## Description\nCreate notification center for admin dashboard.\n\n## Tasks\n- [ ] Design notifications UI\n- [ ] Implement notification list\n- [ ] Add notification types\n- [ ] Create notification preferences\n- [ ] Add mark as read/unread\n- [ ] Implement notification filters\n\n## Acceptance Criteria\n- Clear notification display\n- Preference management\n- Real-time updates\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/26",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:53Z",
+        "updated_at": "2025-11-07T20:25:53Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601899908,
+        "number": 25,
+        "title": "📦 Inventory Management Dashboard",
+        "body": "## Description\nCreate comprehensive inventory management interface.\n\n## Tasks\n- [ ] Design inventory dashboard\n- [ ] Add stock level indicators\n- [ ] Implement low stock alerts\n- [ ] Create reorder suggestions\n- [ ] Add inventory history\n- [ ] Implement stock adjustments\n\n## Acceptance Criteria\n- Real-time stock levels\n- Alert system working\n- Easy stock management\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/products/page.jsx`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/25",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:50Z",
+        "updated_at": "2025-11-07T20:25:50Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601899825,
+        "number": 24,
+        "title": "📅 Time-based Reports System",
+        "body": "## Description\nImplement comprehensive time-based reporting.\n\n## Tasks\n- [ ] Create daily reports\n- [ ] Add weekly summaries\n- [ ] Implement monthly reports\n- [ ] Add yearly overview\n- [ ] Create custom date ranges\n- [ ] Add report scheduling\n\n## Acceptance Criteria\n- Multiple time periods\n- Custom date ranges\n- Scheduled reports\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/reports/page.jsx`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/24",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:48Z",
+        "updated_at": "2025-11-07T20:25:48Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601899728,
+        "number": 23,
+        "title": "👥 Customer Analytics Dashboard",
+        "body": "## Description\nCreate customer behavior insights and analytics.\n\n## Tasks\n- [ ] Design customer analytics page\n- [ ] Add customer segmentation\n- [ ] Implement retention analysis\n- [ ] Create customer lifetime value\n- [ ] Add purchase patterns\n- [ ] Implement customer reports\n\n## Acceptance Criteria\n- Customer insights\n- Segmentation views\n- Retention metrics\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/23",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375768,
+            "name": "analytics",
+            "color": "F9D0C4",
+            "description": "Analytics related"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:45Z",
+        "updated_at": "2025-11-07T20:25:45Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601899349,
+        "number": 22,
+        "title": "🎯 Product Performance Analysis",
+        "body": "## Description\nAnalyze and visualize product performance metrics.\n\n## Tasks\n- [ ] Create top products chart\n- [ ] Add bottom products analysis\n- [ ] Implement category performance\n- [ ] Add profit margin analysis\n- [ ] Create product comparison\n- [ ] Add recommendations\n\n## Acceptance Criteria\n- Clear product insights\n- Actionable recommendations\n- Visual comparisons\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/22",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375768,
+            "name": "analytics",
+            "color": "F9D0C4",
+            "description": "Analytics related"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:42Z",
+        "updated_at": "2025-11-07T20:25:42Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898971,
+        "number": 19,
+        "title": "📊 Enhanced Admin Dashboard Overview",
+        "body": "## Description\nEnhance the admin dashboard with improved metrics and KPIs.\n\n## Tasks\n- [ ] Redesign dashboard layout\n- [ ] Add more KPI cards\n- [ ] Implement real-time metrics\n- [ ] Add trend indicators\n- [ ] Create quick action shortcuts\n- [ ] Improve data visualization\n\n## Acceptance Criteria\n- Clear, actionable metrics\n- Real-time data updates\n- Intuitive layout\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/page.jsx`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/19",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:34Z",
+        "updated_at": "2025-11-07T20:25:34Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898879,
+        "number": 18,
+        "title": "♿ Accessibility Compliance (WCAG 2.1 AA)",
+        "body": "## Description\nEnsure application meets WCAG 2.1 AA accessibility standards.\n\n## Tasks\n- [ ] Audit accessibility issues\n- [ ] Add proper ARIA labels\n- [ ] Ensure keyboard navigation\n- [ ] Fix color contrast issues\n- [ ] Add screen reader support\n- [ ] Test with accessibility tools\n\n## Acceptance Criteria\n- WCAG 2.1 AA compliant\n- Keyboard navigable\n- Screen reader friendly\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/18",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375690,
+            "name": "accessibility",
+            "color": "5319E7",
+            "description": "Accessibility improvements"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:31Z",
+        "updated_at": "2025-11-07T20:25:31Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898790,
+        "number": 17,
+        "title": "🌓 Dark/Light Theme Implementation",
+        "body": "## Description\nImplement theme switching with dark and light modes.\n\n## Tasks\n- [ ] Set up theme context\n- [ ] Create theme toggle component\n- [ ] Define color tokens\n- [ ] Update all components for themes\n- [ ] Add theme persistence\n- [ ] Test theme consistency\n\n## Acceptance Criteria\n- Smooth theme switching\n- Consistent colors\n- Theme preference saved\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/17",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:28Z",
+        "updated_at": "2025-11-07T20:25:28Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898655,
+        "number": 16,
+        "title": "🎭 Component Library Standardization",
+        "body": "## Description\nStandardize UI components for consistency.\n\n## Tasks\n- [ ] Audit existing components\n- [ ] Create component documentation\n- [ ] Standardize prop interfaces\n- [ ] Add component variants\n- [ ] Create component examples\n- [ ] Add Storybook (optional)\n\n## Acceptance Criteria\n- Consistent component API\n- Documented components\n- Reusable patterns\n\n## Priority\nMedium\n\n## Estimated Time\n5-6 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/16",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375897,
+            "name": "component",
+            "color": "C2E0C6",
+            "description": "Component related"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:25Z",
+        "updated_at": "2025-11-07T20:25:25Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898374,
+        "number": 13,
+        "title": "🛒 Enhanced Shopping Cart Experience",
+        "body": "## Description\nCreate a delightful shopping cart experience with animations.\n\n## Tasks\n- [ ] Redesign cart UI\n- [ ] Add item animations\n- [ ] Implement quantity controls\n- [ ] Add cart summary\n- [ ] Create empty cart state\n- [ ] Add cart persistence\n\n## Acceptance Criteria\n- Smooth add/remove animations\n- Clear cart summary\n- Persistent cart state\n\n## Priority\nHigh\n\n## Estimated Time\n3 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/13",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:17Z",
+        "updated_at": "2025-11-07T20:25:17Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897759,
+        "number": 10,
+        "title": "📊 Inventory Tracking API",
+        "body": "## Description\nCreate API for real-time inventory tracking.\n\n## Tasks\n- [ ] Design inventory data model\n- [ ] Create inventory CRUD APIs\n- [ ] Implement stock update logic\n- [ ] Add low stock alerts\n- [ ] Create inventory history tracking\n- [ ] Add inventory reports API\n\n## Acceptance Criteria\n- Real-time stock updates\n- Low stock alerts working\n- Inventory history maintained\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/10",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:08Z",
+        "updated_at": "2025-11-07T20:25:08Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897466,
+        "number": 9,
+        "title": "🔔 Order Notification System Backend",
+        "body": "## Description\nImplement backend for order notification system.\n\n## Tasks\n- [ ] Design notification data model\n- [ ] Create notification API endpoints\n- [ ] Implement push notification service\n- [ ] Add email notification service\n- [ ] Create SMS notification service\n- [ ] Add notification preferences\n\n## Acceptance Criteria\n- Notifications sent on order events\n- Multiple notification channels\n- User preferences respected\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/9",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:05Z",
+        "updated_at": "2025-11-07T20:25:05Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897228,
+        "number": 8,
+        "title": "💳 Payment Gateway Integration (Razorpay/Stripe)",
+        "body": "## Description\nIntegrate payment gateway for online payments.\n\n## Tasks\n- [ ] Choose payment gateway (Razorpay recommended for India)\n- [ ] Set up payment gateway account\n- [ ] Implement payment initiation API\n- [ ] Create payment verification endpoint\n- [ ] Add payment status tracking\n- [ ] Implement payment failure handling\n- [ ] Add payment receipt generation\n\n## Acceptance Criteria\n- Successful payment flow\n- Payment verification working\n- Proper error handling\n- Payment records in database\n\n## Priority\nHigh\n\n## Estimated Time\n5-6 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/8",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605375835,
+            "name": "payment",
+            "color": "FBCA04",
+            "description": "Payment related"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:02Z",
+        "updated_at": "2025-11-07T20:25:02Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897155,
+        "number": 7,
+        "title": "🔄 Enhance Real-time Order Subscriptions",
+        "body": "## Description\nImprove real-time order updates using Supabase Realtime.\n\n## Tasks\n- [ ] Optimize Realtime subscription setup\n- [ ] Add connection state management\n- [ ] Implement reconnection logic\n- [ ] Add subscription error handling\n- [ ] Optimize payload size\n- [ ] Add subscription monitoring\n\n## Acceptance Criteria\n- Real-time updates work reliably\n- Automatic reconnection on disconnect\n- Minimal latency (<500ms)\n\n## Priority\nHigh\n\n## Estimated Time\n2-3 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/7",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:24:59Z",
+        "updated_at": "2025-11-07T20:24:59Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897058,
+        "number": 6,
+        "title": "⚡ Database Query Optimization",
+        "body": "## Description\nOptimize Supabase queries for better performance.\n\n## Tasks\n- [ ] Audit all database queries\n- [ ] Add proper indexes\n- [ ] Implement query result caching\n- [ ] Optimize JOIN operations\n- [ ] Add query performance monitoring\n- [ ] Implement pagination for large datasets\n\n## Acceptance Criteria\n- Query execution time reduced by 40%\n- Proper indexes on frequently queried columns\n- Pagination implemented\n\n## Priority\nMedium\n\n## Estimated Time\n3 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/6",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374989,
+            "name": "priority: medium",
+            "color": "FBCA04",
+            "description": "Medium priority"
+          },
+          {
+            "id": 9605375485,
+            "name": "performance",
+            "color": "1D76DB",
+            "description": "Performance improvement"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:24:56Z",
+        "updated_at": "2025-11-07T20:24:56Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601896871,
+        "number": 4,
+        "title": "🛡️ Implement Comprehensive Error Handling Middleware",
+        "body": "## Description\nCreate robust error handling middleware for all API routes.\n\n## Tasks\n- [ ] Create error handling middleware\n- [ ] Implement custom error classes\n- [ ] Add error logging system\n- [ ] Create error response formatter\n- [ ] Add validation error handling\n- [ ] Implement rate limit error responses\n\n## Acceptance Criteria\n- All errors return consistent format\n- Errors are logged properly\n- User-friendly error messages\n- Stack traces hidden in production\n\n## Priority\nHigh\n\n## Estimated Time\n2-3 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/4",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375141,
+            "name": "feature",
+            "color": "A2EEEF",
+            "description": "New feature"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:24:50Z",
+        "updated_at": "2025-11-07T20:24:50Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601896638,
+        "number": 3,
+        "title": "🔧 API Route Optimization and Performance Enhancement",
+        "body": "## Description\nOptimize existing API routes for better performance and response times.\n\n## Tasks\n- [ ] Audit all API routes in `/app/api`\n- [ ] Implement response caching where appropriate\n- [ ] Optimize database queries\n- [ ] Add request/response compression\n- [ ] Implement connection pooling\n- [ ] Add performance monitoring\n\n## Acceptance Criteria\n- API response time < 200ms for 95% of requests\n- Reduced database query count by 30%\n- Implemented caching strategy\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days\n\n## Resources\n- [Next.js API Routes](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)\n- [Supabase Performance](https://supabase.com/docs/guides/database/performance)",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/3",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9225391892,
+            "name": "enhancement",
+            "color": "84B6EB",
+            "description": "Enhancement to existing feature"
+          },
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:24:46Z",
+        "updated_at": "2025-11-07T20:24:46Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
       {
         "id": 3542284919,
         "number": 148,
@@ -3747,6 +4586,349 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3601899225,
+        "number": 21,
+        "title": "📊 Interactive Revenue Visualization",
+        "body": "## Description\nCreate interactive revenue charts with drill-down capabilities.\n\n## Tasks\n- [ ] Implement area charts for revenue\n- [ ] Add bar charts for comparisons\n- [ ] Create pie charts for distribution\n- [ ] Add chart interactions\n- [ ] Implement drill-down views\n- [ ] Add chart export\n\n## Acceptance Criteria\n- Multiple chart types\n- Interactive tooltips\n- Drill-down functionality\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/21",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375768,
+            "name": "analytics",
+            "color": "F9D0C4",
+            "description": "Analytics related"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:39Z",
+        "updated_at": "2025-11-07T20:25:39Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601899141,
+        "number": 20,
+        "title": "📈 Comprehensive Sales Analytics",
+        "body": "## Description\nCreate detailed sales analytics with interactive charts.\n\n## Tasks\n- [ ] Design sales analytics page\n- [ ] Implement revenue charts\n- [ ] Add sales trends analysis\n- [ ] Create product performance charts\n- [ ] Add time period filters\n- [ ] Implement export functionality\n\n## Acceptance Criteria\n- Interactive charts\n- Multiple time periods\n- Export to CSV/PDF\n\n## Priority\nHigh\n\n## Estimated Time\n5-6 days\n\n## File\n`app/analytics-dashboard/page.jsx`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/20",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374897,
+            "name": "dashboard",
+            "color": "D93F0B",
+            "description": "Dashboard related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375768,
+            "name": "analytics",
+            "color": "F9D0C4",
+            "description": "Analytics related"
+          },
+          {
+            "id": 9605376132,
+            "name": "saniya",
+            "color": "EDEDED",
+            "description": "Assigned to Saniya"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:36Z",
+        "updated_at": "2025-11-07T20:25:36Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898567,
+        "number": 15,
+        "title": "📱 Perfect Mobile Responsiveness",
+        "body": "## Description\nEnsure perfect mobile experience across all pages.\n\n## Tasks\n- [ ] Audit all pages for mobile issues\n- [ ] Fix responsive breakpoints\n- [ ] Optimize touch targets (min 44x44px)\n- [ ] Test on various devices\n- [ ] Fix mobile navigation\n- [ ] Optimize mobile performance\n\n## Acceptance Criteria\n- Works on all screen sizes\n- Touch-friendly interface\n- Fast mobile performance\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/15",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375655,
+            "name": "mobile",
+            "color": "BFD4F2",
+            "description": "Mobile related"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:22Z",
+        "updated_at": "2025-11-07T20:25:22Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601898467,
+        "number": 14,
+        "title": "✅ Streamlined Checkout Flow",
+        "body": "## Description\nOptimize checkout process for better conversion.\n\n## Tasks\n- [ ] Redesign checkout form\n- [ ] Add form validation\n- [ ] Implement progress indicator\n- [ ] Add order summary\n- [ ] Create success animation\n- [ ] Add error handling UI\n\n## Acceptance Criteria\n- Simple 3-step checkout\n- Clear validation messages\n- Success confirmation\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days\n\n## File\n`app/checkout/page.jsx`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/14",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375564,
+            "name": "ui/ux",
+            "color": "C5DEF5",
+            "description": "UI/UX improvements"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:19Z",
+        "updated_at": "2025-11-07T20:25:19Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897998,
+        "number": 12,
+        "title": "🍽️ Menu Browsing UX Enhancement",
+        "body": "## Description\nImprove menu browsing experience with better navigation and filters.\n\n## Tasks\n- [ ] Redesign category filters\n- [ ] Add search functionality\n- [ ] Implement smooth transitions\n- [ ] Add item quick view\n- [ ] Improve image loading\n- [ ] Add dietary filters (veg/non-veg)\n\n## Acceptance Criteria\n- Intuitive navigation\n- Fast search results\n- Smooth animations\n- Mobile-optimized\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/12",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375564,
+            "name": "ui/ux",
+            "color": "C5DEF5",
+            "description": "UI/UX improvements"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:14Z",
+        "updated_at": "2025-11-07T20:25:14Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601897851,
+        "number": 11,
+        "title": "🎨 Home Page Redesign with Enhanced ColorBends",
+        "body": "## Description\nEnhance the home page with improved ColorBends animation and modern UI.\n\n## Tasks\n- [ ] Optimize ColorBends animation performance\n- [ ] Improve hero section design\n- [ ] Add smooth scroll animations\n- [ ] Enhance call-to-action buttons\n- [ ] Improve mobile responsiveness\n- [ ] Add loading states\n\n## Acceptance Criteria\n- Smooth 60fps animations\n- Mobile-first responsive design\n- Improved user engagement\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## Resources\n- Current file: `app/page.jsx`\n- ColorBends: `components/ColorBends.css`",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/11",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374783,
+            "name": "frontend",
+            "color": "5319E7",
+            "description": "Frontend/UI related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375564,
+            "name": "ui/ux",
+            "color": "C5DEF5",
+            "description": "UI/UX improvements"
+          },
+          {
+            "id": 9605376047,
+            "name": "riddhi",
+            "color": "EDEDED",
+            "description": "Assigned to Riddhi"
+          }
+        ],
+        "created_at": "2025-11-07T20:25:11Z",
+        "updated_at": "2025-11-07T20:25:11Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
+      {
+        "id": 3601896961,
+        "number": 5,
+        "title": "🚦 Add API Rate Limiting",
+        "body": "## Description\nImplement rate limiting to prevent API abuse and ensure fair usage.\n\n## Tasks\n- [ ] Choose rate limiting strategy (token bucket/sliding window)\n- [ ] Implement rate limiter middleware\n- [ ] Add rate limit headers\n- [ ] Create rate limit exceeded responses\n- [ ] Add IP-based and user-based limits\n- [ ] Configure different limits for different endpoints\n\n## Acceptance Criteria\n- Rate limiting active on all public APIs\n- Proper HTTP 429 responses\n- Rate limit info in response headers\n\n## Priority\nHigh\n\n## Estimated Time\n2 days",
+        "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/5",
+        "state": "open",
+        "labels": [
+          {
+            "id": 9605374732,
+            "name": "backend",
+            "color": "0052CC",
+            "description": "Backend/API related tasks"
+          },
+          {
+            "id": 9605374947,
+            "name": "priority: high",
+            "color": "D73A4A",
+            "description": "High priority"
+          },
+          {
+            "id": 9605375400,
+            "name": "security",
+            "color": "EE0701",
+            "description": "Security related"
+          },
+          {
+            "id": 9605375956,
+            "name": "naman",
+            "color": "EDEDED",
+            "description": "Assigned to Naman"
+          }
+        ],
+        "created_at": "2025-11-07T20:24:53Z",
+        "updated_at": "2025-11-07T20:24:53Z",
+        "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+        "repository": {
+          "name": "kulhad-chai-booking",
+          "full_name": "AryanVBW/kulhad-chai-booking",
+          "owner": {
+            "login": "AryanVBW"
+          }
+        },
+        "user": {
+          "login": "AryanVBW",
+          "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+          "html_url": "https://github.com/AryanVBW"
+        }
+      },
       {
         "id": 3577677494,
         "number": 4,
@@ -6858,6 +8040,1188 @@
     "shell"
   ],
   "issues": [
+    {
+      "id": 3601900119,
+      "number": 26,
+      "title": "🔔 In-app Notifications Center",
+      "body": "## Description\nCreate notification center for admin dashboard.\n\n## Tasks\n- [ ] Design notifications UI\n- [ ] Implement notification list\n- [ ] Add notification types\n- [ ] Create notification preferences\n- [ ] Add mark as read/unread\n- [ ] Implement notification filters\n\n## Acceptance Criteria\n- Clear notification display\n- Preference management\n- Real-time updates\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/26",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:53Z",
+      "updated_at": "2025-11-07T20:25:53Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899908,
+      "number": 25,
+      "title": "📦 Inventory Management Dashboard",
+      "body": "## Description\nCreate comprehensive inventory management interface.\n\n## Tasks\n- [ ] Design inventory dashboard\n- [ ] Add stock level indicators\n- [ ] Implement low stock alerts\n- [ ] Create reorder suggestions\n- [ ] Add inventory history\n- [ ] Implement stock adjustments\n\n## Acceptance Criteria\n- Real-time stock levels\n- Alert system working\n- Easy stock management\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/products/page.jsx`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/25",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:50Z",
+      "updated_at": "2025-11-07T20:25:50Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899825,
+      "number": 24,
+      "title": "📅 Time-based Reports System",
+      "body": "## Description\nImplement comprehensive time-based reporting.\n\n## Tasks\n- [ ] Create daily reports\n- [ ] Add weekly summaries\n- [ ] Implement monthly reports\n- [ ] Add yearly overview\n- [ ] Create custom date ranges\n- [ ] Add report scheduling\n\n## Acceptance Criteria\n- Multiple time periods\n- Custom date ranges\n- Scheduled reports\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/reports/page.jsx`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/24",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:48Z",
+      "updated_at": "2025-11-07T20:25:48Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899728,
+      "number": 23,
+      "title": "👥 Customer Analytics Dashboard",
+      "body": "## Description\nCreate customer behavior insights and analytics.\n\n## Tasks\n- [ ] Design customer analytics page\n- [ ] Add customer segmentation\n- [ ] Implement retention analysis\n- [ ] Create customer lifetime value\n- [ ] Add purchase patterns\n- [ ] Implement customer reports\n\n## Acceptance Criteria\n- Customer insights\n- Segmentation views\n- Retention metrics\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/23",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375768,
+          "name": "analytics",
+          "color": "F9D0C4",
+          "description": "Analytics related"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:45Z",
+      "updated_at": "2025-11-07T20:25:45Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899349,
+      "number": 22,
+      "title": "🎯 Product Performance Analysis",
+      "body": "## Description\nAnalyze and visualize product performance metrics.\n\n## Tasks\n- [ ] Create top products chart\n- [ ] Add bottom products analysis\n- [ ] Implement category performance\n- [ ] Add profit margin analysis\n- [ ] Create product comparison\n- [ ] Add recommendations\n\n## Acceptance Criteria\n- Clear product insights\n- Actionable recommendations\n- Visual comparisons\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/22",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375768,
+          "name": "analytics",
+          "color": "F9D0C4",
+          "description": "Analytics related"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:42Z",
+      "updated_at": "2025-11-07T20:25:42Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899225,
+      "number": 21,
+      "title": "📊 Interactive Revenue Visualization",
+      "body": "## Description\nCreate interactive revenue charts with drill-down capabilities.\n\n## Tasks\n- [ ] Implement area charts for revenue\n- [ ] Add bar charts for comparisons\n- [ ] Create pie charts for distribution\n- [ ] Add chart interactions\n- [ ] Implement drill-down views\n- [ ] Add chart export\n\n## Acceptance Criteria\n- Multiple chart types\n- Interactive tooltips\n- Drill-down functionality\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/21",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375768,
+          "name": "analytics",
+          "color": "F9D0C4",
+          "description": "Analytics related"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:39Z",
+      "updated_at": "2025-11-07T20:25:39Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601899141,
+      "number": 20,
+      "title": "📈 Comprehensive Sales Analytics",
+      "body": "## Description\nCreate detailed sales analytics with interactive charts.\n\n## Tasks\n- [ ] Design sales analytics page\n- [ ] Implement revenue charts\n- [ ] Add sales trends analysis\n- [ ] Create product performance charts\n- [ ] Add time period filters\n- [ ] Implement export functionality\n\n## Acceptance Criteria\n- Interactive charts\n- Multiple time periods\n- Export to CSV/PDF\n\n## Priority\nHigh\n\n## Estimated Time\n5-6 days\n\n## File\n`app/analytics-dashboard/page.jsx`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/20",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375768,
+          "name": "analytics",
+          "color": "F9D0C4",
+          "description": "Analytics related"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:36Z",
+      "updated_at": "2025-11-07T20:25:36Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898971,
+      "number": 19,
+      "title": "📊 Enhanced Admin Dashboard Overview",
+      "body": "## Description\nEnhance the admin dashboard with improved metrics and KPIs.\n\n## Tasks\n- [ ] Redesign dashboard layout\n- [ ] Add more KPI cards\n- [ ] Implement real-time metrics\n- [ ] Add trend indicators\n- [ ] Create quick action shortcuts\n- [ ] Improve data visualization\n\n## Acceptance Criteria\n- Clear, actionable metrics\n- Real-time data updates\n- Intuitive layout\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## File\n`app/admin-dashboard/page.jsx`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/19",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374897,
+          "name": "dashboard",
+          "color": "D93F0B",
+          "description": "Dashboard related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376132,
+          "name": "saniya",
+          "color": "EDEDED",
+          "description": "Assigned to Saniya"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:34Z",
+      "updated_at": "2025-11-07T20:25:34Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898879,
+      "number": 18,
+      "title": "♿ Accessibility Compliance (WCAG 2.1 AA)",
+      "body": "## Description\nEnsure application meets WCAG 2.1 AA accessibility standards.\n\n## Tasks\n- [ ] Audit accessibility issues\n- [ ] Add proper ARIA labels\n- [ ] Ensure keyboard navigation\n- [ ] Fix color contrast issues\n- [ ] Add screen reader support\n- [ ] Test with accessibility tools\n\n## Acceptance Criteria\n- WCAG 2.1 AA compliant\n- Keyboard navigable\n- Screen reader friendly\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/18",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375690,
+          "name": "accessibility",
+          "color": "5319E7",
+          "description": "Accessibility improvements"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:31Z",
+      "updated_at": "2025-11-07T20:25:31Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898790,
+      "number": 17,
+      "title": "🌓 Dark/Light Theme Implementation",
+      "body": "## Description\nImplement theme switching with dark and light modes.\n\n## Tasks\n- [ ] Set up theme context\n- [ ] Create theme toggle component\n- [ ] Define color tokens\n- [ ] Update all components for themes\n- [ ] Add theme persistence\n- [ ] Test theme consistency\n\n## Acceptance Criteria\n- Smooth theme switching\n- Consistent colors\n- Theme preference saved\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/17",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:28Z",
+      "updated_at": "2025-11-07T20:25:28Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898655,
+      "number": 16,
+      "title": "🎭 Component Library Standardization",
+      "body": "## Description\nStandardize UI components for consistency.\n\n## Tasks\n- [ ] Audit existing components\n- [ ] Create component documentation\n- [ ] Standardize prop interfaces\n- [ ] Add component variants\n- [ ] Create component examples\n- [ ] Add Storybook (optional)\n\n## Acceptance Criteria\n- Consistent component API\n- Documented components\n- Reusable patterns\n\n## Priority\nMedium\n\n## Estimated Time\n5-6 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/16",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375897,
+          "name": "component",
+          "color": "C2E0C6",
+          "description": "Component related"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:25Z",
+      "updated_at": "2025-11-07T20:25:25Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898567,
+      "number": 15,
+      "title": "📱 Perfect Mobile Responsiveness",
+      "body": "## Description\nEnsure perfect mobile experience across all pages.\n\n## Tasks\n- [ ] Audit all pages for mobile issues\n- [ ] Fix responsive breakpoints\n- [ ] Optimize touch targets (min 44x44px)\n- [ ] Test on various devices\n- [ ] Fix mobile navigation\n- [ ] Optimize mobile performance\n\n## Acceptance Criteria\n- Works on all screen sizes\n- Touch-friendly interface\n- Fast mobile performance\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/15",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375655,
+          "name": "mobile",
+          "color": "BFD4F2",
+          "description": "Mobile related"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:22Z",
+      "updated_at": "2025-11-07T20:25:22Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898467,
+      "number": 14,
+      "title": "✅ Streamlined Checkout Flow",
+      "body": "## Description\nOptimize checkout process for better conversion.\n\n## Tasks\n- [ ] Redesign checkout form\n- [ ] Add form validation\n- [ ] Implement progress indicator\n- [ ] Add order summary\n- [ ] Create success animation\n- [ ] Add error handling UI\n\n## Acceptance Criteria\n- Simple 3-step checkout\n- Clear validation messages\n- Success confirmation\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days\n\n## File\n`app/checkout/page.jsx`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/14",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375564,
+          "name": "ui/ux",
+          "color": "C5DEF5",
+          "description": "UI/UX improvements"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:19Z",
+      "updated_at": "2025-11-07T20:25:19Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601898374,
+      "number": 13,
+      "title": "🛒 Enhanced Shopping Cart Experience",
+      "body": "## Description\nCreate a delightful shopping cart experience with animations.\n\n## Tasks\n- [ ] Redesign cart UI\n- [ ] Add item animations\n- [ ] Implement quantity controls\n- [ ] Add cart summary\n- [ ] Create empty cart state\n- [ ] Add cart persistence\n\n## Acceptance Criteria\n- Smooth add/remove animations\n- Clear cart summary\n- Persistent cart state\n\n## Priority\nHigh\n\n## Estimated Time\n3 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/13",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:17Z",
+      "updated_at": "2025-11-07T20:25:17Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897998,
+      "number": 12,
+      "title": "🍽️ Menu Browsing UX Enhancement",
+      "body": "## Description\nImprove menu browsing experience with better navigation and filters.\n\n## Tasks\n- [ ] Redesign category filters\n- [ ] Add search functionality\n- [ ] Implement smooth transitions\n- [ ] Add item quick view\n- [ ] Improve image loading\n- [ ] Add dietary filters (veg/non-veg)\n\n## Acceptance Criteria\n- Intuitive navigation\n- Fast search results\n- Smooth animations\n- Mobile-optimized\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/12",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375564,
+          "name": "ui/ux",
+          "color": "C5DEF5",
+          "description": "UI/UX improvements"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:14Z",
+      "updated_at": "2025-11-07T20:25:14Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897851,
+      "number": 11,
+      "title": "🎨 Home Page Redesign with Enhanced ColorBends",
+      "body": "## Description\nEnhance the home page with improved ColorBends animation and modern UI.\n\n## Tasks\n- [ ] Optimize ColorBends animation performance\n- [ ] Improve hero section design\n- [ ] Add smooth scroll animations\n- [ ] Enhance call-to-action buttons\n- [ ] Improve mobile responsiveness\n- [ ] Add loading states\n\n## Acceptance Criteria\n- Smooth 60fps animations\n- Mobile-first responsive design\n- Improved user engagement\n\n## Priority\nHigh\n\n## Estimated Time\n4-5 days\n\n## Resources\n- Current file: `app/page.jsx`\n- ColorBends: `components/ColorBends.css`",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/11",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374783,
+          "name": "frontend",
+          "color": "5319E7",
+          "description": "Frontend/UI related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375564,
+          "name": "ui/ux",
+          "color": "C5DEF5",
+          "description": "UI/UX improvements"
+        },
+        {
+          "id": 9605376047,
+          "name": "riddhi",
+          "color": "EDEDED",
+          "description": "Assigned to Riddhi"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:11Z",
+      "updated_at": "2025-11-07T20:25:11Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897759,
+      "number": 10,
+      "title": "📊 Inventory Tracking API",
+      "body": "## Description\nCreate API for real-time inventory tracking.\n\n## Tasks\n- [ ] Design inventory data model\n- [ ] Create inventory CRUD APIs\n- [ ] Implement stock update logic\n- [ ] Add low stock alerts\n- [ ] Create inventory history tracking\n- [ ] Add inventory reports API\n\n## Acceptance Criteria\n- Real-time stock updates\n- Low stock alerts working\n- Inventory history maintained\n\n## Priority\nMedium\n\n## Estimated Time\n3-4 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/10",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:08Z",
+      "updated_at": "2025-11-07T20:25:08Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897466,
+      "number": 9,
+      "title": "🔔 Order Notification System Backend",
+      "body": "## Description\nImplement backend for order notification system.\n\n## Tasks\n- [ ] Design notification data model\n- [ ] Create notification API endpoints\n- [ ] Implement push notification service\n- [ ] Add email notification service\n- [ ] Create SMS notification service\n- [ ] Add notification preferences\n\n## Acceptance Criteria\n- Notifications sent on order events\n- Multiple notification channels\n- User preferences respected\n\n## Priority\nMedium\n\n## Estimated Time\n4-5 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/9",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:05Z",
+      "updated_at": "2025-11-07T20:25:05Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897228,
+      "number": 8,
+      "title": "💳 Payment Gateway Integration (Razorpay/Stripe)",
+      "body": "## Description\nIntegrate payment gateway for online payments.\n\n## Tasks\n- [ ] Choose payment gateway (Razorpay recommended for India)\n- [ ] Set up payment gateway account\n- [ ] Implement payment initiation API\n- [ ] Create payment verification endpoint\n- [ ] Add payment status tracking\n- [ ] Implement payment failure handling\n- [ ] Add payment receipt generation\n\n## Acceptance Criteria\n- Successful payment flow\n- Payment verification working\n- Proper error handling\n- Payment records in database\n\n## Priority\nHigh\n\n## Estimated Time\n5-6 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/8",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605375835,
+          "name": "payment",
+          "color": "FBCA04",
+          "description": "Payment related"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:25:02Z",
+      "updated_at": "2025-11-07T20:25:02Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897155,
+      "number": 7,
+      "title": "🔄 Enhance Real-time Order Subscriptions",
+      "body": "## Description\nImprove real-time order updates using Supabase Realtime.\n\n## Tasks\n- [ ] Optimize Realtime subscription setup\n- [ ] Add connection state management\n- [ ] Implement reconnection logic\n- [ ] Add subscription error handling\n- [ ] Optimize payload size\n- [ ] Add subscription monitoring\n\n## Acceptance Criteria\n- Real-time updates work reliably\n- Automatic reconnection on disconnect\n- Minimal latency (<500ms)\n\n## Priority\nHigh\n\n## Estimated Time\n2-3 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/7",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:24:59Z",
+      "updated_at": "2025-11-07T20:24:59Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601897058,
+      "number": 6,
+      "title": "⚡ Database Query Optimization",
+      "body": "## Description\nOptimize Supabase queries for better performance.\n\n## Tasks\n- [ ] Audit all database queries\n- [ ] Add proper indexes\n- [ ] Implement query result caching\n- [ ] Optimize JOIN operations\n- [ ] Add query performance monitoring\n- [ ] Implement pagination for large datasets\n\n## Acceptance Criteria\n- Query execution time reduced by 40%\n- Proper indexes on frequently queried columns\n- Pagination implemented\n\n## Priority\nMedium\n\n## Estimated Time\n3 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/6",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374989,
+          "name": "priority: medium",
+          "color": "FBCA04",
+          "description": "Medium priority"
+        },
+        {
+          "id": 9605375485,
+          "name": "performance",
+          "color": "1D76DB",
+          "description": "Performance improvement"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:24:56Z",
+      "updated_at": "2025-11-07T20:24:56Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601896961,
+      "number": 5,
+      "title": "🚦 Add API Rate Limiting",
+      "body": "## Description\nImplement rate limiting to prevent API abuse and ensure fair usage.\n\n## Tasks\n- [ ] Choose rate limiting strategy (token bucket/sliding window)\n- [ ] Implement rate limiter middleware\n- [ ] Add rate limit headers\n- [ ] Create rate limit exceeded responses\n- [ ] Add IP-based and user-based limits\n- [ ] Configure different limits for different endpoints\n\n## Acceptance Criteria\n- Rate limiting active on all public APIs\n- Proper HTTP 429 responses\n- Rate limit info in response headers\n\n## Priority\nHigh\n\n## Estimated Time\n2 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/5",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375400,
+          "name": "security",
+          "color": "EE0701",
+          "description": "Security related"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:24:53Z",
+      "updated_at": "2025-11-07T20:24:53Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601896871,
+      "number": 4,
+      "title": "🛡️ Implement Comprehensive Error Handling Middleware",
+      "body": "## Description\nCreate robust error handling middleware for all API routes.\n\n## Tasks\n- [ ] Create error handling middleware\n- [ ] Implement custom error classes\n- [ ] Add error logging system\n- [ ] Create error response formatter\n- [ ] Add validation error handling\n- [ ] Implement rate limit error responses\n\n## Acceptance Criteria\n- All errors return consistent format\n- Errors are logged properly\n- User-friendly error messages\n- Stack traces hidden in production\n\n## Priority\nHigh\n\n## Estimated Time\n2-3 days",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/4",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375141,
+          "name": "feature",
+          "color": "A2EEEF",
+          "description": "New feature"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:24:50Z",
+      "updated_at": "2025-11-07T20:24:50Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
+    {
+      "id": 3601896638,
+      "number": 3,
+      "title": "🔧 API Route Optimization and Performance Enhancement",
+      "body": "## Description\nOptimize existing API routes for better performance and response times.\n\n## Tasks\n- [ ] Audit all API routes in `/app/api`\n- [ ] Implement response caching where appropriate\n- [ ] Optimize database queries\n- [ ] Add request/response compression\n- [ ] Implement connection pooling\n- [ ] Add performance monitoring\n\n## Acceptance Criteria\n- API response time < 200ms for 95% of requests\n- Reduced database query count by 30%\n- Implemented caching strategy\n\n## Priority\nHigh\n\n## Estimated Time\n3-4 days\n\n## Resources\n- [Next.js API Routes](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)\n- [Supabase Performance](https://supabase.com/docs/guides/database/performance)",
+      "html_url": "https://github.com/AryanVBW/kulhad-chai-booking/issues/3",
+      "state": "open",
+      "labels": [
+        {
+          "id": 9225391892,
+          "name": "enhancement",
+          "color": "84B6EB",
+          "description": "Enhancement to existing feature"
+        },
+        {
+          "id": 9605374732,
+          "name": "backend",
+          "color": "0052CC",
+          "description": "Backend/API related tasks"
+        },
+        {
+          "id": 9605374947,
+          "name": "priority: high",
+          "color": "D73A4A",
+          "description": "High priority"
+        },
+        {
+          "id": 9605375956,
+          "name": "naman",
+          "color": "EDEDED",
+          "description": "Assigned to Naman"
+        }
+      ],
+      "created_at": "2025-11-07T20:24:46Z",
+      "updated_at": "2025-11-07T20:24:46Z",
+      "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
+      "repository": {
+        "name": "kulhad-chai-booking",
+        "full_name": "AryanVBW/kulhad-chai-booking",
+        "owner": {
+          "login": "AryanVBW"
+        }
+      },
+      "user": {
+        "login": "AryanVBW",
+        "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
+        "html_url": "https://github.com/AryanVBW"
+      }
+    },
     {
       "id": 3577677494,
       "number": 4,
