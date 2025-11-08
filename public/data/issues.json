@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-08T12:37:01.562Z",
-  "totalIssues": 199,
+  "lastUpdated": "2025-11-08T18:26:46.671Z",
+  "totalIssues": 197,
   "categories": {
     "beginner": [
       {
@@ -230,43 +230,6 @@
         }
       },
       {
-        "id": 3541957875,
-        "number": 134,
-        "title": "Improve project documentation",
-        "body": "The current documentation lacks comprehensive setup instructions and usage examples. Enhance the README and add more details about project configuration, dependencies, and step-by-step usage.",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/134",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770733679,
-            "name": "documentation",
-            "color": "0075ca",
-            "description": "Improvements or additions to documentation"
-          },
-          {
-            "id": 9508388453,
-            "name": "Hacktoberfest",
-            "color": "448988",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-22T18:38:39Z",
-        "updated_at": "2025-10-29T17:29:40Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "QUBITABHAY",
-          "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-          "html_url": "https://github.com/QUBITABHAY"
-        }
-      },
-      {
         "id": 3541708121,
         "number": 187,
         "title": "add button for ATS Score in resume builder tab in AI Assist",
@@ -288,7 +251,7 @@
           }
         ],
         "created_at": "2025-10-22T17:26:50Z",
-        "updated_at": "2025-11-07T13:22:14Z",
+        "updated_at": "2025-11-08T18:21:46Z",
         "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
         "repository": {
           "name": "LinkUp.AI",
@@ -2408,7 +2371,7 @@
           }
         ],
         "created_at": "2025-11-07T20:24:50Z",
-        "updated_at": "2025-11-08T06:40:15Z",
+        "updated_at": "2025-11-08T13:50:26Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
         "repository": {
           "name": "kulhad-chai-booking",
@@ -2470,55 +2433,6 @@
           "login": "AryanVBW",
           "avatar_url": "https://avatars.githubusercontent.com/u/92390419?v=4",
           "html_url": "https://github.com/AryanVBW"
-        }
-      },
-      {
-        "id": 3542284919,
-        "number": 148,
-        "title": "Poor text visibility on button hover due to low color contrast",
-        "body": "<img width=\"1430\" height=\"538\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ab0ac95c-90ba-4fb1-ac5e-fec8b76fc64f\" />\n\n<img width=\"553\" height=\"132\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e0e2d881-442d-4b9f-a01d-a7df5307c979\" />\n\n<img width=\"500\" height=\"126\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e6e8b9df-e629-4d48-972d-5cd52c100e58\" />\n\n<img width=\"570\" height=\"122\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0464b3e6-edfa-4a97-945c-77a59e5ef401\" />\n\nThese color combinations look odd when hovering over buttons because the text color doesn’t contrast well with the button’s background ... I plan to fix this by adding proper, accessible color combinations that ensure clear visibility, balanced contrast, and consistent styling in both light and dark themes.\n\n<img width=\"481\" height=\"184\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/29051ba0-6ee9-4468-a06f-d9ab718ee270\" />\n\n<img width=\"631\" height=\"198\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/208acd86-a47e-484b-938f-5414c19d2315\" />\n\nIn the light theme, the navbar’s hover background is not clear because it matches the navbar’s background color.\nThis makes the button blend in, so adjusting the hover color for better contrast will fix the issue.",
-        "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/148",
-        "state": "open",
-        "labels": [
-          {
-            "id": 8770733672,
-            "name": "bug",
-            "color": "d73a4a",
-            "description": "Something isn't working"
-          },
-          {
-            "id": 8770733692,
-            "name": "enhancement",
-            "color": "a2eeef",
-            "description": "New feature or request"
-          },
-          {
-            "id": 8803439015,
-            "name": "priority:medium",
-            "color": "ae7210",
-            "description": ""
-          },
-          {
-            "id": 9508388453,
-            "name": "Hacktoberfest",
-            "color": "448988",
-            "description": ""
-          }
-        ],
-        "created_at": "2025-10-22T20:25:45Z",
-        "updated_at": "2025-10-28T10:34:50Z",
-        "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-        "repository": {
-          "name": "Screentime-recoder",
-          "full_name": "nst-sdc/Screentime-recoder",
-          "owner": {
-            "login": "nst-sdc"
-          }
-        },
-        "user": {
-          "login": "Surya-5555",
-          "avatar_url": "https://avatars.githubusercontent.com/u/188958697?v=4",
-          "html_url": "https://github.com/Surya-5555"
         }
       },
       {
@@ -9158,7 +9072,7 @@
         }
       ],
       "created_at": "2025-11-07T20:24:50Z",
-      "updated_at": "2025-11-08T06:40:15Z",
+      "updated_at": "2025-11-08T13:50:26Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
       "repository": {
         "name": "kulhad-chai-booking",
@@ -9475,55 +9389,6 @@
         "login": "NssGourav",
         "avatar_url": "https://avatars.githubusercontent.com/u/183859026?v=4",
         "html_url": "https://github.com/NssGourav"
-      }
-    },
-    {
-      "id": 3542284919,
-      "number": 148,
-      "title": "Poor text visibility on button hover due to low color contrast",
-      "body": "<img width=\"1430\" height=\"538\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/ab0ac95c-90ba-4fb1-ac5e-fec8b76fc64f\" />\n\n<img width=\"553\" height=\"132\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e0e2d881-442d-4b9f-a01d-a7df5307c979\" />\n\n<img width=\"500\" height=\"126\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e6e8b9df-e629-4d48-972d-5cd52c100e58\" />\n\n<img width=\"570\" height=\"122\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0464b3e6-edfa-4a97-945c-77a59e5ef401\" />\n\nThese color combinations look odd when hovering over buttons because the text color doesn’t contrast well with the button’s background ... I plan to fix this by adding proper, accessible color combinations that ensure clear visibility, balanced contrast, and consistent styling in both light and dark themes.\n\n<img width=\"481\" height=\"184\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/29051ba0-6ee9-4468-a06f-d9ab718ee270\" />\n\n<img width=\"631\" height=\"198\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/208acd86-a47e-484b-938f-5414c19d2315\" />\n\nIn the light theme, the navbar’s hover background is not clear because it matches the navbar’s background color.\nThis makes the button blend in, so adjusting the hover color for better contrast will fix the issue.",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/148",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770733672,
-          "name": "bug",
-          "color": "d73a4a",
-          "description": "Something isn't working"
-        },
-        {
-          "id": 8770733692,
-          "name": "enhancement",
-          "color": "a2eeef",
-          "description": "New feature or request"
-        },
-        {
-          "id": 8803439015,
-          "name": "priority:medium",
-          "color": "ae7210",
-          "description": ""
-        },
-        {
-          "id": 9508388453,
-          "name": "Hacktoberfest",
-          "color": "448988",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-22T20:25:45Z",
-      "updated_at": "2025-10-28T10:34:50Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "Surya-5555",
-        "avatar_url": "https://avatars.githubusercontent.com/u/188958697?v=4",
-        "html_url": "https://github.com/Surya-5555"
       }
     },
     {
@@ -10196,43 +10061,6 @@
       }
     },
     {
-      "id": 3541957875,
-      "number": 134,
-      "title": "Improve project documentation",
-      "body": "The current documentation lacks comprehensive setup instructions and usage examples. Enhance the README and add more details about project configuration, dependencies, and step-by-step usage.",
-      "html_url": "https://github.com/nst-sdc/Screentime-recoder/issues/134",
-      "state": "open",
-      "labels": [
-        {
-          "id": 8770733679,
-          "name": "documentation",
-          "color": "0075ca",
-          "description": "Improvements or additions to documentation"
-        },
-        {
-          "id": 9508388453,
-          "name": "Hacktoberfest",
-          "color": "448988",
-          "description": ""
-        }
-      ],
-      "created_at": "2025-10-22T18:38:39Z",
-      "updated_at": "2025-10-29T17:29:40Z",
-      "repository_url": "https://api.github.com/repos/nst-sdc/Screentime-recoder",
-      "repository": {
-        "name": "Screentime-recoder",
-        "full_name": "nst-sdc/Screentime-recoder",
-        "owner": {
-          "login": "nst-sdc"
-        }
-      },
-      "user": {
-        "login": "QUBITABHAY",
-        "avatar_url": "https://avatars.githubusercontent.com/u/183405787?v=4",
-        "html_url": "https://github.com/QUBITABHAY"
-      }
-    },
-    {
       "id": 3541954417,
       "number": 133,
       "title": "Fix screentime data not recording accurately",
@@ -10291,7 +10119,7 @@
         }
       ],
       "created_at": "2025-10-22T17:26:50Z",
-      "updated_at": "2025-11-07T13:22:14Z",
+      "updated_at": "2025-11-08T18:21:46Z",
       "repository_url": "https://api.github.com/repos/nst-sdc/LinkUp.AI",
       "repository": {
         "name": "LinkUp.AI",
