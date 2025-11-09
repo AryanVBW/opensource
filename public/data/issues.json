@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-09T12:36:50.187Z",
-  "totalIssues": 197,
+  "lastUpdated": "2025-11-09T18:25:57.969Z",
+  "totalIssues": 200,
   "categories": {
     "beginner": [
       {
@@ -1875,7 +1875,7 @@
           }
         ],
         "created_at": "2025-11-07T20:25:34Z",
-        "updated_at": "2025-11-07T20:25:34Z",
+        "updated_at": "2025-11-09T16:05:38Z",
         "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
         "repository": {
           "name": "kulhad-chai-booking",
@@ -4500,6 +4500,78 @@
     ],
     "advanced": [],
     "uncategorized": [
+      {
+        "id": 3605208436,
+        "number": 5,
+        "title": "Bug : INOVATE needs to be removed",
+        "body": "rn in the hero section there is INOVATE written on under the DEV CLUB needs to be removed because that is of no use and is just a placeholder ",
+        "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/5",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-09T16:55:56Z",
+        "updated_at": "2025-11-09T16:55:56Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+        "repository": {
+          "name": "nst-sdc-site",
+          "full_name": "nst-sdc/nst-sdc-site",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Prabhav1437",
+          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+          "html_url": "https://github.com/Prabhav1437"
+        }
+      },
+      {
+        "id": 3605206513,
+        "number": 4,
+        "title": "Bug : Home page has no information",
+        "body": "The home page rn has only the hero section that adds no information about what the website is about or how to navigate through the website so need to be implemented that wither by adding sections that would route the diffrent pages or some information on how to roam around in the repo \n",
+        "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/4",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-09T16:54:37Z",
+        "updated_at": "2025-11-09T16:54:37Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+        "repository": {
+          "name": "nst-sdc-site",
+          "full_name": "nst-sdc/nst-sdc-site",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Prabhav1437",
+          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+          "html_url": "https://github.com/Prabhav1437"
+        }
+      },
+      {
+        "id": 3605201400,
+        "number": 3,
+        "title": "Feat : update the background",
+        "body": "The current background is functional but not appropriate so need to change the background to be implemented with logos of the languages , libraries etc.,",
+        "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/3",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-09T16:52:26Z",
+        "updated_at": "2025-11-09T16:52:26Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+        "repository": {
+          "name": "nst-sdc-site",
+          "full_name": "nst-sdc/nst-sdc-site",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Prabhav1437",
+          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+          "html_url": "https://github.com/Prabhav1437"
+        }
+      },
       {
         "id": 3601899225,
         "number": 21,
@@ -7955,6 +8027,78 @@
   ],
   "issues": [
     {
+      "id": 3605208436,
+      "number": 5,
+      "title": "Bug : INOVATE needs to be removed",
+      "body": "rn in the hero section there is INOVATE written on under the DEV CLUB needs to be removed because that is of no use and is just a placeholder ",
+      "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/5",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-09T16:55:56Z",
+      "updated_at": "2025-11-09T16:55:56Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+      "repository": {
+        "name": "nst-sdc-site",
+        "full_name": "nst-sdc/nst-sdc-site",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Prabhav1437",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+        "html_url": "https://github.com/Prabhav1437"
+      }
+    },
+    {
+      "id": 3605206513,
+      "number": 4,
+      "title": "Bug : Home page has no information",
+      "body": "The home page rn has only the hero section that adds no information about what the website is about or how to navigate through the website so need to be implemented that wither by adding sections that would route the diffrent pages or some information on how to roam around in the repo \n",
+      "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/4",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-09T16:54:37Z",
+      "updated_at": "2025-11-09T16:54:37Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+      "repository": {
+        "name": "nst-sdc-site",
+        "full_name": "nst-sdc/nst-sdc-site",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Prabhav1437",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+        "html_url": "https://github.com/Prabhav1437"
+      }
+    },
+    {
+      "id": 3605201400,
+      "number": 3,
+      "title": "Feat : update the background",
+      "body": "The current background is functional but not appropriate so need to change the background to be implemented with logos of the languages , libraries etc.,",
+      "html_url": "https://github.com/nst-sdc/nst-sdc-site/issues/3",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-09T16:52:26Z",
+      "updated_at": "2025-11-09T16:52:26Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/nst-sdc-site",
+      "repository": {
+        "name": "nst-sdc-site",
+        "full_name": "nst-sdc/nst-sdc-site",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Prabhav1437",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+        "html_url": "https://github.com/Prabhav1437"
+      }
+    },
+    {
       "id": 3601900119,
       "number": 26,
       "title": "🔔 In-app Notifications Center",
@@ -8331,7 +8475,7 @@
         }
       ],
       "created_at": "2025-11-07T20:25:34Z",
-      "updated_at": "2025-11-07T20:25:34Z",
+      "updated_at": "2025-11-09T16:05:38Z",
       "repository_url": "https://api.github.com/repos/AryanVBW/kulhad-chai-booking",
       "repository": {
         "name": "kulhad-chai-booking",
