@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2025-11-11T18:29:26.149Z",
-  "totalIssues": 213,
+  "lastUpdated": "2025-11-12T01:29:16.248Z",
+  "totalIssues": 215,
   "categories": {
     "beginner": [
       {
@@ -4501,6 +4501,54 @@
     "advanced": [],
     "uncategorized": [
       {
+        "id": 3613639467,
+        "number": 16,
+        "title": "Bug : Broken Image",
+        "body": "The first image on the hero section with the alt text as \"Hero Girl\" is not showing either the link is broken or correct path is not given\n\n<img width=\"355\" height=\"259\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/49429fcb-ac6f-472f-b6fc-96a66fb8a13c\" />",
+        "html_url": "https://github.com/nst-sdc/Diet-Planner/issues/16",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-11T19:36:58Z",
+        "updated_at": "2025-11-11T19:36:58Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Diet-Planner",
+        "repository": {
+          "name": "Diet-Planner",
+          "full_name": "nst-sdc/Diet-Planner",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Prabhav1437",
+          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+          "html_url": "https://github.com/Prabhav1437"
+        }
+      },
+      {
+        "id": 3613636243,
+        "number": 15,
+        "title": "Bug : title of the page is not correct",
+        "body": "the current title says \"React + Vite\" that should be changes to the App's name\n\n<img width=\"185\" height=\"42\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d0502f7a-5062-42ed-9364-16f4dbff390d\" />",
+        "html_url": "https://github.com/nst-sdc/Diet-Planner/issues/15",
+        "state": "open",
+        "labels": [],
+        "created_at": "2025-11-11T19:35:47Z",
+        "updated_at": "2025-11-11T19:35:47Z",
+        "repository_url": "https://api.github.com/repos/nst-sdc/Diet-Planner",
+        "repository": {
+          "name": "Diet-Planner",
+          "full_name": "nst-sdc/Diet-Planner",
+          "owner": {
+            "login": "nst-sdc"
+          }
+        },
+        "user": {
+          "login": "Prabhav1437",
+          "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+          "html_url": "https://github.com/Prabhav1437"
+        }
+      },
+      {
         "id": 3606287397,
         "number": 17,
         "title": "High Priority : Cloud Implementation",
@@ -8338,6 +8386,54 @@
     "shell"
   ],
   "issues": [
+    {
+      "id": 3613639467,
+      "number": 16,
+      "title": "Bug : Broken Image",
+      "body": "The first image on the hero section with the alt text as \"Hero Girl\" is not showing either the link is broken or correct path is not given\n\n<img width=\"355\" height=\"259\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/49429fcb-ac6f-472f-b6fc-96a66fb8a13c\" />",
+      "html_url": "https://github.com/nst-sdc/Diet-Planner/issues/16",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-11T19:36:58Z",
+      "updated_at": "2025-11-11T19:36:58Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Diet-Planner",
+      "repository": {
+        "name": "Diet-Planner",
+        "full_name": "nst-sdc/Diet-Planner",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Prabhav1437",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+        "html_url": "https://github.com/Prabhav1437"
+      }
+    },
+    {
+      "id": 3613636243,
+      "number": 15,
+      "title": "Bug : title of the page is not correct",
+      "body": "the current title says \"React + Vite\" that should be changes to the App's name\n\n<img width=\"185\" height=\"42\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d0502f7a-5062-42ed-9364-16f4dbff390d\" />",
+      "html_url": "https://github.com/nst-sdc/Diet-Planner/issues/15",
+      "state": "open",
+      "labels": [],
+      "created_at": "2025-11-11T19:35:47Z",
+      "updated_at": "2025-11-11T19:35:47Z",
+      "repository_url": "https://api.github.com/repos/nst-sdc/Diet-Planner",
+      "repository": {
+        "name": "Diet-Planner",
+        "full_name": "nst-sdc/Diet-Planner",
+        "owner": {
+          "login": "nst-sdc"
+        }
+      },
+      "user": {
+        "login": "Prabhav1437",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205253082?v=4",
+        "html_url": "https://github.com/Prabhav1437"
+      }
+    },
     {
       "id": 3606287397,
       "number": 17,
