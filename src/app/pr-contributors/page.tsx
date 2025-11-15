@@ -1,6 +1,14 @@
 import Link from 'next/link';
 import PixelBlast from '@/components/PixelBlast';
 
+const medalPalette: Record<number, { accent: string; glow: string; label: string }> = {
+  1: { accent: '#FACC15', glow: 'rgba(250, 204, 21, 0.25)', label: '🥇' },
+  2: { accent: '#C7D2FE', glow: 'rgba(199, 210, 254, 0.25)', label: '🥈' },
+  3: { accent: '#FDBA74', glow: 'rgba(253, 186, 116, 0.25)', label: '🥉' },
+};
+
+const formatNumber = (value: number) => value.toLocaleString('en-US');
+
 interface ContributorPRRow {
   username: string;
   total_prs: number;
@@ -45,6 +53,31 @@ export default async function PRContributorsPage() {
       return b.total_prs - a.total_prs;
     })
     .map((c, idx) => ({ ...c, _rank: idx + 1 } as ContributorPRRow & { _rank: number }));
+
+  const totalMergedPRs = ranked.reduce((sum, contributor) => sum + (contributor.merged_prs ?? 0), 0);
+  const totalPRs = ranked.reduce((sum, contributor) => sum + (contributor.total_prs ?? 0), 0);
+  const summaryMetrics = [
+    {
+      label: 'Total Contributors',
+      value: ranked.length,
+      accent: 'linear-gradient(135deg, #38BDF8, #2563EB)',
+    },
+    {
+      label: 'Merged Pull Requests',
+      value: totalMergedPRs,
+      accent: 'linear-gradient(135deg, #C084FC, #9333EA)',
+    },
+    {
+      label: 'Total Pull Requests',
+      value: totalPRs,
+      accent: 'linear-gradient(135deg, #34D399, #059669)',
+    },
+    {
+      label: 'Avg PRs / Contributor',
+      value: ranked.length ? Math.round(totalPRs / ranked.length) : 0,
+      accent: 'linear-gradient(135deg, #FB923C, #F97316)',
+    },
+  ];
 
   return (
     <>
@@ -97,6 +130,51 @@ export default async function PRContributorsPage() {
           >
             Ranked by merged pull requests, with total activity shown for each contributor.
           </p>
+          <section
+            style={{
+              marginTop: '2rem',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '1.5rem',
+            }}
+          >
+            {summaryMetrics.map((metric) => (
+              <article
+                key={metric.label}
+                style={{
+                  padding: '1.75rem',
+                  borderRadius: 18,
+                  border: '1px solid rgba(148,163,184,0.3)',
+                  backgroundImage: metric.accent,
+                  boxShadow: '0 20px 40px rgba(15,23,42,0.65)',
+                  backdropFilter: 'blur(14px)',
+                  color: 'white',
+                }}
+              >
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: 13,
+                    letterSpacing: 1,
+                    textTransform: 'uppercase',
+                    opacity: 0.85,
+                  }}
+                >
+                  {metric.label}
+                </p>
+                <p
+                  style={{
+                    marginTop: 12,
+                    marginBottom: 0,
+                    fontSize: 32,
+                    fontWeight: 800,
+                  }}
+                >
+                  {formatNumber(metric.value)}
+                </p>
+              </article>
+            ))}
+          </section>
         </header>
 
         <div
@@ -126,7 +204,7 @@ export default async function PRContributorsPage() {
               >
                 <th
                   style={{
-                    textAlign: 'right',
+                    textAlign: 'left',
                     padding: '12px 16px',
                     borderBottom: '1px solid rgba(148,163,184,0.4)',
                     width: 80,
@@ -209,31 +287,54 @@ export default async function PRContributorsPage() {
                 >
                   Closed
                 </th>
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Profile
+                </th>
               </tr>
             </thead>
             <tbody>
-              {ranked.map((c) => (
-                <tr
-                  key={c.username}
-                  style={{
-                    background:
-                      (c as any)._rank % 2 === 0
-                        ? 'rgba(15,23,42,0.9)'
-                        : 'rgba(15,23,42,0.96)',
-                  }}
-                >
-                  <td
+              {ranked.map((c) => {
+                const rank = (c as any)._rank;
+                const medal = medalPalette[rank];
+                return (
+                  <tr
+                    key={c.username}
                     style={{
-                      padding: '12px 16px',
+                      background:
+                        rank % 2 === 0
+                          ? 'rgba(15,23,42,0.92)'
+                          : 'rgba(15,23,42,0.98)',
                       borderBottom: '1px solid rgba(30,64,118,0.6)',
-                      textAlign: 'right',
-                      fontWeight: 700,
-                      fontVariantNumeric: 'tabular-nums',
-                      color: '#FBBF24',
+                      transition: 'transform 0.25s ease, box-shadow 0.25s ease',
+                      boxShadow: medal ? `0 8px 24px ${medal.glow}` : undefined,
                     }}
                   >
-                    {(c as any)._rank}
-                  </td>
+                    <td
+                      style={{
+                        padding: '14px 16px',
+                        borderBottom: '1px solid rgba(30,64,118,0.6)',
+                        fontWeight: 700,
+                        fontVariantNumeric: 'tabular-nums',
+                        color: medal ? medal.accent : '#FBBF24',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 10,
+                      }}
+                    >
+                      <span style={{ fontSize: 20 }}>{medal?.label ?? '—'}</span>
+                      <span>#{rank}</span>
+                    </td>
                   <td
                     style={{
                       padding: '12px 16px',
@@ -260,7 +361,7 @@ export default async function PRContributorsPage() {
                       color: 'rgba(226,232,240,0.9)',
                     }}
                   >
-                    {c.total_prs}
+                    {formatNumber(c.total_prs)}
                   </td>
                   <td
                     style={{
@@ -271,7 +372,7 @@ export default async function PRContributorsPage() {
                       color: '#C4B5FD',
                     }}
                   >
-                    {c.merged_prs}
+                    {formatNumber(c.merged_prs)}
                   </td>
                   <td
                     style={{
@@ -282,7 +383,7 @@ export default async function PRContributorsPage() {
                       color: '#6EE7B7',
                     }}
                   >
-                    {c.open_prs}
+                    {formatNumber(c.open_prs)}
                   </td>
                   <td
                     style={{
@@ -293,10 +394,38 @@ export default async function PRContributorsPage() {
                       color: '#FCA5A5',
                     }}
                   >
-                    {c.closed_prs}
+                    {formatNumber(c.closed_prs)}
                   </td>
-                </tr>
-              ))}
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                    }}
+                  >
+                    <Link
+                      href={`/pr-contributors/${encodeURIComponent(c.username)}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        padding: '6px 14px',
+                        borderRadius: 999,
+                        background:
+                          'linear-gradient(135deg, rgba(56,189,248,0.25), rgba(14,165,233,0.35))',
+                        border: '1px solid rgba(56,189,248,0.4)',
+                        color: '#E0F2FE',
+                        fontSize: 13,
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      View profile →
+                    </Link>
+                  </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
