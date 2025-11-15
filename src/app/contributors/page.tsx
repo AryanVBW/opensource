@@ -23,6 +23,7 @@ import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CodeIcon from '@mui/icons-material/Code';
 import { CanvasRevealEffect } from '@/components/ui/canvas-reveal-effect';
+import { ContributorOnboardingFlow } from '@/components/ContributorOnboardingFlow';
 import Link from 'next/link';
 
 // Dynamic import for PixelBlast (client-side only)
@@ -147,11 +148,7 @@ export default function ContributorsPage() {
   const totalPRs = contributors.reduce((sum, c) => sum + (c.total_prs || 0), 0);
 
   if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="100vh">
-        <Typography variant="h5">Loading contributors...</Typography>
-      </Box>
-    );
+    return <ContributorOnboardingFlow />;
   }
 
   if (error) {
@@ -1032,10 +1029,12 @@ export default function ContributorsPage() {
                       <Stack direction="row" spacing={1.5} justifyContent="center">
                         <Tooltip title="GitHub Profile" arrow>
                           <IconButton
-                            component="a"
-                            href={`https://github.com/${contributor.username}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            aria-label={`Open ${contributor.username}'s GitHub profile`}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              window.open(`https://github.com/${contributor.username}`, '_blank', 'noopener,noreferrer');
+                            }}
                             sx={{
                               width: 44,
                               height: 44,

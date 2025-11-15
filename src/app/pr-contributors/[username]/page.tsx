@@ -96,7 +96,7 @@ export default async function ContributorDetailPage({ params }: { params: Promis
             </p>
             <p style={{ marginTop: 4 }}>
               <Link
-                href="/pr-contributors"
+                href="/contributors"
                 style={{
                   color: '#38BDF8',
                   textDecoration: 'none',
@@ -164,7 +164,7 @@ export default async function ContributorDetailPage({ params }: { params: Promis
         <header style={{ marginBottom: '2.75rem' }}>
           <p style={{ marginBottom: 16 }}>
             <Link
-              href="/pr-contributors"
+              href="/contributors"
               style={{
                 color: 'rgba(226,232,240,0.75)',
                 textDecoration: 'none',
