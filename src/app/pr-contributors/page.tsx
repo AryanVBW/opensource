@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PixelBlast from '@/components/PixelBlast';
 
 interface ContributorPRRow {
   username: string;
@@ -46,41 +47,260 @@ export default async function PRContributorsPage() {
     .map((c, idx) => ({ ...c, _rank: idx + 1 } as ContributorPRRow & { _rank: number }));
 
   return (
-    <main style={{ maxWidth: 1200, margin: '0 auto', padding: '2rem' }}>
-      <h1 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>
-        Contributors ranked by Merged PRs
-      </h1>
+    <>
+      <PixelBlast
+        color="#FF6B35"
+        pixelSize={4}
+        patternDensity={0.8}
+        rippleSpeed={0.5}
+        edgeFade={0.3}
+        enableRipples={true}
+        rippleIntensityScale={2.0}
+        rippleThickness={0.15}
+      />
+      <main
+        style={{
+          maxWidth: 1200,
+          margin: '0 auto',
+          padding: '3rem 1.5rem',
+          minHeight: '100vh',
+          position: 'relative',
+          zIndex: 1,
+          color: 'rgba(255, 255, 255, 0.95)',
+        }}
+      >
+        <header
+          style={{
+            marginBottom: '2.5rem',
+            textAlign: 'center',
+          }}
+        >
+          <h1
+            style={{
+              fontSize: 32,
+              fontWeight: 800,
+              marginBottom: 12,
+              backgroundImage:
+                'linear-gradient(135deg, #FF6B35 0%, #F97316 50%, #FFA500 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            PR Contributors Leaderboard
+          </h1>
+          <p
+            style={{
+              margin: 0,
+              fontSize: 14,
+              color: 'rgba(226, 232, 240, 0.8)',
+            }}
+          >
+            Ranked by merged pull requests, with total activity shown for each contributor.
+          </p>
+        </header>
 
-      <div style={{ overflowX: 'auto', border: '1px solid #e5e7eb', borderRadius: 8 }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead>
-            <tr style={{ background: '#f9fafb' }}>
-              <th style={{ textAlign: 'right', padding: '12px 16px', borderBottom: '1px solid #e5e7eb', width: 80 }}>Rank</th>
-              <th style={{ textAlign: 'left', padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>Username</th>
-              <th style={{ textAlign: 'right', padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>Total</th>
-              <th style={{ textAlign: 'right', padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>Merged</th>
-              <th style={{ textAlign: 'right', padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>Open</th>
-              <th style={{ textAlign: 'right', padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>Closed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ranked.map((c) => (
-              <tr key={c.username}>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb', textAlign: 'right', fontWeight: 700 }}>{(c as any)._rank}</td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>
-                  <Link href={`/pr-contributors/${encodeURIComponent(c.username)}`} style={{ color: '#2563eb', textDecoration: 'none', fontWeight: 600 }}>
-                    {c.username}
-                  </Link>
-                </td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{c.total_prs}</td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb', textAlign: 'right', color: '#6A1B9A', fontVariantNumeric: 'tabular-nums' }}>{c.merged_prs}</td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb', textAlign: 'right', color: '#00C853', fontVariantNumeric: 'tabular-nums' }}>{c.open_prs}</td>
-                <td style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb', textAlign: 'right', color: '#D50000', fontVariantNumeric: 'tabular-nums' }}>{c.closed_prs}</td>
+        <div
+          style={{
+            overflowX: 'auto',
+            borderRadius: 16,
+            background:
+              'radial-gradient(circle at top, rgba(15,23,42,0.9), rgba(15,23,42,0.98))',
+            border: '1px solid rgba(148,163,184,0.35)',
+            boxShadow: '0 24px 60px rgba(15,23,42,0.9)',
+            backdropFilter: 'blur(20px)',
+          }}
+        >
+          <table
+            style={{
+              width: '100%',
+              borderCollapse: 'collapse',
+              color: 'inherit',
+            }}
+          >
+            <thead>
+              <tr
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,64,175,0.8))',
+                }}
+              >
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    width: 80,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Rank
+                </th>
+                <th
+                  style={{
+                    textAlign: 'left',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Username
+                </th>
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Total
+                </th>
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Merged
+                </th>
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Open
+                </th>
+                <th
+                  style={{
+                    textAlign: 'right',
+                    padding: '12px 16px',
+                    borderBottom: '1px solid rgba(148,163,184,0.4)',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    textTransform: 'uppercase',
+                    letterSpacing: 0.06,
+                    color: 'rgba(226,232,240,0.9)',
+                  }}
+                >
+                  Closed
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </main>
+            </thead>
+            <tbody>
+              {ranked.map((c) => (
+                <tr
+                  key={c.username}
+                  style={{
+                    background:
+                      (c as any)._rank % 2 === 0
+                        ? 'rgba(15,23,42,0.9)'
+                        : 'rgba(15,23,42,0.96)',
+                  }}
+                >
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                      fontWeight: 700,
+                      fontVariantNumeric: 'tabular-nums',
+                      color: '#FBBF24',
+                    }}
+                  >
+                    {(c as any)._rank}
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                    }}
+                  >
+                    <Link
+                      href={`/pr-contributors/${encodeURIComponent(c.username)}`}
+                      style={{
+                        color: '#38BDF8',
+                        textDecoration: 'none',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {c.username}
+                    </Link>
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: 'rgba(226,232,240,0.9)',
+                    }}
+                  >
+                    {c.total_prs}
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: '#C4B5FD',
+                    }}
+                  >
+                    {c.merged_prs}
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: '#6EE7B7',
+                    }}
+                  >
+                    {c.open_prs}
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                      textAlign: 'right',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: '#FCA5A5',
+                    }}
+                  >
+                    {c.closed_prs}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </>
   );
 }
