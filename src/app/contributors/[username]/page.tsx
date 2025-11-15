@@ -16,7 +16,6 @@ import {
   Button,
   Tab,
   Tabs,
-  Grid,
   Divider,
   Link as MuiLink,
 } from '@mui/material';
@@ -284,8 +283,8 @@ export default function ContributorProfilePage({
           }}
         >
           <CardContent sx={{ p: 4 }}>
-            <Grid container spacing={4} alignItems="center">
-              <Grid item>
+            <Box sx={{ display: 'flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+              <Box>
                 <Avatar
                   src={user.avatar_url}
                   alt={user.name || user.login}
@@ -296,9 +295,9 @@ export default function ContributorProfilePage({
                     boxShadow: `0 10px 30px ${rankBadge.color}60`,
                   }}
                 />
-              </Grid>
+              </Box>
               
-              <Grid item xs>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Stack spacing={2}>
                   <Box>
                     <Typography variant="h3" fontWeight="bold" sx={{ color: 'white', mb: 1 }}>
@@ -385,8 +384,8 @@ export default function ContributorProfilePage({
                     </IconButton>
                   </Stack>
                 </Stack>
-              </Grid>
-            </Grid>
+              </Box>
+            </Box>
           </CardContent>
         </Card>
 
@@ -451,8 +450,8 @@ export default function ContributorProfilePage({
         )}
 
         {/* Statistics Cards */}
-        <Grid container spacing={3} mb={4}>
-          <Grid item xs={12} sm={6} md={3}>
+        <Box sx={{ display: 'flex', gap: 3, mb: 4, flexWrap: 'wrap' }}>
+          <Box sx={{ flex: '1 1 calc(25% - 18px)', minWidth: '200px' }}>
             <Card
               elevation={6}
               sx={{
@@ -473,9 +472,9 @@ export default function ContributorProfilePage({
                 </Stack>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Box sx={{ flex: '1 1 calc(25% - 18px)', minWidth: '200px' }}>
             <Card
               elevation={6}
               sx={{
@@ -496,9 +495,9 @@ export default function ContributorProfilePage({
                 </Stack>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Box sx={{ flex: '1 1 calc(25% - 18px)', minWidth: '200px' }}>
             <Card
               elevation={6}
               sx={{
@@ -519,9 +518,9 @@ export default function ContributorProfilePage({
                 </Stack>
               </CardContent>
             </Card>
-          </Grid>
+          </Box>
 
-          <Grid item xs={12} sm={6} md={3}>
+          <Box sx={{ flex: '1 1 calc(25% - 18px)', minWidth: '200px' }}>
             <Card
               elevation={6}
               sx={{
@@ -542,8 +541,8 @@ export default function ContributorProfilePage({
                 </Stack>
               </CardContent>
             </Card>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
 
         {/* Repository Stats */}
         {repositoryStats.length > 0 && (
@@ -551,9 +550,9 @@ export default function ContributorProfilePage({
             <Typography variant="h5" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
               📊 Contributions by Repository
             </Typography>
-            <Grid container spacing={2}>
+            <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
               {repositoryStats.slice(0, 12).map((repo, index) => (
-                <Grid item xs={12} sm={6} md={4} key={index}>
+                <Box key={index} sx={{ flex: '1 1 calc(33.333% - 11px)', minWidth: '280px' }}>
                   <Card
                     elevation={4}
                     component="a"
@@ -625,9 +624,9 @@ export default function ContributorProfilePage({
                       </Stack>
                     </CardContent>
                   </Card>
-                </Grid>
+                </Box>
               ))}
-            </Grid>
+            </Box>
             {repositoryStats.length > 12 && (
               <Box mt={2} textAlign="center">
                 <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.6)' }}>

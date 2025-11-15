@@ -775,7 +775,6 @@ export default function ContributorsPage() {
                     position: 'relative',
                     overflow: 'hidden',
                     cursor: 'pointer',
-                    cursor: 'pointer',
                     '&::before': {
                       content: '""',
                       position: 'absolute',
