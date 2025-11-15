@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"my-mcp-server-272cc64c": {
+			"url": "https://mcp.supabase.com/mcp?project_ref=pqrvtigtirpgqkdchbit",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

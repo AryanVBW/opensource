@@ -566,3 +566,262 @@ export function formatRelativeTime(date: string): string {
   return `${Math.floor(diffInSeconds / 31536000)} years ago`;
 }
 
+/**
+ * GitHub Pull Request types
+ */
+export interface GitHubPullRequest {
+  id: number;
+  number: number;
+  title: string;
+  body: string | null;
+  html_url: string;
+  state: 'open' | 'closed';
+  merged: boolean;
+  merged_at: string | null;
+  created_at: string;
+  updated_at: string;
+  closed_at: string | null;
+  user: {
+    login: string;
+    avatar_url: string;
+    html_url: string;
+  };
+  labels: Array<{
+    id: number;
+    name: string;
+    color: string;
+    description: string | null;
+  }>;
+  repository: {
+    name: string;
+    full_name: string;
+    owner: {
+      login: string;
+    };
+    html_url: string;
+  };
+  additions?: number;
+  deletions?: number;
+  changed_files?: number;
+}
+
+export interface PRStats {
+  total: number;
+  merged: number;
+  open: number;
+  closed: number;
+  repositories: string[];
+  categories: Record<string, number>;
+  recentPRs: GitHubPullRequest[];
+}
+
+/**
+ * Fetch pull requests for a user from a specific repository
+ */
+export async function fetchUserPRsFromRepo(
+  username: string,
+  owner: string,
+  repo: string
+): Promise<GitHubPullRequest[]> {
+  const cacheKey = `prs-${username}-${owner}-${repo}`;
+  
+  return fetchWithCache(cacheKey, async () => {
+    return queueRequest(async () => {
+      try {
+        // Search for PRs by this user in this repository
+        const searchQuery = `repo:${owner}/${repo} type:pr author:${username}`;
+        const response = await fetchWithRetry(
+          `${GITHUB_API_BASE}/search/issues?q=${encodeURIComponent(searchQuery)}&per_page=100&sort=created&order=desc`,
+          {
+            headers: getGitHubHeaders(),
+            next: { revalidate: 300 },
+          }
+        );
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          
+          if (response.status === 403 || response.status === 429) {
+            console.warn(`GitHub API rate limit exceeded for ${owner}/${repo}`);
+            return [];
+          }
+          
+          console.error(`GitHub API error (${response.status}): ${errorData.message || response.statusText}`);
+          return [];
+        }
+
+        const data = await response.json();
+        const prs = data.items || [];
+
+        // Enhance PRs with repository information and merged status
+        return prs.map((pr: any) => ({
+          id: pr.id,
+          number: pr.number,
+          title: pr.title,
+          body: pr.body,
+          html_url: pr.html_url,
+          state: pr.state,
+          merged: pr.pull_request?.merged_at != null,
+          merged_at: pr.pull_request?.merged_at || null,
+          created_at: pr.created_at,
+          updated_at: pr.updated_at,
+          closed_at: pr.closed_at,
+          user: pr.user,
+          labels: pr.labels,
+          repository: {
+            name: repo,
+            full_name: `${owner}/${repo}`,
+            owner: { login: owner },
+            html_url: `https://github.com/${owner}/${repo}`,
+          },
+        }));
+      } catch (error) {
+        console.error(`Error fetching PRs for ${username} from ${owner}/${repo}:`, error);
+        return [];
+      }
+    });
+  });
+}
+
+/**
+ * Fetch all pull requests for a user across multiple repositories
+ */
+export async function fetchUserPRsAcrossRepos(
+  username: string,
+  repositories: Array<{ owner: string; repo: string; name: string; category?: string }>
+): Promise<{ prs: GitHubPullRequest[]; stats: PRStats }> {
+  const cacheKey = `all-prs-${username}`;
+  
+  return fetchWithCache(cacheKey, async () => {
+    const allPRs: GitHubPullRequest[] = [];
+    const repoSet = new Set<string>();
+    const categoryCount: Record<string, number> = {};
+
+    // Fetch PRs from each repository with delays to avoid rate limiting
+    for (const { owner, repo, name, category } of repositories) {
+      try {
+        const prs = await fetchUserPRsFromRepo(username, owner, repo);
+        
+        if (prs.length > 0) {
+          allPRs.push(...prs);
+          repoSet.add(`${owner}/${repo}`);
+          
+          if (category) {
+            categoryCount[category] = (categoryCount[category] || 0) + prs.length;
+          }
+        }
+
+        // Delay between repository fetches to avoid abuse detection
+        await sleep(800);
+      } catch (error) {
+        console.error(`Error fetching PRs from ${owner}/${repo}:`, error);
+      }
+    }
+
+    // Sort by created date (newest first)
+    allPRs.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+
+    // Calculate statistics
+    const merged = allPRs.filter(pr => pr.merged).length;
+    const open = allPRs.filter(pr => pr.state === 'open' && !pr.merged).length;
+    const closed = allPRs.filter(pr => pr.state === 'closed' && !pr.merged).length;
+
+    const stats: PRStats = {
+      total: allPRs.length,
+      merged,
+      open,
+      closed,
+      repositories: Array.from(repoSet),
+      categories: categoryCount,
+      recentPRs: allPRs.slice(0, 10),
+    };
+
+    return { prs: allPRs, stats };
+  });
+}
+
+/**
+ * Fetch detailed information about a single PR
+ */
+export async function fetchPRDetails(
+  owner: string,
+  repo: string,
+  prNumber: number
+): Promise<GitHubPullRequest | null> {
+  const cacheKey = `pr-${owner}-${repo}-${prNumber}`;
+  
+  return fetchWithCache(cacheKey, async () => {
+    try {
+      const response = await fetchWithRetry(
+        `${GITHUB_API_BASE}/repos/${owner}/${repo}/pulls/${prNumber}`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 },
+        }
+      );
+
+      if (!response.ok) {
+        return null;
+      }
+
+      const pr = await response.json();
+
+      return {
+        id: pr.id,
+        number: pr.number,
+        title: pr.title,
+        body: pr.body,
+        html_url: pr.html_url,
+        state: pr.state,
+        merged: pr.merged,
+        merged_at: pr.merged_at,
+        created_at: pr.created_at,
+        updated_at: pr.updated_at,
+        closed_at: pr.closed_at,
+        user: pr.user,
+        labels: pr.labels,
+        additions: pr.additions,
+        deletions: pr.deletions,
+        changed_files: pr.changed_files,
+        repository: {
+          name: repo,
+          full_name: `${owner}/${repo}`,
+          owner: { login: owner },
+          html_url: `https://github.com/${owner}/${repo}`,
+        },
+      };
+    } catch (error) {
+      console.error(`Error fetching PR details for ${owner}/${repo}#${prNumber}:`, error);
+      return null;
+    }
+  });
+}
+
+/**
+ * Get user profile information from GitHub
+ */
+export async function fetchGitHubUser(username: string): Promise<any> {
+  const cacheKey = `user-${username}`;
+  
+  return fetchWithCache(cacheKey, async () => {
+    try {
+      const response = await fetchWithRetry(
+        `${GITHUB_API_BASE}/users/${username}`,
+        {
+          headers: getGitHubHeaders(),
+          next: { revalidate: 300 },
+        }
+      );
+
+      if (!response.ok) {
+        return null;
+      }
+
+      return response.json();
+    } catch (error) {
+      console.error(`Error fetching GitHub user ${username}:`, error);
+      return null;
+    }
+  });
+}
+

@@ -17,16 +17,13 @@ import {
 } from '@mui/material';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import BusinessIcon from '@mui/icons-material/Business';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import StarIcon from '@mui/icons-material/Star';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CodeIcon from '@mui/icons-material/Code';
 import { CanvasRevealEffect } from '@/components/ui/canvas-reveal-effect';
+import Link from 'next/link';
 
 // Dynamic import for PixelBlast (client-side only)
 const PixelBlast = dynamic(() => import('@/components/PixelBlast'), {
@@ -34,33 +31,20 @@ const PixelBlast = dynamic(() => import('@/components/PixelBlast'), {
   loading: () => null,
 });
 
-// Supabase types
-interface ContributorWithProjects {
-  id: number;
-  github_id: number;
-  login: string;
-  name: string | null;
-  avatar_url: string;
-  html_url: string;
-  bio: string | null;
-  company: string | null;
-  location: string | null;
-  email: string | null;
-  twitter_username: string | null;
-  linkedin_url: string | null;
-  total_contributions: number;
-  total_commits: number;
+// Supabase types for contributor_prs table
+interface ContributorPRData {
+  username: string;
   total_prs: number;
-  total_issues: number;
-  total_reviews: number;
-  rank: number;
-  badges: any;
-  created_at: string;
-  updated_at: string;
+  open_prs: number;
+  closed_prs: number;
+  merged_prs: number;
+  pr_list: any[];
+  status_colors: { open: string; closed: string; merged: string };
+  rank?: number;
 }
 
-// Fetch contributors from Supabase
-async function fetchContributorsFromSupabase(): Promise<ContributorWithProjects[]> {
+// Fetch contributors from contributor_prs table ranked by merged PRs
+async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
   const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -69,7 +53,7 @@ async function fetchContributorsFromSupabase(): Promise<ContributorWithProjects[
   }
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/contributors?select=*&order=total_contributions.desc`,
+    `${SUPABASE_URL}/rest/v1/contributor_prs?select=username,total_prs,open_prs,closed_prs,merged_prs,pr_list,status_colors&order=merged_prs.desc,total_prs.desc`,
     {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
@@ -79,18 +63,18 @@ async function fetchContributorsFromSupabase(): Promise<ContributorWithProjects[
   );
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch contributors: ${response.statusText}`);
+    throw new Error(`Failed to fetch contributor_prs: ${response.statusText}`);
   }
 
   return response.json();
 }
 
 // Helper function to check if contributor should be excluded from Hall of Fame
-const isExcludedFromHallOfFame = (contributor: ContributorWithProjects): boolean => {
-  const login = contributor.login?.toLowerCase() || '';
+const isExcludedFromHallOfFame = (contributor: ContributorPRData): boolean => {
+  const username = contributor.username?.toLowerCase() || '';
   
   // Exclude AryanVBW (owner account)
-  if (login === 'aryanvbw') return true;
+  if (username === 'aryanvbw') return true;
   
   // Exclude bot accounts
   const botPatterns = [
@@ -98,7 +82,7 @@ const isExcludedFromHallOfFame = (contributor: ContributorWithProjects): boolean
     'renovate', 'greenkeeper', 'snyk-bot', 'codecov', 'allcontributors'
   ];
   
-  return botPatterns.some(pattern => login.includes(pattern));
+  return botPatterns.some(pattern => username.includes(pattern));
 };
 
 // Helper functions
@@ -125,7 +109,7 @@ const getRankIcon = (rank: number) => {
 };
 
 export default function ContributorsPage() {
-  const [contributors, setContributors] = useState<ContributorWithProjects[]>([]);
+  const [contributors, setContributors] = useState<ContributorPRData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -135,7 +119,7 @@ export default function ContributorsPage() {
       setError(null);
       const data = await fetchContributorsFromSupabase();
       
-      // Add rank to contributors
+      // Add rank to contributors (already sorted by merged_prs desc)
       const rankedContributors = data.map((contributor, index) => ({
         ...contributor,
         rank: index + 1,
@@ -159,7 +143,8 @@ export default function ContributorsPage() {
   const topContributors = eligibleForHallOfFame.slice(0, 3);
 
   // Calculate stats
-  const totalCommits = contributors.reduce((sum, c) => sum + (c.total_commits || 0), 0);
+  const totalMergedPRs = contributors.reduce((sum, c) => sum + (c.merged_prs || 0), 0);
+  const totalPRs = contributors.reduce((sum, c) => sum + (c.total_prs || 0), 0);
 
   if (loading) {
     return (
@@ -225,7 +210,18 @@ export default function ContributorsPage() {
               }}
             />
             <Chip
-              label={`${formatNumber(totalCommits)} Total Commits`}
+              label={`${formatNumber(totalMergedPRs)} Merged PRs`}
+              sx={{
+                background: 'linear-gradient(135deg, #6A1B9A, #8E24AA)',
+                color: 'white',
+                fontWeight: 'bold',
+                fontSize: '1rem',
+                px: 2,
+                py: 3,
+              }}
+            />
+            <Chip
+              label={`${formatNumber(totalPRs)} Total PRs`}
               sx={{
                 background: 'linear-gradient(135deg, #004E89, #0066CC)',
                 color: 'white',
@@ -279,6 +275,10 @@ export default function ContributorsPage() {
               {/* 2nd Place */}
               {topContributors[1] && (
                 <Box flex="1" minWidth="320px" maxWidth="420px">
+                  <Link 
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[1].username)}`} 
+                    style={{ textDecoration: 'none', display: 'block' }}
+                  >
                   <Card
                     elevation={20}
                     sx={{
@@ -290,6 +290,7 @@ export default function ContributorsPage() {
                       overflow: 'hidden',
                       transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
                       boxShadow: '0 15px 50px rgba(192, 192, 192, 0.5), 0 0 30px rgba(192, 192, 192, 0.3)',
+                      cursor: 'pointer',
                       '&::before': {
                         content: '""',
                         position: 'absolute',
@@ -369,8 +370,8 @@ export default function ContributorsPage() {
                           }}
                         >
                           <Avatar
-                            src={topContributors[1].avatar_url}
-                            alt={topContributors[1].name || topContributors[1].login}
+                            src={`https://github.com/${topContributors[1].username}.png`}
+                            alt={topContributors[1].username}
                             sx={{
                               width: 80,
                               height: 80,
@@ -389,10 +390,10 @@ export default function ContributorsPage() {
                       </Box>
 
                       <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
-                        {topContributors[1].name || topContributors[1].login}
+                        {topContributors[1].username}
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
-                        @{topContributors[1].login}
+                        @{topContributors[1].username}
                       </Typography>
 
                       <Box
@@ -410,20 +411,25 @@ export default function ContributorsPage() {
                           WebkitTextFillColor: 'transparent',
                           fontSize: '1.8rem',
                         }}>
-                          {formatNumber(topContributors[1].total_contributions)}
+                          {formatNumber(topContributors[1].merged_prs)}
                         </Typography>
                         <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
-                          CONTRIBUTIONS
+                          MERGED PRs
                         </Typography>
                       </Box>
                     </CardContent>
                   </Card>
+                  </Link>
                 </Box>
               )}
 
               {/* 1st Place */}
               {topContributors[0] && (
                 <Box flex="1" minWidth="340px" maxWidth="440px">
+                  <Link 
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[0].username)}`} 
+                    style={{ textDecoration: 'none', display: 'block' }}
+                  >
                   <Card
                     elevation={24}
                     sx={{
@@ -435,6 +441,7 @@ export default function ContributorsPage() {
                       overflow: 'hidden',
                       transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
                       boxShadow: '0 20px 60px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4)',
+                      cursor: 'pointer',
                       '&::before': {
                         content: '""',
                         position: 'absolute',
@@ -526,8 +533,8 @@ export default function ContributorsPage() {
                           }}
                         >
                           <Avatar
-                            src={topContributors[0].avatar_url}
-                            alt={topContributors[0].name || topContributors[0].login}
+                            src={`https://github.com/${topContributors[0].username}.png`}
+                            alt={topContributors[0].username}
                             sx={{
                               width: 100,
                               height: 100,
@@ -550,10 +557,10 @@ export default function ContributorsPage() {
                         mb: 0.5,
                         fontSize: '1.3rem',
                       }}>
-                        {topContributors[0].name || topContributors[0].login}
+                        {topContributors[0].username}
                       </Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700, display: 'block', mb: 2 }}>
-                        @{topContributors[0].login}
+                        @{topContributors[0].username}
                       </Typography>
 
                       <Box
@@ -572,7 +579,7 @@ export default function ContributorsPage() {
                           WebkitTextFillColor: 'transparent',
                           fontSize: '2rem',
                         }}>
-                          {formatNumber(topContributors[0].total_contributions)}
+                          {formatNumber(topContributors[0].merged_prs)}
                         </Typography>
                         <Typography variant="caption" sx={{
                           color: '#2a2a2a',
@@ -580,17 +587,22 @@ export default function ContributorsPage() {
                           letterSpacing: 1,
                           fontSize: '0.75rem',
                         }}>
-                          CONTRIBUTIONS
+                          MERGED PRs
                         </Typography>
                       </Box>
                     </CardContent>
                   </Card>
+                  </Link>
                 </Box>
               )}
 
               {/* 3rd Place */}
               {topContributors[2] && (
                 <Box flex="1" minWidth="320px" maxWidth="420px">
+                  <Link 
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[2].username)}`} 
+                    style={{ textDecoration: 'none', display: 'block' }}
+                  >
                   <Card
                     elevation={20}
                     sx={{
@@ -602,6 +614,7 @@ export default function ContributorsPage() {
                       overflow: 'hidden',
                       transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
                       boxShadow: '0 15px 50px rgba(205, 127, 50, 0.5), 0 0 30px rgba(205, 127, 50, 0.3)',
+                      cursor: 'pointer',
                       '&::before': {
                         content: '""',
                         position: 'absolute',
@@ -681,8 +694,8 @@ export default function ContributorsPage() {
                           }}
                         >
                           <Avatar
-                            src={topContributors[2].avatar_url}
-                            alt={topContributors[2].name || topContributors[2].login}
+                            src={`https://github.com/${topContributors[2].username}.png`}
+                            alt={topContributors[2].username}
                             sx={{
                               width: 80,
                               height: 80,
@@ -701,10 +714,10 @@ export default function ContributorsPage() {
                       </Box>
 
                       <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
-                        {topContributors[2].name || topContributors[2].login}
+                        {topContributors[2].username}
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
-                        @{topContributors[2].login}
+                        @{topContributors[2].username}
                       </Typography>
 
                       <Box
@@ -722,14 +735,15 @@ export default function ContributorsPage() {
                           WebkitTextFillColor: 'transparent',
                           fontSize: '1.8rem',
                         }}>
-                          {formatNumber(topContributors[2].total_contributions)}
+                          {formatNumber(topContributors[2].merged_prs)}
                         </Typography>
                         <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
-                          CONTRIBUTIONS
+                          MERGED PRs
                         </Typography>
                       </Box>
                     </CardContent>
                   </Card>
+                  </Link>
                 </Box>
               )}
             </Box>
@@ -746,7 +760,11 @@ export default function ContributorsPage() {
               .filter(c => !isExcludedFromHallOfFame(c))
               .filter((_contributor, index) => index >= 3) // Exclude top 3 contributors (they're in the podium)
               .map((contributor) => (
-              <Box flex="1" minWidth="280px" maxWidth="380px" key={contributor.id}>
+              <Box flex="1" minWidth="280px" maxWidth="380px" key={contributor.username}>
+                <Link 
+                  href={`/pr-contributors/${encodeURIComponent(contributor.username)}`} 
+                  style={{ textDecoration: 'none', display: 'block' }}
+                >
                 <Card
                   elevation={0}
                   sx={{
@@ -759,6 +777,8 @@ export default function ContributorsPage() {
                     transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
                     position: 'relative',
                     overflow: 'hidden',
+                    cursor: 'pointer',
+                    cursor: 'pointer',
                     '&::before': {
                       content: '""',
                       position: 'absolute',
@@ -819,8 +839,8 @@ export default function ContributorsPage() {
                         }}
                       >
                         <Avatar
-                          src={contributor.avatar_url}
-                          alt={contributor.name || contributor.login}
+                          src={`https://github.com/${contributor.username}.png`}
+                          alt={contributor.username}
                           sx={{
                             width: 90,
                             height: 90,
@@ -835,32 +855,13 @@ export default function ContributorsPage() {
                         />
                       </Box>
                       <Typography variant="h6" fontWeight="bold" textAlign="center" sx={{ mt: 1, color: 'rgba(255, 255, 255, 0.95)' }}>
-                        {contributor.name || contributor.login}
+                        {contributor.username}
                       </Typography>
                       <Typography variant="body2" sx={{ opacity: 0.7, color: 'rgba(255, 255, 255, 0.7)' }}>
-                        @{contributor.login}
+                        @{contributor.username}
                       </Typography>
                     </Stack>
 
-                    {/* Bio */}
-                    {contributor.bio && (
-                      <Typography
-                        variant="body2"
-                        mb={2.5}
-                        sx={{
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
-                          overflow: 'hidden',
-                          minHeight: 40,
-                          color: 'rgba(255, 255, 255, 0.8)',
-                          lineHeight: 1.5,
-                          textAlign: 'center',
-                        }}
-                      >
-                        {contributor.bio}
-                      </Typography>
-                    )}
 
                     {/* Stats - Enhanced */}
                     <Stack spacing={2.5} mb={3}>
@@ -899,7 +900,7 @@ export default function ContributorsPage() {
                               <TrendingUpIcon sx={{ fontSize: 20, color: getRankColor(contributor.rank) }} />
                             </Box>
                             <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
-                              Contributions
+                              Merged PRs
                             </Typography>
                           </Stack>
                           <Box
@@ -912,13 +913,13 @@ export default function ContributorsPage() {
                             }}
                           >
                             <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
-                              {formatNumber(contributor.total_contributions)}
+                              {formatNumber(contributor.merged_prs)}
                             </Typography>
                           </Box>
                         </Stack>
                         <LinearProgress
                           variant="determinate"
-                          value={Math.min(((contributor.total_contributions || 0) / Math.max(...contributors.map(c => c.total_contributions || 0))) * 100, 100)}
+                          value={Math.min(((contributor.merged_prs || 0) / Math.max(...contributors.map(c => c.merged_prs || 0))) * 100, 100)}
                           sx={{
                             height: 10,
                             borderRadius: 5,
@@ -969,7 +970,7 @@ export default function ContributorsPage() {
                               <CodeIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
                             </Box>
                             <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
-                              Commits
+                              Total PRs
                             </Typography>
                           </Stack>
                           <Box
@@ -982,13 +983,13 @@ export default function ContributorsPage() {
                             }}
                           >
                             <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
-                              {formatNumber(contributor.total_commits)}
+                              {formatNumber(contributor.total_prs)}
                             </Typography>
                           </Box>
                         </Stack>
                         <LinearProgress
                           variant="determinate"
-                          value={Math.min(((contributor.total_commits || 0) / Math.max(...contributors.map(c => c.total_commits || 0))) * 100, 100)}
+                          value={Math.min(((contributor.total_prs || 0) / Math.max(...contributors.map(c => c.total_prs || 0))) * 100, 100)}
                           sx={{
                             height: 10,
                             borderRadius: 5,
@@ -1005,27 +1006,8 @@ export default function ContributorsPage() {
                       </Box>
                     </Stack>
 
-                    {/* Additional Info */}
-                    <Stack spacing={1} mb={2.5}>
-                      {contributor.company && (
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <BusinessIcon sx={{ fontSize: 16, color: 'rgba(255, 255, 255, 0.6)' }} />
-                          <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.85)', fontWeight: 500 }}>
-                            {contributor.company}
-                          </Typography>
-                        </Stack>
-                      )}
-                      {contributor.location && (
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <LocationOnIcon sx={{ fontSize: 16, color: 'rgba(255, 255, 255, 0.6)' }} />
-                          <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.85)', fontWeight: 500 }}>
-                            {contributor.location}
-                          </Typography>
-                        </Stack>
-                      )}
-                    </Stack>
 
-                    {/* Social Links - Enhanced */}
+                    {/* GitHub Link */}
                     <Box
                       sx={{
                         mt: 2,
@@ -1048,106 +1030,41 @@ export default function ContributorsPage() {
                         Connect
                       </Typography>
                       <Stack direction="row" spacing={1.5} justifyContent="center">
-                        {contributor.html_url && (
-                          <Tooltip title="GitHub Profile" arrow>
-                            <IconButton
-                              component="a"
-                              href={contributor.html_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              sx={{
-                                width: 44,
-                                height: 44,
-                                color: 'rgba(255, 255, 255, 0.9)',
-                                background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
-                                backdropFilter: 'blur(10px)',
-                                border: '2px solid rgba(255, 255, 255, 0.2)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
-                                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                '&:hover': {
-                                  background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC)`,
-                                  color: 'white',
-                                  transform: 'translateY(-4px) scale(1.1)',
-                                  boxShadow: `0 8px 20px ${getRankColor(contributor.rank)}50`,
-                                  border: `2px solid ${getRankColor(contributor.rank)}`,
-                                },
-                                '&:active': {
-                                  transform: 'translateY(-2px) scale(1.05)',
-                                },
-                              }}
-                            >
-                              <GitHubIcon sx={{ fontSize: 22 }} />
-                            </IconButton>
-                          </Tooltip>
-                        )}
-                        {contributor.linkedin_url && (
-                          <Tooltip title="LinkedIn Profile" arrow>
-                            <IconButton
-                              component="a"
-                              href={contributor.linkedin_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              sx={{
-                                width: 44,
-                                height: 44,
-                                color: 'rgba(255, 255, 255, 0.9)',
-                                background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
-                                backdropFilter: 'blur(10px)',
-                                border: '2px solid rgba(255, 255, 255, 0.2)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
-                                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                '&:hover': {
-                                  background: 'linear-gradient(135deg, #0077B5, #005885)',
-                                  color: 'white',
-                                  transform: 'translateY(-4px) scale(1.1)',
-                                  boxShadow: '0 8px 20px rgba(0, 119, 181, 0.5)',
-                                  border: '2px solid #0077B5',
-                                },
-                                '&:active': {
-                                  transform: 'translateY(-2px) scale(1.05)',
-                                },
-                              }}
-                            >
-                              <LinkedInIcon sx={{ fontSize: 22 }} />
-                            </IconButton>
-                          </Tooltip>
-                        )}
-                        {contributor.twitter_username && (
-                          <Tooltip title="Twitter Profile" arrow>
-                            <IconButton
-                              component="a"
-                              href={`https://twitter.com/${contributor.twitter_username}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              sx={{
-                                width: 44,
-                                height: 44,
-                                color: 'rgba(255, 255, 255, 0.9)',
-                                background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
-                                backdropFilter: 'blur(10px)',
-                                border: '2px solid rgba(255, 255, 255, 0.2)',
-                                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
-                                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                '&:hover': {
-                                  background: 'linear-gradient(135deg, #1DA1F2, #0C85D0)',
-                                  color: 'white',
-                                  transform: 'translateY(-4px) scale(1.1)',
-                                  boxShadow: '0 8px 20px rgba(29, 161, 242, 0.5)',
-                                  border: '2px solid #1DA1F2',
-                                },
-                                '&:active': {
-                                  transform: 'translateY(-2px) scale(1.05)',
-                                },
-                              }}
-                            >
-                              <TwitterIcon sx={{ fontSize: 22 }} />
-                            </IconButton>
-                          </Tooltip>
-                        )}
+                        <Tooltip title="GitHub Profile" arrow>
+                          <IconButton
+                            component="a"
+                            href={`https://github.com/${contributor.username}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            sx={{
+                              width: 44,
+                              height: 44,
+                              color: 'rgba(255, 255, 255, 0.9)',
+                              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
+                              backdropFilter: 'blur(10px)',
+                              border: '2px solid rgba(255, 255, 255, 0.2)',
+                              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+                              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                              '&:hover': {
+                                background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC)`,
+                                color: 'white',
+                                transform: 'translateY(-4px) scale(1.1)',
+                                boxShadow: `0 8px 20px ${getRankColor(contributor.rank)}50`,
+                                border: `2px solid ${getRankColor(contributor.rank)}`,
+                              },
+                              '&:active': {
+                                transform: 'translateY(-2px) scale(1.05)',
+                              },
+                            }}
+                          >
+                            <GitHubIcon sx={{ fontSize: 22 }} />
+                          </IconButton>
+                        </Tooltip>
                       </Stack>
                     </Box>
                   </CardContent>
                 </Card>
+                </Link>
               </Box>
             ))}
           </Box>

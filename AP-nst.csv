@@ -1,0 +1,148 @@
+Name,Github
+Hoodie,https://github.com/hoodiehq/hoodie
+SimplQ,https://github.com/SimplQ/simplQ-frontend
+Ember.js,https://github.com/emberjs/ember.js
+Simple-Icons,https://github.com/simple-icons/simple-icons/
+React Testing Library,https://github.com/testing-library/react-testing-library
+React Native,https://github.com/facebook/react-native
+Vue JS,https://github.com/vuejs/vue
+Typescript,https://github.com/microsoft/TypeScript
+D3,https://github.com/d3/d3
+VS Code,https://github.com/microsoft/vscode
+Mattermost,https://github.com/mattermost/mattermost
+Altair,https://github.com/altair-graphql/altair
+Kap,https://github.com/wulkano/Kap
+Signoz,https://github.com/SigNoz/signoz
+NodeJS,https://github.com/nodejs/node
+Dragula,https://github.com/bevacqua/dragula
+Electron,https://github.com/electron/electron
+Collabora Online,https://github.com/CollaboraOnline/online
+Pouchdb,https://github.com/pouchdb/pouchdb
+DuckDuckGo Privacy Extension,https://github.com/duckduckgo/duckduckgo-privacy-extension
+Moment,https://github.com/moment/moment
+Probot,https://github.com/probot/probot
+Webpack,https://github.com/webpack/webpack
+Pug,https://github.com/pugjs/pug
+Hyper,https://github.com/vercel/hyper
+React,https://github.com/facebook/react
+NextJS,https://github.com/vercel/next.js
+Jest,https://github.com/jestjs/jest
+Gatsby,https://github.com/gatsbyjs/gatsby
+Babel,https://github.com/babel/babel
+npm/cli,https://github.com/npm/cli
+node-semver,https://github.com/npm/node-semver
+plotly.js,https://github.com/plotly/plotly.js
+react-plotly.js,https://github.com/plotly/react-plotly.js
+Font-Awesome,https://github.com/FortAwesome/Font-Awesome
+yarn,https://github.com/yarnpkg/yarn
+Express,https://github.com/expressjs/express
+Cors,https://github.com/expressjs/cors
+Morgan,https://github.com/expressjs/morgan
+Multer,https://github.com/expressjs/multer
+formidable,https://github.com/node-formidable/formidable
+Hono,https://github.com/honojs/hono
+Bun,https://github.com/oven-sh/bun
+Deno,https://github.com/denoland/deno/
+Fastify,https://github.com/fastify/fastify
+Django,https://github.com/django/django
+Capacitor,https://github.com/ionic-team/capacitor
+Cordova,https://github.com/apache/cordova
+Angular,https://github.com/angular/angular
+Svelte,https://github.com/sveltejs/svelte
+Redux,https://github.com/reduxjs/redux
+Solid,https://github.com/solidjs/solid
+Animate CSS,https://github.com/animate-css/animate.css
+Parallax JS,https://github.com/wagerfield/parallax
+Theatre js,https://github.com/theatre-js/theatre
+Chart js,https://github.com/chartjs/Chart.js
+Highcharts,https://github.com/highcharts/highcharts
+P5,https://github.com/processing/p5.js
+Flask,https://github.com/pallets/flask
+Pinia,https://github.com/vuejs/pinia
+Zustand,https://github.com/pmndrs/zustand
+Zod,https://github.com/colinhacks/zod
+Helmet,https://github.com/helmetjs/helmet
+Passport,https://github.com/jaredhanson/passport
+Mongoose,https://github.com/Automattic/mongoose
+Mysql2,https://github.com/sidorares/node-mysql2
+Nodemon,https://github.com/remy/nodemon
+Supabase,https://github.com/supabase/supabase
+Pocketbase,https://github.com/pocketbase/pocketbase
+CouchDB,https://github.com/apache/couchdb
+CockroachDB,https://github.com/cockroachdb/cockroach
+NeDB,https://github.com/louischatriot/nedb
+Postgres,https://github.com/postgres/postgres
+DuckDB,https://github.com/duckdb/duckdb
+Coolify,https://github.com/coollabsio/coolify
+Materialize CSS,https://github.com/Dogfalo/materialize
+Quasar Framework,https://github.com/quasarframework/quasar
+Ionic,https://github.com/ionic-team/ionic-framework
+Material UI,https://github.com/mui/material-ui
+ShadCN,https://github.com/shadcn-ui/ui
+Tailwind,https://github.com/tailwindlabs/tailwindcss
+Daisy UI,https://github.com/saadeghi/daisyui
+Vite,https://github.com/vitejs/vite
+Drizzle,https://github.com/drizzle-team/drizzle-orm
+Prisma,https://github.com/prisma/prisma
+Sequelize,https://github.com/sequelize/sequelize
+SQLite,https://github.com/sqlite/sqlite
+Underscore,https://github.com/jashkenas/underscore
+Lodash,https://github.com/lodash/lodash
+React-toastify,https://github.com/fkhadra/react-toastify
+Gofr,https://github.com/gofr-dev/gofr
+Drawdb,https://github.com/drawdb-io/drawdb
+Excalidraw,https://github.com/excalidraw/excalidraw
+Mathjax,https://github.com/mathjax/MathJax
+pygame,https://github.com/pygame/pygame
+ky,https://github.com/sindresorhus/ky
+Axios,https://github.com/axios/axios
+Nuxt,https://github.com/nuxt/nuxt
+Sveltekit,https://github.com/sveltejs/kit
+vitepress,https://github.com/vuejs/vitepress
+Cypress,https://github.com/cypress-io/cypress
+Mocha,https://github.com/mochajs/mocha
+Chai,https://github.com/chaijs/chai
+Supertest,https://github.com/forwardemail/supertest
+Git,https://github.com/git/git
+Tauri,https://github.com/tauri-apps/tauri
+Gsap,https://github.com/greensock/GSAP
+Prettier,https://github.com/prettier/prettier
+ESLint,https://github.com/eslint/eslint
+Hermes,https://github.com/facebook/hermes
+Libuv,https://github.com/libuv/libuv
+dotenv,https://github.com/motdotla/dotenv
+Pixijs,https://github.com/pixijs/pixijs
+Octokit,https://github.com/octokit/octokit.js
+Shiki,https://github.com/shikijs/shiki
+Markedjs,https://github.com/markedjs/marked
+Pdfjs,https://github.com/mozilla/pdf.js
+Jspdf,https://github.com/parallax/jsPDF
+slidevjs / slidev,https://github.com/slidevjs/slidev
+dataarts / dat.gui,https://github.com/dataarts/dat.gui
+unjs / ipx,https://github.com/unjs/ipx
+peers / peerjs,https://github.com/peers/peerjs
+root-kings/template-express-mongodb,https://github.com/root-kings/template-express-mongodb
+Rester.css,https://github.com/kkrishguptaa/reseter.css
+Milligram,https://github.com/milligram/milligram
+datefns,https://github.com/date-fns/date-fns
+day js,https://github.com/iamkun/dayjs
+react router,https://github.com/remix-run/react-router
+ghcli,https://github.com/cli/cli
+gitlab hq,https://gitlab.com/gitlab-org/gitlab
+vercel OG,https://github.com/vercel/og-image
+vercel v0,https://github.com/vercel/v0-sdk
+Turbopack,https://github.com/vercel/turborepo
+Nitro,https://github.com/nitrojs/nitro
+recharts,https://github.com/recharts/recharts
+pnpm,https://github.com/pnpm/pnpm
+redux toolkit,https://github.com/reduxjs/redux
+astro,https://github.com/withastro/astro
+particle js,https://github.com/vincentgarreau/particles.js/
+Tanstack Query,https://github.com/TanStack/query
+Tanstack Form,https://github.com/TanStack/form
+Tanstack Table,https://github.com/TanStack/table
+Tanstack Router,https://github.com/TanStack/router
+Tanstack Start,
+three js,https://github.com/mrdoob/three.js/
+react three fiber,https://github.com/pmndrs/react-three-fiber
+ZX,https://github.com/google/zx
