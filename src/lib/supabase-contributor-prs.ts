@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 export interface PullRequestItem {
   number: number;
   title: string;
@@ -14,6 +17,7 @@ export interface PullRequestItem {
     url?: string | null;
     owner?: string | null;
   };
+  isPremiumRepo?: boolean;
 }
 
 export interface ContributorPRAggregate {
@@ -24,6 +28,54 @@ export interface ContributorPRAggregate {
   merged_prs: number;
   pr_list: PullRequestItem[];
   status_colors?: { open: string; closed: string; merged: string };
+}
+
+let premiumRepoCache: Set<string> | null = null;
+
+function normalizeRepoSlug(raw?: string | null): string | null {
+  if (!raw) return null;
+  let value = raw.trim();
+  if (!value) return null;
+
+  const lower = value.toLowerCase();
+  if (lower.startsWith('https://') || lower.startsWith('http://')) {
+    value = value.replace(/^https?:\/\/(www\.)?/i, '');
+  }
+
+  value = value
+    .replace(/^github\.com\//i, '')
+    .replace(/^api\.github\.com\/repos\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/\/$/, '');
+
+  if (!value.includes('/') && raw.includes('/')) {
+    return value.toLowerCase();
+  }
+
+  return value.toLowerCase();
+}
+
+function getPremiumRepoSet(): Set<string> {
+  if (premiumRepoCache) return premiumRepoCache;
+
+  try {
+    const csvPath = path.join(process.cwd(), 'AP-nst.csv');
+    const raw = fs.readFileSync(csvPath, 'utf8');
+    const lines = raw.split(/\r?\n/).slice(1); // drop header
+    const set = new Set<string>();
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const [, url = ''] = line.split(',');
+      const slug = normalizeRepoSlug(url);
+      if (slug) set.add(slug);
+    }
+    premiumRepoCache = set;
+  } catch (error) {
+    console.warn('[ContributorPRs] Unable to load premium repo list', error);
+    premiumRepoCache = new Set();
+  }
+
+  return premiumRepoCache;
 }
 
 function getSupabaseEnv() {
@@ -62,5 +114,13 @@ export async function fetchContributorPRAggregate(username: string): Promise<Con
   // Ensure pr_list is an array and sort by created_at desc
   const pr_list: PullRequestItem[] = Array.isArray(row.pr_list) ? row.pr_list : [];
   pr_list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-  return { ...row, pr_list } as ContributorPRAggregate;
+  const premiumRepos = getPremiumRepoSet();
+  const enrichedList = pr_list.map((pr) => {
+    const slug = normalizeRepoSlug(pr.repository?.full_name || pr.repository?.url);
+    if (slug && premiumRepos.has(slug)) {
+      return { ...pr, isPremiumRepo: true };
+    }
+    return pr;
+  });
+  return { ...row, pr_list: enrichedList } as ContributorPRAggregate;
 }
