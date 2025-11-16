@@ -45,6 +45,7 @@ export async function getIssues(): Promise<Issue[]> {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
       },
+      next: { revalidate: 300 }, // Cache for 5 minutes
     }
   );
 
@@ -71,6 +72,7 @@ export async function getRepositories(): Promise<Repository[]> {
         'apikey': SUPABASE_ANON_KEY,
         'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
       },
+      next: { revalidate: 300 }, // Cache for 5 minutes
     }
   );
 

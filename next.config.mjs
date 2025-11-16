@@ -91,8 +91,21 @@ const config = {
 
   // Enable experimental features for better performance
   experimental: {
-    optimizePackageImports: ['@mui/icons-material', '@mui/material', 'three', 'three-globe'],
+    optimizePackageImports: [
+      '@mui/icons-material',
+      '@mui/material',
+      '@emotion/react',
+      '@emotion/styled',
+      'three',
+      'three-globe',
+      'react-icons',
+      'lucide-react',
+      'motion',
+    ],
   },
+
+  // Optimize fonts
+  optimizeFonts: true,
 
   webpack: (config, { isServer }) => {
     // Exclude the background folder from the build
