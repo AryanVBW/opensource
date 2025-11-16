@@ -14,8 +14,6 @@ import {
   IconButton,
   Tooltip,
   Button,
-  Tab,
-  Tabs,
   Divider,
   Link as MuiLink,
 } from '@mui/material';
@@ -157,7 +155,7 @@ export default function ContributorProfilePage({
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [currentTab, setCurrentTab] = useState(0);
+  const [activeFilter, setActiveFilter] = useState<'all' | 'merged' | 'open' | 'closed'>('all');
 
   // Get username from params
   useEffect(() => {
@@ -237,7 +235,21 @@ export default function ContributorProfilePage({
   const openPRs = prs.filter(pr => pr.state === 'open' && !pr.merged);
   const closedPRs = prs.filter(pr => pr.state === 'closed' && !pr.merged);
 
-  const displayedPRs = currentTab === 0 ? prs : currentTab === 1 ? mergedPRs : currentTab === 2 ? openPRs : closedPRs;
+  const displayedPRs =
+    activeFilter === 'all'
+      ? prs
+      : activeFilter === 'merged'
+      ? mergedPRs
+      : activeFilter === 'open'
+      ? openPRs
+      : closedPRs;
+
+  const filterConfigs: Array<{ key: 'all' | 'merged' | 'open' | 'closed'; label: string; count: number; color: string }> = [
+    { key: 'all', label: 'All', count: prs.length, color: '#FF6B35' },
+    { key: 'merged', label: 'Merged', count: stats.merged, color: '#06D6A0' },
+    { key: 'open', label: 'Open', count: stats.open, color: '#004E89' },
+    { key: 'closed', label: 'Closed', count: stats.closed, color: '#DC267F' },
+  ];
 
   return (
     <>
@@ -642,7 +654,7 @@ export default function ContributorProfilePage({
           <Typography variant="h5" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
             🔀 Pull Requests
           </Typography>
-          
+
           <Card
             elevation={6}
             sx={{
@@ -651,25 +663,39 @@ export default function ContributorProfilePage({
               border: '1px solid rgba(255, 255, 255, 0.2)',
             }}
           >
-            <Tabs
-              value={currentTab}
-              onChange={(_, newValue) => setCurrentTab(newValue)}
+            <Stack
+              direction="row"
+              spacing={1}
+              flexWrap="wrap"
+              gap={1}
               sx={{
                 borderBottom: 1,
                 borderColor: 'rgba(255, 255, 255, 0.2)',
-                '& .MuiTab-root': {
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  '&.Mui-selected': {
-                    color: '#FF6B35',
-                  },
-                },
+                p: 2,
+                pt: 2,
               }}
             >
-              <Tab label={`All (${prs.length})`} />
-              <Tab label={`Merged (${stats.merged})`} />
-              <Tab label={`Open (${stats.open})`} />
-              <Tab label={`Closed (${stats.closed})`} />
-            </Tabs>
+              {filterConfigs.map((filter) => (
+                <Chip
+                  key={filter.key}
+                  clickable
+                  onClick={() => setActiveFilter(filter.key)}
+                  label={`${filter.label} (${filter.count})`}
+                  sx={{
+                    background:
+                      activeFilter === filter.key ? `${filter.color}20` : 'rgba(255, 255, 255, 0.08)',
+                    border: `1px solid ${activeFilter === filter.key ? filter.color : 'rgba(255, 255, 255, 0.2)'}`,
+                    color: activeFilter === filter.key ? filter.color : 'rgba(255, 255, 255, 0.7)',
+                    fontWeight: activeFilter === filter.key ? 'bold' : 500,
+                    transition: 'all 0.2s ease',
+                    '&:hover': {
+                      borderColor: filter.color,
+                      color: filter.color,
+                    },
+                  }}
+                />
+              ))}
+            </Stack>
 
             <Box sx={{ maxHeight: '600px', overflowY: 'auto', p: 2 }}>
               {displayedPRs.length === 0 ? (
