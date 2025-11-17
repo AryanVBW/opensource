@@ -3,10 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseClient } from '@/lib/supabaseClient';
-import type { Tables } from '@/lib/database.types';
+import type { Tables, TablesInsert } from '@/lib/database.types';
 import { SecurityCard } from '@/components/auth/SecurityCard';
 
 type UserProfile = Tables<'user_profiles'>;
+type UserProfileInsert = TablesInsert<'user_profiles'>;
 
 export default function LoginPage() {
   const router = useRouter();
@@ -59,7 +60,7 @@ export default function LoginPage() {
             (user.user_metadata as any)?.user_name ||
             null,
           role: 'mentor',
-        } satisfies UserProfile);
+        } satisfies UserProfileInsert);
       }
     }
 

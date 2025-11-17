@@ -11,11 +11,7 @@
   "crons": [
     {
       "path": "/api/cron/sync-contributors",
-      "schedule": "0 */12 * * *",
-      "headers": {
-        "Authorization": "Bearer @cron-secret"
-      },
-      "timeout": 300
+      "schedule": "0 */12 * * *"
     }
   ]
 }

@@ -3,10 +3,11 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseClient } from '@/lib/supabaseClient';
-import type { Tables } from '@/lib/database.types';
+import type { Tables, TablesInsert } from '@/lib/database.types';
 
 type UserProfile = Tables<'user_profiles'>;
 type AssignmentRow = Tables<'pr_review_assignments'>;
+type AssignmentInsert = TablesInsert<'pr_review_assignments'>;
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -129,7 +130,7 @@ export default function AdminDashboardPage() {
       pr_title: prTitle.trim() || null,
       pr_url: prUrl.trim() || null,
       is_premium: isPremium,
-    } satisfies AssignmentRow);
+    } satisfies AssignmentInsert);
 
     if (insertError) {
       setError(insertError.message);
