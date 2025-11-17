@@ -79,8 +79,12 @@ function getPremiumRepoSet(): Set<string> {
 }
 
 function getSupabaseEnv() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
   if (!url || !key) throw new Error('Supabase credentials not configured');
   return { url, key };
 }
@@ -123,4 +127,61 @@ export async function fetchContributorPRAggregate(username: string): Promise<Con
     return pr;
   });
   return { ...row, pr_list: enrichedList } as ContributorPRAggregate;
+}
+
+export interface PRReviewSummary {
+  assignment_id: number;
+  avg_rating: number | null;
+  review_count: number;
+  spam_count: number;
+}
+
+export type PRReviewSummaryMap = Record<string, PRReviewSummary>;
+
+export async function fetchPRReviewSummariesForContributor(
+  username: string,
+): Promise<PRReviewSummaryMap> {
+  const { url, key } = getSupabaseEnv();
+  const encodedUsername = encodeURIComponent(username.toLowerCase());
+
+  const res = await fetch(
+    `${url}/rest/v1/pr_review_assignments?contributor_username=eq.${encodedUsername}&select=id,repo_slug,pr_number,pr_reviews(rating,is_spam)`,
+    {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      next: { revalidate: 120 },
+    },
+  );
+
+  if (!res.ok) {
+    throw new Error(
+      `Failed to fetch PR review assignments for ${username}: ${res.status} ${res.statusText}`,
+    );
+  }
+
+  const rows: any[] = await res.json();
+  const summaries: PRReviewSummaryMap = {};
+
+  for (const row of rows) {
+    const reviews: { rating: number; is_spam: boolean }[] = Array.isArray(row.pr_reviews)
+      ? row.pr_reviews
+      : [];
+
+    if (reviews.length === 0) continue;
+
+    const review_count = reviews.length;
+    const spam_count = reviews.filter((r) => r.is_spam).length;
+    const avg_rating =
+      reviews.reduce((sum, r) => sum + (typeof r.rating === 'number' ? r.rating : 0), 0) /
+      review_count;
+
+    const keyId = `${row.repo_slug}#${row.pr_number}`;
+    summaries[keyId] = {
+      assignment_id: row.id,
+      avg_rating: Number.isNaN(avg_rating) ? null : avg_rating,
+      review_count,
+      spam_count,
+    };
+  }
+
+  return summaries;
 }

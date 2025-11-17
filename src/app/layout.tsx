@@ -1,6 +1,7 @@
 import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { Inter } from 'next/font/google';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ProgressTracker } from '@/components/ProgressTracker';
 
@@ -10,11 +11,11 @@ const inter = Inter({
   preload: true,
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://aryanvbw.github.io/RepoSage-docs'),
   title: {
-    default: 'Open Source Contribution Guide | Hacktoberfest, GSoC & More',
-    template: '%s | Open Source Guide',
+    default: 'RepoSage Docs – Open Source Contribution Guide',
+    template: '%s | RepoSage Docs',
   },
   description: 'Complete guide to contributing to AryanVBW open source projects during Hacktoberfest 2025. Browse repositories, find beginner-friendly issues, and make your first contribution. Join the AryanVBW community and learn GitHub, Git, and open source development.',
   keywords: [
@@ -52,21 +53,23 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: 'Hacktoberfest 2025 - AryanVBW | Open Source Contribution Guide',
+    title: 'RepoSage Docs – Open Source Contribution Guide',
     description: 'Complete guide to contributing to AryanVBW open source projects. Browse repositories, find beginner-friendly issues, and make your first contribution.',
     type: 'website',
     locale: 'en_US',
-    siteName: 'AryanVBW Hacktoberfest 2025',
-    url: 'https://github.com/AryanVBW',
+    siteName: 'RepoSage Docs',
+    url: '/',
+    images: ['/logos/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hacktoberfest 2025 - AryanVBW',
+    title: 'RepoSage Docs – Open Source Contribution Guide',
     description: 'Complete guide to contributing to AryanVBW open source projects',
     creator: '@AryanVBW',
+    images: ['/logos/logo.png'],
   },
   alternates: {
-    canonical: 'https://github.com/AryanVBW',
+    canonical: '/',
   },
   category: 'technology',
 };

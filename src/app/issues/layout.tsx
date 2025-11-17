@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Open Issues - Hacktoberfest 2025 | AryanVBW',
     description: 'Discover beginner-friendly issues across all AryanVBW repositories. Filter by difficulty, language, and start your open source journey!',
+    url: '/issues',
+    siteName: 'RepoSage Docs',
+    type: 'website',
   },
 };
 

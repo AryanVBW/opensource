@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Coming Soon - Nexus-V",
     description: "The future of AI-assisted learning is almost here. Join our waitlist for exclusive early access!",
-    images: ['/og-image.png'],
+    images: ['/logos/logo.png'],
   },
 }
 
