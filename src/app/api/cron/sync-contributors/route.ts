@@ -295,7 +295,7 @@ async function supabaseUpsertContributor(
   }
 }
 
-async function runSync() {
+export async function runContributorSync() {
   const usernames = await loadUsernames();
   const { SUPABASE_URL, SUPABASE_KEY, GITHUB_TOKEN } = await loadEnv();
 
@@ -381,7 +381,7 @@ async function handleRequest(request: Request) {
   const startedAt = Date.now();
 
   try {
-    const result = await runSync();
+    const result = await runContributorSync();
     const durationMs = Date.now() - startedAt;
     return NextResponse.json({
       ok: true,

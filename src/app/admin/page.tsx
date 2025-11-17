@@ -25,6 +25,8 @@ export default function AdminDashboardPage() {
   const [prUrl, setPrUrl] = useState('');
   const [isPremium, setIsPremium] = useState(true);
   const [savingAssignment, setSavingAssignment] = useState(false);
+  const [syncingPRs, setSyncingPRs] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -98,6 +100,48 @@ export default function AdminDashboardPage() {
       .order('created_at', { ascending: false });
 
     setAssignments(data || []);
+  }
+
+  async function handleSyncContributors() {
+    setSyncMessage(null);
+    setSyncingPRs(true);
+
+    const {
+      data: { session },
+      error: sessionError,
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      setSyncMessage('Unable to read your Supabase session. Please sign in again.');
+      setSyncingPRs(false);
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/admin/sync-contributors', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        setSyncMessage(payload?.error || 'PR sync failed. Check server logs.');
+        return;
+      }
+
+      const { stats, durationMs } = payload;
+      setSyncMessage(
+        `Synced premium PRs in ${(durationMs / 1000).toFixed(1)}s – processed ${stats?.processed ?? 0}, new PRs ${stats?.totalNewPRs ?? 0}.`,
+      );
+      await refreshAssignments();
+    } catch (syncError: any) {
+      setSyncMessage(syncError?.message || 'Unexpected error while syncing PRs.');
+    } finally {
+      setSyncingPRs(false);
+    }
   }
 
   async function handleCreateAssignment(event: React.FormEvent<HTMLFormElement>) {
@@ -241,37 +285,75 @@ export default function AdminDashboardPage() {
           <p style={{ margin: 0, fontSize: 13, color: 'rgba(148,163,184,0.9)' }}>
             Signed in as <strong>{profile.display_name || profile.github_username || profile.id}</strong>
           </p>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            style={{
-              padding: '0.45rem 0.9rem',
-              borderRadius: 999,
-              border: '1px solid rgba(148,163,184,0.7)',
-              background: 'rgba(15,23,42,0.8)',
-              color: 'rgba(226,232,240,0.95)',
-              fontSize: 13,
-              cursor: 'pointer',
-            }}
-          >
-            Sign out
-          </button>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <button
+              type="button"
+              onClick={handleSyncContributors}
+              disabled={syncingPRs}
+              style={{
+                padding: '0.45rem 0.9rem',
+                borderRadius: 999,
+                border: '1px solid rgba(16,185,129,0.7)',
+                background: syncingPRs
+                  ? 'rgba(6,78,59,0.7)'
+                  : 'linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.95))',
+                color: '#f0fdf4',
+                fontSize: 13,
+                cursor: syncingPRs ? 'default' : 'pointer',
+                opacity: syncingPRs ? 0.75 : 1,
+              }}
+            >
+              {syncingPRs ? 'Syncing PRs…' : 'Sync premium PRs'}
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              style={{
+                padding: '0.45rem 0.9rem',
+                borderRadius: 999,
+                border: '1px solid rgba(148,163,184,0.7)',
+                background: 'rgba(15,23,42,0.8)',
+                color: 'rgba(226,232,240,0.95)',
+                fontSize: 13,
+                cursor: 'pointer',
+              }}
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </header>
 
-      {error && (
-        <div
-          style={{
-            marginBottom: 20,
-            padding: '0.9rem 1rem',
-            borderRadius: 16,
-            border: '1px solid rgba(248,113,113,0.7)',
-            backgroundColor: 'rgba(127,29,29,0.75)',
-            color: '#fee2e2',
-            fontSize: 13,
-          }}
-        >
-          {error}
+      {(error || syncMessage) && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
+          {error && (
+            <div
+              style={{
+                padding: '0.9rem 1rem',
+                borderRadius: 16,
+                border: '1px solid rgba(248,113,113,0.7)',
+                backgroundColor: 'rgba(127,29,29,0.75)',
+                color: '#fee2e2',
+                fontSize: 13,
+              }}
+            >
+              {error}
+            </div>
+          )}
+          {syncMessage && (
+            <div
+              style={{
+                padding: '0.85rem 1rem',
+                borderRadius: 16,
+                border: '1px solid rgba(34,197,94,0.5)',
+                backgroundColor: 'rgba(21,128,61,0.65)',
+                color: '#dcfce7',
+                fontSize: 13,
+              }}
+            >
+              {syncMessage}
+            </div>
+          )}
         </div>
       )}
 
