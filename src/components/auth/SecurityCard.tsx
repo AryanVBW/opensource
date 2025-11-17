@@ -93,79 +93,135 @@ const Securitycard = ({
   return (
     <div
       className={cn(
-        "relative overflow-hidden",
-        "flex h-[27rem] w-full max-w-[350px] items-center justify-center",
-        "rounded-md border border-neutral-300 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900",
-        "shadow-[0px_0px_0px_1px_rgba(0,0,0,0.06),0px_1px_1px_-0.5px_rgba(0,0,0,0.06),0px_3px_3px_-1.5px_rgba(0,0,0,0.06),_0px_6px_6px_-3px_rgba(0,0,0,0.06),0px_12px_12px_-6px_rgba(0,0,0,0.06),0px_24px_24px_-12px_rgba(0,0,0,0.06)]",
+        "relative isolate w-full max-w-xl md:max-w-3xl overflow-hidden rounded-3xl border",
+        "bg-white text-neutral-900 shadow-[0_24px_80px_-40px_rgba(6,182,212,0.9)]",
+        "dark:border-white/10 dark:bg-neutral-950 dark:text-white",
+        "md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]",
       )}
     >
-      <InfiniteScrambler />
-      <ContainerMask />
-      <div
-        className={cn(
-          "absolute bottom-0 h-1/2 w-[150%] rounded-t-[60%]",
-          "bg-gradient-to-b from-neutral-200 to-neutral-50 shadow-[0_0_900px_rgba(250,250,250,0.9)]",
-          "dark:from-neutral-800 dark:to-neutral-950 dark:shadow-[0_0_900px_rgba(10,10,10,0.9)]",
-        )}
-      />
-      <div className="relative rounded-[2px] bg-neutral-300/50 px-[3px] py-[3.2px] dark:bg-neutral-950/50">
-        <div className="relative h-32 w-24 rounded-[2px] bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-neutral-700 dark:to-neutral-800">
-          <FaceCard />
-        </div>
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-transparent to-cyan-50 dark:from-[#031b1d] dark:via-transparent dark:to-[#01060a]" />
+        <div className="absolute -left-16 top-24 h-40 w-40 rounded-full bg-teal-400/20 blur-[90px] dark:bg-teal-500/20" />
+        <div className="absolute bottom-[-40px] right-[-40px] h-48 w-48 rounded-full bg-emerald-400/20 blur-[100px] dark:bg-emerald-500/15" />
       </div>
-      <div className="absolute left-0 top-0 hidden h-[200px] w-full [background-image:linear-gradient(to_bottom,rgb(23,23,23)_30%,transparent_100%)] dark:block" />
-      <div className="absolute left-0 top-0 block h-[200px] w-full [background-image:linear-gradient(to_bottom,rgb(245,245,245)_30%,transparent_100%)] dark:hidden" />
-      <div className="absolute left-0 top-4 w-full px-3">
-        <h3 className="text-sm font-semibold text-primary">{title}</h3>
-        <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">{subtitle}</p>
-      </div>
-      <div className="absolute bottom-4 left-1/2 flex w-[88%] max-w-[320px] -translate-x-1/2 flex-col gap-2 rounded-xl bg-neutral-900/85 p-3 text-xs text-neutral-100 shadow-xl backdrop-blur-md dark:bg-neutral-950/85">
-        <form onSubmit={onSubmit} className="flex flex-col gap-2">
-          <label className="flex flex-col gap-1 text-[10px]">
-            <span className="text-neutral-300">Email</span>
+
+      <section className="relative z-10 border-b border-neutral-200/70 bg-white/95 p-6 backdrop-blur md:border-b-0 md:border-r md:border-neutral-200/70 dark:border-white/10 dark:bg-neutral-900/95 dark:md:border-white/10">
+        <form
+          id="aryanvbw-login"
+          onSubmit={onSubmit}
+          className="flex flex-col gap-4"
+        >
+          <div className="flex flex-col items-center gap-2 text-center">
+            <div className="relative mb-1 h-16 w-12 overflow-hidden rounded-2xl border border-white/40 bg-white/80 shadow-md backdrop-blur dark:border-white/10 dark:bg-white/10">
+              <FaceCard />
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-emerald-600 dark:text-emerald-300">
+              Sign in
+            </p>
+            <h3 className="mt-1 text-xl font-semibold text-neutral-900 dark:text-white">
+              {title}
+            </h3>
+            <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+              Use your AryanVBW credentials to access the reviewer & admin tools.
+            </p>
+          </div>
+
+          <label className="flex flex-col gap-1.5 text-sm font-medium">
+            Email
             <input
               type="email"
               required
               value={emailValue}
               onChange={(e) => onEmailChange(e.target.value)}
-              className="h-7 rounded-md border border-neutral-700 bg-neutral-950/60 px-2 text-[11px] text-neutral-100 outline-none placeholder:text-neutral-500 focus:border-teal-400"
+              autoComplete="email"
+              className="h-11 rounded-2xl border border-neutral-200 bg-white/90 px-3 text-sm text-neutral-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-white/10 dark:bg-neutral-900 dark:text-white dark:focus:ring-emerald-500/30"
               placeholder="you@example.com"
             />
           </label>
 
-          <label className="flex flex-col gap-1 text-[10px]">
-            <span className="text-neutral-300">Password</span>
+          <label className="flex flex-col gap-1.5 text-sm font-medium">
+            Password
             <input
               type="password"
               required
               value={passwordValue}
               onChange={(e) => onPasswordChange(e.target.value)}
-              className="h-7 rounded-md border border-neutral-700 bg-neutral-950/60 px-2 text-[11px] text-neutral-100 outline-none placeholder:text-neutral-500 focus:border-teal-400"
+              autoComplete="current-password"
+              className="h-11 rounded-2xl border border-neutral-200 bg-white/90 px-3 text-sm text-neutral-900 shadow-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-white/10 dark:bg-neutral-900 dark:text-white dark:focus:ring-emerald-500/30"
               placeholder="••••••••"
             />
+            <p className="mt-1 text-[11px] font-normal text-neutral-500 dark:text-neutral-400">
+              Only sign in from trusted AryanVBW devices. Never share your password externally.
+            </p>
           </label>
 
           {error && (
-            <div className="mt-1 rounded-md border border-red-500/60 bg-red-950/60 px-2 py-1 text-[10px] text-red-100">
+            <div
+              role="alert"
+              aria-live="polite"
+              className="rounded-2xl border border-red-500/40 bg-red-50/80 px-3 py-2 text-xs text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200"
+            >
               {error}
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-2">
-            <div className="hidden items-center gap-2 text-[10px] text-neutral-400 sm:flex">
-              <CheckCircle />
-              <span>Secure AryanVBW access</span>
-            </div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="mt-1 h-7 flex-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 text-[11px] font-semibold text-neutral-900 shadow-md disabled:cursor-not-allowed disabled:opacity-70"
-            >
-              {loading ? 'Signing in…' : 'Sign in'}
-            </button>
-          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-1 flex h-11 items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-400 via-emerald-500 to-teal-500 text-sm font-semibold text-white shadow-lg transition hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-offset-neutral-950"
+          >
+            {loading ? 'Signing in…' : 'Sign in securely'}
+          </button>
         </form>
-      </div>
+      </section>
+
+      <section className="relative z-10 flex flex-col gap-6 bg-white/95 p-6 md:bg-white/90 md:pl-7 md:pr-6 md:pt-6 md:pb-6 dark:bg-neutral-950 dark:md:bg-neutral-900/90">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-600 dark:text-emerald-300">
+            Secure access
+          </p>
+          <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
+            {subtitle}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-3 text-xs text-neutral-600 dark:text-neutral-300">
+          {['Role-gated', 'MFA-ready', 'Live audit trail'].map((pill) => (
+            <span
+              key={pill}
+              className="rounded-full border border-neutral-200/80 px-3 py-1 text-[11px] font-medium dark:border-white/10 dark:bg-white/5"
+            >
+              {pill}
+            </span>
+          ))}
+        </div>
+
+        <div className="rounded-2xl border border-white/30 bg-white/60 p-3 shadow-lg backdrop-blur dark:border-white/10 dark:bg-white/5">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 rounded-full bg-emerald-500/20 p-1.5 text-emerald-600 dark:bg-emerald-500/30 dark:text-emerald-200">
+              <CheckCircle />
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-neutral-900 dark:text-white">Zero-trust perimeter</p>
+              <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400">
+                Every session is verified by AryanVBW security policies and mirrored to Supabase audit logs.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/70 p-3 shadow-inner dark:border-white/5 dark:bg-neutral-900">
+          <InfiniteScrambler className="text-[10px] leading-4 text-neutral-500 dark:text-emerald-100/80" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent dark:from-neutral-950" />
+        </div>
+
+        <div className="flex items-center justify-end gap-3 text-[10px] text-neutral-500 dark:text-neutral-400">
+          <div className="relative h-12 w-10 overflow-hidden rounded-[14px] border border-white/40 bg-white/70 shadow-md backdrop-blur dark:border-white/10 dark:bg-white/5">
+            <FaceCard />
+          </div>
+          <span>Managed by AryanVBW security</span>
+        </div>
+      </section>
     </div>
   );
 };
@@ -182,19 +238,19 @@ const FaceCard = () => {
     >
       <path
         d="M26.22 78.25c2.679-3.522 1.485-17.776 1.485-17.776-1.084-2.098-1.918-4.288-2.123-5.619-3.573 0-3.7-8.05-3.827-9.937-.102-1.509 1.403-1.383 2.169-1.132-.298-1.3-.92-5.408-1.021-11.446C22.775 24.794 30.94 17.75 40 17.75h.005c9.059 0 17.225 7.044 17.097 14.59-.102 6.038-.723 10.147-1.021 11.446.765-.251 2.271-.377 2.169 1.132-.128 1.887-.254 9.937-3.827 9.937-.205 1.331-1.039 3.521-2.123 5.619 0 0-1.194 14.254 1.485 17.776"
-        className="stroke-neutral-500 dark:stroke-neutral-900"
+        className="stroke-neutral-500 dark:stroke-neutral-300"
       ></path>
       <path
         d="M27.705 60.474a26.884 26.884 0 0 0 1.577 2.682c1.786 2.642 5.36 6.792 10.718 6.792h.005c5.358 0 8.932-4.15 10.718-6.792a26.884 26.884 0 0 0 1.577-2.682"
-        className="stroke-neutral-500 dark:stroke-neutral-900"
+        className="stroke-neutral-500 dark:stroke-neutral-300"
       />
       <path
         d="M26.22 78.25c2.679-3.522 1.485-17.776 1.485-17.776-1.084-2.098-1.918-4.288-2.123-5.619-3.573 0-3.7-8.05-3.827-9.937-.102-1.509 1.403-1.383 2.169-1.132-.298-1.3-.92-5.408-1.021-11.446C22.775 24.794 30.94 17.75 40 17.75h.005c9.059 0 17.225 7.044 17.097 14.59-.102 6.038-.723 10.147-1.021 11.446.765-.251 2.271-.377 2.169 1.132-.128 1.887-.254 9.937-3.827 9.937-.205 1.331-1.039 3.521-2.123 5.619 0 0-1.194 14.254 1.485 17.776"
-        className="animate-draw-outline stroke-[#06b6d4] [filter:drop-shadow(0_0_6px_#06b6d4)]"
+        className="animate-draw-outline stroke-[#06b6d4] dark:stroke-emerald-300 [filter:drop-shadow(0_0_6px_#06b6d4)]"
       ></path>
       <path
         d="M27.705 60.474a26.884 26.884 0 0 0 1.577 2.682c1.786 2.642 5.36 6.792 10.718 6.792h.005c5.358 0 8.932-4.15 10.718-6.792a26.884 26.884 0 0 0 1.577-2.682"
-        className="animate-draw stroke-[#06b6d4] [filter:drop-shadow(0_0_6px_#06b6d4)]"
+        className="animate-draw stroke-[#06b6d4] dark:stroke-emerald-300 [filter:drop-shadow(0_0_6px_#06b6d4)]"
       />
     </svg>
   );
@@ -233,7 +289,11 @@ const CheckCircle = () => {
   );
 };
 
-const InfiniteScrambler = () => {
+type InfiniteScramblerProps = {
+  className?: string;
+};
+
+const InfiniteScrambler: React.FC<InfiniteScramblerProps> = ({ className }) => {
   const [text, setText] = useState(SCRAMBLED_STRINGS[0]);
   const index = useRef(0);
 
@@ -247,21 +307,10 @@ const InfiniteScrambler = () => {
   }, []);
 
   return (
-    <div className="absolute top-[15%] max-w-[322px]">
-      <p className="leading-2 whitespace-normal break-words font-mono text-[13px] text-neutral-500 opacity-35">
+    <div className={cn("font-mono text-[12px] opacity-70", className)}>
+      <p className="whitespace-pre-wrap break-words leading-5">
         {text}
       </p>
     </div>
-  );
-};
-
-const ContainerMask = () => {
-  return (
-    <>
-      <div className="absolute left-0 top-0 hidden h-full w-[80px] [background-image:linear-gradient(to_right,rgb(23,23,23)_20%,transparent_100%)] dark:block" />
-      <div className="absolute left-0 top-0 block h-full w-[80px] [background-image:linear-gradient(to_right,rgb(245,245,245)_20%,transparent_100%)] dark:hidden" />
-      <div className="absolute right-0 top-0 hidden h-full w-[80px] [background-image:linear-gradient(to_left,rgb(23,23,23)_20%,transparent_100%)] dark:block" />
-      <div className="absolute right-0 top-0 block h-full w-[80px] [background-image:linear-gradient(to_left,rgb(245,245,245)_20%,transparent_100%)] dark:hidden" />
-    </>
   );
 };
