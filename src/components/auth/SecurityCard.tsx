@@ -2,8 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { IoMdCheckmark } from "react-icons/io";
-import { motion } from "motion/react";
 
 type SecurityCardProps = {
   delay?: number;
@@ -81,7 +79,7 @@ type SecuritycardProps = {
 
 const Securitycard = ({
   title,
-  subtitle,
+  subtitle: _subtitle,
   emailValue,
   passwordValue,
   loading,
@@ -100,12 +98,19 @@ const Securitycard = ({
       )}
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-transparent to-cyan-50 dark:from-[#031b1d] dark:via-transparent dark:to-[#01060a]" />
-        <div className="absolute -left-16 top-24 h-40 w-40 rounded-full bg-teal-400/20 blur-[90px] dark:bg-teal-500/20" />
-        <div className="absolute bottom-[-40px] right-[-40px] h-48 w-48 rounded-full bg-emerald-400/20 blur-[100px] dark:bg-emerald-500/15" />
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-teal-50/40 to-cyan-50 dark:from-[#020617] dark:via-[#022c22] dark:to-[#020617]" />
+        <div className="absolute -left-16 top-20 h-40 w-40 rounded-full bg-teal-400/25 blur-[90px] dark:bg-teal-500/25" />
+        <div className="absolute bottom-[-40px] right-[-40px] h-48 w-56 rounded-full bg-emerald-400/20 blur-[110px] dark:bg-emerald-500/20" />
       </div>
 
-      <section className="relative z-10 border-b border-neutral-200/70 bg-white/95 p-6 backdrop-blur md:border-b-0 md:border-r md:border-neutral-200/70 dark:border-white/10 dark:bg-neutral-900/95 dark:md:border-white/10">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 px-5 py-6">
+          <InfiniteScrambler className="text-[10px] leading-4 tracking-[0.18em] text-emerald-500/25 mix-blend-multiply dark:text-emerald-300/25 dark:mix-blend-screen" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/80 to-white/95 dark:from-neutral-950/95 dark:via-neutral-950/80 dark:to-neutral-950/95" />
+      </div>
+
+      <section className="relative z-10 col-span-full border-b border-neutral-200/70 bg-white/95 p-6 backdrop-blur md:border-b-0 md:border-r md:border-neutral-200/70 dark:border-white/10 dark:bg-neutral-900/95 dark:md:border-white/10">
         <form
           id="aryanvbw-login"
           onSubmit={onSubmit}
@@ -122,7 +127,7 @@ const Securitycard = ({
               {title}
             </h3>
             <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
-              Use your AryanVBW credentials to access the reviewer & admin tools.
+              Use your  credentials to access the reviewer & admin tools.
             </p>
           </div>
 
@@ -151,7 +156,7 @@ const Securitycard = ({
               placeholder="••••••••"
             />
             <p className="mt-1 text-[11px] font-normal text-neutral-500 dark:text-neutral-400">
-              Only sign in from trusted AryanVBW devices. Never share your password externally.
+              Only sign in from trusted  devices. Never share your password externally.
             </p>
           </label>
 
@@ -173,54 +178,6 @@ const Securitycard = ({
             {loading ? 'Signing in…' : 'Sign in securely'}
           </button>
         </form>
-      </section>
-
-      <section className="relative z-10 flex flex-col gap-6 bg-white/95 p-6 md:bg-white/90 md:pl-7 md:pr-6 md:pt-6 md:pb-6 dark:bg-neutral-950 dark:md:bg-neutral-900/90">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-600 dark:text-emerald-300">
-            Secure access
-          </p>
-          <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
-            {subtitle}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-3 text-xs text-neutral-600 dark:text-neutral-300">
-          {['Role-gated', 'MFA-ready', 'Live audit trail'].map((pill) => (
-            <span
-              key={pill}
-              className="rounded-full border border-neutral-200/80 px-3 py-1 text-[11px] font-medium dark:border-white/10 dark:bg-white/5"
-            >
-              {pill}
-            </span>
-          ))}
-        </div>
-
-        <div className="rounded-2xl border border-white/30 bg-white/60 p-3 shadow-lg backdrop-blur dark:border-white/10 dark:bg-white/5">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 rounded-full bg-emerald-500/20 p-1.5 text-emerald-600 dark:bg-emerald-500/30 dark:text-emerald-200">
-              <CheckCircle />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-neutral-900 dark:text-white">Zero-trust perimeter</p>
-              <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400">
-                Every session is verified by AryanVBW security policies and mirrored to Supabase audit logs.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative overflow-hidden rounded-2xl border border-neutral-200/70 bg-white/70 p-3 shadow-inner dark:border-white/5 dark:bg-neutral-900">
-          <InfiniteScrambler className="text-[10px] leading-4 text-neutral-500 dark:text-emerald-100/80" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent dark:from-neutral-950" />
-        </div>
-
-        <div className="flex items-center justify-end gap-3 text-[10px] text-neutral-500 dark:text-neutral-400">
-          <div className="relative h-12 w-10 overflow-hidden rounded-[14px] border border-white/40 bg-white/70 shadow-md backdrop-blur dark:border-white/10 dark:bg-white/5">
-            <FaceCard />
-          </div>
-          <span>Managed by AryanVBW security</span>
-        </div>
       </section>
     </div>
   );
@@ -253,39 +210,6 @@ const FaceCard = () => {
         className="animate-draw stroke-[#06b6d4] dark:stroke-emerald-300 [filter:drop-shadow(0_0_6px_#06b6d4)]"
       />
     </svg>
-  );
-};
-
-const CheckCircle = () => {
-  return (
-    <div className="relative">
-      <svg width="18" height="18">
-        <motion.circle
-          cx="9"
-          cy="9"
-          r="6"
-          fill="#06b6d4"
-          className="rounded-full [filter:drop-shadow(0_0_1px_#06b6d4)]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 0.3,
-            delay: 2.3,
-          }}
-        />
-      </svg>
-      <motion.div
-        className="absolute left-[5px] top-[5px] flex items-center justify-center text-white dark:text-black"
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 0.3,
-          delay: 2.4,
-        }}
-      >
-        <IoMdCheckmark className="size-2" />
-      </motion.div>
-    </div>
   );
 };
 
