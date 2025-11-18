@@ -26,6 +26,8 @@ export default function MentorPage() {
   const [drafts, setDrafts] = useState<Record<number, Draft>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [syncingPRs, setSyncingPRs] = useState(false);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -128,6 +130,48 @@ export default function MentorPage() {
     setAssignments((data as AssignmentWithReviews[]) || []);
   }
 
+  async function handleSyncContributors() {
+    setSyncMessage(null);
+    setSyncingPRs(true);
+
+    const {
+      data: { session },
+      error: sessionError,
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      setSyncMessage('Unable to read your Supabase session. Please sign in again.');
+      setSyncingPRs(false);
+      return;
+    }
+
+    try {
+      const response = await fetch('https://opensource-70b19de6026d.herokuapp.com/admin/sync-contributors', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+
+      const payload = await response.json();
+
+      if (!response.ok) {
+        setSyncMessage(payload?.error || 'PR sync failed. Check server logs.');
+        return;
+      }
+
+      const { stats, durationMs } = payload;
+      setSyncMessage(
+        `Synced premium PRs in ${(durationMs / 1000).toFixed(1)}s – processed ${stats?.processed ?? 0}, new PRs ${stats?.totalNewPRs ?? 0}.`,
+      );
+      await refreshAssignments();
+    } catch (syncError: any) {
+      setSyncMessage(syncError?.message || 'Unexpected error while syncing PRs.');
+    } finally {
+      setSyncingPRs(false);
+    }
+  }
+
   async function handleSave(assignment: AssignmentWithReviews) {
     const draft = getDraft(assignment.id);
     const n = Number(draft.rating);
@@ -216,15 +260,48 @@ export default function MentorPage() {
             Signed in as{' '}
             <strong>{profile.display_name || profile.github_username || profile.id}</strong>
           </div>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            style={{ marginTop: 6, padding: '4px 10px', fontSize: 12 }}
-          >
-            Sign out
-          </button>
+          <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+            <button
+              type="button"
+              onClick={handleSyncContributors}
+              disabled={syncingPRs}
+              style={{
+                padding: '4px 10px',
+                fontSize: 12,
+                backgroundColor: syncingPRs ? '#374151' : '#10B981',
+                color: 'white',
+                border: 'none',
+                borderRadius: 4,
+                cursor: syncingPRs ? 'not-allowed' : 'pointer',
+              }}
+            >
+              {syncingPRs ? 'Syncing...' : 'Sync PRs'}
+            </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              style={{ padding: '4px 10px', fontSize: 12 }}
+            >
+              Sign out
+            </button>
+          </div>
         </div>
       </header>
+
+      {syncMessage && (
+        <div
+          style={{
+            padding: '12px 16px',
+            marginBottom: 16,
+            borderRadius: 8,
+            backgroundColor: syncMessage.includes('error') || syncMessage.includes('failed') ? '#FEE2E2' : '#D1FAE5',
+            color: syncMessage.includes('error') || syncMessage.includes('failed') ? '#991B1B' : '#065F46',
+            fontSize: 14,
+          }}
+        >
+          {syncMessage}
+        </div>
+      )}
 
       {assignments.length === 0 && (
         <p style={{ fontSize: 14 }}>No premium PR assignments yet.</p>
