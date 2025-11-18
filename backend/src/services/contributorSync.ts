@@ -38,7 +38,7 @@ const STATUS_COLORS = {
   merged: '#6A1B9A',
 } as const;
 
-const PROJECT_ROOT = path.resolve(__dirname, '..', '..', '..');
+const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 
 async function loadUsernames(): Promise<string[]> {
   const usernamesPath = path.resolve(PROJECT_ROOT, 'scripts', 'contributor_usernames.json');
