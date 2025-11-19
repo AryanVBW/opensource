@@ -40,11 +40,10 @@ interface ContributorPRData {
   closed_prs: number;
   merged_prs: number;
   pr_list: any[];
-  status_colors: { open: string; closed: string; merged: string };
   rank?: number;
 }
 
-// Fetch contributors from contributor_prs table ranked by merged PRs
+// Fetch contributors from contributor_prs table ranked by premium PRs (total_prs)
 async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
   const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -54,7 +53,7 @@ async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
   }
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/contributor_prs?select=username,total_prs,open_prs,closed_prs,merged_prs,pr_list,status_colors&order=merged_prs.desc,total_prs.desc`,
+    `${SUPABASE_URL}/rest/v1/premium_contributor_rankings?select=username,total_prs,open_prs,closed_prs,merged_prs,pr_list&order=total_prs.desc`,
     {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
@@ -73,16 +72,16 @@ async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
 // Helper function to check if contributor should be excluded from Hall of Fame
 const isExcludedFromHallOfFame = (contributor: ContributorPRData): boolean => {
   const username = contributor.username?.toLowerCase() || '';
-  
+
   // Exclude AryanVBW (owner account)
   if (username === 'aryanvbw') return true;
-  
+
   // Exclude bot accounts
   const botPatterns = [
     'bot', '[bot]', 'github-actions', 'dependabot', 'imgbot', 'imgbotapp',
     'renovate', 'greenkeeper', 'snyk-bot', 'codecov', 'allcontributors'
   ];
-  
+
   return botPatterns.some(pattern => username.includes(pattern));
 };
 
@@ -119,13 +118,13 @@ export default function ContributorsPage() {
       setLoading(true);
       setError(null);
       const data = await fetchContributorsFromSupabase();
-      
+
       // Add rank to contributors (already sorted by merged_prs desc)
       const rankedContributors = data.map((contributor, index) => ({
         ...contributor,
         rank: index + 1,
       }));
-      
+
       setContributors(rankedContributors);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load contributors');
@@ -144,8 +143,8 @@ export default function ContributorsPage() {
   const topContributors = eligibleForHallOfFame.slice(0, 3);
 
   // Calculate stats
+  const totalPremiumPRs = contributors.reduce((sum, c) => sum + (c.total_prs || 0), 0);
   const totalMergedPRs = contributors.reduce((sum, c) => sum + (c.merged_prs || 0), 0);
-  const totalPRs = contributors.reduce((sum, c) => sum + (c.total_prs || 0), 0);
 
   if (loading) {
     return <ContributorOnboardingFlow />;
@@ -207,10 +206,10 @@ export default function ContributorsPage() {
               }}
             />
             <Chip
-              label={`${formatNumber(totalMergedPRs)} Merged PRs`}
+              label={`${formatNumber(totalPremiumPRs)} Premium PRs`}
               sx={{
-                background: 'linear-gradient(135deg, #6A1B9A, #8E24AA)',
-                color: 'white',
+                background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                color: '#000',
                 fontWeight: 'bold',
                 fontSize: '1rem',
                 px: 2,
@@ -218,9 +217,9 @@ export default function ContributorsPage() {
               }}
             />
             <Chip
-              label={`${formatNumber(totalPRs)} Total PRs`}
+              label={`${formatNumber(totalMergedPRs)} Merged PRs`}
               sx={{
-                background: 'linear-gradient(135deg, #004E89, #0066CC)',
+                background: 'linear-gradient(135deg, #6A1B9A, #8E24AA)',
                 color: 'white',
                 fontWeight: 'bold',
                 fontSize: '1rem',
@@ -272,150 +271,150 @@ export default function ContributorsPage() {
               {/* 2nd Place */}
               {topContributors[1] && (
                 <Box flex="1" minWidth="320px" maxWidth="420px">
-                  <Link 
-                    href={`/pr-contributors/${encodeURIComponent(topContributors[1].username)}`} 
+                  <Link
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[1].username)}`}
                     style={{ textDecoration: 'none', display: 'block' }}
                   >
-                  <Card
-                    elevation={20}
-                    sx={{
-                      height: 420,
-                      background: 'linear-gradient(135deg, #E8E8E8 0%, #C0C0C0 50%, #A8A8A8 100%)',
-                      border: '5px solid #C0C0C0',
-                      borderRadius: 4,
-                      position: 'relative',
-                      overflow: 'hidden',
-                      transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-                      boxShadow: '0 15px 50px rgba(192, 192, 192, 0.5), 0 0 30px rgba(192, 192, 192, 0.3)',
-                      cursor: 'pointer',
-                      '&::before': {
-                        content: '""',
-                        position: 'absolute',
-                        top: -3,
-                        left: -3,
-                        right: -3,
-                        bottom: -3,
-                        background: 'linear-gradient(45deg, #C0C0C0, #E8E8E8, #C0C0C0)',
+                    <Card
+                      elevation={20}
+                      sx={{
+                        height: 420,
+                        background: 'linear-gradient(135deg, #E8E8E8 0%, #C0C0C0 50%, #A8A8A8 100%)',
+                        border: '5px solid #C0C0C0',
                         borderRadius: 4,
-                        zIndex: -1,
-                        opacity: 0,
-                        transition: 'opacity 0.5s',
-                      },
-                      '&:hover': {
-                        transform: 'translateY(-20px) scale(1.05)',
-                        boxShadow: '0 30px 70px rgba(192, 192, 192, 0.7), 0 0 50px rgba(192, 192, 192, 0.5)',
-                        border: '5px solid #E8E8E8',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                        boxShadow: '0 15px 50px rgba(192, 192, 192, 0.5), 0 0 30px rgba(192, 192, 192, 0.3)',
+                        cursor: 'pointer',
                         '&::before': {
-                          opacity: 1,
+                          content: '""',
+                          position: 'absolute',
+                          top: -3,
+                          left: -3,
+                          right: -3,
+                          bottom: -3,
+                          background: 'linear-gradient(45deg, #C0C0C0, #E8E8E8, #C0C0C0)',
+                          borderRadius: 4,
+                          zIndex: -1,
+                          opacity: 0,
+                          transition: 'opacity 0.5s',
                         },
-                      },
-                      '@keyframes silverShine': {
-                        '0%': { backgroundPosition: '0% 50%' },
-                        '50%': { backgroundPosition: '100% 50%' },
-                        '100%': { backgroundPosition: '0% 50%' },
-                      },
-                      animation: 'silverShine 4s ease infinite',
-                      backgroundSize: '200% 200%',
-                    }}
-                  >
-                    {/* Canvas Reveal Effect */}
-                    <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-                      <CanvasRevealEffect
-                        animationSpeed={0.3}
-                        containerClassName="bg-transparent"
-                        colors={[[192, 192, 192], [232, 232, 232]]}
-                        dotSize={2}
-                        showGradient={false}
-                      />
-                    </Box>
-                    <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 1 }}>
-                      {/* Rank Badge */}
-                      <Box
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #C0C0C0, #E8E8E8)',
-                          border: '3px solid #C0C0C0',
-                          mb: 2,
-                          boxShadow: '0 4px 12px rgba(192, 192, 192, 0.5)',
-                        }}
-                      >
-                        <WorkspacePremiumIcon sx={{ fontSize: 24, color: '#808080' }} />
+                        '&:hover': {
+                          transform: 'translateY(-20px) scale(1.05)',
+                          boxShadow: '0 30px 70px rgba(192, 192, 192, 0.7), 0 0 50px rgba(192, 192, 192, 0.5)',
+                          border: '5px solid #E8E8E8',
+                          '&::before': {
+                            opacity: 1,
+                          },
+                        },
+                        '@keyframes silverShine': {
+                          '0%': { backgroundPosition: '0% 50%' },
+                          '50%': { backgroundPosition: '100% 50%' },
+                          '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        animation: 'silverShine 4s ease infinite',
+                        backgroundSize: '200% 200%',
+                      }}
+                    >
+                      {/* Canvas Reveal Effect */}
+                      <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+                        <CanvasRevealEffect
+                          animationSpeed={0.3}
+                          containerClassName="bg-transparent"
+                          colors={[[192, 192, 192], [232, 232, 232]]}
+                          dotSize={2}
+                          showGradient={false}
+                        />
                       </Box>
-
-                      <Box sx={{ mb: 2 }}>
+                      <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 1 }}>
+                        {/* Rank Badge */}
                         <Box
                           sx={{
-                            position: 'relative',
-                            display: 'inline-block',
-                            '&::before': {
-                              content: '""',
-                              position: 'absolute',
-                              inset: -6,
-                              borderRadius: '50%',
-                              background: 'linear-gradient(135deg, #C0C0C0, #E8E8E8)',
-                              animation: 'pulse 2s ease-in-out infinite',
-                              '@keyframes pulse': {
-                                '0%, 100%': { transform: 'scale(1)', opacity: 0.5 },
-                                '50%': { transform: 'scale(1.1)', opacity: 0.8 },
-                              },
-                            },
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: 40,
+                            height: 40,
+                            borderRadius: '50%',
+                            background: 'linear-gradient(135deg, #C0C0C0, #E8E8E8)',
+                            border: '3px solid #C0C0C0',
+                            mb: 2,
+                            boxShadow: '0 4px 12px rgba(192, 192, 192, 0.5)',
                           }}
                         >
-                          <Avatar
-                            src={`https://github.com/${topContributors[1].username}.png`}
-                            alt={topContributors[1].username}
+                          <WorkspacePremiumIcon sx={{ fontSize: 24, color: '#808080' }} />
+                        </Box>
+
+                        <Box sx={{ mb: 2 }}>
+                          <Box
                             sx={{
-                              width: 80,
-                              height: 80,
-                              border: '3px solid #C0C0C0',
-                              boxShadow: '0 8px 20px rgba(192, 192, 192, 0.6)',
                               position: 'relative',
-                              zIndex: 1,
-                              transition: 'all 0.3s',
-                              '&:hover': {
-                                transform: 'scale(1.1)',
-                                boxShadow: '0 12px 30px rgba(192, 192, 192, 0.8)',
+                              display: 'inline-block',
+                              '&::before': {
+                                content: '""',
+                                position: 'absolute',
+                                inset: -6,
+                                borderRadius: '50%',
+                                background: 'linear-gradient(135deg, #C0C0C0, #E8E8E8)',
+                                animation: 'pulse 2s ease-in-out infinite',
+                                '@keyframes pulse': {
+                                  '0%, 100%': { transform: 'scale(1)', opacity: 0.5 },
+                                  '50%': { transform: 'scale(1.1)', opacity: 0.8 },
+                                },
                               },
                             }}
-                          />
+                          >
+                            <Avatar
+                              src={`https://github.com/${topContributors[1].username}.png`}
+                              alt={topContributors[1].username}
+                              sx={{
+                                width: 80,
+                                height: 80,
+                                border: '3px solid #C0C0C0',
+                                boxShadow: '0 8px 20px rgba(192, 192, 192, 0.6)',
+                                position: 'relative',
+                                zIndex: 1,
+                                transition: 'all 0.3s',
+                                '&:hover': {
+                                  transform: 'scale(1.1)',
+                                  boxShadow: '0 12px 30px rgba(192, 192, 192, 0.8)',
+                                },
+                              }}
+                            />
+                          </Box>
                         </Box>
-                      </Box>
 
-                      <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
-                        {topContributors[1].username}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
-                        @{topContributors[1].username}
-                      </Typography>
+                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
+                          {topContributors[1].username}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
+                          @{topContributors[1].username}
+                        </Typography>
 
-                      <Box
-                        sx={{
-                          mt: 2,
-                          p: 1.5,
-                          background: 'rgba(255, 255, 255, 0.3)',
-                          borderRadius: 2,
-                          backdropFilter: 'blur(10px)',
-                        }}
-                      >
-                        <Typography variant="h4" fontWeight="bold" sx={{
-                          background: 'linear-gradient(135deg, #C0C0C0, #808080)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          fontSize: '1.8rem',
-                        }}>
-                          {formatNumber(topContributors[1].merged_prs)}
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
-                          MERGED PRs
-                        </Typography>
-                      </Box>
-                    </CardContent>
-                  </Card>
+                        <Box
+                          sx={{
+                            mt: 2,
+                            p: 1.5,
+                            background: 'rgba(255, 255, 255, 0.3)',
+                            borderRadius: 2,
+                            backdropFilter: 'blur(10px)',
+                          }}
+                        >
+                          <Typography variant="h4" fontWeight="bold" sx={{
+                            background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            fontSize: '1.8rem',
+                          }}>
+                            {formatNumber(topContributors[1].total_prs)}
+                          </Typography>
+                          <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
+                            PREMIUM PRs
+                          </Typography>
+                        </Box>
+                      </CardContent>
+                    </Card>
                   </Link>
                 </Box>
               )}
@@ -423,172 +422,172 @@ export default function ContributorsPage() {
               {/* 1st Place */}
               {topContributors[0] && (
                 <Box flex="1" minWidth="340px" maxWidth="440px">
-                  <Link 
-                    href={`/pr-contributors/${encodeURIComponent(topContributors[0].username)}`} 
+                  <Link
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[0].username)}`}
                     style={{ textDecoration: 'none', display: 'block' }}
                   >
-                  <Card
-                    elevation={24}
-                    sx={{
-                      height: 480,
-                      background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%)',
-                      border: '6px solid #FFD700',
-                      borderRadius: 4,
-                      position: 'relative',
-                      overflow: 'hidden',
-                      transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-                      boxShadow: '0 20px 60px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4)',
-                      cursor: 'pointer',
-                      '&::before': {
-                        content: '""',
-                        position: 'absolute',
-                        top: -4,
-                        left: -4,
-                        right: -4,
-                        bottom: -4,
-                        background: 'linear-gradient(45deg, #FFD700, #FFA500, #FFD700)',
+                    <Card
+                      elevation={24}
+                      sx={{
+                        height: 480,
+                        background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%)',
+                        border: '6px solid #FFD700',
                         borderRadius: 4,
-                        zIndex: -1,
-                        opacity: 0,
-                        transition: 'opacity 0.5s',
-                      },
-                      '&::after': {
-                        content: '""',
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        background: 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.3), transparent 70%)',
-                        borderRadius: 4,
-                        pointerEvents: 'none',
-                        zIndex: 2,
-                      },
-                      '&:hover': {
-                        transform: 'translateY(-25px) scale(1.08)',
-                        boxShadow: '0 40px 90px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6)',
-                        border: '6px solid #FFA500',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                        boxShadow: '0 20px 60px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4)',
+                        cursor: 'pointer',
                         '&::before': {
-                          opacity: 1,
+                          content: '""',
+                          position: 'absolute',
+                          top: -4,
+                          left: -4,
+                          right: -4,
+                          bottom: -4,
+                          background: 'linear-gradient(45deg, #FFD700, #FFA500, #FFD700)',
+                          borderRadius: 4,
+                          zIndex: -1,
+                          opacity: 0,
+                          transition: 'opacity 0.5s',
                         },
-                      },
-                      '@keyframes goldShine': {
-                        '0%': { backgroundPosition: '0% 50%' },
-                        '50%': { backgroundPosition: '100% 50%' },
-                        '100%': { backgroundPosition: '0% 50%' },
-                      },
-                      animation: 'goldShine 3s ease infinite',
-                      backgroundSize: '200% 200%',
-                    }}
-                  >
-                    {/* Canvas Reveal Effect */}
-                    <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-                      <CanvasRevealEffect
-                        animationSpeed={0.4}
-                        containerClassName="bg-transparent"
-                        colors={[[255, 215, 0], [255, 165, 0]]}
-                        dotSize={2}
-                        showGradient={false}
-                      />
-                    </Box>
-                    <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 3 }}>
-                      {/* Rank Badge */}
-                      <Box
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: 50,
-                          height: 50,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #FFD700, #FFA500)',
-                          border: '4px solid #FFD700',
-                          mb: 2,
-                          boxShadow: '0 6px 16px rgba(255, 215, 0, 0.6)',
-                        }}
-                      >
-                        <EmojiEventsIcon sx={{ fontSize: 28, color: '#8B4513' }} />
+                        '&::after': {
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          background: 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.3), transparent 70%)',
+                          borderRadius: 4,
+                          pointerEvents: 'none',
+                          zIndex: 2,
+                        },
+                        '&:hover': {
+                          transform: 'translateY(-25px) scale(1.08)',
+                          boxShadow: '0 40px 90px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6)',
+                          border: '6px solid #FFA500',
+                          '&::before': {
+                            opacity: 1,
+                          },
+                        },
+                        '@keyframes goldShine': {
+                          '0%': { backgroundPosition: '0% 50%' },
+                          '50%': { backgroundPosition: '100% 50%' },
+                          '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        animation: 'goldShine 3s ease infinite',
+                        backgroundSize: '200% 200%',
+                      }}
+                    >
+                      {/* Canvas Reveal Effect */}
+                      <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+                        <CanvasRevealEffect
+                          animationSpeed={0.4}
+                          containerClassName="bg-transparent"
+                          colors={[[255, 215, 0], [255, 165, 0]]}
+                          dotSize={2}
+                          showGradient={false}
+                        />
                       </Box>
-
-                      <Box sx={{ mb: 2 }}>
+                      <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 3 }}>
+                        {/* Rank Badge */}
                         <Box
                           sx={{
-                            position: 'relative',
-                            display: 'inline-block',
-                            '&::before': {
-                              content: '""',
-                              position: 'absolute',
-                              inset: -8,
-                              borderRadius: '50%',
-                              background: 'linear-gradient(135deg, #FFD700, #FFA500)',
-                              animation: 'championPulse 2s ease-in-out infinite',
-                              '@keyframes championPulse': {
-                                '0%, 100%': { transform: 'scale(1)', opacity: 0.6 },
-                                '50%': { transform: 'scale(1.1)', opacity: 1 },
-                              },
-                            },
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: 50,
+                            height: 50,
+                            borderRadius: '50%',
+                            background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                            border: '4px solid #FFD700',
+                            mb: 2,
+                            boxShadow: '0 6px 16px rgba(255, 215, 0, 0.6)',
                           }}
                         >
-                          <Avatar
-                            src={`https://github.com/${topContributors[0].username}.png`}
-                            alt={topContributors[0].username}
+                          <EmojiEventsIcon sx={{ fontSize: 28, color: '#8B4513' }} />
+                        </Box>
+
+                        <Box sx={{ mb: 2 }}>
+                          <Box
                             sx={{
-                              width: 100,
-                              height: 100,
-                              border: '4px solid #FFD700',
-                              boxShadow: '0 10px 30px rgba(255, 215, 0, 0.8)',
                               position: 'relative',
-                              zIndex: 1,
-                              transition: 'all 0.3s',
-                              '&:hover': {
-                                transform: 'scale(1.1)',
-                                boxShadow: '0 15px 40px rgba(255, 215, 0, 1)',
+                              display: 'inline-block',
+                              '&::before': {
+                                content: '""',
+                                position: 'absolute',
+                                inset: -8,
+                                borderRadius: '50%',
+                                background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                                animation: 'championPulse 2s ease-in-out infinite',
+                                '@keyframes championPulse': {
+                                  '0%, 100%': { transform: 'scale(1)', opacity: 0.6 },
+                                  '50%': { transform: 'scale(1.1)', opacity: 1 },
+                                },
                               },
                             }}
-                          />
+                          >
+                            <Avatar
+                              src={`https://github.com/${topContributors[0].username}.png`}
+                              alt={topContributors[0].username}
+                              sx={{
+                                width: 100,
+                                height: 100,
+                                border: '4px solid #FFD700',
+                                boxShadow: '0 10px 30px rgba(255, 215, 0, 0.8)',
+                                position: 'relative',
+                                zIndex: 1,
+                                transition: 'all 0.3s',
+                                '&:hover': {
+                                  transform: 'scale(1.1)',
+                                  boxShadow: '0 15px 40px rgba(255, 215, 0, 1)',
+                                },
+                              }}
+                            />
+                          </Box>
                         </Box>
-                      </Box>
 
-                      <Typography variant="h5" fontWeight="bold" sx={{
-                        color: '#1a1a1a',
-                        mb: 0.5,
-                        fontSize: '1.3rem',
-                      }}>
-                        {topContributors[0].username}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700, display: 'block', mb: 2 }}>
-                        @{topContributors[0].username}
-                      </Typography>
+                        <Typography variant="h5" fontWeight="bold" sx={{
+                          color: '#1a1a1a',
+                          mb: 0.5,
+                          fontSize: '1.3rem',
+                        }}>
+                          {topContributors[0].username}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700, display: 'block', mb: 2 }}>
+                          @{topContributors[0].username}
+                        </Typography>
 
-                      <Box
-                        sx={{
-                          mt: 2,
-                          p: 2,
-                          background: 'rgba(255, 255, 255, 0.4)',
-                          borderRadius: 2,
-                          backdropFilter: 'blur(10px)',
-                          border: '2px solid rgba(255, 215, 0, 0.5)',
-                        }}
-                      >
-                        <Typography variant="h3" fontWeight="bold" sx={{
-                          background: 'linear-gradient(135deg, #8B4513, #FFD700)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          fontSize: '2rem',
-                        }}>
-                          {formatNumber(topContributors[0].merged_prs)}
-                        </Typography>
-                        <Typography variant="caption" sx={{
-                          color: '#2a2a2a',
-                          fontWeight: 800,
-                          letterSpacing: 1,
-                          fontSize: '0.75rem',
-                        }}>
-                          MERGED PRs
-                        </Typography>
-                      </Box>
-                    </CardContent>
-                  </Card>
+                        <Box
+                          sx={{
+                            mt: 2,
+                            p: 2,
+                            background: 'rgba(255, 255, 255, 0.4)',
+                            borderRadius: 2,
+                            backdropFilter: 'blur(10px)',
+                            border: '2px solid rgba(255, 215, 0, 0.5)',
+                          }}
+                        >
+                          <Typography variant="h3" fontWeight="bold" sx={{
+                            background: 'linear-gradient(135deg, #8B4513, #FFD700)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            fontSize: '2rem',
+                          }}>
+                            {formatNumber(topContributors[0].total_prs)}
+                          </Typography>
+                          <Typography variant="caption" sx={{
+                            color: '#2a2a2a',
+                            fontWeight: 800,
+                            letterSpacing: 1,
+                            fontSize: '0.75rem',
+                          }}>
+                            PREMIUM PRs
+                          </Typography>
+                        </Box>
+                      </CardContent>
+                    </Card>
                   </Link>
                 </Box>
               )}
@@ -596,150 +595,150 @@ export default function ContributorsPage() {
               {/* 3rd Place */}
               {topContributors[2] && (
                 <Box flex="1" minWidth="320px" maxWidth="420px">
-                  <Link 
-                    href={`/pr-contributors/${encodeURIComponent(topContributors[2].username)}`} 
+                  <Link
+                    href={`/pr-contributors/${encodeURIComponent(topContributors[2].username)}`}
                     style={{ textDecoration: 'none', display: 'block' }}
                   >
-                  <Card
-                    elevation={20}
-                    sx={{
-                      height: 400,
-                      background: 'linear-gradient(135deg, #E8A87C 0%, #CD7F32 50%, #B8732D 100%)',
-                      border: '5px solid #CD7F32',
-                      borderRadius: 4,
-                      position: 'relative',
-                      overflow: 'hidden',
-                      transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-                      boxShadow: '0 15px 50px rgba(205, 127, 50, 0.5), 0 0 30px rgba(205, 127, 50, 0.3)',
-                      cursor: 'pointer',
-                      '&::before': {
-                        content: '""',
-                        position: 'absolute',
-                        top: -3,
-                        left: -3,
-                        right: -3,
-                        bottom: -3,
-                        background: 'linear-gradient(45deg, #CD7F32, #E8A87C, #CD7F32)',
+                    <Card
+                      elevation={20}
+                      sx={{
+                        height: 400,
+                        background: 'linear-gradient(135deg, #E8A87C 0%, #CD7F32 50%, #B8732D 100%)',
+                        border: '5px solid #CD7F32',
                         borderRadius: 4,
-                        zIndex: -1,
-                        opacity: 0,
-                        transition: 'opacity 0.5s',
-                      },
-                      '&:hover': {
-                        transform: 'translateY(-20px) scale(1.05)',
-                        boxShadow: '0 30px 70px rgba(205, 127, 50, 0.7), 0 0 50px rgba(205, 127, 50, 0.5)',
-                        border: '5px solid #E8A87C',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                        boxShadow: '0 15px 50px rgba(205, 127, 50, 0.5), 0 0 30px rgba(205, 127, 50, 0.3)',
+                        cursor: 'pointer',
                         '&::before': {
-                          opacity: 1,
+                          content: '""',
+                          position: 'absolute',
+                          top: -3,
+                          left: -3,
+                          right: -3,
+                          bottom: -3,
+                          background: 'linear-gradient(45deg, #CD7F32, #E8A87C, #CD7F32)',
+                          borderRadius: 4,
+                          zIndex: -1,
+                          opacity: 0,
+                          transition: 'opacity 0.5s',
                         },
-                      },
-                      '@keyframes bronzeShine': {
-                        '0%': { backgroundPosition: '0% 50%' },
-                        '50%': { backgroundPosition: '100% 50%' },
-                        '100%': { backgroundPosition: '0% 50%' },
-                      },
-                      animation: 'bronzeShine 4s ease infinite',
-                      backgroundSize: '200% 200%',
-                    }}
-                  >
-                    {/* Canvas Reveal Effect */}
-                    <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-                      <CanvasRevealEffect
-                        animationSpeed={0.3}
-                        containerClassName="bg-transparent"
-                        colors={[[205, 127, 50], [232, 168, 124]]}
-                        dotSize={2}
-                        showGradient={false}
-                      />
-                    </Box>
-                    <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 1 }}>
-                      {/* Rank Badge */}
-                      <Box
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          width: 40,
-                          height: 40,
-                          borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #CD7F32, #E8A87C)',
-                          border: '3px solid #CD7F32',
-                          mb: 2,
-                          boxShadow: '0 4px 12px rgba(205, 127, 50, 0.5)',
-                        }}
-                      >
-                        <StarIcon sx={{ fontSize: 24, color: '#8B5A2B' }} />
+                        '&:hover': {
+                          transform: 'translateY(-20px) scale(1.05)',
+                          boxShadow: '0 30px 70px rgba(205, 127, 50, 0.7), 0 0 50px rgba(205, 127, 50, 0.5)',
+                          border: '5px solid #E8A87C',
+                          '&::before': {
+                            opacity: 1,
+                          },
+                        },
+                        '@keyframes bronzeShine': {
+                          '0%': { backgroundPosition: '0% 50%' },
+                          '50%': { backgroundPosition: '100% 50%' },
+                          '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        animation: 'bronzeShine 4s ease infinite',
+                        backgroundSize: '200% 200%',
+                      }}
+                    >
+                      {/* Canvas Reveal Effect */}
+                      <Box sx={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+                        <CanvasRevealEffect
+                          animationSpeed={0.3}
+                          containerClassName="bg-transparent"
+                          colors={[[205, 127, 50], [232, 168, 124]]}
+                          dotSize={2}
+                          showGradient={false}
+                        />
                       </Box>
-
-                      <Box sx={{ mb: 2 }}>
+                      <CardContent sx={{ textAlign: 'center', pt: 2, pb: 2, position: 'relative', zIndex: 1 }}>
+                        {/* Rank Badge */}
                         <Box
                           sx={{
-                            position: 'relative',
-                            display: 'inline-block',
-                            '&::before': {
-                              content: '""',
-                              position: 'absolute',
-                              inset: -6,
-                              borderRadius: '50%',
-                              background: 'linear-gradient(135deg, #CD7F32, #E8A87C)',
-                              animation: 'pulse 2s ease-in-out infinite',
-                              '@keyframes pulse': {
-                                '0%, 100%': { transform: 'scale(1)', opacity: 0.5 },
-                                '50%': { transform: 'scale(1.1)', opacity: 0.8 },
-                              },
-                            },
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: 40,
+                            height: 40,
+                            borderRadius: '50%',
+                            background: 'linear-gradient(135deg, #CD7F32, #E8A87C)',
+                            border: '3px solid #CD7F32',
+                            mb: 2,
+                            boxShadow: '0 4px 12px rgba(205, 127, 50, 0.5)',
                           }}
                         >
-                          <Avatar
-                            src={`https://github.com/${topContributors[2].username}.png`}
-                            alt={topContributors[2].username}
+                          <StarIcon sx={{ fontSize: 24, color: '#8B5A2B' }} />
+                        </Box>
+
+                        <Box sx={{ mb: 2 }}>
+                          <Box
                             sx={{
-                              width: 80,
-                              height: 80,
-                              border: '3px solid #CD7F32',
-                              boxShadow: '0 8px 20px rgba(205, 127, 50, 0.6)',
                               position: 'relative',
-                              zIndex: 1,
-                              transition: 'all 0.3s',
-                              '&:hover': {
-                                transform: 'scale(1.1)',
-                                boxShadow: '0 12px 30px rgba(205, 127, 50, 0.8)',
+                              display: 'inline-block',
+                              '&::before': {
+                                content: '""',
+                                position: 'absolute',
+                                inset: -6,
+                                borderRadius: '50%',
+                                background: 'linear-gradient(135deg, #CD7F32, #E8A87C)',
+                                animation: 'pulse 2s ease-in-out infinite',
+                                '@keyframes pulse': {
+                                  '0%, 100%': { transform: 'scale(1)', opacity: 0.5 },
+                                  '50%': { transform: 'scale(1.1)', opacity: 0.8 },
+                                },
                               },
                             }}
-                          />
+                          >
+                            <Avatar
+                              src={`https://github.com/${topContributors[2].username}.png`}
+                              alt={topContributors[2].username}
+                              sx={{
+                                width: 80,
+                                height: 80,
+                                border: '3px solid #CD7F32',
+                                boxShadow: '0 8px 20px rgba(205, 127, 50, 0.6)',
+                                position: 'relative',
+                                zIndex: 1,
+                                transition: 'all 0.3s',
+                                '&:hover': {
+                                  transform: 'scale(1.1)',
+                                  boxShadow: '0 12px 30px rgba(205, 127, 50, 0.8)',
+                                },
+                              }}
+                            />
+                          </Box>
                         </Box>
-                      </Box>
 
-                      <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
-                        {topContributors[2].username}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
-                        @{topContributors[2].username}
-                      </Typography>
+                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1a1a1a', mb: 0.5, fontSize: '1.1rem' }}>
+                          {topContributors[2].username}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, display: 'block', mb: 2 }}>
+                          @{topContributors[2].username}
+                        </Typography>
 
-                      <Box
-                        sx={{
-                          mt: 2,
-                          p: 1.5,
-                          background: 'rgba(255, 255, 255, 0.3)',
-                          borderRadius: 2,
-                          backdropFilter: 'blur(10px)',
-                        }}
-                      >
-                        <Typography variant="h4" fontWeight="bold" sx={{
-                          background: 'linear-gradient(135deg, #CD7F32, #8B5A2B)',
-                          WebkitBackgroundClip: 'text',
-                          WebkitTextFillColor: 'transparent',
-                          fontSize: '1.8rem',
-                        }}>
-                          {formatNumber(topContributors[2].merged_prs)}
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
-                          MERGED PRs
-                        </Typography>
-                      </Box>
-                    </CardContent>
-                  </Card>
+                        <Box
+                          sx={{
+                            mt: 2,
+                            p: 1.5,
+                            background: 'rgba(255, 255, 255, 0.3)',
+                            borderRadius: 2,
+                            backdropFilter: 'blur(10px)',
+                          }}
+                        >
+                          <Typography variant="h4" fontWeight="bold" sx={{
+                            background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            fontSize: '1.8rem',
+                          }}>
+                            {formatNumber(topContributors[2].total_prs)}
+                          </Typography>
+                          <Typography variant="caption" sx={{ color: '#4a4a4a', fontWeight: 700, letterSpacing: 0.5, fontSize: '0.7rem' }}>
+                            PREMIUM PRs
+                          </Typography>
+                        </Box>
+                      </CardContent>
+                    </Card>
                   </Link>
                 </Box>
               )}
@@ -757,314 +756,314 @@ export default function ContributorsPage() {
               .filter(c => !isExcludedFromHallOfFame(c))
               .filter((_contributor, index) => index >= 3) // Exclude top 3 contributors (they're in the podium)
               .map((contributor) => (
-              <Box flex="1" minWidth="280px" maxWidth="380px" key={contributor.username}>
-                <Link 
-                  href={`/pr-contributors/${encodeURIComponent(contributor.username)}`} 
-                  style={{ textDecoration: 'none', display: 'block' }}
-                >
-                <Card
-                  elevation={0}
-                  sx={{
-                    height: '100%',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    backdropFilter: 'blur(10px)',
-                    WebkitBackdropFilter: 'blur(10px)',
-                    border: `2px solid ${getRankColor(contributor.rank)}40`,
-                    borderRadius: 3,
-                    transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    cursor: 'pointer',
-                    '&::before': {
-                      content: '""',
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: '4px',
-                      background: `linear-gradient(90deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}80)`,
-                    },
-                    '&:hover': {
-                      transform: 'translateY(-12px) scale(1.02)',
-                      boxShadow: `0 20px 40px ${getRankColor(contributor.rank)}30`,
-                      border: `2px solid ${getRankColor(contributor.rank)}`,
-                      background: 'rgba(255, 255, 255, 0.08)',
-                    },
-                  }}
-                >
-                  <CardContent sx={{ p: 3 }}>
-                    {/* Rank Badge */}
-                    {contributor.rank && (
-                      <Box display="flex" justifyContent="flex-start" alignItems="center" mb={2}>
-                        <Chip
-                          icon={getRankIcon(contributor.rank) || undefined}
-                          label={`Rank #${contributor.rank}`}
-                          size="small"
-                          sx={{
-                            background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}30, ${getRankColor(contributor.rank)}10)`,
-                            color: getRankColor(contributor.rank),
-                            fontWeight: 'bold',
-                            border: `1px solid ${getRankColor(contributor.rank)}50`,
-                            backdropFilter: 'blur(5px)',
-                            transition: 'all 0.3s',
-                            '&:hover': {
-                              background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}50, ${getRankColor(contributor.rank)}20)`,
-                              transform: 'scale(1.05)',
-                            },
-                          }}
-                        />
-                      </Box>
-                    )}
-
-                    {/* Avatar and Name */}
-                    <Stack alignItems="center" spacing={1.5} mb={3}>
-                      <Box
-                        sx={{
-                          position: 'relative',
-                          '&::before': {
-                            content: '""',
-                            position: 'absolute',
-                            inset: -4,
-                            borderRadius: '50%',
-                            padding: '3px',
-                            background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}80)`,
-                            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                            WebkitMaskComposite: 'xor',
-                            maskComposite: 'exclude',
-                          },
-                        }}
-                      >
-                        <Avatar
-                          src={`https://github.com/${contributor.username}.png`}
-                          alt={contributor.username}
-                          sx={{
-                            width: 90,
-                            height: 90,
-                            border: `3px solid ${getRankColor(contributor.rank)}`,
-                            boxShadow: `0 8px 16px ${getRankColor(contributor.rank)}40`,
-                            transition: 'all 0.3s',
-                            '&:hover': {
-                              transform: 'scale(1.1)',
-                              boxShadow: `0 12px 24px ${getRankColor(contributor.rank)}60`,
-                            },
-                          }}
-                        />
-                      </Box>
-                      <Typography variant="h6" fontWeight="bold" textAlign="center" sx={{ mt: 1, color: 'rgba(255, 255, 255, 0.95)' }}>
-                        {contributor.username}
-                      </Typography>
-                      <Typography variant="body2" sx={{ opacity: 0.7, color: 'rgba(255, 255, 255, 0.7)' }}>
-                        @{contributor.username}
-                      </Typography>
-                    </Stack>
-
-
-                    {/* Stats - Enhanced */}
-                    <Stack spacing={2.5} mb={3}>
-                      <Box
-                        sx={{
-                          p: 2,
-                          background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}15, ${getRankColor(contributor.rank)}05)`,
-                          borderRadius: 2,
-                          border: `1px solid ${getRankColor(contributor.rank)}30`,
-                          transition: 'all 0.3s',
-                          '&:hover': {
-                            background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}25, ${getRankColor(contributor.rank)}10)`,
-                            transform: 'translateY(-2px)',
-                            boxShadow: `0 4px 12px ${getRankColor(contributor.rank)}20`,
-                          },
-                        }}
-                      >
-                        <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
-                          <Stack direction="row" alignItems="center" gap={1}>
-                            <Box
-                              sx={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 32,
-                                height: 32,
-                                borderRadius: '50%',
-                                background: `${getRankColor(contributor.rank)}20`,
-                                animation: 'iconPulse 2s ease-in-out infinite',
-                                '@keyframes iconPulse': {
-                                  '0%, 100%': { transform: 'scale(1)' },
-                                  '50%': { transform: 'scale(1.1)' },
-                                },
-                              }}
-                            >
-                              <TrendingUpIcon sx={{ fontSize: 20, color: getRankColor(contributor.rank) }} />
-                            </Box>
-                            <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
-                              Merged PRs
-                            </Typography>
-                          </Stack>
-                          <Box
-                            sx={{
-                              px: 1.5,
-                              py: 0.5,
-                              background: getRankColor(contributor.rank),
-                              borderRadius: 2,
-                              boxShadow: `0 2px 8px ${getRankColor(contributor.rank)}40`,
-                            }}
-                          >
-                            <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
-                              {formatNumber(contributor.merged_prs)}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                        <LinearProgress
-                          variant="determinate"
-                          value={Math.min(((contributor.merged_prs || 0) / Math.max(...contributors.map(c => c.merged_prs || 0))) * 100, 100)}
-                          sx={{
-                            height: 10,
-                            borderRadius: 5,
-                            backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                            boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
-                            '& .MuiLinearProgress-bar': {
-                              background: `linear-gradient(90deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC, ${getRankColor(contributor.rank)}80)`,
-                              borderRadius: 5,
-                              boxShadow: `0 0 10px ${getRankColor(contributor.rank)}60`,
-                              transition: 'all 0.3s',
-                            },
-                          }}
-                        />
-                      </Box>
-
-                      <Box
-                        sx={{
-                          p: 2,
-                          background: 'linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(6, 214, 160, 0.05))',
-                          borderRadius: 2,
-                          border: '1px solid rgba(6, 214, 160, 0.3)',
-                          transition: 'all 0.3s',
-                          '&:hover': {
-                            background: 'linear-gradient(135deg, rgba(6, 214, 160, 0.25), rgba(6, 214, 160, 0.1))',
-                            transform: 'translateY(-2px)',
-                            boxShadow: '0 4px 12px rgba(6, 214, 160, 0.2)',
-                          },
-                        }}
-                      >
-                        <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
-                          <Stack direction="row" alignItems="center" gap={1}>
-                            <Box
-                              sx={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                width: 32,
-                                height: 32,
-                                borderRadius: '50%',
-                                background: 'rgba(6, 214, 160, 0.2)',
-                                animation: 'iconBounce 2s ease-in-out infinite',
-                                '@keyframes iconBounce': {
-                                  '0%, 100%': { transform: 'translateY(0px)' },
-                                  '50%': { transform: 'translateY(-3px)' },
-                                },
-                              }}
-                            >
-                              <CodeIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
-                            </Box>
-                            <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
-                              Total PRs
-                            </Typography>
-                          </Stack>
-                          <Box
-                            sx={{
-                              px: 1.5,
-                              py: 0.5,
-                              background: '#06D6A0',
-                              borderRadius: 2,
-                              boxShadow: '0 2px 8px rgba(6, 214, 160, 0.4)',
-                            }}
-                          >
-                            <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
-                              {formatNumber(contributor.total_prs)}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                        <LinearProgress
-                          variant="determinate"
-                          value={Math.min(((contributor.total_prs || 0) / Math.max(...contributors.map(c => c.total_prs || 0))) * 100, 100)}
-                          sx={{
-                            height: 10,
-                            borderRadius: 5,
-                            backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                            boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
-                            '& .MuiLinearProgress-bar': {
-                              background: 'linear-gradient(90deg, #06D6A0, #04D9A5, #04AA7D)',
-                              borderRadius: 5,
-                              boxShadow: '0 0 10px rgba(6, 214, 160, 0.6)',
-                              transition: 'all 0.3s',
-                            },
-                          }}
-                        />
-                      </Box>
-                    </Stack>
-
-
-                    {/* GitHub Link */}
-                    <Box
+                <Box flex="1" minWidth="280px" maxWidth="380px" key={contributor.username}>
+                  <Link
+                    href={`/pr-contributors/${encodeURIComponent(contributor.username)}`}
+                    style={{ textDecoration: 'none', display: 'block' }}
+                  >
+                    <Card
+                      elevation={0}
                       sx={{
-                        mt: 2,
-                        pt: 2.5,
-                        borderTop: `2px solid ${getRankColor(contributor.rank)}30`,
+                        height: '100%',
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        backdropFilter: 'blur(10px)',
+                        WebkitBackdropFilter: 'blur(10px)',
+                        border: `2px solid ${getRankColor(contributor.rank)}40`,
+                        borderRadius: 3,
+                        transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                        position: 'relative',
+                        overflow: 'hidden',
+                        cursor: 'pointer',
+                        '&::before': {
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: '4px',
+                          background: `linear-gradient(90deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}80)`,
+                        },
+                        '&:hover': {
+                          transform: 'translateY(-12px) scale(1.02)',
+                          boxShadow: `0 20px 40px ${getRankColor(contributor.rank)}30`,
+                          border: `2px solid ${getRankColor(contributor.rank)}`,
+                          background: 'rgba(255, 255, 255, 0.08)',
+                        },
                       }}
                     >
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          display: 'block',
-                          textAlign: 'center',
-                          mb: 1.5,
-                          color: 'rgba(255, 255, 255, 0.7)',
-                          fontWeight: 600,
-                          letterSpacing: 1,
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        Connect
-                      </Typography>
-                      <Stack direction="row" spacing={1.5} justifyContent="center">
-                        <Tooltip title="GitHub Profile" arrow>
-                          <IconButton
-                            aria-label={`Open ${contributor.username}'s GitHub profile`}
-                            onClick={(event) => {
-                              event.preventDefault();
-                              event.stopPropagation();
-                              window.open(`https://github.com/${contributor.username}`, '_blank', 'noopener,noreferrer');
-                            }}
+                      <CardContent sx={{ p: 3 }}>
+                        {/* Rank Badge */}
+                        {contributor.rank && (
+                          <Box display="flex" justifyContent="flex-start" alignItems="center" mb={2}>
+                            <Chip
+                              icon={getRankIcon(contributor.rank) || undefined}
+                              label={`Rank #${contributor.rank}`}
+                              size="small"
+                              sx={{
+                                background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}30, ${getRankColor(contributor.rank)}10)`,
+                                color: getRankColor(contributor.rank),
+                                fontWeight: 'bold',
+                                border: `1px solid ${getRankColor(contributor.rank)}50`,
+                                backdropFilter: 'blur(5px)',
+                                transition: 'all 0.3s',
+                                '&:hover': {
+                                  background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}50, ${getRankColor(contributor.rank)}20)`,
+                                  transform: 'scale(1.05)',
+                                },
+                              }}
+                            />
+                          </Box>
+                        )}
+
+                        {/* Avatar and Name */}
+                        <Stack alignItems="center" spacing={1.5} mb={3}>
+                          <Box
                             sx={{
-                              width: 44,
-                              height: 44,
-                              color: 'rgba(255, 255, 255, 0.9)',
-                              background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
-                              backdropFilter: 'blur(10px)',
-                              border: '2px solid rgba(255, 255, 255, 0.2)',
-                              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
-                              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                              '&:hover': {
-                                background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC)`,
-                                color: 'white',
-                                transform: 'translateY(-4px) scale(1.1)',
-                                boxShadow: `0 8px 20px ${getRankColor(contributor.rank)}50`,
-                                border: `2px solid ${getRankColor(contributor.rank)}`,
-                              },
-                              '&:active': {
-                                transform: 'translateY(-2px) scale(1.05)',
+                              position: 'relative',
+                              '&::before': {
+                                content: '""',
+                                position: 'absolute',
+                                inset: -4,
+                                borderRadius: '50%',
+                                padding: '3px',
+                                background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}80)`,
+                                WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                                WebkitMaskComposite: 'xor',
+                                maskComposite: 'exclude',
                               },
                             }}
                           >
-                            <GitHubIcon sx={{ fontSize: 22 }} />
-                          </IconButton>
-                        </Tooltip>
-                      </Stack>
-                    </Box>
-                  </CardContent>
-                </Card>
-                </Link>
-              </Box>
-            ))}
+                            <Avatar
+                              src={`https://github.com/${contributor.username}.png`}
+                              alt={contributor.username}
+                              sx={{
+                                width: 90,
+                                height: 90,
+                                border: `3px solid ${getRankColor(contributor.rank)}`,
+                                boxShadow: `0 8px 16px ${getRankColor(contributor.rank)}40`,
+                                transition: 'all 0.3s',
+                                '&:hover': {
+                                  transform: 'scale(1.1)',
+                                  boxShadow: `0 12px 24px ${getRankColor(contributor.rank)}60`,
+                                },
+                              }}
+                            />
+                          </Box>
+                          <Typography variant="h6" fontWeight="bold" textAlign="center" sx={{ mt: 1, color: 'rgba(255, 255, 255, 0.95)' }}>
+                            {contributor.username}
+                          </Typography>
+                          <Typography variant="body2" sx={{ opacity: 0.7, color: 'rgba(255, 255, 255, 0.7)' }}>
+                            @{contributor.username}
+                          </Typography>
+                        </Stack>
+
+
+                        {/* Stats - Enhanced */}
+                        <Stack spacing={2.5} mb={3}>
+                          <Box
+                            sx={{
+                              p: 2,
+                              background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}15, ${getRankColor(contributor.rank)}05)`,
+                              borderRadius: 2,
+                              border: `1px solid ${getRankColor(contributor.rank)}30`,
+                              transition: 'all 0.3s',
+                              '&:hover': {
+                                background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}25, ${getRankColor(contributor.rank)}10)`,
+                                transform: 'translateY(-2px)',
+                                boxShadow: `0 4px 12px ${getRankColor(contributor.rank)}20`,
+                              },
+                            }}
+                          >
+                            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                              <Stack direction="row" alignItems="center" gap={1}>
+                                <Box
+                                  sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: '50%',
+                                    background: `${getRankColor(contributor.rank)}20`,
+                                    animation: 'iconPulse 2s ease-in-out infinite',
+                                    '@keyframes iconPulse': {
+                                      '0%, 100%': { transform: 'scale(1)' },
+                                      '50%': { transform: 'scale(1.1)' },
+                                    },
+                                  }}
+                                >
+                                  <TrendingUpIcon sx={{ fontSize: 20, color: getRankColor(contributor.rank) }} />
+                                </Box>
+                                <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
+                                  Merged PRs
+                                </Typography>
+                              </Stack>
+                              <Box
+                                sx={{
+                                  px: 1.5,
+                                  py: 0.5,
+                                  background: getRankColor(contributor.rank),
+                                  borderRadius: 2,
+                                  boxShadow: `0 2px 8px ${getRankColor(contributor.rank)}40`,
+                                }}
+                              >
+                                <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
+                                  {formatNumber(contributor.merged_prs)}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                            <LinearProgress
+                              variant="determinate"
+                              value={Math.min(((contributor.merged_prs || 0) / Math.max(...contributors.map(c => c.merged_prs || 0))) * 100, 100)}
+                              sx={{
+                                height: 10,
+                                borderRadius: 5,
+                                backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                                boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
+                                '& .MuiLinearProgress-bar': {
+                                  background: `linear-gradient(90deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC, ${getRankColor(contributor.rank)}80)`,
+                                  borderRadius: 5,
+                                  boxShadow: `0 0 10px ${getRankColor(contributor.rank)}60`,
+                                  transition: 'all 0.3s',
+                                },
+                              }}
+                            />
+                          </Box>
+
+                          <Box
+                            sx={{
+                              p: 2,
+                              background: 'linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(6, 214, 160, 0.05))',
+                              borderRadius: 2,
+                              border: '1px solid rgba(6, 214, 160, 0.3)',
+                              transition: 'all 0.3s',
+                              '&:hover': {
+                                background: 'linear-gradient(135deg, rgba(6, 214, 160, 0.25), rgba(6, 214, 160, 0.1))',
+                                transform: 'translateY(-2px)',
+                                boxShadow: '0 4px 12px rgba(6, 214, 160, 0.2)',
+                              },
+                            }}
+                          >
+                            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                              <Stack direction="row" alignItems="center" gap={1}>
+                                <Box
+                                  sx={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    width: 32,
+                                    height: 32,
+                                    borderRadius: '50%',
+                                    background: 'rgba(6, 214, 160, 0.2)',
+                                    animation: 'iconBounce 2s ease-in-out infinite',
+                                    '@keyframes iconBounce': {
+                                      '0%, 100%': { transform: 'translateY(0px)' },
+                                      '50%': { transform: 'translateY(-3px)' },
+                                    },
+                                  }}
+                                >
+                                  <CodeIcon sx={{ fontSize: 20, color: '#06D6A0' }} />
+                                </Box>
+                                <Typography variant="body2" fontWeight="700" sx={{ color: 'rgba(255, 255, 255, 0.95)', letterSpacing: 0.5 }}>
+                                  Total PRs
+                                </Typography>
+                              </Stack>
+                              <Box
+                                sx={{
+                                  px: 1.5,
+                                  py: 0.5,
+                                  background: '#06D6A0',
+                                  borderRadius: 2,
+                                  boxShadow: '0 2px 8px rgba(6, 214, 160, 0.4)',
+                                }}
+                              >
+                                <Typography variant="h6" fontWeight="bold" sx={{ color: 'white' }}>
+                                  {formatNumber(contributor.total_prs)}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                            <LinearProgress
+                              variant="determinate"
+                              value={Math.min(((contributor.total_prs || 0) / Math.max(...contributors.map(c => c.total_prs || 0))) * 100, 100)}
+                              sx={{
+                                height: 10,
+                                borderRadius: 5,
+                                backgroundColor: 'rgba(255, 255, 255, 0.15)',
+                                boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.2)',
+                                '& .MuiLinearProgress-bar': {
+                                  background: 'linear-gradient(90deg, #06D6A0, #04D9A5, #04AA7D)',
+                                  borderRadius: 5,
+                                  boxShadow: '0 0 10px rgba(6, 214, 160, 0.6)',
+                                  transition: 'all 0.3s',
+                                },
+                              }}
+                            />
+                          </Box>
+                        </Stack>
+
+
+                        {/* GitHub Link */}
+                        <Box
+                          sx={{
+                            mt: 2,
+                            pt: 2.5,
+                            borderTop: `2px solid ${getRankColor(contributor.rank)}30`,
+                          }}
+                        >
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              display: 'block',
+                              textAlign: 'center',
+                              mb: 1.5,
+                              color: 'rgba(255, 255, 255, 0.7)',
+                              fontWeight: 600,
+                              letterSpacing: 1,
+                              textTransform: 'uppercase',
+                            }}
+                          >
+                            Connect
+                          </Typography>
+                          <Stack direction="row" spacing={1.5} justifyContent="center">
+                            <Tooltip title="GitHub Profile" arrow>
+                              <IconButton
+                                aria-label={`Open ${contributor.username}'s GitHub profile`}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  window.open(`https://github.com/${contributor.username}`, '_blank', 'noopener,noreferrer');
+                                }}
+                                sx={{
+                                  width: 44,
+                                  height: 44,
+                                  color: 'rgba(255, 255, 255, 0.9)',
+                                  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05))',
+                                  backdropFilter: 'blur(10px)',
+                                  border: '2px solid rgba(255, 255, 255, 0.2)',
+                                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+                                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                  '&:hover': {
+                                    background: `linear-gradient(135deg, ${getRankColor(contributor.rank)}, ${getRankColor(contributor.rank)}CC)`,
+                                    color: 'white',
+                                    transform: 'translateY(-4px) scale(1.1)',
+                                    boxShadow: `0 8px 20px ${getRankColor(contributor.rank)}50`,
+                                    border: `2px solid ${getRankColor(contributor.rank)}`,
+                                  },
+                                  '&:active': {
+                                    transform: 'translateY(-2px) scale(1.05)',
+                                  },
+                                }}
+                              >
+                                <GitHubIcon sx={{ fontSize: 22 }} />
+                              </IconButton>
+                            </Tooltip>
+                          </Stack>
+                        </Box>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </Box>
+              ))}
           </Box>
         </Box>
       </Box>

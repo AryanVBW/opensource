@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PixelBlast from '@/components/PixelBlast';
 import { ContributorPRTable } from '@/components/contributors/ContributorPRTable';
 import { fetchContributorPRAggregate } from '@/lib/supabase-contributor-prs';
+import { ContributorRatingSummary } from '@/components/PRRatingDisplay';
 
 function formatDate(input?: string | null) {
   if (!input) return '-';
@@ -99,6 +100,16 @@ export default async function ContributorDetailPage({ params }: { params: Promis
   const uniqueRepositories = new Set((pr_list || []).map((pr) => pr.repository?.full_name).filter(Boolean)).size;
   const lastActivity = pr_list?.[0]?.updated_at || pr_list?.[0]?.created_at;
   const mergedRatio = total_prs ? Math.round((merged_prs / total_prs) * 100) : 0;
+  
+  // Calculate mentor rating summary
+  const premiumPRs = (pr_list || []).filter(pr => pr.isPremiumRepo && pr.mentorRating);
+  const totalReviewedPRs = premiumPRs.length;
+  const totalReviews = premiumPRs.reduce((sum, pr) => sum + (pr.mentorRating?.reviewCount || 0), 0);
+  const spamFlags = premiumPRs.reduce((sum, pr) => sum + (pr.mentorRating?.spamFlags || 0), 0);
+  const overallRating = premiumPRs.length > 0
+    ? premiumPRs.reduce((sum, pr) => sum + (pr.mentorRating?.avgRating || 0), 0) / premiumPRs.length
+    : null;
+  
   const statHighlights = [
     {
       label: 'Repositories',
@@ -323,6 +334,18 @@ export default async function ContributorDetailPage({ params }: { params: Promis
             </div>
           ))}
         </section>
+
+        {/* Mentor Rating Summary */}
+        {(totalReviewedPRs > 0 || totalReviews > 0) && (
+          <section style={{ marginBottom: 36 }}>
+            <ContributorRatingSummary
+              overallRating={overallRating}
+              totalReviewedPRs={totalReviewedPRs}
+              totalReviews={totalReviews}
+              spamFlags={spamFlags}
+            />
+          </section>
+        )}
 
         <ContributorPRTable prs={pr_list || []} colors={colors} />
       </main>

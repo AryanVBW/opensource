@@ -104,11 +104,11 @@ const Securitycard = ({
       </div>
 
       <section className="relative z-10 col-span-full overflow-hidden border-b border-neutral-200/70 bg-white/95 p-6 backdrop-blur md:border-b-0 md:border-r md:border-neutral-200/70 dark:border-white/10 dark:bg-neutral-900/95 dark:md:border-white/10">
-        <div className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 px-5 py-6">
             <InfiniteScrambler className="text-[10px] leading-4 tracking-[0.18em] text-emerald-500/25 mix-blend-multiply dark:text-emerald-300/25 dark:mix-blend-screen" />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-white/96 via-white/88 to-white/96 dark:from-neutral-950/96 dark:via-neutral-950/88 dark:to-neutral-950/96" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-white/30 to-white/50 dark:from-neutral-950/50 dark:via-neutral-950/30 dark:to-neutral-950/50" />
           <div className="absolute inset-x-8 top-6 h-32 rounded-[36px] bg-gradient-to-b from-emerald-400/14 via-transparent to-emerald-500/18 blur-[26px]" />
           <div className="absolute inset-x-10 bottom-3 h-16 rounded-[999px] bg-gradient-to-t from-emerald-500/20 via-emerald-400/8 to-transparent blur-[24px]" />
         </div>

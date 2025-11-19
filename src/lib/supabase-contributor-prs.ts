@@ -18,6 +18,11 @@ export interface PullRequestItem {
     owner?: string | null;
   };
   isPremiumRepo?: boolean;
+  mentorRating?: {
+    avgRating: number | null;
+    reviewCount: number;
+    spamFlags: number;
+  };
 }
 
 export interface ContributorPRAggregate {
@@ -79,11 +84,8 @@ function getPremiumRepoSet(): Set<string> {
 }
 
 function getSupabaseEnv() {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
 
   if (!url || !key) throw new Error('Supabase credentials not configured');
   return { url, key };
@@ -92,7 +94,7 @@ function getSupabaseEnv() {
 export async function fetchPRContributors(): Promise<Pick<ContributorPRAggregate, 'username' | 'total_prs' | 'open_prs' | 'closed_prs' | 'merged_prs'>[]> {
   const { url, key } = getSupabaseEnv();
   const res = await fetch(
-    `${url}/rest/v1/contributor_prs?select=username,total_prs,open_prs,closed_prs,merged_prs&order=total_prs.desc`,
+    `${url}/rest/v1/premium_contributor_rankings?select=username,total_prs,open_prs,closed_prs,merged_prs&order=total_prs.desc`,
     {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       next: { revalidate: 300 },
@@ -105,7 +107,7 @@ export async function fetchPRContributors(): Promise<Pick<ContributorPRAggregate
 export async function fetchContributorPRAggregate(username: string): Promise<ContributorPRAggregate | null> {
   const { url, key } = getSupabaseEnv();
   const res = await fetch(
-    `${url}/rest/v1/contributor_prs?username=eq.${encodeURIComponent(username)}&select=*`,
+    `${url}/rest/v1/premium_contributor_rankings?username=eq.${encodeURIComponent(username)}&select=*`,
     {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       next: { revalidate: 120 },
@@ -119,12 +121,24 @@ export async function fetchContributorPRAggregate(username: string): Promise<Con
   const pr_list: PullRequestItem[] = Array.isArray(row.pr_list) ? row.pr_list : [];
   pr_list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
   const premiumRepos = getPremiumRepoSet();
+
+  // Fetch mentor ratings for this contributor's PRs
+  const ratingsMap = await fetchPRReviewSummariesForContributor(username);
+
   const enrichedList = pr_list.map((pr) => {
     const slug = normalizeRepoSlug(pr.repository?.full_name || pr.repository?.url);
-    if (slug && premiumRepos.has(slug)) {
-      return { ...pr, isPremiumRepo: true };
-    }
-    return pr;
+    const prKey = slug ? `${slug}#${pr.number}` : null;
+    const ratingInfo = prKey ? ratingsMap[prKey] : null;
+
+    return {
+      ...pr,
+      isPremiumRepo: slug && premiumRepos.has(slug) ? true : undefined,
+      mentorRating: ratingInfo ? {
+        avgRating: ratingInfo.avg_rating,
+        reviewCount: ratingInfo.review_count,
+        spamFlags: ratingInfo.spam_count,
+      } : undefined,
+    };
   });
   return { ...row, pr_list: enrichedList } as ContributorPRAggregate;
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { PullRequestItem } from '@/lib/supabase-contributor-prs';
+import { PRRatingBadge } from '@/components/PRRatingDisplay';
 
 type FilterKey = 'all' | 'merged' | 'open' | 'closed';
 
@@ -199,7 +200,7 @@ export function ContributorPRTable({
                 background: 'linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,64,175,0.8))',
               }}
             >
-              {['Repository', 'PR', 'Status', 'Created', 'Updated', 'Merged/Closed'].map((heading) => (
+              {['Repository', 'PR', 'Status', 'Rating', 'Created', 'Updated', 'Merged/Closed'].map((heading) => (
                 <th
                   key={heading}
                   style={{
@@ -222,7 +223,7 @@ export function ContributorPRTable({
             {filteredPRs.length === 0 ? (
               <tr>
                 <td
-                  colSpan={6}
+                  colSpan={7}
                   style={{
                     padding: '24px 16px',
                     textAlign: 'center',
@@ -333,6 +334,25 @@ export function ContributorPRTable({
                     }}
                   >
                     <StatusBadge color={colors[pr.status as keyof StatusColorMap]} label={pr.status} />
+                  </td>
+                  <td
+                    style={{
+                      padding: '12px 16px',
+                      borderBottom: '1px solid rgba(30,64,118,0.6)',
+                    }}
+                  >
+                    {pr.isPremiumRepo && pr.mentorRating ? (
+                      <PRRatingBadge
+                        avgRating={pr.mentorRating.avgRating}
+                        totalReviews={pr.mentorRating.reviewCount}
+                        spamCount={pr.mentorRating.spamFlags}
+                        size="small"
+                      />
+                    ) : pr.isPremiumRepo ? (
+                      <span style={{ fontSize: 11, color: '#94a3b8' }}>Pending review</span>
+                    ) : (
+                      <span style={{ fontSize: 11, color: '#64748b' }}>—</span>
+                    )}
                   </td>
                   <td
                     style={{

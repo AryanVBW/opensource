@@ -57,6 +57,11 @@ interface PR {
     name: string;
     color: string;
   }>;
+  mentorRating?: {
+    avgRating: number | null;
+    reviewCount: number;
+  } | null;
+  isPremium?: boolean;
 }
 
 interface UserData {
@@ -95,10 +100,10 @@ interface UserData {
 
 const formatDate = (dateString: string) => {
   const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { 
-    year: 'numeric', 
-    month: 'short', 
-    day: 'numeric' 
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
   });
 };
 
@@ -109,7 +114,7 @@ const formatNumber = (num: number): string => {
 
 const getBadges = (stats: UserData['stats']) => {
   const badges = [];
-  
+
   if (stats.total >= 100) {
     badges.push({ label: 'Century Contributor', icon: '🏆', color: '#FFD700' });
   } else if (stats.total >= 50) {
@@ -117,24 +122,24 @@ const getBadges = (stats: UserData['stats']) => {
   } else if (stats.total >= 25) {
     badges.push({ label: 'Quarter Century', icon: '🌟', color: '#CD7F32' });
   }
-  
+
   if (stats.merged >= 50) {
     badges.push({ label: 'Merge Master', icon: '🔀', color: '#06D6A0' });
   } else if (stats.merged >= 25) {
     badges.push({ label: 'Merger', icon: '✅', color: '#04AA7D' });
   }
-  
+
   if (stats.repositories.length >= 20) {
     badges.push({ label: 'Polyglot', icon: '🌐', color: '#FF6B35' });
   } else if (stats.repositories.length >= 10) {
     badges.push({ label: 'Multi-Repo', icon: '📚', color: '#F97316' });
   }
-  
+
   const mergeRate = stats.total > 0 ? (stats.merged / stats.total) * 100 : 0;
   if (mergeRate >= 80 && stats.merged >= 10) {
     badges.push({ label: 'High Merge Rate', icon: '💯', color: '#004E89' });
   }
-  
+
   return badges;
 };
 
@@ -164,17 +169,17 @@ export default function ContributorProfilePage({
 
   const loadUserData = async () => {
     if (!username) return;
-    
+
     try {
       setLoading(true);
       setError(null);
-      
+
       const response = await fetch(`/api/contributors/${username}/prs`);
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch contributor data');
       }
-      
+
       const data = await response.json();
       setUserData(data);
     } catch (err) {
@@ -239,10 +244,10 @@ export default function ContributorProfilePage({
     activeFilter === 'all'
       ? prs
       : activeFilter === 'merged'
-      ? mergedPRs
-      : activeFilter === 'open'
-      ? openPRs
-      : closedPRs;
+        ? mergedPRs
+        : activeFilter === 'open'
+          ? openPRs
+          : closedPRs;
 
   const filterConfigs: Array<{ key: 'all' | 'merged' | 'open' | 'closed'; label: string; count: number; color: string }> = [
     { key: 'all', label: 'All', count: prs.length, color: '#FF6B35' },
@@ -308,7 +313,7 @@ export default function ContributorProfilePage({
                   }}
                 />
               </Box>
-              
+
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Stack spacing={2}>
                   <Box>
@@ -601,7 +606,7 @@ export default function ContributorProfilePage({
                             {repo.name}
                           </Typography>
                         </Stack>
-                        
+
                         <Stack direction="row" spacing={1} flexWrap="wrap" gap={0.5}>
                           <Chip
                             label={`${repo.total} total`}
@@ -718,18 +723,16 @@ export default function ContributorProfilePage({
                         background: pr.merged
                           ? 'rgba(6, 214, 160, 0.1)'
                           : pr.state === 'open'
-                          ? 'rgba(0, 78, 137, 0.1)'
-                          : 'rgba(220, 38, 127, 0.1)',
-                        border: `1px solid ${
-                          pr.merged ? '#06D6A0' : pr.state === 'open' ? '#004E89' : '#DC267F'
-                        }40`,
+                            ? 'rgba(0, 78, 137, 0.1)'
+                            : 'rgba(220, 38, 127, 0.1)',
+                        border: `1px solid ${pr.merged ? '#06D6A0' : pr.state === 'open' ? '#004E89' : '#DC267F'
+                          }40`,
                         textDecoration: 'none',
                         transition: 'all 0.3s',
                         '&:hover': {
                           transform: 'translateX(8px)',
-                          boxShadow: `0 4px 16px ${
-                            pr.merged ? '#06D6A0' : pr.state === 'open' ? '#004E89' : '#DC267F'
-                          }40`,
+                          boxShadow: `0 4px 16px ${pr.merged ? '#06D6A0' : pr.state === 'open' ? '#004E89' : '#DC267F'
+                            }40`,
                         },
                       }}
                     >
@@ -756,7 +759,7 @@ export default function ContributorProfilePage({
                               }}
                             />
                           </Stack>
-                          
+
                           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
                             <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.6)' }}>
                               {pr.repository.full_name} #{pr.number}
@@ -767,6 +770,44 @@ export default function ContributorProfilePage({
                             <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.6)' }}>
                               {formatDate(pr.created_at)}
                             </Typography>
+                            {pr.isPremium && (
+                              <>
+                                <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.6)' }}>
+                                  •
+                                </Typography>
+                                <Chip
+                                  icon={<WorkspacePremiumIcon sx={{ fontSize: 12 }} />}
+                                  label="Premium"
+                                  size="small"
+                                  sx={{
+                                    height: 18,
+                                    background: 'linear-gradient(135deg, #FFD700, #FFA500)',
+                                    color: '#000',
+                                    fontSize: '0.65rem',
+                                    fontWeight: 'bold',
+                                    '& .MuiChip-icon': {
+                                      color: '#000',
+                                    },
+                                  }}
+                                />
+                              </>
+                            )}
+                            {pr.mentorRating && pr.mentorRating.reviewCount > 0 && (
+                              <>
+                                <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.6)' }}>
+                                  •
+                                </Typography>
+                                <Stack direction="row" spacing={0.5} alignItems="center">
+                                  <StarIcon sx={{ fontSize: 14, color: '#FFD700' }} />
+                                  <Typography variant="caption" fontWeight="bold" sx={{ color: '#FFD700' }}>
+                                    {pr.mentorRating.avgRating ? pr.mentorRating.avgRating.toFixed(1) : 'Pending'}
+                                  </Typography>
+                                  <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.5)' }}>
+                                    ({pr.mentorRating.reviewCount} {pr.mentorRating.reviewCount === 1 ? 'review' : 'reviews'})
+                                  </Typography>
+                                </Stack>
+                              </>
+                            )}
                           </Stack>
                         </Stack>
                       </CardContent>

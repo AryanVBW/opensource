@@ -83,9 +83,6 @@ export default function Layout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.github.com" />
 
-        {/* Preload critical assets */}
-        <link rel="preload" as="style" href="/_next/static/css/app/layout.css" />
-
         {/* PWA manifest */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#FF6B35" />
