@@ -1,0 +1,172 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
+import { fetchUserPRsAcrossRepos } from '@/lib/github-api';
+
+export async function POST(request: NextRequest) {
+    const startTime = Date.now();
+
+    try {
+        // Initialize Supabase client with service role key for admin access
+        const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+        const supabaseAdmin = createClient(
+            process.env.NEXT_PUBLIC_SUPABASE_URL!,
+            supabaseServiceKey!
+        );
+
+        // 1. Auth Check: Ensure user is a mentor or admin
+        const authHeader = request.headers.get('authorization');
+        if (!authHeader) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        const token = authHeader.replace('Bearer ', '');
+        const { data: { user }, error: authError } = await supabaseAdmin.auth.getUser(token);
+
+        if (authError || !user) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        // Check if user is mentor or admin
+        const { data: profile, error: profileError } = await supabaseAdmin
+            .from('user_profiles')
+            .select('role')
+            .eq('id', user.id)
+            .single();
+
+        if (profileError || (profile?.role !== 'mentor' && profile?.role !== 'admin')) {
+            return NextResponse.json({ error: 'Forbidden: Mentor or Admin access required' }, { status: 403 });
+        }
+
+        // 2. Parse request body
+        const body = await request.json();
+        const { githubUsername } = body;
+
+        if (!githubUsername || typeof githubUsername !== 'string') {
+            return NextResponse.json({ error: 'GitHub username is required' }, { status: 400 });
+        }
+
+        const cleanUsername = githubUsername.trim().toLowerCase();
+
+        if (!cleanUsername) {
+            return NextResponse.json({ error: 'GitHub username cannot be empty' }, { status: 400 });
+        }
+
+        console.log(`Mentor ${profile.role} adding contributor: ${cleanUsername}`);
+
+        // 3. Check if user profile exists, create if not
+        const { data: existingProfile } = await supabaseAdmin
+            .from('user_profiles')
+            .select('id, github_username')
+            .eq('github_username', cleanUsername)
+            .maybeSingle();
+
+        if (!existingProfile) {
+            console.log(`Creating user profile for ${cleanUsername}`);
+            const { error: profileCreateError } = await supabaseAdmin
+                .from('user_profiles')
+                .insert({
+                    github_username: cleanUsername,
+                    role: 'contributor',
+                    display_name: cleanUsername,
+                });
+
+            if (profileCreateError) {
+                console.error('Failed to create user profile:', profileCreateError);
+                // Continue anyway - we can still add PRs
+            }
+        }
+
+        // 4. Fetch PRs from GitHub
+        const repositories = [
+            { owner: 'AryanVBW', repo: 'opensource', name: 'opensource' },
+            // Add more repos here if needed
+        ];
+
+        console.log(`Fetching PRs for ${cleanUsername} from ${repositories.length} repositories...`);
+
+        const { prs } = await fetchUserPRsAcrossRepos(cleanUsername, repositories);
+
+        if (prs.length === 0) {
+            return NextResponse.json({
+                message: `No PRs found for ${cleanUsername}`,
+                results: {
+                    username: cleanUsername,
+                    totalPRs: 0,
+                    newPRs: 0,
+                    skippedPRs: 0,
+                    errors: [],
+                },
+                durationMs: Date.now() - startTime,
+            });
+        }
+
+        console.log(`Found ${prs.length} PRs for ${cleanUsername}`);
+
+        // 5. Insert PRs into database
+        const results = {
+            username: cleanUsername,
+            totalPRs: prs.length,
+            newPRs: 0,
+            skippedPRs: 0,
+            errors: [] as string[],
+        };
+
+        for (const pr of prs) {
+            try {
+                // Check if PR already exists
+                const { data: existingPR } = await supabaseAdmin
+                    .from('pr_review_assignments')
+                    .select('id')
+                    .eq('pr_url', pr.html_url)
+                    .maybeSingle();
+
+                if (existingPR) {
+                    results.skippedPRs++;
+                    continue;
+                }
+
+                // Insert new PR - assign to the mentor who added them
+                const { error: insertError } = await supabaseAdmin
+                    .from('pr_review_assignments')
+                    .insert({
+                        contributor_username: cleanUsername,
+                        pr_url: pr.html_url,
+                        pr_title: pr.title,
+                        pr_number: pr.number,
+                        repo_slug: pr.repository.full_name,
+                        mentor_id: user.id, // Assign to current mentor
+                        is_premium: false, // Default to false
+                        created_at: new Date().toISOString(),
+                    });
+
+                if (insertError) {
+                    console.error(`Failed to insert PR ${pr.html_url}:`, insertError);
+                    results.errors.push(`Failed to insert PR #${pr.number}: ${insertError.message}`);
+                } else {
+                    results.newPRs++;
+                    console.log(`Added PR #${pr.number} for ${cleanUsername}`);
+                }
+            } catch (prError: any) {
+                console.error(`Error processing PR ${pr.html_url}:`, prError);
+                results.errors.push(`Error processing PR #${pr.number}: ${prError.message}`);
+            }
+        }
+
+        const duration = Date.now() - startTime;
+        console.log(`Contributor added in ${duration}ms:`, results);
+
+        return NextResponse.json({
+            message: `Successfully added ${results.newPRs} PRs for ${cleanUsername}`,
+            results,
+            durationMs: duration,
+        });
+
+    } catch (error: any) {
+        const duration = Date.now() - startTime;
+        console.error('Add contributor failed:', error);
+        return NextResponse.json({
+            error: error.message || 'Failed to add contributor',
+            durationMs: duration,
+        }, { status: 500 });
+    }
+}

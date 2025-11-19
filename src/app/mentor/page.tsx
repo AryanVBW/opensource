@@ -129,6 +129,9 @@ export default function MentorPage() {
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterType>('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [showAddContributorForm, setShowAddContributorForm] = useState(false);
+  const [newContributorUsername, setNewContributorUsername] = useState('');
+  const [addingContributor, setAddingContributor] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -311,6 +314,53 @@ export default function MentorPage() {
       setSyncMessage(error.message || 'Error syncing premium status');
     } finally {
       setSyncingPremium(false);
+    }
+  }
+
+  async function handleAddContributor() {
+    const {
+      data: { session },
+    } = await supabaseClient.auth.getSession();
+
+    if (!session?.access_token) {
+      setSyncMessage('Session expired. Please sign in again.');
+      return;
+    }
+
+    if (!newContributorUsername.trim()) {
+      setSyncMessage('Please enter a GitHub username');
+      return;
+    }
+
+    try {
+      setAddingContributor(true);
+      setSyncMessage(null);
+      const response = await fetch('/api/mentor/add-contributor', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ githubUsername: newContributorUsername.trim() }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setSyncMessage(result.error || 'Failed to add contributor');
+        return;
+      }
+
+      setSyncMessage(
+        `Added ${result.results.newPRs} PRs for ${result.results.username}. ${result.results.skippedPRs} already existed.`
+      );
+      setNewContributorUsername('');
+      setShowAddContributorForm(false);
+      await refreshAssignments();
+    } catch (error: any) {
+      setSyncMessage(error.message || 'Error adding contributor');
+    } finally {
+      setAddingContributor(false);
     }
   }
 
@@ -589,6 +639,25 @@ export default function MentorPage() {
             </button>
             <button
               type="button"
+              onClick={() => setShowAddContributorForm((prev) => !prev)}
+              style={{
+                padding: '6px 12px',
+                fontSize: 12,
+                backgroundColor: showAddContributorForm ? '#7c3aed' : '#a855f7',
+                color: 'white',
+                border: 'none',
+                borderRadius: 6,
+                cursor: 'pointer',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+              }}
+            >
+              {showAddContributorForm ? 'Close' : 'Add Contributor'}
+            </button>
+            <button
+              type="button"
               onClick={handleSignOut}
               style={{
                 padding: '6px 12px',
@@ -659,6 +728,70 @@ export default function MentorPage() {
         >
           {syncHasError ? <AlertTriangle size={16} /> : <BadgeCheck size={16} />}
           <span>{syncMessage}</span>
+        </div>
+      )}
+
+      {showAddContributorForm && (
+        <div style={{
+          marginBottom: 24,
+          padding: '1.5rem',
+          borderRadius: 12,
+          border: '1px solid rgba(168,85,247,0.4)',
+          background: 'linear-gradient(120deg, rgba(168,85,247,0.12), rgba(15,23,42,0.95))',
+        }}>
+          <div style={{ marginBottom: 16 }}>
+            <h3 style={{ margin: 0, marginBottom: 6, fontSize: 16, fontWeight: 700, color: '#e9d5ff' }}>Add Contributor</h3>
+            <p style={{ margin: 0, fontSize: 13, color: 'rgba(226,232,240,0.8)' }}>
+              Enter a GitHub username to fetch and add all their PRs.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
+              <span style={{ color: 'rgba(226,232,240,0.95)', fontWeight: 600, fontSize: 13 }}>GitHub Username</span>
+              <input
+                type="text"
+                value={newContributorUsername}
+                onChange={(e) => setNewContributorUsername(e.target.value)}
+                placeholder="e.g., AryanVBW"
+                disabled={addingContributor}
+                style={{
+                  padding: '10px 14px',
+                  borderRadius: 8,
+                  border: '1px solid rgba(148,163,184,0.3)',
+                  background: 'rgba(15,23,42,0.8)',
+                  color: 'white',
+                  fontSize: 14,
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddContributor();
+                  }
+                }}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={handleAddContributor}
+              disabled={addingContributor || !newContributorUsername.trim()}
+              style={{
+                padding: '10px 20px',
+                borderRadius: 8,
+                border: 'none',
+                background: addingContributor || !newContributorUsername.trim()
+                  ? '#7c3aed'
+                  : '#a855f7',
+                color: 'white',
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: addingContributor || !newContributorUsername.trim() ? 'not-allowed' : 'pointer',
+                opacity: addingContributor || !newContributorUsername.trim() ? 0.6 : 1,
+              }}
+            >
+              {addingContributor ? 'Adding...' : 'Add'}
+            </button>
+          </div>
         </div>
       )}
 

@@ -3,12 +3,16 @@ import { createClient } from '@supabase/supabase-js';
 import { fetchUserPRsAcrossRepos } from '@/lib/github-api';
 
 export async function POST(request: NextRequest) {
+    const startTime = Date.now();
+
     try {
         // Initialize Supabase client with service role key for admin access
+        const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
         const supabaseAdmin = createClient(
             process.env.NEXT_PUBLIC_SUPABASE_URL!,
-            process.env.SUPABASE_SERVICE_ROLE_KEY!
+            supabaseServiceKey!
         );
+
         // 1. Auth Check: Ensure user is an admin
         const authHeader = request.headers.get('authorization');
         if (!authHeader) {
@@ -33,81 +37,103 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
         }
 
-        // 2. Fetch all contributors (users with role 'contributor' or just all users?)
-        // For now, let's fetch all users to be safe, or maybe just those in user_profiles
+        // 2. Fetch all contributors with GitHub usernames
         const { data: contributors, error: contributorsError } = await supabaseAdmin
             .from('user_profiles')
             .select('github_username')
             .not('github_username', 'is', null);
 
         if (contributorsError) {
-            throw new Error(`Failed to fetch contributors: ${contributorsError.message}`);
+            console.error('Failed to fetch contributors:', contributorsError);
+            return NextResponse.json({
+                error: `Failed to fetch contributors: ${contributorsError.message}`
+            }, { status: 500 });
         }
 
         const results = {
             totalContributors: contributors.length,
             processed: 0,
             newPRs: 0,
+            updatedPRs: 0,
             skippedPRs: 0,
             errors: [] as string[],
+            contributorsWithPRs: [] as string[],
         };
 
-        // 3. Iterate through contributors and sync PRs
-        // We'll process in chunks to avoid timeouts, but for this MVP we'll try to do as many as possible
-        // or maybe just a subset if the list is huge.
-
-        // List of repositories to scan (could be dynamic, but hardcoded for now based on common ones)
-        // Ideally this should come from a config or database
+        // List of repositories to scan
         const repositories = [
             { owner: 'AryanVBW', repo: 'opensource', name: 'opensource' },
-            // Add more repos here if needed, or fetch from DB
+            // Add more repos here if needed
         ];
 
+        console.log(`Starting sync for ${contributors.length} contributors across ${repositories.length} repositories`);
+
+        // 3. Iterate through contributors and sync PRs
         for (const contributor of contributors) {
             if (!contributor.github_username) continue;
 
             try {
+                console.log(`Fetching PRs for ${contributor.github_username}...`);
+
                 // Fetch PRs from GitHub
                 const { prs } = await fetchUserPRsAcrossRepos(contributor.github_username, repositories);
 
+                if (prs.length === 0) {
+                    console.log(`No PRs found for ${contributor.github_username}`);
+                    results.processed++;
+                    continue;
+                }
+
+                console.log(`Found ${prs.length} PRs for ${contributor.github_username}`);
+                results.contributorsWithPRs.push(contributor.github_username);
+
                 for (const pr of prs) {
-                    // Check if PR exists in pr_review_assignments (or wherever we store PRs)
-                    // We primarily use pr_review_assignments for the dashboard
+                    try {
+                        // Check if PR exists by URL (unique identifier)
+                        const { data: existingPR, error: checkError } = await supabaseAdmin
+                            .from('pr_review_assignments')
+                            .select('id, pr_title, pr_number')
+                            .eq('pr_url', pr.html_url)
+                            .maybeSingle();
 
-                    const { data: existingPR } = await supabaseAdmin
-                        .from('pr_review_assignments')
-                        .select('id')
-                        .eq('pr_url', pr.html_url)
-                        .single();
+                        if (checkError) {
+                            console.error(`Error checking PR ${pr.html_url}:`, checkError);
+                            results.errors.push(`Error checking ${pr.html_url}: ${checkError.message}`);
+                            continue;
+                        }
 
-                    if (existingPR) {
-                        results.skippedPRs++;
-                        continue;
-                    }
+                        if (existingPR) {
+                            results.skippedPRs++;
+                            continue;
+                        }
 
-                    // Insert new PR
-                    // We need a mentor_id. For now, assign to the admin running the sync or a default
-                    // Using the current admin's ID as default mentor
-                    const { error: insertError } = await supabaseAdmin
-                        .from('pr_review_assignments')
-                        .insert({
-                            contributor_username: contributor.github_username,
-                            pr_url: pr.html_url,
-                            pr_title: pr.title,
-                            pr_number: pr.number,
-                            repo_slug: pr.repository.full_name,
-                            mentor_id: user.id, // Assign to current admin
-                            is_premium: false, // Default to false, premium sync handles this separately
-                            created_at: new Date().toISOString(),
-                        });
+                        // Insert new PR
+                        const { error: insertError } = await supabaseAdmin
+                            .from('pr_review_assignments')
+                            .insert({
+                                contributor_username: contributor.github_username,
+                                pr_url: pr.html_url,
+                                pr_title: pr.title,
+                                pr_number: pr.number,
+                                repo_slug: pr.repository.full_name,
+                                mentor_id: user.id, // Assign to current admin
+                                is_premium: false, // Default to false, premium sync handles this separately
+                                created_at: new Date().toISOString(),
+                            });
 
-                    if (insertError) {
-                        console.error(`Failed to insert PR ${pr.html_url}:`, insertError);
-                        results.errors.push(`Failed to insert ${pr.html_url}: ${insertError.message}`);
-                    } else {
-                        results.newPRs++;
+                        if (insertError) {
+                            console.error(`Failed to insert PR ${pr.html_url}:`, insertError);
+                            results.errors.push(`Failed to insert ${pr.html_url}: ${insertError.message}`);
+                        } else {
+                            results.newPRs++;
+                            console.log(`Added PR #${pr.number} for ${contributor.github_username}`);
+                        }
+                    } catch (prError: any) {
+                        console.error(`Error processing PR ${pr.html_url}:`, prError);
+                        results.errors.push(`Error processing PR ${pr.html_url}: ${prError.message}`);
                     }
                 }
+
                 results.processed++;
             } catch (err: any) {
                 console.error(`Error processing ${contributor.github_username}:`, err);
@@ -115,13 +141,21 @@ export async function POST(request: NextRequest) {
             }
         }
 
+        const duration = Date.now() - startTime;
+        console.log(`Sync completed in ${duration}ms:`, results);
+
         return NextResponse.json({
-            message: 'Sync completed',
-            results
+            message: 'Sync completed successfully',
+            results,
+            durationMs: duration,
         });
 
     } catch (error: any) {
+        const duration = Date.now() - startTime;
         console.error('Sync failed:', error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json({
+            error: error.message || 'Sync failed',
+            durationMs: duration,
+        }, { status: 500 });
     }
 }

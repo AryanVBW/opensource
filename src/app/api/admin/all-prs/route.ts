@@ -8,8 +8,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.
 export async function GET(request: NextRequest) {
   try {
     if (!supabaseUrl || !supabaseServiceKey) {
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
     const filterType = searchParams.get('filter') || 'all';
     const search = searchParams.get('search') || '';
 
-    // Build query
+    // Build query with proper joins
     let query = supabase
       .from('pr_review_assignments')
       .select(`
@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
           comments,
           created_at,
           updated_at,
-          user_profiles!pr_reviews_reviewer_id_fkey (
+          user_profiles:reviewer_id (
             github_username,
             display_name
           )
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
         .from('pr_reviews')
         .select('assignment_id')
         .neq('assignment_id', null);
-      
+
       if (reviewedIds && reviewedIds.length > 0) {
         const ids = [...new Set(reviewedIds.map(r => r.assignment_id))];
         query = query.in('id', ids);
@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
         .from('pr_reviews')
         .select('assignment_id')
         .neq('assignment_id', null);
-      
+
       if (reviewedIds && reviewedIds.length > 0) {
         const ids = [...new Set(reviewedIds.map(r => r.assignment_id))];
         query = query.not('id', 'in', `(${ids.join(',')})`);
@@ -100,7 +100,7 @@ export async function GET(request: NextRequest) {
         .from('pr_reviews')
         .select('assignment_id')
         .eq('is_spam', true);
-      
+
       if (spamIds && spamIds.length > 0) {
         const ids = [...new Set(spamIds.map(r => r.assignment_id))];
         query = query.in('id', ids);
@@ -137,10 +137,10 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       prs: prsWithRatings,
-      total: prsWithRatings.length 
+      total: prsWithRatings.length
     });
   } catch (error: any) {
     console.error('Error in admin all-prs:', error);

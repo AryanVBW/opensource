@@ -96,6 +96,9 @@ export default function AdminDashboardPage() {
   const [syncingPremium, setSyncingPremium] = useState(false);
   const [syncingContributors, setSyncingContributors] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [showAddContributorForm, setShowAddContributorForm] = useState(false);
+  const [newContributorUsername, setNewContributorUsername] = useState('');
+  const [addingContributor, setAddingContributor] = useState(false);
 
   // Review modal state
   const [reviewingPR, setReviewingPR] = useState<PRWithReviews | null>(null);
@@ -110,18 +113,23 @@ export default function AdminDashboardPage() {
   const mentorActivity = useMemo<MentorActivityItem[]>(() => {
     const items: MentorActivityItem[] = [];
     prsWithReviews.forEach((pr) => {
-      pr.pr_reviews?.forEach((review) => {
+      // Ensure pr_reviews exists and is an array
+      const reviews = Array.isArray(pr.pr_reviews) ? pr.pr_reviews : [];
+      reviews.forEach((review) => {
+        // Skip if review doesn't have required data
+        if (!review || !review.id || !review.reviewer_id) return;
+
         items.push({
           id: review.id,
           mentorId: review.reviewer_id,
-          mentorName: review.user_profiles?.display_name || review.user_profiles?.github_username || 'Mentor',
-          rating: review.rating,
-          isSpam: review.is_spam,
-          comments: review.comments,
-          createdAt: review.created_at,
-          contributor: pr.contributor_username,
-          repoSlug: pr.repo_slug,
-          prNumber: pr.pr_number,
+          mentorName: review.user_profiles?.display_name || review.user_profiles?.github_username || 'Unknown Mentor',
+          rating: review.rating || 0,
+          isSpam: Boolean(review.is_spam),
+          comments: review.comments || null,
+          createdAt: review.created_at || new Date().toISOString(),
+          contributor: pr.contributor_username || 'Unknown',
+          repoSlug: pr.repo_slug || 'Unknown',
+          prNumber: pr.pr_number || 0,
           isPremium: Boolean(pr.is_premium),
           aggregateRating: pr.aggregate_rating,
         });
@@ -207,15 +215,23 @@ export default function AdminDashboardPage() {
     } = await supabaseClient.auth.getSession();
     if (!session) return;
 
-    const response = await fetch('/api/admin/stats', {
-      headers: {
-        Authorization: `Bearer ${session.access_token}`,
-      },
-    });
+    try {
+      const response = await fetch('/api/admin/stats', {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
 
-    if (response.ok) {
-      const data = await response.json();
-      setStats(data.stats);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('[Admin Dashboard] Fetched stats:', data.stats);
+        setStats(data.stats);
+      } else {
+        const errorData = await response.json();
+        console.error('[Admin Dashboard] Failed to fetch stats:', errorData);
+      }
+    } catch (err) {
+      console.error('[Admin Dashboard] Error fetching stats:', err);
     }
   }, []);
 
@@ -229,15 +245,25 @@ export default function AdminDashboardPage() {
     if (filterType !== 'all') params.append('filter', filterType);
     if (searchQuery) params.append('search', searchQuery);
 
-    const response = await fetch(`/api/admin/all-prs?${params.toString()}`, {
-      headers: {
-        Authorization: `Bearer ${session.access_token}`,
-      },
-    });
+    try {
+      const response = await fetch(`/api/admin/all-prs?${params.toString()}`, {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
 
-    if (response.ok) {
-      const data = await response.json();
-      setPrsWithReviews(data.prs || []);
+      if (response.ok) {
+        const data = await response.json();
+        console.log('[Admin Dashboard] Fetched PRs:', data.prs?.length || 0, 'PRs');
+        setPrsWithReviews(data.prs || []);
+      } else {
+        const errorData = await response.json();
+        console.error('[Admin Dashboard] Failed to fetch PRs:', errorData);
+        setError(errorData.error || 'Failed to fetch PRs');
+      }
+    } catch (err) {
+      console.error('[Admin Dashboard] Error fetching PRs:', err);
+      setError('Failed to fetch PRs');
     }
   }, [filterType, searchQuery]);
 
@@ -263,26 +289,27 @@ export default function AdminDashboardPage() {
     bootstrap();
   }, [bootstrap]);
 
+  // Load initial data on mount
   useEffect(() => {
     if (!profile) return;
-    if (activeTab === 'prs') {
-      fetchPRs();
-    } else if (activeTab === 'activity' && prsWithReviews.length === 0) {
+    // Fetch PRs and stats on initial load
+    fetchPRs();
+    fetchStats();
+  }, [profile, fetchPRs, fetchStats]);
+
+  // Refresh PRs when filters change
+  useEffect(() => {
+    if (!profile) return;
+    if (activeTab === 'prs' || activeTab === 'activity') {
       fetchPRs();
     }
-  }, [profile, activeTab, fetchPRs, prsWithReviews.length]);
+  }, [filterType, searchQuery, activeTab, profile, fetchPRs]);
 
   useEffect(() => {
     if (profile && activeTab === 'mentors') {
       fetchMentors();
     }
   }, [profile, activeTab, fetchMentors]);
-
-  useEffect(() => {
-    if (profile && activeTab === 'overview') {
-      fetchStats();
-    }
-  }, [profile, activeTab, fetchStats]);
 
   const handleSyncPremium = async () => {
     const {
@@ -354,6 +381,56 @@ export default function AdminDashboardPage() {
       setMessage({ type: 'error', text: error?.message || 'Failed to sync contributors' });
     } finally {
       setSyncingContributors(false);
+    }
+  };
+
+  const handleAddContributor = async () => {
+    const {
+      data: { session },
+      error: sessionError,
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      setMessage({ type: 'error', text: 'Unable to read your Supabase session. Please sign in again.' });
+      return;
+    }
+
+    if (!newContributorUsername.trim()) {
+      setMessage({ type: 'error', text: 'Please enter a GitHub username' });
+      return;
+    }
+
+    try {
+      setAddingContributor(true);
+      setMessage(null);
+      const response = await fetch('/api/admin/add-contributor', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${session?.access_token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ githubUsername: newContributorUsername.trim() }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to add contributor');
+      }
+
+      setMessage({
+        type: 'success',
+        text: `Added ${result.results.newPRs} PRs for ${result.results.username}. ${result.results.skippedPRs} already existed.`
+      });
+      setNewContributorUsername('');
+      setShowAddContributorForm(false);
+      fetchPRs();
+      fetchStats();
+    } catch (error: any) {
+      console.error('Error adding contributor:', error);
+      setMessage({ type: 'error', text: error?.message || 'Failed to add contributor' });
+    } finally {
+      setAddingContributor(false);
     }
   };
 
@@ -644,6 +721,22 @@ export default function AdminDashboardPage() {
             </button>
             <button
               type="button"
+              onClick={() => setShowAddContributorForm((prev) => !prev)}
+              style={{
+                padding: '0.45rem 0.9rem',
+                borderRadius: 999,
+                border: '1px solid rgba(168,85,247,0.7)',
+                background: showAddContributorForm ? 'rgba(88,28,135,0.85)' : 'linear-gradient(135deg, rgba(168,85,247,0.8), rgba(147,51,234,0.9))',
+                color: '#f3e8ff',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              {showAddContributorForm ? 'Close Add Contributor' : 'Add Contributor'}
+            </button>
+            <button
+              type="button"
               onClick={handleSignOut}
               style={{
                 padding: '0.45rem 0.9rem',
@@ -836,6 +929,74 @@ export default function AdminDashboardPage() {
               </button>
             </div>
           </form>
+        </section>
+      )}
+
+      {showAddContributorForm && (
+        <section style={{
+          marginBottom: 28,
+          padding: '1.5rem',
+          borderRadius: 20,
+          border: '1px solid rgba(168,85,247,0.4)',
+          background: 'linear-gradient(120deg, rgba(168,85,247,0.12), rgba(15,23,42,0.95))',
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
+            <div>
+              <h2 style={{ margin: 0, marginBottom: 6, fontSize: 18, fontWeight: 700, color: '#e9d5ff' }}>Add Contributor</h2>
+              <p style={{ margin: 0, fontSize: 14, color: 'rgba(226,232,240,0.8)' }}>
+                Enter a GitHub username to fetch and add all their PRs to the system.
+              </p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
+              <span style={{ color: 'rgba(226,232,240,0.95)', fontWeight: 600, fontSize: 13 }}>GitHub Username *</span>
+              <input
+                type="text"
+                required
+                value={newContributorUsername}
+                onChange={(e) => setNewContributorUsername(e.target.value)}
+                placeholder="e.g., AryanVBW"
+                disabled={addingContributor}
+                style={{
+                  padding: '0.7rem 1rem',
+                  borderRadius: 12,
+                  border: '1px solid rgba(148,163,184,0.4)',
+                  background: 'rgba(15,23,42,0.8)',
+                  color: 'rgba(226,232,240,0.95)',
+                  fontSize: 14,
+                  outline: 'none',
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddContributor();
+                  }
+                }}
+              />
+            </label>
+            <button
+              type="button"
+              onClick={handleAddContributor}
+              disabled={addingContributor || !newContributorUsername.trim()}
+              style={{
+                padding: '0.7rem 1.5rem',
+                borderRadius: 12,
+                border: '1px solid rgba(168,85,247,0.6)',
+                background: addingContributor || !newContributorUsername.trim()
+                  ? 'rgba(88,28,135,0.5)'
+                  : 'linear-gradient(135deg, rgba(168,85,247,0.9), rgba(147,51,234,0.95))',
+                color: '#f3e8ff',
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: addingContributor || !newContributorUsername.trim() ? 'not-allowed' : 'pointer',
+                opacity: addingContributor || !newContributorUsername.trim() ? 0.6 : 1,
+              }}
+            >
+              {addingContributor ? 'Adding...' : 'Add Contributor'}
+            </button>
+          </div>
         </section>
       )}
 
@@ -1326,7 +1487,17 @@ export default function AdminDashboardPage() {
             </span>
           </div>
 
-          {filteredActivity.length ? (
+          {loading && prsWithReviews.length === 0 ? (
+            <div style={{
+              padding: '2rem',
+              borderRadius: 18,
+              border: '1px dashed rgba(148,163,184,0.4)',
+              color: 'rgba(148,163,184,0.8)',
+              textAlign: 'center',
+            }}>
+              Loading mentor activity...
+            </div>
+          ) : filteredActivity.length ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {filteredActivity.map((activity) => (
                 <article key={`${activity.id}-${activity.createdAt}`} style={{
@@ -1391,7 +1562,7 @@ export default function AdminDashboardPage() {
 
                   {activity.comments && (
                     <p style={{ margin: 0, fontSize: 14, color: '#E2E8F0' }}>
-                      “{activity.comments}”
+                      "{activity.comments}"
                     </p>
                   )}
 
@@ -1405,13 +1576,18 @@ export default function AdminDashboardPage() {
             </div>
           ) : (
             <div style={{
-              padding: '1.5rem',
+              padding: '2rem',
               borderRadius: 18,
               border: '1px dashed rgba(148,163,184,0.4)',
               color: 'rgba(148,163,184,0.8)',
               textAlign: 'center',
             }}>
-              No mentor activity logged for this filter yet.
+              <p style={{ margin: 0, marginBottom: 8, fontSize: 15, fontWeight: 600 }}>No mentor activity yet</p>
+              <p style={{ margin: 0, fontSize: 13 }}>
+                {mentorFilter === 'all'
+                  ? 'Reviews will appear here once mentors start rating PRs. Try syncing contributors or manually assigning PRs to mentors.'
+                  : 'This mentor hasn\'t submitted any reviews yet. Try selecting "All mentors" to see all activity.'}
+              </p>
             </div>
           )}
         </div>
