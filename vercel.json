@@ -1,16 +1,1 @@
-{
-  "env": {
-    "SUPABASE_URL": "@supabase-url",
-    "SUPABASE_ANON_KEY": "@supabase-anon-key",
-    "SUPABASE_SERVICE_ROLE_KEY": "@supabase-service-role-key",
-    "NEXT_PUBLIC_SUPABASE_URL": "@supabase-url",
-    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "@supabase-anon-key",
-    "GITHUB_TOKEN": "@github-token",
-    "CRON_SECRET": "@cron-secret"
-  },
-  "crons": [
-    {
-      "path": "/api/cron/sync-contributors",
-    }
-  ]
-}
+{}

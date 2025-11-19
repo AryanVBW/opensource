@@ -119,10 +119,11 @@ export async function POST(request: NextRequest) {
             totalPRsScanned += prList.length;
 
             for (const pr of prList) {
-                const repoSlug = normalizeRepoSlug(pr.repository?.full_name || pr.repository?.url);
+                const prAny = pr as any;
+                const repoSlug = normalizeRepoSlug(prAny.repository?.full_name || prAny.repository?.url);
 
                 if (!repoSlug) {
-                    console.log(`[Premium Sync] Skipping PR ${pr.number} - no repo slug found`);
+                    console.log(`[Premium Sync] Skipping PR ${prAny.number} - no repo slug found`);
                     skippedCount++;
                     continue;
                 }
@@ -132,9 +133,9 @@ export async function POST(request: NextRequest) {
                     continue; // Skip non-premium repos
                 }
 
-                console.log(`[Premium Sync] Found premium PR: ${contributor.username}/${repoSlug}#${pr.number}`);
+                console.log(`[Premium Sync] Found premium PR: ${contributor.username}/${repoSlug}#${prAny.number}`);
 
-                const prNumber = typeof pr.number === 'number' ? pr.number : parseInt(pr.number, 10);
+                const prNumber = typeof prAny.number === 'number' ? prAny.number : parseInt(prAny.number, 10);
                 if (isNaN(prNumber)) continue;
 
                 // Check if this PR already exists in pr_review_assignments
@@ -163,8 +164,8 @@ export async function POST(request: NextRequest) {
                             contributor_username: contributor.username.toLowerCase(),
                             repo_slug: repoSlug,
                             pr_number: prNumber,
-                            pr_title: pr.title || null,
-                            pr_url: pr.url || null,
+                            pr_title: prAny.title || null,
+                            pr_url: prAny.url || null,
                             is_premium: true,
                             mentor_id: defaultMentorId,
                         });

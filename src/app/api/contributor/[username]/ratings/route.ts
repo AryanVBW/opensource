@@ -7,18 +7,18 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { username: string } }
+  { params }: { params: Promise<{ username: string }> }
 ) {
   try {
     // Validate environment variables
     if (!supabaseUrl || !supabaseAnonKey) {
       console.error('Missing Supabase configuration');
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
-    const username = params.username;
+    const { username } = await params;
     if (!username) {
       return NextResponse.json({ error: 'Username required' }, { status: 400 });
     }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivitySquare, ArrowRight, BarChart3, ExternalLink, Files, FlagTriangleRight, Star, Users2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { supabaseClient } from '@/lib/supabaseClient';
@@ -94,7 +94,8 @@ export default function AdminDashboardPage() {
   const [savingAssignment, setSavingAssignment] = useState(false);
   const [syncingPRs, setSyncingPRs] = useState(false);
   const [syncingPremium, setSyncingPremium] = useState(false);
-  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [syncingContributors, setSyncingContributors] = useState(false);
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Review modal state
   const [reviewingPR, setReviewingPR] = useState<PRWithReviews | null>(null);
@@ -147,7 +148,7 @@ export default function AdminDashboardPage() {
     return mentorActivity.filter((entry) => entry.mentorId === mentorFilter);
   }, [mentorActivity, mentorFilter]);
 
-  const tabs: { id: TabType; label: string; icon: JSX.Element }[] = [
+  const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
     { id: 'overview', label: 'Overview', icon: <BarChart3 size={16} /> },
     { id: 'prs', label: 'PR Reviews', icon: <Files size={16} /> },
     { id: 'activity', label: 'Mentor Activity', icon: <ActivitySquare size={16} /> },
@@ -283,88 +284,78 @@ export default function AdminDashboardPage() {
     }
   }, [profile, activeTab, fetchStats]);
 
-  async function handleSyncContributors() {
-    setSyncMessage(null);
-    setSyncingPRs(true);
-
+  const handleSyncPremium = async () => {
     const {
       data: { session },
       error: sessionError,
     } = await supabaseClient.auth.getSession();
 
     if (sessionError || !session?.access_token) {
-      setSyncMessage('Unable to read your Supabase session. Please sign in again.');
-      setSyncingPRs(false);
+      setMessage({ type: 'error', text: 'Unable to read your Supabase session. Please sign in again.' });
       return;
     }
 
     try {
-      const response = await fetch('https://opensource-70b19de6026d.herokuapp.com/admin/sync-contributors', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
-
-      const payload = await response.json();
-
-      if (!response.ok) {
-        setSyncMessage(payload?.error || 'PR sync failed. Check server logs.');
-        return;
-      }
-
-      const { stats, durationMs } = payload;
-      setSyncMessage(
-        `Synced premium PRs in ${(durationMs / 1000).toFixed(1)}s – processed ${stats?.processed ?? 0}, new PRs ${stats?.totalNewPRs ?? 0}.`,
-      );
-      await fetchPRs();
-      await fetchStats();
-    } catch (syncError: any) {
-      setSyncMessage(syncError?.message || 'Unexpected error while syncing PRs.');
-    } finally {
-      setSyncingPRs(false);
-    }
-  }
-
-  async function handleSyncPremium() {
-    setSyncMessage(null);
-    setSyncingPremium(true);
-
-    const {
-      data: { session },
-      error: sessionError,
-    } = await supabaseClient.auth.getSession();
-
-    if (sessionError || !session?.access_token) {
-      setSyncMessage('Unable to read your Supabase session. Please sign in again.');
-      setSyncingPremium(false);
-      return;
-    }
-
-    try {
+      setSyncingPremium(true);
+      setMessage(null);
       const response = await fetch('/api/admin/sync-premium-status', {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${session.access_token}`,
+          'Authorization': `Bearer ${session?.access_token}`,
         },
       });
 
-      const payload = await response.json();
+      if (!response.ok) throw new Error('Failed to sync premium status');
 
-      if (!response.ok) {
-        setSyncMessage(payload?.error || 'Premium sync failed.');
-        return;
-      }
-
-      setSyncMessage(payload.message || 'Premium status synced successfully.');
-      await fetchPRs();
-      await fetchStats();
+      const result = await response.json();
+      setMessage({ type: 'success', text: 'Premium status synced successfully!' });
+      fetchPRs();
+      fetchStats();
     } catch (error: any) {
-      setSyncMessage(error?.message || 'Unexpected error while syncing premium status.');
+      console.error('Error syncing premium status:', error);
+      setMessage({ type: 'error', text: error?.message || 'Failed to sync premium status' });
     } finally {
       setSyncingPremium(false);
     }
-  }
+  };
+
+  const handleSyncContributors = async () => {
+    const {
+      data: { session },
+      error: sessionError,
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError || !session?.access_token) {
+      setMessage({ type: 'error', text: 'Unable to read your Supabase session. Please sign in again.' });
+      return;
+    }
+
+    try {
+      setSyncingContributors(true);
+      setMessage(null);
+      const response = await fetch('/api/admin/sync-contributors', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${session?.access_token}`,
+        },
+      });
+
+      if (!response.ok) throw new Error('Failed to sync contributors');
+
+      const result = await response.json();
+      setMessage({
+        type: 'success',
+        text: `Sync complete: ${result.results.newPRs} new PRs added, ${result.results.skippedPRs} skipped.`
+      });
+      fetchPRs();
+      fetchStats();
+    } catch (error: any) {
+      console.error('Error syncing contributors:', error);
+      setMessage({ type: 'error', text: error?.message || 'Failed to sync contributors' });
+    } finally {
+      setSyncingContributors(false);
+    }
+  };
 
   async function handleCreateAssignment(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -602,20 +593,20 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={handleSyncContributors}
-              disabled={syncingPRs}
+              disabled={syncingContributors}
               style={{
                 padding: '0.45rem 0.9rem',
                 borderRadius: 999,
                 border: '1px solid rgba(16,185,129,0.7)',
-                background: syncingPRs ? 'rgba(6,78,59,0.7)' : 'linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.95))',
+                background: syncingContributors ? 'rgba(6,78,59,0.7)' : 'linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.95))',
                 color: '#f0fdf4',
                 fontSize: 13,
                 fontWeight: 600,
-                cursor: syncingPRs ? 'default' : 'pointer',
-                opacity: syncingPRs ? 0.75 : 1,
+                cursor: syncingContributors ? 'default' : 'pointer',
+                opacity: syncingContributors ? 0.75 : 1,
               }}
             >
-              {syncingPRs ? 'Syncing…' : 'Sync PRs'}
+              {syncingContributors ? 'Syncing…' : 'Sync Contributors'}
             </button>
             <button
               type="button"
@@ -633,7 +624,7 @@ export default function AdminDashboardPage() {
                 opacity: syncingPremium ? 0.75 : 1,
               }}
             >
-              {syncingPremium ? 'Syncing Premium…' : 'Sync Premium Status'}
+              {syncingPremium ? 'Syncing…' : 'Sync Premium Status'}
             </button>
             <button
               type="button"
@@ -670,7 +661,7 @@ export default function AdminDashboardPage() {
         </div>
       </header>
 
-      {(error || syncMessage) && (
+      {(error || message) && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 20 }}>
           {error && (
             <div style={{
@@ -684,16 +675,19 @@ export default function AdminDashboardPage() {
               {error}
             </div>
           )}
-          {syncMessage && (
+          {message && (
             <div style={{
               padding: '0.85rem 1rem',
               borderRadius: 16,
-              border: '1px solid rgba(34,197,94,0.5)',
-              backgroundColor: 'rgba(21,128,61,0.65)',
-              color: '#dcfce7',
+              border: `1px solid ${message.type === 'error' ? 'rgba(248,113,113,0.7)' : 'rgba(34,197,94,0.5)'}`,
+              backgroundColor: message.type === 'error' ? 'rgba(127,29,29,0.75)' : 'rgba(21,128,61,0.65)',
+              color: message.type === 'error' ? '#fee2e2' : '#dcfce7',
               fontSize: 13,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
             }}>
-              {syncMessage}
+              {message.type === 'error' ? '⚠️' : '✅'} {message.text}
             </div>
           )}
         </div>
@@ -1440,7 +1434,6 @@ export default function AdminDashboardPage() {
                 <tr style={{ background: 'linear-gradient(90deg, rgba(15,23,42,0.98), rgba(30,64,175,0.85))' }}>
                   <th style={tableHeaderStyle}>Name</th>
                   <th style={tableHeaderStyle}>GitHub</th>
-                  <th style={tableHeaderStyle}>Email</th>
                   <th style={tableHeaderStyle}>Role</th>
                   <th style={tableHeaderStyle}>Reviews</th>
                   <th style={tableHeaderStyle}>Joined</th>
@@ -1465,7 +1458,7 @@ export default function AdminDashboardPage() {
                         'N/A'
                       )}
                     </td>
-                    <td style={tableCellStyle}>{mentor.email || 'N/A'}</td>
+
                     <td style={tableCellStyle}>
                       <select
                         value={mentor.role}
@@ -1709,7 +1702,7 @@ function PremiumPRCard({ pr, compact = false }: { pr: PRWithReviews; compact?: b
   );
   const displayReviews = sortedReviews.slice(0, compact ? 2 : 3);
   const extraReviews = Math.max(sortedReviews.length - displayReviews.length, 0);
-  const lastUpdated = pr.updated_at || pr.created_at || '';
+  const lastUpdated = pr.created_at || '';
 
   return (
     <article style={{
