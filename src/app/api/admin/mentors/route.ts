@@ -8,8 +8,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.
 export async function GET(request: NextRequest) {
   try {
     if (!supabaseUrl || !supabaseServiceKey) {
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
@@ -19,7 +19,13 @@ export async function GET(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
     const {
       data: { user },
@@ -37,9 +43,30 @@ export async function GET(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    if (profileError || !profile || profile.role !== 'admin') {
-      return NextResponse.json({ error: 'Not authorized as admin' }, { status: 403 });
+    console.log('[Admin Mentors GET] User ID:', user.id);
+    console.log('[Admin Mentors GET] Profile data:', profile);
+
+    if (profileError) {
+      console.error('[Admin Mentors GET] Profile fetch error:', profileError);
+      return NextResponse.json({
+        error: 'Failed to fetch user profile',
+        details: profileError.message
+      }, { status: 500 });
     }
+
+    if (!profile) {
+      return NextResponse.json({
+        error: 'User profile not found'
+      }, { status: 403 });
+    }
+
+    if (profile.role !== 'admin') {
+      return NextResponse.json({
+        error: `Not authorized as admin. Your role is: ${profile.role}`
+      }, { status: 403 });
+    }
+
+    console.log('[Admin Mentors GET] Admin check passed');
 
     // Get all users with their review counts
     const { data: profiles, error: profilesError } = await supabase
@@ -66,9 +93,9 @@ export async function GET(request: NextRequest) {
       })
     );
 
-    return NextResponse.json({ 
-      success: true, 
-      mentors: mentorsWithCounts 
+    return NextResponse.json({
+      success: true,
+      mentors: mentorsWithCounts
     });
   } catch (error: any) {
     console.error('Error in admin mentors:', error);
@@ -79,8 +106,8 @@ export async function GET(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     if (!supabaseUrl || !supabaseServiceKey) {
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
@@ -90,7 +117,13 @@ export async function PATCH(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
     const {
       data: { user },
@@ -108,8 +141,19 @@ export async function PATCH(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    if (profileError || !profile || profile.role !== 'admin') {
-      return NextResponse.json({ error: 'Not authorized as admin' }, { status: 403 });
+    console.log('[Admin Mentors PATCH] User ID:', user.id);
+
+    if (profileError) {
+      return NextResponse.json({
+        error: 'Failed to fetch user profile',
+        details: profileError.message
+      }, { status: 500 });
+    }
+
+    if (!profile || profile.role !== 'admin') {
+      return NextResponse.json({
+        error: `Not authorized as admin. Your role is: ${profile?.role || 'unknown'}`
+      }, { status: 403 });
     }
 
     const body = await request.json();

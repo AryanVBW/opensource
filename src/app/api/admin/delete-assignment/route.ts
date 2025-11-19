@@ -8,8 +8,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.
 export async function DELETE(request: NextRequest) {
   try {
     if (!supabaseUrl || !supabaseServiceKey) {
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
@@ -19,7 +19,13 @@ export async function DELETE(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
     const {
       data: { user },
@@ -37,8 +43,19 @@ export async function DELETE(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    if (profileError || !profile || profile.role !== 'admin') {
-      return NextResponse.json({ error: 'Not authorized as admin' }, { status: 403 });
+    console.log('[Delete Assignment] User ID:', user.id);
+
+    if (profileError) {
+      return NextResponse.json({
+        error: 'Failed to fetch user profile',
+        details: profileError.message
+      }, { status: 500 });
+    }
+
+    if (!profile || profile.role !== 'admin') {
+      return NextResponse.json({
+        error: `Not authorized as admin. Your role is: ${profile?.role || 'unknown'}`
+      }, { status: 403 });
     }
 
     const { searchParams } = new URL(request.url);

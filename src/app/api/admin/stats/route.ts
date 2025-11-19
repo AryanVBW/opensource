@@ -8,8 +8,8 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.
 export async function GET(request: NextRequest) {
   try {
     if (!supabaseUrl || !supabaseServiceKey) {
-      return NextResponse.json({ 
-        error: 'Server configuration error' 
+      return NextResponse.json({
+        error: 'Server configuration error'
       }, { status: 500 });
     }
 
@@ -19,7 +19,13 @@ export async function GET(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
     const {
       data: { user },
@@ -37,9 +43,33 @@ export async function GET(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    if (profileError || !profile || profile.role !== 'admin') {
-      return NextResponse.json({ error: 'Not authorized as admin' }, { status: 403 });
+    console.log('[Admin Stats] User ID:', user.id);
+    console.log('[Admin Stats] Profile data:', profile);
+    console.log('[Admin Stats] Profile error:', profileError);
+
+    if (profileError) {
+      console.error('[Admin Stats] Profile fetch error:', profileError);
+      return NextResponse.json({
+        error: 'Failed to fetch user profile',
+        details: profileError.message
+      }, { status: 500 });
     }
+
+    if (!profile) {
+      console.error('[Admin Stats] No profile found for user:', user.id);
+      return NextResponse.json({
+        error: 'User profile not found. Please ensure your profile is set up correctly.'
+      }, { status: 403 });
+    }
+
+    if (profile.role !== 'admin') {
+      console.error('[Admin Stats] User role is not admin:', profile.role);
+      return NextResponse.json({
+        error: `Not authorized as admin. Your role is: ${profile.role}`
+      }, { status: 403 });
+    }
+
+    console.log('[Admin Stats] Admin check passed for user:', user.id);
 
     // Get statistics
     const { data: assignments } = await supabase
@@ -59,7 +89,7 @@ export async function GET(request: NextRequest) {
     const premiumPRs = assignments?.filter(a => a.is_premium).length || 0;
     const totalReviews = reviews?.length || 0;
     const spamFlags = reviews?.filter(r => r.is_spam).length || 0;
-    const avgRating = totalReviews > 0 
+    const avgRating = totalReviews > 0
       ? (reviews?.reduce((sum, r) => sum + (r.rating || 0), 0) || 0) / totalReviews
       : 0;
     const totalMentors = mentors?.length || 0;
@@ -69,11 +99,11 @@ export async function GET(request: NextRequest) {
       .from('pr_reviews')
       .select('assignment_id')
       .neq('assignment_id', null);
-    
+
     const uniqueReviewedPRs = new Set(reviewedAssignments?.map(r => r.assignment_id) || []).size;
 
-    return NextResponse.json({ 
-      success: true, 
+    return NextResponse.json({
+      success: true,
       stats: {
         totalPRs,
         premiumPRs,

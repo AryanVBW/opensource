@@ -8,13 +8,21 @@ export async function POST(request: NextRequest) {
     try {
         // Initialize Supabase client with service role key for admin access
         const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+        const authHeader = request.headers.get('authorization');
         const supabaseAdmin = createClient(
             process.env.NEXT_PUBLIC_SUPABASE_URL!,
-            supabaseServiceKey!
+            supabaseServiceKey!,
+            {
+                global: {
+                    headers: {
+                        Authorization: authHeader || '',
+                    },
+                },
+            }
         );
 
         // 1. Auth Check: Ensure user is an admin
-        const authHeader = request.headers.get('authorization');
         if (!authHeader) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
@@ -33,9 +41,33 @@ export async function POST(request: NextRequest) {
             .eq('id', user.id)
             .single();
 
-        if (profileError || profile?.role !== 'admin') {
-            return NextResponse.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+        console.log('[Sync Contributors] User ID:', user.id);
+        console.log('[Sync Contributors] Profile data:', profile);
+        console.log('[Sync Contributors] Profile error:', profileError);
+
+        if (profileError) {
+            console.error('[Sync Contributors] Profile fetch error:', profileError);
+            return NextResponse.json({
+                error: 'Failed to fetch user profile',
+                details: profileError.message
+            }, { status: 500 });
         }
+
+        if (!profile) {
+            console.error('[Sync Contributors] No profile found for user:', user.id);
+            return NextResponse.json({
+                error: 'User profile not found. Please ensure your profile is set up correctly.'
+            }, { status: 403 });
+        }
+
+        if (profile.role !== 'admin') {
+            console.error('[Sync Contributors] User role is not admin:', profile.role);
+            return NextResponse.json({
+                error: `Forbidden: Admin access required. Your role is: ${profile.role}`
+            }, { status: 403 });
+        }
+
+        console.log('[Sync Contributors] Admin check passed for user:', user.id);
 
         // 2. Fetch all contributors with GitHub usernames
         const { data: contributors, error: contributorsError } = await supabaseAdmin

@@ -19,7 +19,13 @@ export async function GET(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey);
+    const supabase = createClient<Database>(supabaseUrl, supabaseServiceKey, {
+      global: {
+        headers: {
+          Authorization: authHeader,
+        },
+      },
+    });
 
     const {
       data: { user },
@@ -37,9 +43,33 @@ export async function GET(request: NextRequest) {
       .eq('id', user.id)
       .single();
 
-    if (profileError || !profile || profile.role !== 'admin') {
-      return NextResponse.json({ error: 'Not authorized as admin' }, { status: 403 });
+    console.log('[Admin All PRs] User ID:', user.id);
+    console.log('[Admin All PRs] Profile data:', profile);
+    console.log('[Admin All PRs] Profile error:', profileError);
+
+    if (profileError) {
+      console.error('[Admin All PRs] Profile fetch error:', profileError);
+      return NextResponse.json({
+        error: 'Failed to fetch user profile',
+        details: profileError.message
+      }, { status: 500 });
     }
+
+    if (!profile) {
+      console.error('[Admin All PRs] No profile found for user:', user.id);
+      return NextResponse.json({
+        error: 'User profile not found. Please ensure your profile is set up correctly.'
+      }, { status: 403 });
+    }
+
+    if (profile.role !== 'admin') {
+      console.error('[Admin All PRs] User role is not admin:', profile.role);
+      return NextResponse.json({
+        error: `Not authorized as admin. Your role is: ${profile.role}`
+      }, { status: 403 });
+    }
+
+    console.log('[Admin All PRs] Admin check passed for user:', user.id);
 
     // Get filter params
     const { searchParams } = new URL(request.url);
@@ -59,7 +89,7 @@ export async function GET(request: NextRequest) {
           comments,
           created_at,
           updated_at,
-          user_profiles:reviewer_id (
+          user_profiles!pr_reviews_reviewer_id_fkey (
             github_username,
             display_name
           )
