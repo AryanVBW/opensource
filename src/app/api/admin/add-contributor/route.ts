@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { createClient } from '@supabase/supabase-js';
 import { fetchUserPRsAcrossRepos, fetchUserGlobalPRs } from '@/lib/github-api';
 import { getPremiumRepoSet, normalizeRepoSlug } from '@/lib/supabase-contributor-prs';
@@ -175,7 +176,10 @@ export async function POST(request: NextRequest) {
                         repo_slug: pr.repository.full_name,
                         mentor_id: user.id, // Assign to current admin
                         is_premium: isPremium || false,
-                        created_at: new Date().toISOString(),
+                        created_at: pr.created_at || new Date().toISOString(),
+                        updated_at: pr.updated_at || new Date().toISOString(),
+                        closed_at: pr.closed_at || null,
+                        merged_at: pr.merged_at || null,
                     });
 
                 if (insertError) {
@@ -191,13 +195,14 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        const duration = Date.now() - startTime;
-        console.log(`Contributor added in ${duration}ms:`, results);
+        // Revalidate pages to show new contributor immediately
+        revalidatePath('/contributors');
+        revalidatePath('/pr-contributors');
 
         return NextResponse.json({
-            message: `Successfully added ${results.newPRs} premium PRs for ${cleanUsername}`,
+            message: `Successfully processed ${cleanUsername}`,
             results,
-            durationMs: duration,
+            durationMs: Date.now() - startTime,
         });
 
     } catch (error: any) {

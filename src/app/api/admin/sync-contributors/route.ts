@@ -150,7 +150,10 @@ export async function POST(request: NextRequest) {
                                 repo_slug: pr.repository.full_name,
                                 mentor_id: user.id, // Assign to current admin
                                 is_premium: false, // Default to false, premium sync handles this separately
-                                created_at: new Date().toISOString(),
+                                created_at: pr.created_at || new Date().toISOString(),
+                                updated_at: pr.updated_at || new Date().toISOString(),
+                                closed_at: pr.closed_at || null,
+                                merged_at: pr.merged_at || null,
                             });
 
                         if (insertError) {
