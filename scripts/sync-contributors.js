@@ -36,6 +36,18 @@ const USERNAMES_PATH = path.join(__dirname, 'contributor_usernames.json');
 // Helpers
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Basic GitHub login pattern (1-39 chars, alnum + hyphen, cannot start with hyphen)
+const GITHUB_LOGIN_RE = /^[a-z\d](?:[a-z\d-]{0,38})$/i;
+function normalizeLogin(raw) {
+  if (!raw) return '';
+  const s = String(raw).trim().replace(/^@+/, '');
+  return s;
+}
+function isLikelyValidGitHubLogin(raw) {
+  const s = normalizeLogin(raw);
+  return GITHUB_LOGIN_RE.test(s);
+}
+
 async function fetchIncrementalPRsForUser(login, sinceCreatedAt) {
   const endpoint = 'https://api.github.com/graphql';
   const perPage = 100;
@@ -257,6 +269,20 @@ async function main() {
 
     console.log(`\n[${username}] Fetching PRs...`);
     try {
+      // If the username looks invalid for GitHub, skip GitHub calls but still upsert
+      // a placeholder so that it appears in the database.
+      if (!isLikelyValidGitHubLogin(username)) {
+        console.log(`[${username}] Skipping GitHub fetch due to invalid login format. Upserting zero-PR placeholder.`);
+        await supabaseUpsertContributor({
+          username: username.toLowerCase(),
+          stats: { total: 0, merged: 0, open: 0, closed: 0 },
+          pr_list: [],
+        });
+        console.log(`[${username}] Saved (total PRs stored: 0).`);
+        processed++;
+        await sleep(250);
+        continue;
+      }
       const existingRow = await supabaseFetchContributor(username);
       const lastCreatedAt = getLatestCreatedAt(existingRow?.pr_list);
       const newPRs = await fetchIncrementalPRsForUser(username, lastCreatedAt);
@@ -272,11 +298,8 @@ async function main() {
       }
 
       const updatedPRList = mergePRLists(existingRow?.pr_list || [], newPRs);
-      if (updatedPRList.length === 0) {
-        console.log(`[${username}] Nothing to store.`);
-        continue;
-      }
-
+      // Always upsert the contributor row, even if there are zero PRs,
+      // so that every username is present in the table.
       const stats = computeStatsFromPRs(updatedPRList);
 
       console.log(`[${username}] Saving to Supabase...`);
@@ -289,7 +312,25 @@ async function main() {
 
       processed++;
     } catch (err) {
-      console.error(`[${username}] Error:`, err.message);
+      const msg = (err && err.message) ? String(err.message) : String(err);
+      console.error(`[${username}] Error:`, msg);
+
+      // If the GitHub user cannot be resolved (NOT_FOUND) or any error occurs,
+      // still upsert a zero-PR row so that the username exists in the database.
+      if (/not\s*found|could not resolve to a user/i.test(msg)) {
+        try {
+          console.log(`[${username}] Upserting zero-PR placeholder due to NOT_FOUND.`);
+          await supabaseUpsertContributor({
+            username: username.toLowerCase(),
+            stats: { total: 0, merged: 0, open: 0, closed: 0 },
+            pr_list: [],
+          });
+          console.log(`[${username}] Saved (total PRs stored: 0).`);
+          processed++;
+        } catch (upErr) {
+          console.error(`[${username}] Failed to upsert placeholder:`, upErr?.message || upErr);
+        }
+      }
     }
 
     // polite delay between users

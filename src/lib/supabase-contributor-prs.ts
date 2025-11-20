@@ -94,7 +94,7 @@ function getSupabaseEnv() {
 export async function fetchPRContributors(): Promise<Pick<ContributorPRAggregate, 'username' | 'total_prs' | 'open_prs' | 'closed_prs' | 'merged_prs'>[]> {
   const { url, key } = getSupabaseEnv();
   const res = await fetch(
-    `${url}/rest/v1/premium_contributor_rankings?select=username,total_prs,open_prs,closed_prs,merged_prs&order=total_prs.desc`,
+    `${url}/rest/v1/contributor_prs?select=username,total_prs,open_prs,closed_prs,merged_prs&order=total_prs.desc`,
     {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       next: { revalidate: 300 },
@@ -106,8 +106,9 @@ export async function fetchPRContributors(): Promise<Pick<ContributorPRAggregate
 
 export async function fetchContributorPRAggregate(username: string): Promise<ContributorPRAggregate | null> {
   const { url, key } = getSupabaseEnv();
+  const normalizedUsername = username.trim().toLowerCase();
   const res = await fetch(
-    `${url}/rest/v1/premium_contributor_rankings?username=eq.${encodeURIComponent(username)}&select=*`,
+    `${url}/rest/v1/contributor_prs?username=eq.${encodeURIComponent(normalizedUsername)}&select=*`,
     {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       next: { revalidate: 120 },
@@ -129,10 +130,11 @@ export async function fetchContributorPRAggregate(username: string): Promise<Con
     const slug = normalizeRepoSlug(pr.repository?.full_name || pr.repository?.url);
     const prKey = slug ? `${slug}#${pr.number}` : null;
     const ratingInfo = prKey ? ratingsMap[prKey] : null;
+    const isPremiumRepo = pr.isPremiumRepo ?? (slug ? premiumRepos.has(slug) : undefined);
 
     return {
       ...pr,
-      isPremiumRepo: slug && premiumRepos.has(slug) ? true : undefined,
+      isPremiumRepo,
       mentorRating: ratingInfo ? {
         avgRating: ratingInfo.avg_rating,
         reviewCount: ratingInfo.review_count,

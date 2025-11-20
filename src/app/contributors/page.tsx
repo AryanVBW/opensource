@@ -23,7 +23,7 @@ import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CodeIcon from '@mui/icons-material/Code';
 import { CanvasRevealEffect } from '@/components/ui/canvas-reveal-effect';
-import { ContributorOnboardingFlow } from '@/components/ContributorOnboardingFlow';
+import { MultiStepLoader } from '@/components/ui/multi-step-loader';
 import Link from 'next/link';
 
 // Dynamic import for PixelBlast (client-side only)
@@ -31,6 +31,13 @@ const PixelBlast = dynamic(() => import('@/components/PixelBlast'), {
   ssr: false,
   loading: () => null,
 });
+
+const contributorLoadingStates = [
+  { text: 'Summoning Hall of Fame vibes...' },
+  { text: 'Syncing premium contributor stats...' },
+  { text: 'Polishing award badges...' },
+  { text: 'Curating spotlights for legends...' },
+];
 
 // Supabase types for contributor_prs table
 interface ContributorPRData {
@@ -43,7 +50,7 @@ interface ContributorPRData {
   rank?: number;
 }
 
-// Fetch contributors from contributor_prs table ranked by premium PRs (total_prs)
+// Fetch contributors from contributor_prs table (full PR activity)
 async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
   const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -53,7 +60,7 @@ async function fetchContributorsFromSupabase(): Promise<ContributorPRData[]> {
   }
 
   const response = await fetch(
-    `${SUPABASE_URL}/rest/v1/premium_contributor_rankings?select=username,total_prs,open_prs,closed_prs,merged_prs,pr_list&order=total_prs.desc`,
+    `${SUPABASE_URL}/rest/v1/contributor_prs?select=username,total_prs,open_prs,closed_prs,merged_prs,pr_list&order=total_prs.desc`,
     {
       headers: {
         'apikey': SUPABASE_ANON_KEY,
@@ -148,7 +155,21 @@ export default function ContributorsPage() {
   const totalMergedPRs = contributors.reduce((sum, c) => sum + (c.merged_prs || 0), 0);
 
   if (loading) {
-    return <ContributorOnboardingFlow />;
+    return (
+      <>
+        <PixelBlast
+          color="#FF6B35"
+          pixelSize={4}
+          patternDensity={0.8}
+          rippleSpeed={0.5}
+          edgeFade={0.3}
+          enableRipples={true}
+          rippleIntensityScale={2.0}
+          rippleThickness={0.15}
+        />
+        <MultiStepLoader loadingStates={contributorLoadingStates} loading />
+      </>
+    );
   }
 
   if (error) {
@@ -218,7 +239,7 @@ export default function ContributorsPage() {
               }}
             />
             <Chip
-              label={`${formatNumber(totalMergedPRs)} Merged PRs`}
+              label={`${formatNumber(totalMergedPRs)} Premium Merged PRs`}
               sx={{
                 background: 'linear-gradient(135deg, #6A1B9A, #8E24AA)',
                 color: 'white',
