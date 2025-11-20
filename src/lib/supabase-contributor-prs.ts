@@ -37,7 +37,7 @@ export interface ContributorPRAggregate {
 
 let premiumRepoCache: Set<string> | null = null;
 
-function normalizeRepoSlug(raw?: string | null): string | null {
+export function normalizeRepoSlug(raw?: string | null): string | null {
   if (!raw) return null;
   let value = raw.trim();
   if (!value) return null;
@@ -60,7 +60,7 @@ function normalizeRepoSlug(raw?: string | null): string | null {
   return value.toLowerCase();
 }
 
-function getPremiumRepoSet(): Set<string> {
+export function getPremiumRepoSet(): Set<string> {
   if (premiumRepoCache) return premiumRepoCache;
 
   try {

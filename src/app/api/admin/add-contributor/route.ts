@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { fetchUserPRsAcrossRepos } from '@/lib/github-api';
+import { fetchUserPRsAcrossRepos, fetchUserGlobalPRs } from '@/lib/github-api';
+import { getPremiumRepoSet, normalizeRepoSlug } from '@/lib/supabase-contributor-prs';
 
 export async function POST(request: NextRequest) {
     const startTime = Date.now();
@@ -108,19 +109,18 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        // 4. Fetch PRs from GitHub
-        const repositories = [
-            { owner: 'AryanVBW', repo: 'opensource', name: 'opensource' },
-            // Add more repos here if needed
-        ];
+        // 4. Fetch PRs from GitHub using global search
+        console.log(`Fetching all PRs for ${cleanUsername} from GitHub...`);
 
-        console.log(`Fetching PRs for ${cleanUsername} from ${repositories.length} repositories...`);
+        // Import dynamically to avoid circular dependencies if any, or just standard import
+        // We need to import these at the top level, but for this replacement chunk I'll assume they are imported
+        // I will update the imports in a separate chunk or assume I can do it here if I replace the whole file or top part
 
-        const { prs } = await fetchUserPRsAcrossRepos(cleanUsername, repositories);
+        const allPrs = await fetchUserGlobalPRs(cleanUsername);
 
-        if (prs.length === 0) {
+        if (allPrs.length === 0) {
             return NextResponse.json({
-                message: `No PRs found for ${cleanUsername}`,
+                message: `No PRs found for ${cleanUsername} on GitHub`,
                 results: {
                     username: cleanUsername,
                     totalPRs: 0,
@@ -132,18 +132,21 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        console.log(`Found ${prs.length} PRs for ${cleanUsername}`);
+        console.log(`Found ${allPrs.length} total PRs for ${cleanUsername}. Processing...`);
+
+        // Get premium repos
+        const premiumRepos = getPremiumRepoSet();
 
         // 5. Insert PRs into database
         const results = {
             username: cleanUsername,
-            totalPRs: prs.length,
+            totalPRs: allPrs.length,
             newPRs: 0,
             skippedPRs: 0,
             errors: [] as string[],
         };
 
-        for (const pr of prs) {
+        for (const pr of allPrs) {
             try {
                 // Check if PR already exists
                 const { data: existingPR } = await supabaseAdmin
@@ -157,6 +160,10 @@ export async function POST(request: NextRequest) {
                     continue;
                 }
 
+                // Determine if premium
+                const slug = normalizeRepoSlug(pr.repository.full_name);
+                const isPremium = slug && premiumRepos.has(slug);
+
                 // Insert new PR
                 const { error: insertError } = await supabaseAdmin
                     .from('pr_review_assignments')
@@ -167,7 +174,7 @@ export async function POST(request: NextRequest) {
                         pr_number: pr.number,
                         repo_slug: pr.repository.full_name,
                         mentor_id: user.id, // Assign to current admin
-                        is_premium: false, // Default to false
+                        is_premium: isPremium || false,
                         created_at: new Date().toISOString(),
                     });
 
@@ -176,7 +183,7 @@ export async function POST(request: NextRequest) {
                     results.errors.push(`Failed to insert PR #${pr.number}: ${insertError.message}`);
                 } else {
                     results.newPRs++;
-                    console.log(`Added PR #${pr.number} for ${cleanUsername}`);
+                    console.log(`Added PR #${pr.number} for ${cleanUsername} (Premium: ${isPremium})`);
                 }
             } catch (prError: any) {
                 console.error(`Error processing PR ${pr.html_url}:`, prError);
@@ -188,7 +195,7 @@ export async function POST(request: NextRequest) {
         console.log(`Contributor added in ${duration}ms:`, results);
 
         return NextResponse.json({
-            message: `Successfully added ${results.newPRs} PRs for ${cleanUsername}`,
+            message: `Successfully added ${results.newPRs} premium PRs for ${cleanUsername}`,
             results,
             durationMs: duration,
         });

@@ -89,7 +89,7 @@ async function fetchWithRetry(
  */
 async function queueRequest<T>(fn: () => Promise<T>): Promise<T> {
   const currentRequest = requestQueue.then(fn);
-  requestQueue = currentRequest.catch(() => {}); // Prevent queue from breaking on errors
+  requestQueue = currentRequest.catch(() => { }); // Prevent queue from breaking on errors
   return currentRequest;
 }
 
@@ -131,7 +131,7 @@ async function fetchWithCache<T>(
   fetcher: () => Promise<T>
 ): Promise<T> {
   const cached = cache.get(key);
-  
+
   if (isCacheValid(cached)) {
     return cached.data;
   }
@@ -257,12 +257,12 @@ export async function fetchRepository(
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         const errorMessage = errorData.message || response.statusText || 'Unknown error';
-        
+
         if (response.status === 403) {
           console.warn(`GitHub API rate limit exceeded for repository ${repoName}`);
           return null;
         }
-        
+
         console.error(`GitHub API error (${response.status}): ${errorMessage}`);
         return null;
       }
@@ -295,12 +295,12 @@ export async function fetchRepositoryIssues(
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         const errorMessage = errorData.message || response.statusText || 'Unknown error';
-        
+
         if (response.status === 403) {
           console.warn(`GitHub API rate limit exceeded for ${repoName} issues`);
           return [];
         }
-        
+
         console.error(`GitHub API error (${response.status}): ${errorMessage}`);
         return [];
       }
@@ -624,7 +624,7 @@ export async function fetchUserPRsFromRepo(
   repo: string
 ): Promise<GitHubPullRequest[]> {
   const cacheKey = `prs-${username}-${owner}-${repo}`;
-  
+
   return fetchWithCache(cacheKey, async () => {
     return queueRequest(async () => {
       try {
@@ -640,12 +640,12 @@ export async function fetchUserPRsFromRepo(
 
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
-          
+
           if (response.status === 403 || response.status === 429) {
             console.warn(`GitHub API rate limit exceeded for ${owner}/${repo}`);
             return [];
           }
-          
+
           console.error(`GitHub API error (${response.status}): ${errorData.message || response.statusText}`);
           return [];
         }
@@ -691,7 +691,7 @@ export async function fetchUserPRsAcrossRepos(
   repositories: Array<{ owner: string; repo: string; name: string; category?: string }>
 ): Promise<{ prs: GitHubPullRequest[]; stats: PRStats }> {
   const cacheKey = `all-prs-${username}`;
-  
+
   return fetchWithCache(cacheKey, async () => {
     const allPRs: GitHubPullRequest[] = [];
     const repoSet = new Set<string>();
@@ -701,11 +701,11 @@ export async function fetchUserPRsAcrossRepos(
     for (const { owner, repo, name, category } of repositories) {
       try {
         const prs = await fetchUserPRsFromRepo(username, owner, repo);
-        
+
         if (prs.length > 0) {
           allPRs.push(...prs);
           repoSet.add(`${owner}/${repo}`);
-          
+
           if (category) {
             categoryCount[category] = (categoryCount[category] || 0) + prs.length;
           }
@@ -749,7 +749,7 @@ export async function fetchPRDetails(
   prNumber: number
 ): Promise<GitHubPullRequest | null> {
   const cacheKey = `pr-${owner}-${repo}-${prNumber}`;
-  
+
   return fetchWithCache(cacheKey, async () => {
     try {
       const response = await fetchWithRetry(
@@ -798,11 +798,106 @@ export async function fetchPRDetails(
 }
 
 /**
+ * Fetch all pull requests for a user globally (across all of GitHub)
+ * This is useful for finding PRs in repositories we don't explicitly track
+ */
+export async function fetchUserGlobalPRs(
+  username: string
+): Promise<GitHubPullRequest[]> {
+  const cacheKey = `global-prs-${username}`;
+
+  return fetchWithCache(cacheKey, async () => {
+    return queueRequest(async () => {
+      try {
+        // Search for all PRs by this user
+        // We need to handle pagination since a user might have many PRs
+        let allPRs: any[] = [];
+        let page = 1;
+        const perPage = 100;
+
+        while (true) {
+          const searchQuery = `author:${username} type:pr`;
+          const response = await fetchWithRetry(
+            `${GITHUB_API_BASE}/search/issues?q=${encodeURIComponent(searchQuery)}&per_page=${perPage}&page=${page}&sort=created&order=desc`,
+            {
+              headers: getGitHubHeaders(),
+              next: { revalidate: 300 },
+            }
+          );
+
+          if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+
+            if (response.status === 403 || response.status === 429) {
+              console.warn(`GitHub API rate limit exceeded for global PR search`);
+              break;
+            }
+
+            console.error(`GitHub API error (${response.status}): ${errorData.message || response.statusText}`);
+            break;
+          }
+
+          const data = await response.json();
+          const items = data.items || [];
+
+          if (items.length === 0) {
+            break;
+          }
+
+          allPRs = [...allPRs, ...items];
+
+          // If we got fewer items than perPage, we've reached the end
+          if (items.length < perPage) {
+            break;
+          }
+
+          // Safety break to prevent infinite loops or excessive fetching
+          if (page >= 10) { // Limit to 1000 PRs for now
+            console.warn(`Reached page limit for ${username}'s PRs`);
+            break;
+          }
+
+          page++;
+          // Small delay to be nice to the API
+          await sleep(500);
+        }
+
+        // Transform to GitHubPullRequest format
+        return allPRs.map((pr: any) => ({
+          id: pr.id,
+          number: pr.number,
+          title: pr.title,
+          body: pr.body,
+          html_url: pr.html_url,
+          state: pr.state,
+          merged: pr.pull_request?.merged_at != null, // Note: search API doesn't always return merged_at in the item
+          merged_at: pr.pull_request?.merged_at || null,
+          created_at: pr.created_at,
+          updated_at: pr.updated_at,
+          closed_at: pr.closed_at,
+          user: pr.user,
+          labels: pr.labels,
+          repository: {
+            name: pr.repository_url.split('/').pop() || '',
+            full_name: pr.repository_url.replace('https://api.github.com/repos/', ''),
+            owner: { login: pr.repository_url.split('/').slice(-2)[0] || '' },
+            html_url: pr.html_url.split('/pull/')[0],
+          },
+        }));
+      } catch (error) {
+        console.error(`Error fetching global PRs for ${username}:`, error);
+        return [];
+      }
+    });
+  });
+}
+
+/**
  * Get user profile information from GitHub
  */
 export async function fetchGitHubUser(username: string): Promise<any> {
   const cacheKey = `user-${username}`;
-  
+
   return fetchWithCache(cacheKey, async () => {
     try {
       const response = await fetchWithRetry(

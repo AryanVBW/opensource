@@ -253,7 +253,7 @@ export default function MentorPage() {
     }
 
     try {
-      const response = await fetch('https://opensource-70b19de6026d.herokuapp.com/admin/sync-contributors', {
+      const response = await fetch('/admin/sync-contributors', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${session.access_token}`,
