@@ -25,20 +25,24 @@ export function baseOptions(): BaseLayoutProps {
         active: 'nested-url',
       },
       {
-        text: 'Repositories',
-        url: '/docs/hacktoberfest/repositories',
+        text: 'GSoC 2025',
+        url: '/gsoc',
       },
       {
-        text: 'Issues',
-        url: '/docs/hacktoberfest/issues',
+        text: 'Ideas',
+        url: '/ideas',
       },
       {
-        text: 'Tutorials',
-        url: '/docs/hacktoberfest/tutorials',
+        text: 'Projects',
+        url: '/projects',
       },
       {
         text: 'Contributors',
         url: '/contributors',
+      },
+      {
+        text: 'Guide',
+        url: '/contributors-guide',
       },
     ],
     githubUrl: 'https://github.com/AryanVBW',
