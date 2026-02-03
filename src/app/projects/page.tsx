@@ -381,7 +381,7 @@ export default function ProjectsPage() {
           >
             Project Architecture
           </Typography>
-          <Typography variant="h5" color="text.secondary" mb={4} sx={{ maxWidth: 800, mx: 'auto' }}>
+          <Typography variant="h5" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 800, mx: 'auto', mb: 4 }}>
             Explore the RepoSage codebase structure, understand the architecture,
             and find where to contribute for GSoC 2025.
           </Typography>
@@ -451,7 +451,7 @@ export default function ProjectsPage() {
                 <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                   Source Code Structure
                 </Typography>
-                <Typography variant="body2" color="text.secondary" mb={3}>
+                <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)', mb: 3 }}>
                   Click on folders to expand and explore the codebase. Highlighted items are GSoC project areas.
                 </Typography>
                 <Box
@@ -524,7 +524,7 @@ export default function ProjectsPage() {
                                 }}
                               />
                             </Stack>
-                            <Typography variant="body2" color="text.secondary" mb={2}>
+                            <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)', mb: 2 }}>
                               {layer.description}
                             </Typography>
                             <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
@@ -557,7 +557,7 @@ export default function ProjectsPage() {
               <Typography variant="h5" fontWeight="bold" mb={2} textAlign="center" sx={{ color: 'white' }}>
                 AI/ML Components (GSoC 2025)
               </Typography>
-              <Typography variant="body1" color="text.secondary" mb={4} textAlign="center">
+              <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', textAlign: 'center', mb: 4 }}>
                 These are the planned AI components for GSoC 2025 projects. Contributors will implement
                 these systems as part of their GSoC work.
               </Typography>
@@ -606,7 +606,7 @@ export default function ProjectsPage() {
                         <Typography variant="h6" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                           {component.name}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary" mb={2}>
+                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)', mb: 2 }}>
                           {component.description}
                         </Typography>
                         <Box
@@ -640,7 +640,7 @@ export default function ProjectsPage() {
                 <Typography variant="h6" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
                   Want to Build These AI Systems?
                 </Typography>
-                <Typography variant="body2" color="text.secondary" mb={3}>
+                <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)', mb: 3 }}>
                   These components are available as GSoC 2025 project ideas.
                   Check out the full details and apply!
                 </Typography>

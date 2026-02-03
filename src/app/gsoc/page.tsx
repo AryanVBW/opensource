@@ -243,7 +243,7 @@ export default function GSoCPage() {
             with RepoSage
           </Typography>
 
-          <Typography variant="h6" color="text.secondary" mb={4} sx={{ maxWidth: 800, mx: 'auto' }}>
+          <Typography variant="h6" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 800, mx: 'auto', mb: 4 }}>
             Join us in building the future of AI-powered developer tools.
             Work on cutting-edge projects in multi-agent systems, secure AI reasoning,
             and workflow automation.
@@ -263,7 +263,7 @@ export default function GSoCPage() {
               <Typography variant="h4" fontWeight="bold" sx={{ color: '#4285F4' }}>
                 15+
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                 Project Ideas
               </Typography>
             </Card>
@@ -279,7 +279,7 @@ export default function GSoCPage() {
               <Typography variant="h4" fontWeight="bold" sx={{ color: '#EA4335' }}>
                 AI/ML
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                 Primary Focus
               </Typography>
             </Card>
@@ -295,7 +295,7 @@ export default function GSoCPage() {
               <Typography variant="h4" fontWeight="bold" sx={{ color: '#FBBC04' }}>
                 90-350h
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                 Project Sizes
               </Typography>
             </Card>
@@ -311,7 +311,7 @@ export default function GSoCPage() {
               <Typography variant="h4" fontWeight="bold" sx={{ color: '#34A853' }}>
                 All Levels
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                 Skill Levels
               </Typography>
             </Card>
@@ -368,12 +368,12 @@ export default function GSoCPage() {
               <Typography variant="h4" fontWeight="bold" mb={3} sx={{ color: 'white' }}>
                 What is Google Summer of Code?
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8, mb: 3 }}>
+              <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.8, mb: 3 }}>
                 Google Summer of Code (GSoC) is a global, online program focused on bringing new contributors
                 into open source software development. Contributors work with an open source organization on
                 a 12+ week programming project under the guidance of mentors.
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.8 }}>
+              <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', lineHeight: 1.8 }}>
                 RepoSage is applying to be a GSoC 2025 mentoring organization. We're focusing on
                 <strong style={{ color: '#8B5CF6' }}> AI/ML and security</strong> projects - two of Google's
                 strategic focus areas for 2025. Our projects range from beginner-friendly to advanced,
@@ -438,7 +438,7 @@ export default function GSoCPage() {
                       <Typography variant="h6" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                         {benefit.title}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                         {benefit.description}
                       </Typography>
                     </CardContent>
@@ -464,7 +464,7 @@ export default function GSoCPage() {
           >
             Featured Project Ideas
           </Typography>
-          <Typography variant="body1" color="text.secondary" textAlign="center" mb={4}>
+          <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)' }} textAlign="center" mb={4}>
             A preview of our most exciting AI projects. View all 15+ ideas on our Ideas page.
           </Typography>
 
@@ -513,7 +513,7 @@ export default function GSoCPage() {
                       <Typography variant="h6" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                         {project.title}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                         {project.description}
                       </Typography>
                     </CardContent>
@@ -627,7 +627,7 @@ export default function GSoCPage() {
                       <Typography variant="h6" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                         {item.phase}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                         {item.description}
                       </Typography>
                     </CardContent>
@@ -714,7 +714,7 @@ export default function GSoCPage() {
           <Typography variant="h4" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
             Ready to Join GSoC 2025?
           </Typography>
-          <Typography variant="body1" color="text.secondary" mb={4} sx={{ maxWidth: 600, mx: 'auto' }}>
+          <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 600, mx: 'auto', mb: 4 }}>
             Start your journey today by exploring our project ideas and setting up your development environment.
             The earlier you start, the better your chances of acceptance!
           </Typography>

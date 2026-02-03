@@ -503,7 +503,7 @@ export default function IdeasPage() {
           >
             GSoC 2025 Project Ideas
           </Typography>
-          <Typography variant="h5" color="text.secondary" mb={3} sx={{ maxWidth: 800, mx: 'auto' }}>
+          <Typography variant="h5" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 800, mx: 'auto', mb: 3 }}>
             Explore our AI-focused project ideas for Google Summer of Code 2025.
             Build the future of intelligent systems, automation, and secure AI.
           </Typography>
@@ -614,7 +614,7 @@ export default function IdeasPage() {
 
             <Stack direction="row" spacing={1} alignItems="center">
               <FilterListIcon sx={{ color: 'rgba(255, 255, 255, 0.5)' }} />
-              <Typography variant="body2" color="text.secondary">Size:</Typography>
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>Size:</Typography>
               <ToggleButtonGroup
                 value={sizeFilter}
                 exclusive
@@ -642,7 +642,7 @@ export default function IdeasPage() {
             </Stack>
 
             <Stack direction="row" spacing={1} alignItems="center">
-              <Typography variant="body2" color="text.secondary">Difficulty:</Typography>
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>Difficulty:</Typography>
               <ToggleButtonGroup
                 value={difficultyFilter}
                 exclusive
@@ -743,7 +743,7 @@ export default function IdeasPage() {
           <Typography variant="h4" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
             Ready to Apply?
           </Typography>
-          <Typography variant="body1" color="text.secondary" mb={4} sx={{ maxWidth: 600, mx: 'auto' }}>
+          <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 600, mx: 'auto', mb: 4 }}>
             Check out our contributor guide to learn how to get started, set up your development environment,
             and submit a successful GSoC proposal.
           </Typography>
@@ -898,9 +898,9 @@ function ProjectCard({
           {/* Description */}
           <Typography
             variant="body2"
-            color="text.secondary"
-            mb={3}
             sx={{
+              color: 'rgba(255, 255, 255, 0.8)',
+              mb: 3,
               display: '-webkit-box',
               WebkitLineClamp: expanded ? 'unset' : 3,
               WebkitBoxOrient: 'vertical',
@@ -1011,7 +1011,7 @@ function ProjectCard({
                         {index + 1}
                       </Typography>
                     </Box>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                       {goal}
                     </Typography>
                   </Stack>
@@ -1024,7 +1024,7 @@ function ProjectCard({
               <Typography variant="subtitle2" fontWeight="bold" mb={1.5} sx={{ color: '#FFD60A' }}>
                 Expected Outcome
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+              <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.6 }}>
                 {project.expectedOutcome}
               </Typography>
             </Box>
@@ -1058,7 +1058,7 @@ function ProjectCard({
                 </Typography>
                 <Stack spacing={0.5}>
                   {project.resources.map((resource, index) => (
-                    <Typography key={index} variant="body2" color="text.secondary">
+                    <Typography key={index} variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                       • {resource}
                     </Typography>
                   ))}

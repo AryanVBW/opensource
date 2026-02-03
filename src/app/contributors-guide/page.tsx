@@ -254,7 +254,7 @@ export default function ContributorsGuidePage() {
           >
             Contributor Guide
           </Typography>
-          <Typography variant="h5" color="text.secondary" mb={4} sx={{ maxWidth: 800, mx: 'auto' }}>
+          <Typography variant="h5" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 800, mx: 'auto', mb: 4 }}>
             Everything you need to know to contribute to RepoSage and apply for GSoC 2025.
             From setting up your environment to submitting a winning proposal.
           </Typography>
@@ -374,7 +374,7 @@ export default function ContributorsGuidePage() {
                       }}
                     >
                       <CardContent>
-                        <Typography color="text.secondary" mb={2}>
+                        <Typography sx={{ color: 'rgba(255, 255, 255, 0.8)', mb: 2 }}>
                           {step.description}
                         </Typography>
                         <List dense>
@@ -385,7 +385,7 @@ export default function ContributorsGuidePage() {
                               </ListItemIcon>
                               <ListItemText
                                 primary={detail}
-                                primaryTypographyProps={{ variant: 'body2', color: 'text.secondary' }}
+                                primaryTypographyProps={{ variant: 'body2', sx: { color: 'rgba(255, 255, 255, 0.8)' } }}
                               />
                             </ListItem>
                           ))}
@@ -577,7 +577,7 @@ export default function ContributorsGuidePage() {
                           </ListItemIcon>
                           <ListItemText
                             primary={item}
-                            primaryTypographyProps={{ variant: 'body2', color: 'text.secondary' }}
+                            primaryTypographyProps={{ variant: 'body2', sx: { color: 'rgba(255, 255, 255, 0.8)' } }}
                           />
                         </ListItem>
                       ))}
@@ -613,7 +613,7 @@ export default function ContributorsGuidePage() {
               ].map((tip, index) => (
                 <Stack key={index} direction="row" spacing={2} alignItems="flex-start">
                   <LightbulbIcon sx={{ fontSize: 20, color: '#FFD60A', mt: 0.3 }} />
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                     {tip}
                   </Typography>
                 </Stack>
@@ -666,7 +666,7 @@ export default function ContributorsGuidePage() {
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
-                <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                <Typography sx={{ color: 'rgba(255, 255, 255, 0.8)', lineHeight: 1.7 }}>
                   {faq.answer}
                 </Typography>
               </AccordionDetails>
@@ -756,7 +756,7 @@ export default function ContributorsGuidePage() {
                         <Typography variant="h6" fontWeight="bold" mb={1} sx={{ color: 'white' }}>
                           {channel.title}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                           {channel.description}
                         </Typography>
                       </CardContent>
@@ -783,7 +783,7 @@ export default function ContributorsGuidePage() {
           <Typography variant="h4" fontWeight="bold" mb={2} sx={{ color: 'white' }}>
             Ready to Start Contributing?
           </Typography>
-          <Typography variant="body1" color="text.secondary" mb={4} sx={{ maxWidth: 600, mx: 'auto' }}>
+          <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: 600, mx: 'auto', mb: 4 }}>
             Check out our project ideas, find something that excites you, and start your GSoC journey today!
           </Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
