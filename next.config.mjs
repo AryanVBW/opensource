@@ -107,9 +107,6 @@ const config = {
     ],
   },
 
-  // Optimize fonts
-  optimizeFonts: true,
-
   webpack: (config, { isServer }) => {
     // Exclude the background folder from the build
     config.watchOptions = {

@@ -65,5 +65,5 @@ export async function GET() {
   }
 }
 
-// Enable ISR
-export const revalidate = 300; // Revalidate every 5 minutes
+// Force dynamic rendering to avoid build-time errors when Supabase is not accessible
+export const dynamic = 'force-dynamic';
