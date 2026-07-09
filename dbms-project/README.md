@@ -216,14 +216,3 @@ npm run sync:all
 
 ---
 
-## 👨‍💻 Author
-
-**_[Your Name]_**  
-_[Your College]_ — _[FYBTech / SYBTech CS/IT]_  
-GitHub: [@AryanVBW](https://github.com/AryanVBW)
-
----
-
-## 📝 License
-
-This project is part of academic coursework for the DBMS course. All code is original work.
